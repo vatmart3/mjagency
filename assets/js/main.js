@@ -368,20 +368,48 @@
      ========================================================= */
   (function parallaxe() {
     if (reduced) return;
+
+    /* Le navigateur sait-il lier une animation au défilement ? Alors il
+       le fait seul, en CSS (voir « PARALLAXE DES VISUELS » dans
+       style.css), et ce repli n'a aucune raison de tourner. */
+    if (window.CSS && CSS.supports && CSS.supports('animation-timeline', 'view()')) return;
+
     const cibles = [...document.querySelectorAll(
       '.feature__viz--nav .nave, .feature__viz--board .board, .feature__viz--3d .gyro,'
       + '.card--large .fid, .membre__photo img, .coherence'
     )];
     if (!cibles.length) return;
 
+    /* La version précédente appelait getBoundingClientRect() sur chaque
+       visuel à chaque image : le navigateur devait donc recalculer la
+       mise en page soixante fois par seconde, pour une information qui ne
+       change qu'au redimensionnement. On mesure une fois, on range le
+       centre de l'élément en coordonnées du document, et le décalage se
+       déduit ensuite du seul scrollY. */
+    const centres = new Map();
+    function mesurer() {
+      const y = scrollY;
+      cibles.forEach(el => {
+        const r = el.getBoundingClientRect();
+        centres.set(el, r.top + y + r.height / 2);
+      });
+    }
+
     const vus = new Set();
     const io = new IntersectionObserver(entrees => {
       entrees.forEach(e => e.isIntersecting ? vus.add(e.target) : vus.delete(e.target));
+      if (vus.size) mesurer();
       relancer();
     }, { rootMargin: '10% 0px' });
     cibles.forEach(c => io.observe(c));
 
-    let enCours = false;
+    let recalc = null;
+    addEventListener('resize', () => {
+      clearTimeout(recalc);
+      recalc = setTimeout(mesurer, 150);
+    }, { passive: true });
+
+    let enCours = false, dernier = -1;
     function relancer() {
       if (enCours || !vus.size) return;
       enCours = true;
@@ -389,20 +417,21 @@
     }
     function image() {
       if (!vus.size) { enCours = false; return; }
-      const h = innerHeight;
-      vus.forEach(el => {
-        /* Tant que l'élément n'est pas arrivé, on ne touche pas à son
-           transform : le style en ligne de la parallaxe écraserait celui
-           de l'apparition, qui ne se verrait jamais. */
-        const porteur = el.closest('.reveal, .arrive');
-        if (porteur && !porteur.classList.contains('in') && !porteur.classList.contains('vu')) return;
-        const r = el.getBoundingClientRect();
-        // -1 quand l'élément entre par le bas, +1 quand il sort par le haut
-        // Borné : hors écran le rapport dépasse 1 et le décalage filait à
-        // vingt pixels au lieu des onze prévus.
-        const p = Math.max(-1, Math.min(1, ((r.top + r.height / 2) / h - 0.5) * -2));
-        el.style.transform = `translate3d(0, ${(p * 16).toFixed(2)}px, 0)`;
-      });
+      const y = scrollY;
+      /* Rien n'a bougé : on ne touche à aucun style. Sans ce garde-fou,
+         la boucle réécrivait les mêmes transforms à l'arrêt. */
+      if (y !== dernier) {
+        dernier = y;
+        const h = innerHeight, mi = y + h / 2;
+        vus.forEach(el => {
+          const porteur = el.closest('.reveal, .arrive');
+          if (porteur && !porteur.classList.contains('in') && !porteur.classList.contains('vu')) return;
+          const c = centres.get(el);
+          if (c === undefined) return;
+          const p = Math.max(-1, Math.min(1, (c - mi) / h * 2));
+          el.style.transform = `translate3d(0, ${(p * 16).toFixed(2)}px, 0)`;
+        });
+      }
       requestAnimationFrame(image);
     }
   })();

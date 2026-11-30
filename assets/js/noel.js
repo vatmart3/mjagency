@@ -97,8 +97,24 @@
      l'onglet passe à l'arrière-plan, et rien ne démarre si le visiteur a
      demandé moins d'animations.
      ========================================================= */
+  /* Les mêmes garde-fous que pour le fond 3D (voir bg.js) : la neige est
+     une deuxième boucle de dessin, elle doit se taire exactement là où le
+     ruban se tait. Huit lignes recopiées valent mieux qu'une dépendance
+     entre deux scripts dont l'ordre de chargement n'est pas garanti. */
+  function appareilFaible() {
+    if (location.search.indexOf('rendu=force') !== -1) return false;   // voir bg.js
+    var co = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+    if (co && co.saveData) return true;
+    var coeurs = navigator.hardwareConcurrency || 0;
+    var memoire = navigator.deviceMemory || 0;
+    if (coeurs && coeurs <= 4) return true;
+    if (memoire && memoire <= 4) return true;
+    if (matchMedia('(max-width: 860px)').matches && coeurs && coeurs < 8) return true;
+    return false;
+  }
+
   var neige = (function () {
-    if (reduit) return { basculer: function () {}, actif: false, possible: false };
+    if (reduit || appareilFaible()) return { basculer: function () {}, actif: false, possible: false };
 
     var CLE = 'mj-noel-neige';
     var pref = lire(CLE);
@@ -137,10 +153,13 @@
       for (var i = 0; i < N; i++) flocons.push(neuf(false));
     }
 
-    var dernier = 0;
+    var dernier = 0, dernierDessin = 0;
+    var MS = 1000 / 30;                   // trente images par seconde au plus
     function image(t) {
       if (!actif) { brut = null; return; }
       brut = requestAnimationFrame(image);
+      if (t - dernierDessin < MS) return;
+      dernierDessin = t;
       var dt = dernier ? Math.min((t - dernier) / 1000, 0.05) : 0.016;
       dernier = t;
 
@@ -185,7 +204,19 @@
       if (document.hidden) stopper(); else if (actif) lancer();
     });
 
-    if (actif) lancer();
+    /* Rien ne se dessine tant que le visiteur n'a rien fait : le
+       chargement de la page ne doit pas payer la neige. Au premier geste,
+       elle part — et le réglage « Neige » la lance tout de suite, puisque
+       le clic est lui-même un geste. */
+    var GESTES = ['pointerdown', 'pointermove', 'touchstart', 'wheel', 'scroll', 'keydown'];
+    var amorce = false;
+    function auGeste() {
+      if (amorce) return;
+      amorce = true;
+      for (var i = 0; i < GESTES.length; i++) removeEventListener(GESTES[i], auGeste, { passive: true });
+      if (actif) lancer();
+    }
+    for (var i = 0; i < GESTES.length; i++) addEventListener(GESTES[i], auGeste, { passive: true });
 
     return {
       possible: true,
@@ -193,6 +224,7 @@
       basculer: function () {
         actif = !actif;
         ecrire(CLE, actif ? '1' : '0');
+        amorce = true;
         if (actif) lancer(); else stopper();
         return actif;
       }
@@ -357,8 +389,17 @@
       }).join('');
       return true;
     }
+    /* Un onglet en arrière-plan n'a personne pour lire le compte à
+       rebours : on arrête le battement plutôt que de réveiller la page
+       toutes les secondes pour rien. */
     if (peindre()) {
-      var tic = setInterval(function () { if (!peindre()) clearInterval(tic); }, 1000);
+      var tic = null;
+      function battre() { if (tic === null) tic = setInterval(function () { if (!peindre()) taire(); }, 1000); }
+      function taire() { if (tic !== null) { clearInterval(tic); tic = null; } }
+      battre();
+      document.addEventListener('visibilitychange', function () {
+        if (document.hidden) taire(); else { peindre(); battre(); }
+      });
     }
   })();
 

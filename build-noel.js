@@ -75,7 +75,6 @@ const page = `<!DOCTYPE html>
 <meta name="twitter:card" content="summary_large_image">
 
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23FFFFFF'/%3E%3Ctext x='50' y='68' font-family='Arial' font-weight='700' font-size='54' fill='%230D0D0F' text-anchor='middle'%3EMJ%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/css/fonts.css">
 <link rel="stylesheet" href="assets/css/style.css">
 ${AMORCE}
 
@@ -207,8 +206,8 @@ ${C.faq.map(q => `      <details class="faq__item">
 
 ${PIED}
 
-<script src="assets/js/bg.js"></script>
-<script src="assets/js/main.js"></script>
+<script src="assets/js/bg.js" defer></script>
+<script src="assets/js/main.js" defer></script>
 </body>
 </html>
 `;
