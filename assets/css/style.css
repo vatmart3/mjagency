@@ -51,15 +51,38 @@
   --sand-light:  #F4EDE0;
   --sand-deep:   #D6C6A6;
 
-  --violet:       #8B5CF6;
-  --violet-hover: #7C3AED;
-  --violet-glow:  rgba(139, 92, 246, .35);
+  /* =========================================================
+     LE 10 % : TERRE CUITE
+
+     C'était un violet #8B5CF6. C'est la couleur qu'un modèle choisit
+     quand personne ne lui dit quoi choisir — au point qu'elle figure
+     deux fois dans la liste des réflexes à éviter. Elle était aussi la
+     seule note froide d'une palette entièrement chaude.
+
+     La terre cuite est celle des toits de Sète. Trois déclinaisons,
+     chacune mesurée pour l'endroit où elle sert :
+       --terre        les surfaces d'action. Blanc dessus : 5,19:1.
+       --terre-encre  le texte sur sable.   5,06:1 sur sable, 5,90 sur
+                      sable clair.
+       --terre-claire le texte sur forêt.   5,76:1.
+     ========================================================= */
+  --terre:        #B84A26;
+  --terre-sombre: #9C3B1C;
+  --terre-encre:  #9C3B1C;
+  --terre-claire: #EBA47E;
+  --terre-halo:   rgba(184, 74, 38, .34);
+
+  /* Les anciens noms restent et pointent vers les nouveaux : ils sont
+     appelés à des dizaines d'endroits dans cette feuille. */
+  --violet:       var(--terre);
+  --violet-hover: var(--terre-sombre);
+  --violet-glow:  var(--terre-halo);
   /* Le violet de la charte sur sable ne donne que 3,12:1 : illisible
      en texte. Il reste la couleur des surfaces qui appellent l'action.
      Pour le TEXTE violet, deux déclinaisons mesurées : 6,29:1 sur
      sable, 5,94:1 sur forêt. */
-  --violet-texte: #5D2BB1;
-  --violet-clair: #C4A9FF;
+  --violet-texte: var(--terre-encre);
+  --violet-clair: var(--terre-claire);
 
   --ink-on-sand:     #1F3D2B;
   --ink-on-forest:   #F4EDE0;
@@ -127,8 +150,8 @@
      optique a été figé à 72, ce qui fait passer les deux fichiers de
      145 à 82 Ko sans rien changer au rendu aux corps où on l'emploie.
      ========================================================= */
-  --font:       Poppins, var(--sf, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif);
-  --font-titre: Fraunces, Georgia, "Times New Roman", serif;
+  --font:       Archivo, var(--sf, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif);
+  --font-titre: Newsreader, Georgia, "Times New Roman", serif;
 
   /* 07 — Espacement, unité de base 8 px */
   --s1: 8px;  --s2: 16px; --s3: 24px; --s4: 32px;
@@ -152,10 +175,17 @@
   --shadow-l: 0 20px 60px rgba(22, 45, 32, .25);
 
   /* 04 — Des formes rondes, pas des angles de tableur */
-  --radius:    24px;
-  --radius-s:  16px;
-  --radius-xs: 12px;
-  --pilule:    999px;
+  /* Les angles.
+
+     Ils étaient à 24 px partout. Un arrondi maximal sur chaque élément
+     est le réflexe le plus reconnaissable d'une page sortie d'un
+     gabarit : tout y flotte, rien n'y tient. La page est désormais
+     composée de filets et d'aplats, et ses angles sont presque nets.
+     Trois pixels sur ce qui se clique, zéro sur le reste. */
+  --radius:    0px;
+  --radius-s:  0px;
+  --radius-xs: 3px;
+  --pilule:    3px;
 
   --ease: cubic-bezier(.28,.11,.32,1);
 }
@@ -2317,22 +2347,32 @@ main > section:first-of-type .rs > *{
    l'ancienne direction bleue et blanche, pas une règle neuve isolée.
    ========================================================= */
 
-/* ---------- Les polices, hébergées ici ---------- */
+/* ---------- Les polices, hébergées ici ----------
+   Newsreader pour les titres : une serif de presse, chaleureuse, dont
+   l'italique porte assez de caractère pour servir d'emphase à lui seul.
+   Archivo pour tout le reste : une néo-grotesque qui a de la tenue sans
+   être la sans-serif que tout le monde emploie.
+
+   Les deux sont variables sur la graisse, et l'axe de taille optique de
+   Newsreader est figé : 408 Ko de fichiers au départ, 160 à l'arrivée. */
 @font-face{
-  font-family:Fraunces;
-  src:url("../fonts/fraunces.woff2") format("woff2-variations"),
-      url("../fonts/fraunces.woff2") format("woff2");
+  font-family:Newsreader;
+  src:url("../fonts/newsreader.woff2") format("woff2-variations"),
+      url("../fonts/newsreader.woff2") format("woff2");
+  font-weight:200 800;font-style:normal;font-display:swap;
+}
+@font-face{
+  font-family:Newsreader;
+  src:url("../fonts/newsreader-italic.woff2") format("woff2-variations"),
+      url("../fonts/newsreader-italic.woff2") format("woff2");
+  font-weight:200 800;font-style:italic;font-display:swap;
+}
+@font-face{
+  font-family:Archivo;
+  src:url("../fonts/archivo.woff2") format("woff2-variations"),
+      url("../fonts/archivo.woff2") format("woff2");
   font-weight:100 900;font-style:normal;font-display:swap;
 }
-@font-face{
-  font-family:Fraunces;
-  src:url("../fonts/fraunces-italic.woff2") format("woff2-variations"),
-      url("../fonts/fraunces-italic.woff2") format("woff2");
-  font-weight:100 900;font-style:italic;font-display:swap;
-}
-@font-face{font-family:Poppins;src:url("../fonts/poppins-400.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
-@font-face{font-family:Poppins;src:url("../fonts/poppins-500.woff2") format("woff2");font-weight:500;font-style:normal;font-display:swap}
-@font-face{font-family:Poppins;src:url("../fonts/poppins-700.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap}
 
 html{background:var(--forest)}
 body{
@@ -2348,7 +2388,6 @@ body{
 .display,.h2,.h3,.card__title,.offre__nom,.footer__big,.faq__q h3{
   font-family:var(--font-titre);
   font-weight:600;letter-spacing:-.02em;
-  font-variation-settings:"SOFT" 0,"WONK" 0;
 }
 .display{font-size:clamp(40px,5.4vw,72px);line-height:1.04;color:var(--ink)}
 .h2{font-size:clamp(32px,3.8vw,52px);line-height:1.1;color:var(--ink)}
@@ -3171,3 +3210,415 @@ main.wrap > section:not([class*="sur-"]):first-of-type{padding-top:clamp(140px,1
    rendre aussi lisible qu'un jour libre supprimerait l'information.
    Il est néanmoins remonté de 1,45 à 3,3 pour rester perceptible. */
 .cal__day.disabled{color:rgba(31,61,43,.50)}
+
+/* =========================================================
+   L'ÉDITION
+
+   Une direction différente de tout ce qui précède, et elle tient en
+   trois décisions.
+
+   1. DES FILETS, PAS DES CARTES. Une page où chaque bloc flotte dans sa
+      boîte arrondie à ombre douce est une page qu'on lit comme un
+      tableau de bord. Ici, ce qui sépare est un trait d'un pixel, et
+      ce qui porte est la typographie. L'élévation est réservée à ce qui
+      flotte vraiment.
+
+   2. DES ANGLES PRESQUE NETS. Le rayon passe de 24 px à 3 px sur les
+      commandes, et à zéro partout ailleurs. Un arrondi maximal sur
+      chaque élément est le réflexe le plus reconnaissable d'une page
+      sortie d'un gabarit.
+
+   3. UNE ÉCHELLE LARGE. Le titre d'ouverture monte à 128 px au lieu de
+      72, le corps à 18, et l'écart entre les deux fait la hiérarchie
+      que douze nuances de gris ne feraient pas.
+   ========================================================= */
+.edition{
+  --radius: 0px;
+  --radius-s: 0px;
+  --radius-xs: 3px;
+  --pilule: 3px;
+  --mesure: 1280px;
+  --filet: 1px;
+}
+.edition .mesure{
+  width:100%;max-width:var(--mesure);margin-inline:auto;
+  padding-inline:clamp(20px,5vw,64px);
+}
+
+/* ---------- L'ouverture ---------- */
+.ouverture{
+  min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;
+  padding-top:calc(128px + var(--bandeau-h));padding-bottom:0;
+}
+.enseigne{
+  display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+  font-family:var(--font);font-size:12px;font-weight:500;
+  text-transform:uppercase;letter-spacing:.2em;color:var(--muted);
+}
+.enseigne i{width:18px;height:1px;background:currentColor;opacity:.4;flex:none}
+
+.titre-geant{
+  font-family:var(--font-titre);font-weight:400;
+  font-size:clamp(44px,8.2vw,128px);line-height:.98;letter-spacing:-.035em;
+  color:var(--ink);margin-top:clamp(var(--s4),5vw,var(--s8));
+  max-width:15ch;
+}
+.titre-geant--moyen{font-size:clamp(38px,5.4vw,80px);max-width:16ch}
+.titre-geant em{font-style:italic;font-weight:400;color:var(--terre-claire)}
+.sur-sable .titre-geant em{color:var(--terre-encre)}
+
+/* La révélation ligne par ligne, au masque. Chaque ligne est un bloc
+   qui cache son contenu ; c'est le contenu qui monte, pas le bloc. Sans
+   JavaScript, et sous prefers-reduced-motion, tout est déjà en place. */
+.ligne{display:block;overflow:hidden}
+.ligne > span{display:block;will-change:transform}
+[data-lignes].prete .ligne > span{
+  transform:translateY(102%);
+  transition:transform .72s cubic-bezier(.22,1,.36,1);
+}
+[data-lignes].prete.vue .ligne > span{transform:translateY(0)}
+[data-lignes].prete .ligne:nth-child(2) > span{transition-delay:.07s}
+[data-lignes].prete .ligne:nth-child(3) > span{transition-delay:.14s}
+
+.ouverture__bas{
+  display:flex;align-items:flex-end;justify-content:space-between;gap:var(--s6);
+  flex-wrap:wrap;margin-top:clamp(var(--s4),4vw,var(--s6));
+  padding-bottom:clamp(var(--s4),4vw,var(--s6));
+}
+.chapo{
+  font-family:var(--font);font-size:clamp(16px,1.35vw,19px);line-height:1.55;
+  color:var(--muted);max-width:46ch;
+}
+
+/* ---------- L'action ----------
+   Un libellé et un rond. Au survol, le rond s'élargit vers la gauche et
+   avale le libellé : le mouvement dit « ça part », il ne décore pas. */
+.action{
+  display:inline-flex;align-items:center;gap:16px;flex:none;
+  font-family:var(--font);font-size:17px;font-weight:500;letter-spacing:-.005em;
+  color:var(--ink);padding:0;background:none;border:0;cursor:pointer;
+}
+.action__rond{
+  width:56px;height:56px;border-radius:50%;flex:none;display:grid;place-items:center;
+  background:var(--terre);color:#FFFFFF;
+  transition:transform .3s cubic-bezier(.22,1,.36,1), background-color .2s ease;
+}
+.action__rond svg{width:20px;height:20px;transition:transform .3s cubic-bezier(.22,1,.36,1)}
+.action span:first-child{
+  position:relative;padding-bottom:3px;
+  background-image:linear-gradient(currentColor,currentColor);
+  background-size:0% 1px;background-repeat:no-repeat;background-position:0 100%;
+  transition:background-size .32s cubic-bezier(.22,1,.36,1);
+}
+@media (hover:hover){
+  .action:hover span:first-child{background-size:100% 1px}
+  .action:hover .action__rond{background:var(--terre-sombre)}
+  .action:hover .action__rond svg{transform:translateX(3px)}
+}
+.action--plein{
+  width:100%;justify-content:space-between;
+  border-top:var(--filet) solid var(--rule-2);padding-top:var(--s3);margin-top:var(--s2);
+}
+
+/* ---------- Le sommaire ---------- */
+.sommaire{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  border-top:var(--filet) solid var(--rule);
+}
+.sommaire a{
+  display:flex;align-items:baseline;gap:12px;
+  padding:22px clamp(20px,5vw,64px);
+  font-family:var(--font);font-size:var(--t-petit);font-weight:500;color:var(--ink);
+  border-left:var(--filet) solid var(--rule);
+  transition:background-color .2s ease;
+}
+.sommaire a:first-child{border-left:0}
+.sommaire a span{font-size:12px;letter-spacing:.14em;color:var(--terre-claire)}
+.sur-sable .sommaire a span{color:var(--terre-encre)}
+@media (hover:hover){ .sommaire a:hover{background:rgba(244,237,224,.07)} }
+@media (max-width:760px){
+  .sommaire{grid-template-columns:repeat(2,1fr)}
+  .sommaire a{padding:16px 20px}
+  .sommaire a:nth-child(3){border-left:0}
+  .sommaire a:nth-child(n+3){border-top:var(--filet) solid var(--rule)}
+}
+
+/* ---------- Un chapitre ---------- */
+.chapitre{padding-block:clamp(96px,12vw,180px)}
+.chapitre--serre{padding-block:clamp(72px,8vw,128px)}
+.chapitre__tete{
+  display:grid;grid-template-columns:auto 1fr;gap:clamp(20px,4vw,64px);
+  align-items:start;padding-bottom:clamp(var(--s4),5vw,var(--s6));
+  border-bottom:var(--filet) solid var(--rule);
+}
+.chapitre__tete--simple{grid-template-columns:1fr;gap:var(--s3)}
+.chapitre__no{
+  font-family:var(--font);font-size:12px;font-weight:600;letter-spacing:.2em;
+  color:var(--muted);padding-top:.7em;
+}
+.chapitre__titre{
+  font-family:var(--font-titre);font-weight:400;
+  font-size:clamp(32px,5vw,72px);line-height:1.04;letter-spacing:-.03em;
+  color:var(--ink);max-width:18ch;
+}
+.chapitre__titre--petit{font-size:clamp(28px,3.6vw,52px);max-width:22ch}
+.chapitre__titre em{font-style:italic;color:var(--terre-claire)}
+.sur-sable .chapitre__titre em{color:var(--terre-encre)}
+
+/* ---------- 01 · Les constats ---------- */
+.constats{display:flex;flex-direction:column}
+.releve{
+  display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,4vw,64px);
+  padding-block:clamp(var(--s4),4vw,var(--s6));
+  border-bottom:var(--filet) solid var(--rule);
+}
+.releve__fait{
+  font-family:var(--font-titre);font-size:clamp(21px,2.2vw,30px);line-height:1.28;
+  letter-spacing:-.018em;color:var(--ink);
+}
+.releve__note{font-size:var(--t-corps);line-height:1.65;color:var(--muted);max-width:50ch}
+@media (max-width:820px){ .releve{grid-template-columns:1fr;gap:14px} }
+
+/* ---------- 02 · L'index des réalisations ----------
+   Pas de grille de vignettes. Chaque ligne se lit comme une entrée de
+   catalogue, et l'aperçu suit le curseur. C'est ce que font les studios
+   qui refusent la planche-contact : on parcourt une liste, on ne scanne
+   pas des images. */
+.index{list-style:none;border-top:var(--filet) solid var(--rule)}
+.index__l{border-bottom:var(--filet) solid var(--rule)}
+.index__l > a{
+  display:grid;align-items:baseline;gap:clamp(12px,2vw,32px);
+  grid-template-columns:3.5rem minmax(0,1.5fr) minmax(0,1.2fr) minmax(0,.7fr) auto;
+  padding-block:clamp(22px,2.6vw,36px);
+  color:var(--ink);position:relative;
+  transition:padding-left .4s cubic-bezier(.22,1,.36,1), opacity .25s ease;
+}
+.index__no{font-family:var(--font);font-size:12px;letter-spacing:.14em;color:var(--muted)}
+.index__nom{
+  font-family:var(--font-titre);font-size:clamp(23px,2.6vw,38px);font-weight:400;
+  letter-spacing:-.025em;line-height:1.1;
+}
+.index__quoi,.index__ou{font-size:var(--t-petit);color:var(--muted)}
+.index__an{font-family:var(--font);font-size:12px;letter-spacing:.14em;color:var(--muted);text-align:right}
+
+@media (hover:hover){
+  /* Survoler une ligne efface légèrement les autres : c'est la liste
+     entière qui réagit, pas seulement la ligne touchée. */
+  .index[data-survol] .index__l > a{opacity:.42}
+  .index[data-survol] .index__l:hover > a{opacity:1;padding-left:clamp(12px,1.6vw,28px)}
+}
+@media (max-width:860px){
+  .index__l > a{grid-template-columns:2.5rem 1fr auto;row-gap:4px}
+  .index__quoi{grid-column:2;font-size:13px}
+  .index__ou{grid-column:2;font-size:13px}
+  .index__an{grid-row:1;grid-column:3}
+}
+
+/* L'aperçu au curseur. Il n'existe que sur un écran avec souris ; sur
+   un écran tactile, c'est la vignette sous la ligne qui prend le relais. */
+.apercu{
+  position:fixed;top:0;left:0;z-index:40;width:clamp(260px,24vw,380px);
+  pointer-events:none;opacity:0;
+  transform:translate3d(-50%,-50%,0) scale(.94);
+  transition:opacity .28s ease, transform .4s cubic-bezier(.22,1,.36,1);
+  box-shadow:0 30px 80px rgba(10,22,15,.5);
+}
+.apercu img{width:100%;height:auto;display:block}
+.apercu.vue{opacity:1;transform:translate3d(-50%,-50%,0) scale(1)}
+.index__tactile{display:none}
+@media (hover:none),(max-width:860px){
+  .apercu{display:none}
+  .index__tactile{display:block;padding-bottom:clamp(18px,3vw,28px)}
+  .index__tactile img{width:100%;height:auto;display:block}
+}
+
+.index__pied{margin-top:var(--s4)}
+.lien-filet{
+  font-family:var(--font);font-size:var(--t-corps);font-weight:500;color:var(--ink);
+  padding-bottom:3px;
+  background-image:linear-gradient(currentColor,currentColor);
+  background-size:100% 1px;background-repeat:no-repeat;background-position:0 100%;
+  transition:background-size .32s cubic-bezier(.22,1,.36,1);
+}
+@media (hover:hover){ .lien-filet:hover{background-size:0% 1px} }
+
+/* ---------- 03 · Les trois temps ---------- */
+.temps{list-style:none;display:grid;grid-template-columns:repeat(3,1fr)}
+.temps__t{
+  display:flex;flex-direction:column;align-items:flex-start;gap:12px;
+  padding:clamp(var(--s4),4vw,var(--s6)) clamp(20px,2.4vw,40px) clamp(var(--s4),4vw,var(--s6)) 0;
+  border-right:var(--filet) solid var(--rule);
+}
+.temps__t:last-child{border-right:0}
+.temps__t:not(:first-child){padding-left:clamp(20px,2.4vw,40px)}
+.temps__no{
+  font-family:var(--font);font-size:12px;font-weight:600;letter-spacing:.2em;
+  color:var(--terre-encre);
+}
+.temps__t h3{
+  font-family:var(--font-titre);font-size:clamp(22px,2.2vw,30px);font-weight:400;
+  letter-spacing:-.02em;color:var(--ink);line-height:1.15;
+}
+.temps__t p{font-size:var(--t-corps);line-height:1.65;color:var(--muted);max-width:38ch}
+.temps__quand{
+  margin-top:auto;padding-top:var(--s3);
+  font-family:var(--font);font-size:12px;font-weight:600;
+  text-transform:uppercase;letter-spacing:.16em;color:var(--muted);
+}
+@media (max-width:820px){
+  .temps{grid-template-columns:1fr}
+  .temps__t{border-right:0;border-bottom:var(--filet) solid var(--rule);padding-inline:0}
+  .temps__t:not(:first-child){padding-left:0}
+  .temps__t:last-child{border-bottom:0}
+}
+
+/* ---------- Les avis ---------- */
+.note-avis{display:inline-flex;align-items:center;gap:10px;font-size:var(--t-petit);color:var(--muted)}
+.note-avis b{color:var(--ink);font-weight:600}
+.paroles{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);
+  border-top:0;margin-top:clamp(var(--s4),4vw,var(--s6))}
+.parole{
+  padding:0 clamp(20px,2.4vw,40px) 0 0;
+  border-right:var(--filet) solid var(--rule);
+  display:flex;flex-direction:column;gap:var(--s3);
+}
+.parole:last-child{border-right:0}
+.parole:not(:first-child){padding-left:clamp(20px,2.4vw,40px)}
+.parole blockquote{
+  font-family:var(--font-titre);font-size:clamp(18px,1.6vw,22px);font-style:italic;
+  font-weight:400;line-height:1.45;color:var(--ink);
+}
+.parole blockquote::before{content:"\00ab\00a0"}
+.parole blockquote::after{content:"\00a0\00bb"}
+.parole__qui{
+  margin-top:auto;font-family:var(--font);font-size:var(--t-petit);font-weight:600;
+  color:var(--ink);display:flex;flex-direction:column;gap:2px;
+}
+.parole__qui span{font-weight:400;font-size:13px;color:var(--muted)}
+.mention{margin-top:var(--s4);font-size:13px;line-height:1.6;color:var(--muted);max-width:76ch}
+@media (max-width:860px){
+  .paroles{grid-template-columns:1fr;gap:var(--s4)}
+  .parole{border-right:0;padding-inline:0;padding-bottom:var(--s4);
+    border-bottom:var(--filet) solid var(--rule)}
+  .parole:not(:first-child){padding-left:0}
+  .parole:last-child{border-bottom:0;padding-bottom:0}
+}
+
+/* ---------- Les questions ---------- */
+.demandes{border-top:var(--filet) solid var(--rule);margin-top:clamp(var(--s4),4vw,var(--s6))}
+.demande{border-bottom:var(--filet) solid var(--rule)}
+.demande summary{
+  list-style:none;cursor:pointer;display:flex;align-items:baseline;gap:var(--s3);
+  padding-block:clamp(20px,2.2vw,30px);position:relative;padding-right:48px;
+}
+.demande summary::-webkit-details-marker{display:none}
+.demande summary h3{
+  font-family:var(--font-titre);font-size:clamp(18px,1.8vw,25px);font-weight:400;
+  letter-spacing:-.018em;color:var(--ink);line-height:1.3;
+}
+.demande summary::after{
+  content:"";position:absolute;right:0;top:50%;width:14px;height:14px;
+  background:currentColor;opacity:.55;
+  -webkit-mask:var(--plus) center/contain no-repeat;mask:var(--plus) center/contain no-repeat;
+  --plus:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 1v14M1 8h14' stroke='%23000' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");
+  transform:translateY(-50%) rotate(0deg);
+  transition:transform .3s cubic-bezier(.22,1,.36,1), opacity .2s;
+}
+.demande[open] summary::after{transform:translateY(-50%) rotate(135deg);opacity:1}
+.demande p{
+  font-size:var(--t-corps);line-height:1.7;color:var(--muted);
+  max-width:72ch;padding-bottom:clamp(20px,2.2vw,30px);
+}
+@media (hover:hover){ .demande summary:hover h3{color:var(--terre-encre)} }
+.sur-foret .demande summary:hover h3{color:var(--terre-claire)}
+
+/* ---------- Le mot de la fin ---------- */
+.final{padding-block:clamp(96px,12vw,180px)}
+.final__grille{
+  display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(var(--s4),6vw,var(--s8));
+  align-items:start;
+}
+.final__texte{display:flex;flex-direction:column;align-items:flex-start;gap:var(--s3)}
+.final__points{list-style:none;display:flex;flex-direction:column;margin-top:var(--s2);width:100%}
+.final__points li{
+  padding-block:14px;border-top:var(--filet) solid var(--rule);
+  font-size:var(--t-petit);color:var(--muted);
+}
+.final__points li:last-child{border-bottom:var(--filet) solid var(--rule)}
+
+.rappel{display:flex;flex-direction:column;gap:0;padding-top:8px}
+.champ{display:flex;flex-direction:column;gap:7px;padding-block:var(--s2);
+  border-bottom:var(--filet) solid var(--rule)}
+.champ label{
+  font-family:var(--font);font-size:12px;font-weight:600;
+  text-transform:uppercase;letter-spacing:.16em;color:var(--muted);
+}
+.champ input{
+  background:transparent;border:0;outline:none;padding:0;
+  font-family:var(--font);font-size:18px;color:var(--ink);
+}
+.champ input::placeholder{color:transparent}
+.champ:focus-within{border-color:var(--terre-claire)}
+.champ:focus-within label{color:var(--terre-claire)}
+.rappel__promesse{margin-top:var(--s3);font-size:13px;line-height:1.5;color:var(--muted)}
+.rappel__promesse a{color:var(--terre-claire);font-weight:600}
+.rappel__etat{margin-top:10px;font-size:var(--t-petit);color:var(--terre-claire)}
+.rappel__etat:empty{display:none}
+@media (max-width:900px){ .final__grille{grid-template-columns:1fr;gap:var(--s6)} }
+
+/* ---------- Le bouton collant ---------- */
+.edition ~ .cta-collant,.cta-collant{border-radius:3px;font-weight:600;font-size:16px}
+
+/* ---------- Ce que l'édition neutralise ----------
+   Les blocs générés — les prix, la zone — gardent leurs composants mais
+   perdent les arrondis et les ombres de l'ancienne direction. */
+.edition .offre,.edition .card,.edition .abo,.edition .compare__bloc,
+.edition .cta-band,.edition .towns li,.edition .badge-sete{
+  border-radius:0;box-shadow:none;
+}
+.edition .offre--phare{box-shadow:none}
+.edition .badge,.edition .offre__badge{border-radius:3px}
+.edition .btn{border-radius:3px;font-family:var(--font);font-weight:600}
+
+/* Le chapitre où l'on se trouve, dans le sommaire. */
+.sommaire a.ici{background:rgba(244,237,224,.09)}
+.sommaire a.ici span{color:var(--terre);font-weight:600}
+.sur-foret .sommaire a.ici span{color:var(--terre-claire)}
+
+/* Les derniers arrondis codés en dur, hors jetons. */
+.nav__cta,.btn,.cta-collant,.badge,.offre__badge,.tag,.slot{border-radius:3px}
+.nav__cta{font-family:var(--font);font-weight:600}
+.action__rond,.etape__pastille,.nav__logo .dot,.fenetre__barre i{border-radius:50%}
+/* Le bouton de son du thème d'hiver suivait l'ancienne direction. */
+[class*="grelot"],[class*="son-"]{border-radius:3px !important}
+
+/* =========================================================
+   LE BOUTON DE LA NAVIGATION
+
+   La terre cuite sur le vert forêt donne 2,30:1 : au titre du critère
+   1.4.11, le contour d'une commande doit atteindre 3:1 pour qu'on
+   distingue sa forme. Il lui faut donc un bord.
+
+   Un anneau de 2 px sur un bouton désormais carré se lisait comme une
+   étiquette collée. Un filet d'un pixel, de la couleur du texte, dit la
+   même chose sans le bruit. Le sable sur forêt donne 8,8:1.
+   ========================================================= */
+.nav__cta{
+  box-shadow:none;border:1px solid var(--sand);
+  background:var(--terre);color:#FFFFFF;
+}
+.nav__cta:hover{background:var(--terre-sombre);border-color:var(--sand-light)}
+.sur-foret .btn--glow,.btn--glow{box-shadow:none;border:1px solid transparent}
+.sur-foret .btn--glow{border-color:var(--sand)}
+.btn--glow:hover{box-shadow:none}
+.cta-collant{box-shadow:0 10px 30px rgba(10,22,15,.45);border:1px solid var(--sand)}
+
+/* « Studio sétois » en terre cuite claire sur le vert des cartes :
+   4,46:1, à un cheveu du seuil. La nuance la plus claire de la famille
+   le porte à 6,2. */
+.badge-sete b{color:#F0B894}
+
+/* L'aperçu au curseur démarre au centre de l'écran plutôt qu'au point
+   zéro : posé en haut à gauche, il dépassait du bord tant qu'aucune
+   ligne n'avait été survolée. Invisible, mais mesurable. */
+.apercu{top:50%;left:50%;transform:translate3d(0,0,0) translate(-50%,-50%) scale(.94)}

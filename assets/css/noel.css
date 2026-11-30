@@ -547,3 +547,90 @@
   .avent__case--ouverte .avent__volet--g,
   .avent__case--ouverte .avent__volet--d{transform:none;opacity:0}
 }
+
+/* =========================================================
+   LE THÈME D'HIVER, REPEINT
+
+   Il avait été composé sur la charte bleue : un bleu #0071E3 qui, posé
+   au milieu d'une page vert forêt et sable, ouvre un trou dans la page.
+
+   Le vert et la terre cuite font d'ailleurs un meilleur Noël que le
+   bleu : c'est le sapin et la brique, pas le givre. L'or de la charte
+   d'hiver, lui, reste — il est la seule chose que ces sections
+   partageaient déjà avec la nouvelle palette.
+
+   Posé en fin de feuille : à spécificité égale, le dernier écrit gagne.
+   ========================================================= */
+.noel-bandeau{
+  background:linear-gradient(90deg,#122619 0%,var(--forest) 52%,#122619 100%);
+}
+.noel-hero,.noel-section,.avent,.cadeau,.coffret{background-color:transparent}
+
+/* Les aplats et dégradés bleus deviennent le vert de la maison. */
+.noel-cta,.avent__case--jour,.cadeau__face,.coffret__ruban,
+.noel-bloc--bleu,.noel-carte--bleu{
+  background:linear-gradient(180deg,var(--forest-soft),var(--forest)) !important;
+  color:var(--sand-light) !important;
+}
+.noel-boule,.noel-sapin{border-color:var(--forest) !important}
+.cadeau__boite{
+  background:linear-gradient(135deg,var(--forest-soft) 0%,var(--forest) 48%,var(--forest-deep) 100%) !important;
+}
+
+/* L'or garde sa place, mais la terre cuite reprend les appels à
+   l'action : une seule couleur de clic sur tout le site, saison
+   comprise. */
+.noel-cta--action,.noel-bandeau .btn,.coffret__action{
+  background:var(--terre) !important;color:#FFFFFF !important;border-color:var(--terre) !important;
+}
+.noel-cta--action:hover,.coffret__action:hover{background:var(--terre-sombre) !important}
+
+/* Les arrondis de l'ancienne direction, sur une page qui n'en a plus. */
+.edition .noel-carte,.edition .avent__case,.edition .cadeau__boite,
+.edition .coffret,.edition .noel-bloc{border-radius:0}
+
+/* Les deux boutons d'hiver — neige et grelots — suivaient l'ancienne
+   direction : pastilles blanches très arrondies. Ils prennent la forme
+   et la couleur du reste. */
+.noel-bouton,[class*="noel-bouton"]{
+  border-radius:3px !important;
+  background:rgba(22,45,32,.88) !important;
+  color:var(--sand-light) !important;
+  border:1px solid rgba(244,237,224,.22) !important;
+  font-family:var(--font) !important;font-weight:500 !important;
+  backdrop-filter:blur(10px);
+}
+.noel-bouton[aria-pressed="true"],[class*="noel-bouton"][aria-pressed="true"]{
+  background:var(--terre) !important;border-color:var(--terre) !important;color:#FFFFFF !important;
+}
+
+/* La congère posée sur les boutons principaux était découpée en pilule
+   — 980 px de rayon, comme les boutons de l'ancienne direction. Sur un
+   bouton à 3 px d'angle, elle ne suivait plus rien et se lisait comme
+   une tache blanche flottante au-dessus. Elle reprend la forme du
+   bouton qu'elle coiffe. */
+.theme-noel .btn--glow::before,
+.theme-noel .nav__cta::before{border-radius:3px 3px 0 0}
+
+/* Deux encres du thème d'hiver héritaient d'un jeton pensé pour le vert
+   et se retrouvaient sur un fond crème : mesuré à 1,05:1. */
+.noel-don__n{color:var(--forest) !important}
+.noel-don__n,.noel-don li{--muted: var(--muted-on-sand)}
+
+/* L'or du thème d'hiver avait été choisi pour un fond blanc, où il
+   donne 4,6:1. Sur le sable il tombe à 2,00 et sur le vert à 2,00
+   aussi. Deux déclinaisons, chacune mesurée pour son fond :
+     #F5C77E sur forêt       → 7,58:1
+     #7E5A1D sur sable       → 4,59:1, et 5,36 sur sable clair */
+.noel-eyebrow,.sur-sable .noel-eyebrow,
+main.wrap > section:nth-of-type(even) .noel-eyebrow{color:#7E5A1D !important}
+.sur-foret .noel-eyebrow,.sur-foret--profond .noel-eyebrow,
+main.wrap > section:nth-of-type(odd) .noel-eyebrow{color:#F5C77E !important}
+
+/* Sur petit écran, les réglages d'hiver partageaient le coin bas droit
+   avec le bouton d'appel collant : ils se recouvraient, et sur
+   l'ouverture ils masquaient la dernière entrée du sommaire. Ils
+   passent au-dessus du bouton, qui mesure 56 px plus sa marge. */
+@media (max-width:900px){
+  .noel-reglages{bottom:calc(max(16px, env(safe-area-inset-bottom, 0px)) + 72px)}
+}
