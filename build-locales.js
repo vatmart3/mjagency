@@ -79,6 +79,116 @@ const prixConnu = o => o.prix != null;
 const euros = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '\u202f');
 
 /* =========================================================
+   LES MARQUES DES OFFRES
+
+   Un petit dessin par offre, tracé à la main en SVG. Ce ne sont pas des
+   icônes de bibliothèque : une icône générique par carte est exactement
+   le réflexe qu'on cherche à éviter, et elle ne dit rien.
+
+   Chacune dessine la STRUCTURE de ce qu'on achète, pas une métaphore :
+     Essentiel  — une page, une seule, avec son bandeau.
+     Vitrine    — plusieurs pages empilées, celle de devant en avant.
+     Boutique   — une grille de produits, dont un en avant.
+     Abonnement — des mensualités, et la dernière qui vous revient.
+
+   Deux épaisseurs, deux couleurs, rien d'autre : l'encre pour la
+   structure, le bleu pour ce qui compte dans chaque offre.
+   ========================================================= */
+const MARQUES = {
+  essentiel: `<svg class="offre__m" viewBox="0 0 32 32" aria-hidden="true" fill="none">
+      <rect x="7.5" y="3.5" width="17" height="25" rx="2.5" stroke="currentColor" stroke-width="1.5"/>
+      <rect x="10.5" y="7" width="11" height="4.5" rx="1" fill="var(--blue)"/>
+      <path d="M10.5 16h11M10.5 20.5h7" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" opacity=".45"/>
+    </svg>`,
+  vitrine: `<svg class="offre__m" viewBox="0 0 32 32" aria-hidden="true" fill="none">
+      <rect x="12.5" y="2.5" width="16" height="22" rx="2.5" stroke="currentColor" stroke-width="1.3" opacity=".3"/>
+      <rect x="9.5" y="5" width="16" height="22" rx="2.5" stroke="currentColor" stroke-width="1.3" opacity=".55"/>
+      <rect x="3.5" y="7.5" width="17" height="21" rx="2.5" stroke="currentColor" stroke-width="1.5" fill="var(--white)"/>
+      <rect x="6.5" y="10.5" width="11" height="4" rx="1" fill="var(--blue)"/>
+      <path d="M6.5 18h11M6.5 21.5h7" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" opacity=".45"/>
+    </svg>`,
+  boutique: `<svg class="offre__m" viewBox="0 0 32 32" aria-hidden="true" fill="none">
+      <rect x="3.5" y="6.5" width="11" height="9" rx="1.5" stroke="currentColor" stroke-width="1.5"/>
+      <rect x="17.5" y="6.5" width="11" height="9" rx="1.5" fill="var(--blue)"/>
+      <rect x="3.5" y="18.5" width="11" height="9" rx="1.5" stroke="currentColor" stroke-width="1.5"/>
+      <rect x="17.5" y="18.5" width="11" height="9" rx="1.5" stroke="currentColor" stroke-width="1.5"/>
+    </svg>`,
+  abonnement: `<svg class="offre__m" viewBox="0 0 32 32" aria-hidden="true" fill="none">
+      <path d="M4 25.5v-7M9.2 25.5v-10M14.4 25.5v-7M19.6 25.5v-10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity=".4"/>
+      <path d="M26 25.5V6.5" stroke="var(--blue)" stroke-width="2.4" stroke-linecap="round"/>
+      <circle cx="26" cy="3.6" r="2.1" fill="var(--blue)"/>
+    </svg>`
+};
+
+/* =========================================================
+   UNE CARTE D'OFFRE
+
+   Trois endroits affichaient la même carte : l'accueil, tarifs.html et le
+   bloc repris sur les villes et les services. Trois copies du même HTML,
+   donc trois occasions de les laisser dériver. Une seule fonction, et les
+   trois appels ne diffèrent plus que par ce qu'ils montrent.
+
+   Le bloc du prix est composé, pas juste grossi : « à partir de » passe
+   AU-DESSUS du chiffre, pour que l'œil lise l'étiquette avant le nombre et
+   non l'inverse, et l'euro est surélevé comme dans une vraie composition
+   typographique. Les chiffres sont en chasse fixe (tabular-nums) : sans ça,
+   690, 1 490 et 2 990 ne s'alignent pas d'une carte à l'autre.
+   ========================================================= */
+function blocTarif(o) {
+  if (!prixConnu(o)) {
+    return `        <p class="offre__prix offre__prix--devis">${prixTexte(o)}</p>`;
+  }
+  /* euros() pose une espace fine insécable comme séparateur de milliers ;
+     elle doit rester dans le même span que le chiffre, sinon elle casse. */
+  /* Les quatre cartes portent une ligne sous le prix, même quand il n'y a
+     rien d'obligatoire à y dire. Sans elle, le bloc de l'abonnement était
+     plus haut d'une ligne que les trois autres et décalait toute sa
+     colonne : le filet, le texte, la liste. Elle dit quelque chose de
+     vrai dans les deux cas, elle ne comble pas un trou. */
+  const cadence = o.unite ? 'par mois, sans frais de démarrage' : 'paiement en 2 ou 3 fois';
+  return `        <span class="offre__amorce">à partir de</span>
+        <p class="offre__prix"><span class="offre__chiffre">${euros(o.prix)}</span><span class="offre__devise">€</span></p>
+        <span class="offre__cadence">${cadence}</span>`;
+}
+
+function carteOffre(o, opt = {}) {
+  const classes = ['offre'];
+  if (o.unite) classes.push('offre--mensuel');
+  if (opt.mise === o.cle) classes.push('offre--mise');
+
+  const id = opt.id ? ` id="${o.cle}"` : '';
+  const resume = opt.resume ? `\n        <p class="offre__resume">${o.resume}</p>` : '';
+  const inclus = opt.inclus
+    ? `\n        <ul class="offre__liste">\n${o.inclus.slice(0, opt.inclus).map(i => `          <li>${i}</li>`).join('\n')}\n        </ul>`
+    : '';
+  /* La pastille seulement sur les cartes complètes. Sur la carte courte
+     des pages villes, elle rallongeait l'abonnement de deux lignes, donc
+     les quatre cartes de la rangée, pour un détail dont la place est sur
+     la page des tarifs. */
+  const promesse = o.aVous && opt.inclus
+    ? `\n        <span class="offre__promesse">Au bout de 24 mois, il est à vous.</span>`
+    : '';
+  const delai = opt.inclus
+    ? `\n        <p class="offre__delai"><span>Délai</span> ${o.delai}</p>`
+    : '';
+  const action = opt.inclus
+    ? `<a href="/contact.html?offre=${encodeURIComponent(o.nom)}" class="btn btn--glow">Demander un devis</a>`
+    : `<a href="/tarifs.html#${o.cle}" class="link-t">Ce qui est compris <span class="arw" aria-hidden="true">↗</span></a>`;
+
+  return `      <div class="${classes.join(' ')}"${id}>
+        <div class="offre__tete">
+          <span class="offre__sceau" aria-hidden="true">${MARQUES[o.cle] || ''}</span>
+          <span class="offre__nom">${o.nom}</span>
+        </div>
+        <div class="offre__tarif">
+${blocTarif(o)}
+        </div>
+        <p class="offre__pour">${o.pour}</p>${resume}${inclus}${promesse}${delai}
+        ${action}
+      </div>`;
+}
+
+/* =========================================================
    LA TÊTE HTML, COMMUNE À TOUTES LES PAGES GÉNÉRÉES
    ========================================================= */
 const AMORCE_NOEL = `
@@ -193,6 +303,17 @@ function crumbLd(items) {
     }))
   };
 }
+/* Le fil visible et le JSON-LD partent de la même liste : impossible
+   qu'ils racontent deux chemins différents. Le dernier maillon n'est
+   pas un lien — on y est déjà. */
+function filAriane(items) {
+  return `    <ul class="fil reveal" aria-label="Fil d’Ariane">
+${items.map(([n, u], i) => i === items.length - 1
+    ? `      <li><span aria-current="page">${n}</span></li>`
+    : `      <li><a href="${u}">${n}</a></li>`).join('\n')}
+    </ul>`;
+}
+
 function blocFaq(faq, titre = 'Questions fréquentes', sousTitre = '') {
   return `  <section class="container pad-y sep" id="questions">
     <div class="sec-head reveal">
@@ -208,7 +329,7 @@ ${faq.map(([q, a]) => `      <details class="faq__item">
   </section>`;
 }
 function bandeAppel(titre = 'Un projet&nbsp;?<br>Parlons-en.') {
-  return `  <section class="container pad-y sep">
+  return `  <section class="container pad-y--serre sep">
     <div class="cta-band reveal">
       <span class="eyebrow">Devis gratuit · Réponse sous 24 h</span>
       <h2 class="h2">${titre}</h2>
@@ -222,12 +343,7 @@ function bandeAppel(titre = 'Un projet&nbsp;?<br>Parlons-en.') {
 
 /* Le bloc « nos offres », repris sur les pages villes et services. */
 function blocOffres(mise = null) {
-  const cartes = OFFRES.map(o => `      <div class="offre${o.unite ? ' offre--mensuel' : ''}${mise === o.cle ? ' offre--mise' : ''}">
-        <div class="offre__nom">${o.nom}</div>
-        <div class="offre__prix">${prixConnu(o) ? `${euros(o.prix)} €<small>${o.unite ? 'par mois, à partir de' : 'à partir de'}</small>` : prixTexte(o)}</div>
-        <p class="offre__pour">${o.pour}</p>
-        <a href="/tarifs.html#${o.cle}" class="link-t">Ce qui est compris <span class="arw" aria-hidden="true">↗</span></a>
-      </div>`).join('\n');
+  const cartes = OFFRES.map(o => carteOffre(o, { mise })).join('\n');
 
   return `  <section class="container pad-y sep" id="offres">
     <div class="sec-head reveal">
@@ -247,7 +363,7 @@ ${cartes}
 /* Le bloc preuve : il renvoie vers l'étude de cas. */
 function blocPreuve() {
   return `  <section class="container pad-y sep">
-    <div class="split">
+    <div class="preuve">
       <div class="reveal">
         <span class="eyebrow">Une réalisation</span>
         <h2 class="h2 mt-m">Couvreur<br>Proximité 34</h2>
@@ -304,6 +420,12 @@ function pageVille(v) {
 <main class="wrap">
 
   <section class="container" style="padding-top:clamp(130px,18vh,200px);padding-bottom:clamp(36px,5vw,60px)">
+${filAriane([
+    ['Accueil', '/'],
+    ["Zone d’intervention", '/zone-intervention'],
+    [sect.nom, `/${sect.slug}`],
+    [court, null]
+  ])}
     <div class="stack">
       <span class="eyebrow reveal">Agence web · ${court}, Hérault</span>
       <h1 class="display reveal">${v.h1}</h1>
@@ -343,7 +465,7 @@ ${blocOffres()}
 
 ${blocPreuve()}
 
-${services.length ? `  <section class="container pad-y sep">
+${services.length ? `  <section class="container pad-y--serre sep">
     <div class="sec-head reveal">
       <span class="eyebrow">Ce qui sert le plus ici</span>
       <h2 class="h2">Nos prestations<br>à ${court}</h2>
@@ -359,7 +481,7 @@ ${services.map(s => `      <a href="/${s.slug}.html" class="secteur">
 
 ${blocFaq(v.faq, `Questions fréquentes · ${court}`, `Ce qu’on nous demande<br>à ${court}.`)}
 
-  <section class="container pad-y sep" id="autour">
+  <section class="container pad-y--serre sep" id="autour">
     <div class="sec-head reveal">
       <span class="eyebrow">Autour de ${court}</span>
       <h2 class="h2">On intervient aussi<br>juste à côté.</h2>
@@ -404,6 +526,7 @@ function pageSecteur(s) {
 <main class="wrap">
 
   <section class="container" style="padding-top:clamp(130px,18vh,200px);padding-bottom:clamp(36px,5vw,60px)">
+${filAriane([['Accueil', '/'], ["Zone d’intervention", '/zone-intervention'], [s.nom, null]])}
     <div class="stack">
       <span class="eyebrow reveal">Secteur · ${s.nom}</span>
       <h1 class="display reveal">${s.h1}</h1>
@@ -458,9 +581,9 @@ module.exports = {};
    ========================================================= */
 Object.assign(module.exports, {
   VILLES, SECTEURS, SERVICES, GUIDES, OFFRES, OPTIONS, SUR_MESURE, REASSURANCE,
-  ETAPES_BASE, parSlug, secteurParCle, serviceParSlug, offreParCle, optionParCle,
+  ETAPES_BASE, MARQUES, carteOffre, parSlug, secteurParCle, serviceParSlug, offreParCle, optionParCle,
   NAV, MENU, PIED, SITE, TEL_AFF, TEL_URI, MAIL, FAVICON, AMORCE_NOEL,
-  tete, PIEDS_DE_PAGE, faqLd, crumbLd, blocFaq, bandeAppel, blocOffres, blocPreuve,
+  tete, PIEDS_DE_PAGE, faqLd, crumbLd, blocFaq, bandeAppel, blocOffres, blocPreuve, filAriane,
   pageVille, pageSecteur, nom, brut, prixTexte, prixConnu, euros, legal, chrome
 });
 

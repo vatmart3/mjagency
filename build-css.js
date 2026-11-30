@@ -137,6 +137,43 @@ for (const f of fichiers) {
   }
 }
 
+/* Troisième garde-fou, né lui aussi d'un vrai bug : une fin de commentaire
+   orpheline, laissée là où aucun commentaire n'était ouvert.
+
+   En complétant un commentaire du CSS j'avais laissé la fin de l'ancien en
+   place, si bien que ma phrase se retrouvait hors commentaire. Le navigateur
+   la lisait comme un sélecteur, cherchait son bloc, et avalait la règle
+   suivante avec. Rien dans la page ne le signalait : la feuille se chargeait,
+   la règle manquait simplement. Il a fallu que Lighthouse mesure le LCP à
+   2,87 s au lieu de 1,47 pour qu'on la voie disparaître.
+
+   Les accolades, elles, restaient équilibrées : le premier garde-fou ne
+   pouvait rien voir. Celui-ci lit la source commentaire par commentaire.
+
+   (Et le piège se referme aussi en JavaScript : écrire la séquence en
+   toutes lettres dans ce commentaire-ci le fermait au milieu.) */
+for (const f of fichiers) {
+  const p = path.join(__dirname, f);
+  if (!fs.existsSync(p)) continue;
+  const src = fs.readFileSync(p, 'utf8');
+  let i = 0, ligne = 1;
+  while (i < src.length) {
+    if (src[i] === '\n') ligne++;
+    if (src.startsWith('/*', i)) {
+      const fin = src.indexOf('*/', i + 2);
+      if (fin === -1) throw new Error(`${f} : commentaire ouvert ligne ${ligne} et jamais fermé`);
+      ligne += (src.slice(i, fin).match(/\n/g) || []).length;
+      i = fin + 2;
+      continue;
+    }
+    if (src.startsWith('*/', i)) {
+      throw new Error(`${f} : « */ » orphelin ligne ${ligne} — le navigateur jetterait ` +
+                      `la règle qui suit sans rien dire`);
+    }
+    i++;
+  }
+}
+
 for (const [nom, avant, apres] of resultats) {
   console.log(`  ${nom.padEnd(12)} ${(avant / 1024).toFixed(1)} Ko → ${(apres / 1024).toFixed(1)} Ko ` +
               `(−${Math.round((1 - apres / avant) * 100)} %)`);

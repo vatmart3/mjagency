@@ -14,9 +14,9 @@ const { MJFORM } = require('./contenu/chrome');
 
 const {
   VILLES, SECTEURS, SERVICES, GUIDES, OFFRES, OPTIONS, SUR_MESURE, REASSURANCE,
-  ETAPES_BASE, parSlug, serviceParSlug, offreParCle, optionParCle,
+  ETAPES_BASE, carteOffre, parSlug, serviceParSlug, offreParCle, optionParCle,
   NAV, MENU, PIED, SITE, TEL_AFF, TEL_URI, MAIL,
-  tete, PIEDS_DE_PAGE, faqLd, crumbLd, blocFaq, bandeAppel, blocOffres, blocPreuve,
+  tete, PIEDS_DE_PAGE, faqLd, crumbLd, blocFaq, bandeAppel, blocOffres, blocPreuve, filAriane,
   pageVille, pageSecteur, nom, brut, prixTexte, prixConnu, euros, legal
 } = G;
 
@@ -238,11 +238,12 @@ function pageService(s) {
 <main class="wrap">
 
   <section class="container" style="padding-top:clamp(130px,18vh,200px);padding-bottom:clamp(36px,5vw,60px)">
+${filAriane([['Accueil', '/'], ['Services', '/zone-intervention'], [s.nom, null]])}
     <div class="stack">
       <span class="eyebrow reveal">Service · Hérault</span>
       <h1 class="display reveal">${s.h1}</h1>
       <p class="lead reveal">${s.intro}</p>
-      ${prix ? `<p class="offre__prix reveal" style="margin-top:var(--s2)">${prixTexte(prix)}</p>` : ''}
+      ${prix ? `<p class="prix-ligne reveal" style="margin-top:var(--s2)">${prixTexte(prix)}</p>` : ''}
       <div class="hero__actions reveal">
         <a href="/contact.html?offre=${encodeURIComponent(s.nom)}" class="btn btn--glow">Demander un devis <span class="arw" aria-hidden="true">↗</span></a>
         <a href="/tarifs.html" class="link-t">Voir tous les tarifs <span class="arw" aria-hidden="true">↗</span></a>
@@ -306,7 +307,7 @@ ${blocPreuve()}
 
 ${blocFaq(s.faq, 'Questions fréquentes', `Ce qu’on nous demande<br>le plus souvent.`)}
 
-${villes.length ? `  <section class="container pad-y sep">
+${villes.length ? `  <section class="container pad-y--serre sep">
     <div class="sec-head reveal">
       <span class="eyebrow">Où</span>
       <h2 class="h2">Cette prestation,<br>près de chez vous</h2>
@@ -364,17 +365,7 @@ function pageTarifs() {
     areaServed: VILLES.filter(v => v.niveau === 1).map(v => ({ '@type': 'City', name: nom(v) }))
   }));
 
-  const carte = o => `      <div class="offre${o.unite ? ' offre--mensuel' : ''}" id="${o.cle}">
-        <div class="offre__nom">${o.nom}</div>
-        <div class="offre__prix">${prixConnu(o) ? `${euros(o.prix)} €<small>${o.unite ? 'par mois, à partir de' : 'à partir de'}</small>` : prixTexte(o)}</div>
-        <p class="offre__pour">${o.pour}</p>
-        <p class="offre__resume">${o.resume}</p>
-        <ul class="offre__liste">
-${o.inclus.map(i => `          <li>${i}</li>`).join('\n')}
-        </ul>
-        <p class="offre__delai">Délai&nbsp;: ${o.delai}</p>
-        <a href="/contact.html?offre=${encodeURIComponent(o.nom)}" class="btn btn--glow">Demander un devis</a>
-      </div>`;
+  const carte = o => carteOffre(o, { id: true, resume: true, inclus: o.inclus.length });
 
   return tete({
     url,
@@ -492,7 +483,7 @@ function pageOutils() {
         <span class="eyebrow">01 · Carte NFC d’avis Google</span>
         <h2 class="h2 mt-m">Le problème&nbsp;:<br>personne ne pense<br>à laisser un avis.</h2>
         <p class="lead mt-m">Vos clients sont contents et ne le disent nulle part. Leur demander de chercher votre fiche sur Google, c’est trois manipulations&nbsp;: la plupart abandonnent avant la fin.</p>
-        <p class="offre__prix mt-m">${prixTexte(nfc)}</p>
+        <p class="prix-ligne mt-m">${prixTexte(nfc)}</p>
         <a href="/contact.html?offre=${encodeURIComponent("Carte NFC d'avis")}" class="btn btn--glow mt-m">En commander une <span class="arw" aria-hidden="true">↗</span></a>
       </div>
       <div class="reveal">
@@ -513,7 +504,7 @@ function pageOutils() {
         <span class="eyebrow">02 · Carte de fidélité digitale</span>
         <h2 class="h2 mt-m">Le problème&nbsp;:<br>la carte en carton<br>reste au fond du sac.</h2>
         <p class="lead mt-m">Elle se perd, elle se mouille, le client l’oublie. Et vous n’avez aucun moyen de savoir qui revient, ni à quelle fréquence.</p>
-        <p class="offre__prix mt-m">${prixTexte(fid)}</p>
+        <p class="prix-ligne mt-m">${prixTexte(fid)}</p>
         <a href="/contact.html?offre=${encodeURIComponent('Carte de fidélité digitale')}" class="btn btn--glow mt-m">En parler <span class="arw" aria-hidden="true">↗</span></a>
       </div>
       <div class="reveal">
@@ -683,6 +674,7 @@ function pageGuide(g) {
 <main class="wrap">
 
   <section class="container" style="padding-top:clamp(130px,18vh,200px);padding-bottom:clamp(28px,4vw,44px)">
+${filAriane([['Accueil', '/'], ['Guides', '/guides'], [g.titre.length > 42 ? g.titre.slice(0, 40) + '…' : g.titre, null]])}
     <div class="legal-tete">
       <span class="eyebrow reveal">Guide · ${g.lecture} de lecture</span>
       <h1 class="h2 reveal">${g.titre}</h1>
@@ -828,16 +820,7 @@ const A_LA_MAIN = ['index.html', 'work.html', 'studio.html', 'contact.html', 'of
    les prix, pour qu'ils ne puissent pas diverger de contenu/offres.js, et
    la zone d'intervention, pour qu'elle suive la liste des communes. */
 function blocPrixAccueil() {
-  const carte = o => `      <div class="offre${o.unite ? ' offre--mensuel' : ''}">
-        <div class="offre__nom">${o.nom}</div>
-        <div class="offre__prix">${prixConnu(o) ? `${euros(o.prix)} €<small>${o.unite ? 'par mois, à partir de' : 'à partir de'}</small>` : prixTexte(o)}</div>
-        <p class="offre__pour">${o.pour}</p>
-        <ul class="offre__liste">
-${o.inclus.slice(0, 5).map(i => `          <li>${i}</li>`).join('\n')}
-        </ul>
-        <p class="offre__delai">Délai&nbsp;: ${o.delai}</p>
-        <a href="/contact.html?offre=${encodeURIComponent(o.nom)}" class="btn btn--glow">Demander un devis</a>
-      </div>`;
+  const carte = o => carteOffre(o, { inclus: 5 });
 
   return `  <section class="container pad-y sep" id="prix">
     <div class="sec-head reveal">
