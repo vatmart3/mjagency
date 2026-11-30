@@ -175,7 +175,7 @@
      échoue — le repli propose alors d'écrire directement.
      ========================================================= */
   const POINT_ENVOI    = '/api/contact';
-  const DESTINATAIRE   = 'contact@mjagency.eu';   // boîte qui reçoit, et repli mailto
+  const DESTINATAIRE   = 'mjagency.officiel@gmail.com';   // boîte qui reçoit, et repli mailto
 
   document.querySelectorAll('form[data-demo]').forEach(form => {
 
@@ -286,7 +286,7 @@
         const code = err.code || 'RESEAU';
         afficher(null, 'erreur',
           `L'envoi a échoué. <a href="${lien}">Envoyez-la depuis votre messagerie</a> ` +
-          `— tout est déjà rempli — ou appelez le <a href="tel:+33647571370">06 47 57 13 70</a>. ` +
+          `— tout est déjà rempli — ou appelez le <a href="tel:+33611718368">06 11 71 83 68</a>. ` +
           `<small class="form-msg__ref">réf. ${code}</small>`);
         console.warn('Formulaire :', code, err);
       } finally {
@@ -766,7 +766,7 @@
             <input type="text" name="site" tabindex="-1" autocomplete="off" aria-hidden="true"
                    style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
             <div class="form-msg" role="status"></div>
-            <button type="submit" class="btn btn--glow">Recevoir mon audit <span class="arw" aria-hidden="true">↗</span></button>
+            <button type="submit" class="btn btn--glow">Recevoir mon audit <span class="arw" aria-hidden="true"></span></button>
             <p class="pop__note">Votre email et l'adresse de votre site ne servent qu'à
             réaliser et vous envoyer cet audit. Aucune inscription à une liste de diffusion.
             <a href="confidentialite.html">Politique de confidentialité</a></p>

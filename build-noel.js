@@ -95,7 +95,7 @@ ${AMORCE}
     "@type": "ProfessionalService",
     "name": "MJAGENCY",
     "url": "${SITE}/",
-    "telephone": "+33647571370",
+    "telephone": "+33611718368",
     "address": { "@type": "PostalAddress", "addressLocality": "Sète", "postalCode": "34200", "addressCountry": "FR" }
   },
   "areaServed": [
@@ -120,7 +120,6 @@ ${C.faq.map(q => `    { "@type": "Question", "name": ${JSON.stringify(q.q)},
 </head>
 <body class="p-offre">
 
-<canvas id="bg-canvas" aria-hidden="true"></canvas>
 
 ${NAV}
 
@@ -135,8 +134,8 @@ ${MENU}
     <div class="hero__meta">
       <p class="lead reveal">Réservez avant le ${C.echeanceTexte}, on livre en janvier — pendant que vos concurrents dorment encore.</p>
       <div class="hero__actions reveal">
-        <a href="${C.lienDevis}" class="btn btn--glow">Réserver mon créneau de janvier <span class="arw" aria-hidden="true">↗</span></a>
-        <a href="#calendrier" class="link-t">Ouvrir la case du jour <span class="arw" aria-hidden="true">↗</span></a>
+        <a href="${C.lienDevis}" class="btn btn--glow">Réserver mon créneau de janvier <span class="arw" aria-hidden="true"></span></a>
+        <a href="#calendrier" class="link-t">Ouvrir la case du jour <span class="arw" aria-hidden="true"></span></a>
       </div>
     </div>
   </section>
@@ -198,7 +197,7 @@ ${C.faq.map(q => `      <details class="faq__item">
     <div class="cta-band reveal">
       <span class="eyebrow noel-eyebrow">Réponse sous 24&nbsp;h</span>
       <h2 class="h2">Il reste <span data-noel="places">${C.places}</span> places<br>pour janvier.</h2>
-      <a href="${C.lienDevis}" class="btn btn--glow">Réserver mon créneau <span class="arw" aria-hidden="true">↗</span></a>
+      <a href="${C.lienDevis}" class="btn btn--glow">Réserver mon créneau <span class="arw" aria-hidden="true"></span></a>
     </div>
   </section>
 
@@ -206,7 +205,6 @@ ${C.faq.map(q => `      <details class="faq__item">
 
 ${PIED}
 
-<script src="assets/js/bg.js" defer></script>
 <script src="assets/js/main.js" defer></script>
 </body>
 </html>

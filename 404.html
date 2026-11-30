@@ -18,6 +18,8 @@
 <meta name="theme-color" content="#FFFFFF">
 <meta name="color-scheme" content="light">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23FFFFFF'/%3E%3Ctext x='50' y='68' font-family='Arial' font-weight='700' font-size='54' fill='%230D0D0F' text-anchor='middle'%3EMJ%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="/assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/poppins-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/style.min.css">
 
 <!-- AMORCE DU THÈME DE NOËL ===============================================
@@ -67,7 +69,6 @@
 
 </head>
 <body>
-<canvas id="bg-canvas" aria-hidden="true"></canvas>
 
 <header class="nav">
   <a href="/" class="nav__logo"><span class="dot"></span> MJ <em>Agency</em></a>
@@ -91,7 +92,7 @@
     <a href="/studio">Le studio</a>
     <a href="/contact">Contact</a>
   </nav>
-  <a href="/contact" class="nav__cta" data-magnetic="0.3">Parlons de votre projet <span aria-hidden="true">↗</span></a>
+  <a href="/contact" class="nav__cta" data-magnetic="0.3">Audit gratuit <span class="arw arw--droite" aria-hidden="true"></span></a>
   <button class="nav__burger" aria-label="Ouvrir le menu" aria-expanded="false"><span></span><span></span><span></span></button>
 </header>
 
@@ -110,7 +111,7 @@
   <a href="/zone-intervention"><small>04</small>Zone d’intervention</a>
   <a href="/studio"><small>05</small>Le studio</a>
   <a href="/contact"><small>06</small>Contact</a>
-  <a href="/contact" class="btn btn--glow mobile-menu__cta">Parlons de votre projet <span class="arw" aria-hidden="true">↗</span></a>
+  <a href="/contact" class="btn btn--glow mobile-menu__cta">Parlons de votre projet <span class="arw" aria-hidden="true"></span></a>
 </nav>
 
 <main class="wrap">
@@ -121,7 +122,7 @@
       <h1 class="display reveal">Cette page<br>n’existe pas.</h1>
       <p class="lead reveal">Un lien a vieilli, ou une adresse a été mal recopiée. Ce n’est pas grave&nbsp;: voici par où continuer.</p>
       <div class="hero__actions reveal">
-        <a href="/" class="btn btn--glow">Retour à l’accueil <span class="arw" aria-hidden="true">↗</span></a>
+        <a href="/" class="btn btn--glow">Retour à l’accueil <span class="arw" aria-hidden="true"></span></a>
         <a href="/tarifs" class="link-t">Voir les tarifs</a>
         <a href="/contact" class="link-t">Nous écrire</a>
       </div>
@@ -137,17 +138,17 @@
       <a href="/creation-site-vitrine" class="secteur">
         <span class="secteur__n">Création de site vitrine</span>
         <span class="secteur__d">Un site qui dit qui vous êtes, ce que vous faites et pourquoi on devrait vous choisir. Dessiné pour votre activité, pas décalqué d'un modèle.</span>
-        <span class="guide__go">Voir ↗</span>
+        <span class="guide__go">Voir <span class="arw" aria-hidden="true"></span></span>
       </a>
       <a href="/creation-boutique-en-ligne" class="secteur">
         <span class="secteur__n">Création de boutique en ligne</span>
         <span class="secteur__d">Vendre en ligne sans qu'une plateforme prenne sa part sur chaque commande. La boutique est à vous, et ce que vous vendez l'est aussi.</span>
-        <span class="guide__go">Voir ↗</span>
+        <span class="guide__go">Voir <span class="arw" aria-hidden="true"></span></span>
       </a>
       <a href="/refonte-site-internet" class="secteur">
         <span class="secteur__n">Refonte de site internet</span>
         <span class="secteur__d">Votre site existe, il a vieilli, et il vous gêne. On le reprend sans jeter ce qu'il a mis des années à gagner.</span>
-        <span class="guide__go">Voir ↗</span>
+        <span class="guide__go">Voir <span class="arw" aria-hidden="true"></span></span>
       </a>
     </div>
     <ul class="towns reveal" style="justify-content:center;margin-top:var(--s4)">
@@ -167,7 +168,7 @@
 </main>
 
 <footer class="footer container">
-  <div class="footer__big reveal"><a href="/contact" data-cursor="Écrire">Parlons-en <span class="arw" aria-hidden="true">↗</span></a></div>
+  <div class="footer__big reveal"><a href="/contact" data-cursor="Écrire">Parlons-en <span class="arw" aria-hidden="true"></span></a></div>
 
   <div class="footer__cols">
     <div class="footer__col">
@@ -175,8 +176,8 @@
       <p>Agence web et studio créatif à Sète. Sites internet sur mesure, identité de marque et design pour les commerçants et artisans de l’Hérault.</p>
       <address class="nap">
         <span class="nap__line">34200 Sète, Hérault</span>
-        <a href="tel:+33647571370">06 47 57 13 70</a>
-        <a href="mailto:contact@mjagency.eu">contact@mjagency.eu</a>
+        <a href="tel:+33611718368">06 11 71 83 68</a>
+        <a href="mailto:mjagency.officiel@gmail.com">mjagency.officiel@gmail.com</a>
         <span class="nap__line">Lun — Ven · 9 h à 18 h</span>
       </address>
     </div>
@@ -229,7 +230,6 @@
   </div>
 </footer>
 
-<script src="/assets/js/bg.js" defer></script>
 <script src="/assets/js/main.js" defer></script>
 </body>
 </html>

@@ -356,9 +356,9 @@
     if (actions) {
       actions.innerHTML =
         '<a href="' + C.lienDevis + '" class="btn btn--glow">Réserver mon créneau de janvier ' +
-        '<span class="arw" aria-hidden="true">↗</span></a>' +
+        '<span class="arw" aria-hidden="true"> <span class="arw" aria-hidden="true"></span></span></a>' +
         '<a href="' + C.lienCalendrier + '" class="link-t">Ouvrir la case du jour ' +
-        '<span class="arw" aria-hidden="true">↗</span></a>';
+        '<span class="arw" aria-hidden="true"> <span class="arw" aria-hidden="true"></span></span></a>';
     }
 
     /* Compte à rebours et places, insérés après les boutons */
@@ -457,7 +457,7 @@
       'dans la limite de <span data-noel="places"></span> projets.</p>' +
       '<div class="stack" style="margin-top:var(--s4)">' +
         '<a href="' + C.lienDevis + '" class="btn btn--glow">Réserver mon créneau de janvier ' +
-        '<span class="arw" aria-hidden="true">↗</span></a></div>' +
+        '<span class="arw" aria-hidden="true"> <span class="arw" aria-hidden="true"></span></span></a></div>' +
     '</section>' +
 
     /* ---- Le calendrier ---- */
@@ -481,7 +481,7 @@
           'vient d’ouvrir, un ami dont la page Facebook tient lieu de vitrine. ' +
           'Offrez-lui l’audit, ou le site entier.</p>' +
           '<a href="' + C.lienDevis + '?sujet=carte-cadeau" class="btn btn--glow mt-m">' +
-          'Offrir une carte cadeau <span class="arw" aria-hidden="true">↗</span></a>' +
+          'Offrir une carte cadeau <span class="arw" aria-hidden="true"> <span class="arw" aria-hidden="true"></span></span></a>' +
         '</div>' +
         '<div class="cadeau-scene reveal" aria-hidden="true"><div class="cadeau">' +
           '<div class="cadeau__haut">' +

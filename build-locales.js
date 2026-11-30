@@ -138,52 +138,66 @@ function blocTarif(o) {
   if (!prixConnu(o)) {
     return `        <p class="offre__prix offre__prix--devis">${prixTexte(o)}</p>`;
   }
-  /* euros() pose une espace fine insécable comme séparateur de milliers ;
-     elle doit rester dans le même span que le chiffre, sinon elle casse. */
-  /* Les quatre cartes portent une ligne sous le prix, même quand il n'y a
-     rien d'obligatoire à y dire. Sans elle, le bloc de l'abonnement était
-     plus haut d'une ligne que les trois autres et décalait toute sa
-     colonne : le filet, le texte, la liste. Elle dit quelque chose de
-     vrai dans les deux cas, elle ne comble pas un trou. */
-  const cadence = o.unite ? 'par mois, sans frais de démarrage' : 'paiement en 2 ou 3 fois';
+  const cadence = o.unite ? 'par mois, sans frais de démarrage' : 'ou en 2 ou 3 fois, sans frais';
   return `        <span class="offre__amorce">à partir de</span>
         <p class="offre__prix"><span class="offre__chiffre">${euros(o.prix)}</span><span class="offre__devise">€</span></p>
         <span class="offre__cadence">${cadence}</span>`;
 }
 
+/* La coche des listes : un tracé, pas un caractère. « ✓ » et « ★ » ne
+   sont pas dans le sous-ensemble latin des deux polices du site. */
+const COCHE = `<svg class="coche" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.4 6.2 11.6 13 4.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+
+/* =========================================================
+   UNE CARTE D'OFFRE
+
+   L'ordre est celui d'une décision d'achat, pas celui d'un catalogue :
+   à qui c'est destiné, combien ça coûte, ce que ça vous RAPPORTE, ce
+   qu'il y a dedans, quand c'est en ligne, et comment on démarre.
+
+   La carte du milieu est mise en avant — plus haute, en fond forêt,
+   avec son badge. Le badge annonce l'offre la plus souscrite : c'est
+   une affirmation sur le comportement des clients, donc une affirmation
+   vérifiable, et elle a été confirmée avant d'être écrite.
+   ========================================================= */
 function carteOffre(o, opt = {}) {
   const classes = ['offre'];
   if (o.unite) classes.push('offre--mensuel');
-  if (opt.mise === o.cle) classes.push('offre--mise');
+  if (opt.mise === o.cle || opt.phare === o.cle) classes.push('offre--phare');
 
   const id = opt.id ? ` id="${o.cle}"` : '';
-  const resume = opt.resume ? `\n        <p class="offre__resume">${o.resume}</p>` : '';
-  const inclus = opt.inclus
-    ? `\n        <ul class="offre__liste">\n${o.inclus.slice(0, opt.inclus).map(i => `          <li>${i}</li>`).join('\n')}\n        </ul>`
-    : '';
-  /* La pastille seulement sur les cartes complètes. Sur la carte courte
-     des pages villes, elle rallongeait l'abonnement de deux lignes, donc
-     les quatre cartes de la rangée, pour un détail dont la place est sur
-     la page des tarifs. */
-  const promesse = o.aVous && opt.inclus
-    ? `\n        <span class="offre__promesse">Au bout de 24 mois, il est à vous.</span>`
-    : '';
-  const delai = opt.inclus
-    ? `\n        <p class="offre__delai"><span>Délai</span> ${o.delai}</p>`
-    : '';
-  const action = opt.inclus
-    ? `<a href="/contact.html?offre=${encodeURIComponent(o.nom)}" class="btn btn--glow">Demander un devis</a>`
-    : `<a href="/tarifs.html#${o.cle}" class="link-t">Ce qui est compris <span class="arw" aria-hidden="true">↗</span></a>`;
+  const phare = opt.phare === o.cle;
 
-  return `      <div class="${classes.join(' ')}"${id}>
+  const badge = phare
+    ? `\n        <span class="offre__badge badge badge--violet">Le plus choisi</span>`
+    : '';
+
+  const resultat = o.resultat
+    ? `\n        <p class="offre__resultat">${o.resultat}</p>`
+    : '';
+
+  const inclus = opt.inclus
+    ? `\n        <ul class="offre__liste">\n${o.inclus.slice(0, opt.inclus).map(i => `          <li>${COCHE}<span>${i}</span></li>`).join('\n')}\n        </ul>`
+    : '';
+
+  const delai = opt.inclus
+    ? `\n        <p class="offre__delai">${o.delaiCourt || `Délai : ${o.delai}`}</p>`
+    : '';
+
+  const action = opt.inclus
+    ? `<a href="/contact.html?offre=${encodeURIComponent(o.nom)}" class="btn ${phare ? 'btn--glow' : ''}">Obtenir mon devis${phare ? ' <span class="arw arw--droite" aria-hidden="true"></span>' : ''}</a>
+        <p class="offre__rassure">Sans engagement · Réponse sous 24&nbsp;h</p>`
+    : `<a href="/tarifs.html#${o.cle}" class="link-t">Ce qui est compris <span class="arw" aria-hidden="true"></span></a>`;
+
+  return `      <div class="${classes.join(' ')}"${id}>${badge}
         <div class="offre__tete">
           <span class="offre__sceau" aria-hidden="true">${MARQUES[o.cle] || ''}</span>
           <span class="offre__nom">${o.nom}</span>
         </div>
+        <p class="offre__pour">${o.pour}</p>
         <div class="offre__tarif">
 ${blocTarif(o)}
-        </div>
-        <p class="offre__pour">${o.pour}</p>${resume}${inclus}${promesse}${delai}
+        </div>${resultat}${inclus}${delai}
         ${action}
       </div>`;
 }
@@ -263,12 +277,13 @@ function tete({ url, titre, desc, geo, placename, ld = [] }) {
 <meta name="theme-color" content="#FFFFFF">
 <meta name="color-scheme" content="light">
 <link rel="icon" href="${FAVICON}">
+<link rel="preload" href="/assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/poppins-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/style.css">
 ${AMORCE_NOEL}
 ${ld.map(o => `<script type="application/ld+json">${JSON.stringify(o)}</script>`).join('\n')}
 </head>
 <body>
-<canvas id="bg-canvas" aria-hidden="true"></canvas>
 
 ${NAV}
 
@@ -279,7 +294,6 @@ ${MENU}
 const PIEDS_DE_PAGE = `
 ${PIED}
 
-<script src="/assets/js/bg.js" defer></script>
 <script src="/assets/js/main.js" defer></script>
 </body>
 </html>
@@ -334,7 +348,7 @@ function bandeAppel(titre = 'Un projet&nbsp;?<br>Parlons-en.') {
       <span class="eyebrow">Devis gratuit · Réponse sous 24 h</span>
       <h2 class="h2">${titre}</h2>
       <div class="hero__actions">
-        <a href="/contact.html" class="btn btn--glow">Demander un devis <span class="arw" aria-hidden="true">↗</span></a>
+        <a href="/contact.html" class="btn btn--glow">Demander un devis <span class="arw" aria-hidden="true"></span></a>
         <a href="tel:${TEL_URI}" class="link-t">${TEL_AFF}</a>
       </div>
     </div>
@@ -355,7 +369,7 @@ function blocOffres(mise = null) {
 ${cartes}
     </div>
     <p class="zone__note reveal" style="text-align:center;margin-top:var(--s4)">
-      <a href="/tarifs.html" class="link-t">Voir tous les tarifs <span class="arw" aria-hidden="true">↗</span></a>
+      <a href="/tarifs.html" class="link-t">Voir tous les tarifs <span class="arw" aria-hidden="true"></span></a>
     </p>
   </section>`;
 }
@@ -368,7 +382,7 @@ function blocPreuve() {
         <span class="eyebrow">Une réalisation</span>
         <h2 class="h2 mt-m">Couvreur<br>Proximité 34</h2>
         <p class="lead mt-m">Couvreur zingueur à Frontignan. Plus de trente pages, onze services, quatorze communes. En ligne depuis novembre 2026, et 5,0 sur 5 pour 15 avis clients.</p>
-        <a href="/realisation-couvreur-proximite-34.html" class="btn mt-m">Voir l’étude de cas <span class="arw" aria-hidden="true">↗</span></a>
+        <a href="/realisation-couvreur-proximite-34.html" class="btn mt-m">Voir l’étude de cas <span class="arw" aria-hidden="true"></span></a>
       </div>
       <div class="figure reveal" style="aspect-ratio:16/10">
         <picture>
@@ -432,8 +446,8 @@ ${filAriane([
       <p class="lead reveal">${v.intro}</p>
       <p class="zone__note reveal">${v.distance}</p>
       <div class="hero__actions reveal">
-        <a href="/contact.html?ville=${encodeURIComponent(court)}" class="btn btn--glow" data-magnetic="0.25">Demander un devis <span class="arw" aria-hidden="true">↗</span></a>
-        <a href="/tarifs.html" class="link-t">Voir les tarifs <span class="arw" aria-hidden="true">↗</span></a>
+        <a href="/contact.html?ville=${encodeURIComponent(court)}" class="btn btn--glow" data-magnetic="0.25">Demander un devis <span class="arw" aria-hidden="true"></span></a>
+        <a href="/tarifs.html" class="link-t">Voir les tarifs <span class="arw" aria-hidden="true"></span></a>
       </div>
     </div>
   </section>
@@ -443,7 +457,7 @@ ${filAriane([
       <div class="reveal">
         <span class="eyebrow">Le contexte</span>
         <h2 class="h2 mt-m">Travailler<br>à ${court}</h2>
-        <p class="zone__note mt-m"><a href="/${sect.slug}.html" class="link-t">Secteur&nbsp;: ${sect.nom} <span class="arw" aria-hidden="true">↗</span></a></p>
+        <p class="zone__note mt-m"><a href="/${sect.slug}.html" class="link-t">Secteur&nbsp;: ${sect.nom} <span class="arw" aria-hidden="true"></span></a></p>
       </div>
       <div class="reveal">
         ${v.contexte.map((p, i) => `<p class="lead${i ? ' mt-m dim' : ''}">${p}</p>`).join('\n        ')}
@@ -474,7 +488,7 @@ ${services.length ? `  <section class="container pad-y--serre sep">
 ${services.map(s => `      <a href="/${s.slug}.html" class="secteur">
         <span class="secteur__n">${s.nom}</span>
         <span class="secteur__d">${s.intro}</span>
-        <span class="guide__go">En savoir plus ↗</span>
+        <span class="guide__go">En savoir plus <span class="arw" aria-hidden="true"></span></span>
       </a>`).join('\n')}
     </div>
   </section>` : ''}
@@ -532,8 +546,8 @@ ${filAriane([['Accueil', '/'], ["Zone d’intervention", '/zone-intervention'], 
       <h1 class="display reveal">${s.h1}</h1>
       <p class="lead reveal">${s.intro}</p>
       <div class="hero__actions reveal">
-        <a href="/contact.html" class="btn btn--glow">Demander un devis <span class="arw" aria-hidden="true">↗</span></a>
-        <a href="/zone-intervention.html" class="link-t">Toute la zone <span class="arw" aria-hidden="true">↗</span></a>
+        <a href="/contact.html" class="btn btn--glow">Demander un devis <span class="arw" aria-hidden="true"></span></a>
+        <a href="/zone-intervention.html" class="link-t">Toute la zone <span class="arw" aria-hidden="true"></span></a>
       </div>
     </div>
   </section>

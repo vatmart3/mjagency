@@ -9,9 +9,9 @@
 'use strict';
 
 const SITE = 'https://www.mjagency.eu';
-const TEL_AFF = '06 47 57 13 70';
-const TEL_URI = '+33647571370';
-const MAIL = 'contact@mjagency.eu';
+const TEL_AFF = '06 11 71 83 68';
+const TEL_URI = '+33611718368';
+const MAIL = 'mjagency.officiel@gmail.com';
 
 /* =========================================================
    PAGES LÉGALES
@@ -127,7 +127,6 @@ function pageLegale({ slug, titre, desc, h1, chapo, corps }, NAV, MENU, PIED) {
 <noscript><style>.reveal,.rs>*{opacity:1!important;transform:none!important}.masque>span,.hero__title .line>span{transform:none!important}</style></noscript>
 </head>
 <body>
-<canvas id="bg-canvas" aria-hidden="true"></canvas>
 
 ${NAV}
 
@@ -151,7 +150,6 @@ ${corps}
 
 ${PIED}
 
-<script src="/assets/js/bg.js" defer></script>
 <script src="/assets/js/main.js" defer></script>
 </body>
 </html>

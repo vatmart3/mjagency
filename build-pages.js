@@ -245,8 +245,8 @@ ${filAriane([['Accueil', '/'], ['Services', '/zone-intervention'], [s.nom, null]
       <p class="lead reveal">${s.intro}</p>
       ${prix ? `<p class="prix-ligne reveal" style="margin-top:var(--s2)">${prixTexte(prix)}</p>` : ''}
       <div class="hero__actions reveal">
-        <a href="/contact.html?offre=${encodeURIComponent(s.nom)}" class="btn btn--glow">Demander un devis <span class="arw" aria-hidden="true">↗</span></a>
-        <a href="/tarifs.html" class="link-t">Voir tous les tarifs <span class="arw" aria-hidden="true">↗</span></a>
+        <a href="/contact.html?offre=${encodeURIComponent(s.nom)}" class="btn btn--glow">Demander un devis <span class="arw" aria-hidden="true"></span></a>
+        <a href="/tarifs.html" class="link-t">Voir tous les tarifs <span class="arw" aria-hidden="true"></span></a>
       </div>
     </div>
   </section>
@@ -432,7 +432,7 @@ ${o.inclus.map(i => `        <div class="compare__l"><span>${i}</span><b>compris
       <span class="eyebrow">Les outils en plus</span>
       <h2 class="h2">Carte d’avis,<br>carte de fidélité.</h2>
       <p class="lead">Deux outils simples pour les commerces qui reçoivent du monde.</p>
-      <a href="/outils-commercants.html" class="btn">Les découvrir <span class="arw" aria-hidden="true">↗</span></a>
+      <a href="/outils-commercants.html" class="btn">Les découvrir <span class="arw" aria-hidden="true"></span></a>
     </div>
   </section>
 
@@ -484,7 +484,7 @@ function pageOutils() {
         <h2 class="h2 mt-m">Le problème&nbsp;:<br>personne ne pense<br>à laisser un avis.</h2>
         <p class="lead mt-m">Vos clients sont contents et ne le disent nulle part. Leur demander de chercher votre fiche sur Google, c’est trois manipulations&nbsp;: la plupart abandonnent avant la fin.</p>
         <p class="prix-ligne mt-m">${prixTexte(nfc)}</p>
-        <a href="/contact.html?offre=${encodeURIComponent("Carte NFC d'avis")}" class="btn btn--glow mt-m">En commander une <span class="arw" aria-hidden="true">↗</span></a>
+        <a href="/contact.html?offre=${encodeURIComponent("Carte NFC d'avis")}" class="btn btn--glow mt-m">En commander une <span class="arw" aria-hidden="true"></span></a>
       </div>
       <div class="reveal">
         <h3 class="cap__name">Comment ça marche</h3>
@@ -505,7 +505,7 @@ function pageOutils() {
         <h2 class="h2 mt-m">Le problème&nbsp;:<br>la carte en carton<br>reste au fond du sac.</h2>
         <p class="lead mt-m">Elle se perd, elle se mouille, le client l’oublie. Et vous n’avez aucun moyen de savoir qui revient, ni à quelle fréquence.</p>
         <p class="prix-ligne mt-m">${prixTexte(fid)}</p>
-        <a href="/contact.html?offre=${encodeURIComponent('Carte de fidélité digitale')}" class="btn btn--glow mt-m">En parler <span class="arw" aria-hidden="true">↗</span></a>
+        <a href="/contact.html?offre=${encodeURIComponent('Carte de fidélité digitale')}" class="btn btn--glow mt-m">En parler <span class="arw" aria-hidden="true"></span></a>
       </div>
       <div class="reveal">
         <h3 class="cap__name">Comment ça marche</h3>
@@ -527,7 +527,7 @@ function pageOutils() {
       </div>
       <div class="reveal">
         <p class="lead">Le programme de fidélité en ligne de la Boucherie Vatuone fonctionne exactement sur ce principe&nbsp;: pas d’application, une carte qui vit dans le téléphone, et des points validés au comptoir.</p>
-        <a href="/work.html" class="link-t mt-m">Voir nos réalisations <span class="arw" aria-hidden="true">↗</span></a>
+        <a href="/work.html" class="link-t mt-m">Voir nos réalisations <span class="arw" aria-hidden="true"></span></a>
       </div>
     </div>
   </section>
@@ -628,7 +628,7 @@ function pageCouvreur() {
         <span class="eyebrow">Sur mobile</span>
         <h2 class="h2 mt-m">Pensé pour<br>le téléphone</h2>
         <p class="lead mt-m">C’est là que se cherche un artisan : en déplacement, souvent dans l’urgence, parfois sur un toit. Le numéro est visible en permanence, et la page s’affiche avant qu’on ait le temps de repartir.</p>
-        <a href="https://couvreurproximite34.fr" target="_blank" rel="noopener" class="btn btn--glow mt-m">Voir le site en ligne <span class="arw" aria-hidden="true">↗</span></a>
+        <a href="https://couvreurproximite34.fr" target="_blank" rel="noopener" class="btn btn--glow mt-m">Voir le site en ligne <span class="arw" aria-hidden="true"></span></a>
       </div>
       <!-- La capture fait 520×1125. On la recadre par le haut plutôt que
            de la déformer dans un cadre qui n'a pas ses proportions. -->
@@ -700,17 +700,17 @@ ${ps.map(p => `        <p>${p}</p>`).join('\n')}
       <a href="/tarifs.html" class="secteur">
         <span class="secteur__n">Nos tarifs</span>
         <span class="secteur__d">Les prix annoncés d’avance, offre par offre, avec ce qui est compris.</span>
-        <span class="guide__go">Voir les tarifs ↗</span>
+        <span class="guide__go">Voir les tarifs <span class="arw" aria-hidden="true"></span></span>
       </a>
       ${svc ? `<a href="/${svc.slug}.html" class="secteur">
         <span class="secteur__n">${svc.nom}</span>
         <span class="secteur__d">${svc.intro}</span>
-        <span class="guide__go">En savoir plus ↗</span>
+        <span class="guide__go">En savoir plus <span class="arw" aria-hidden="true"></span></span>
       </a>` : ''}
       <a href="/guides/index.html" class="secteur">
         <span class="secteur__n">Les autres guides</span>
         <span class="secteur__d">Tout ce qu’on explique avant qu’on nous le demande.</span>
-        <span class="guide__go">Voir les guides ↗</span>
+        <span class="guide__go">Voir les guides <span class="arw" aria-hidden="true"></span></span>
       </a>
     </div>
   </section>
@@ -745,7 +745,7 @@ ${GUIDES.map(g => `      <a href="/guides/${g.slug}.html" class="guide">
         <span class="guide__meta">${g.lecture} de lecture</span>
         <span class="guide__t">${g.titre}</span>
         <span class="guide__r">${g.resume}</span>
-        <span class="guide__go">Lire le guide ↗</span>
+        <span class="guide__go">Lire le guide <span class="arw" aria-hidden="true"></span></span>
       </a>`).join('\n')}
     </div>
   </section>
@@ -774,7 +774,7 @@ function page404() {
       <h1 class="display reveal">Cette page<br>n’existe pas.</h1>
       <p class="lead reveal">Un lien a vieilli, ou une adresse a été mal recopiée. Ce n’est pas grave&nbsp;: voici par où continuer.</p>
       <div class="hero__actions reveal">
-        <a href="/index.html" class="btn btn--glow">Retour à l’accueil <span class="arw" aria-hidden="true">↗</span></a>
+        <a href="/index.html" class="btn btn--glow">Retour à l’accueil <span class="arw" aria-hidden="true"></span></a>
         <a href="/tarifs.html" class="link-t">Voir les tarifs</a>
         <a href="/contact.html" class="link-t">Nous écrire</a>
       </div>
@@ -790,7 +790,7 @@ function page404() {
 ${SERVICES.slice(0, 3).map(s => `      <a href="/${s.slug}.html" class="secteur">
         <span class="secteur__n">${s.nom}</span>
         <span class="secteur__d">${s.intro}</span>
-        <span class="guide__go">Voir ↗</span>
+        <span class="guide__go">Voir <span class="arw" aria-hidden="true"></span></span>
       </a>`).join('\n')}
     </div>
     <ul class="towns reveal" style="justify-content:center;margin-top:var(--s4)">
@@ -820,23 +820,53 @@ const A_LA_MAIN = ['index.html', 'work.html', 'studio.html', 'contact.html', 'of
    les prix, pour qu'ils ne puissent pas diverger de contenu/offres.js, et
    la zone d'intervention, pour qu'elle suive la liste des communes. */
 function blocPrixAccueil() {
-  const carte = o => carteOffre(o, { inclus: 5 });
+  /* Trois cartes, pas quatre.
 
-  return `  <section class="container pad-y sep" id="prix">
-    <div class="sec-head reveal">
-      <span class="eyebrow">Combien ça coûte&nbsp;?</span>
+     L'abonnement n'est pas un quatrième produit : c'est une façon de
+     payer les trois autres. Le mettre en quatrième colonne obligeait à
+     comparer 99 €/mois avec 690 €, deux chiffres qui ne se comparent
+     pas, et faisait paraître l'Essentiel sept fois plus cher qu'il ne
+     l'est. Il est donc présenté en dessous, pour ce qu'il est. */
+  const troisOffres = OFFRES.filter(o => !o.unite);
+  const abo = OFFRES.find(o => o.unite);
+
+  const cartes = troisOffres
+    .map(o => carteOffre(o, { inclus: 6, phare: 'vitrine' }))
+    .join('\n');
+
+  const aboBloc = abo ? `
+    <div class="abo reveal">
+      <div class="abo__texte">
+        <span class="badge">Autre façon de payer</span>
+        <h3 class="h3">Vous préférez étaler&nbsp;? L'abonnement.</h3>
+        <p>${abo.pour} À partir de <b>${euros(abo.prix)}&nbsp;€ par mois</b>, sans frais de mise en service — et au bout de 24&nbsp;mois, le site est à vous. Pas de reconduction imposée.</p>
+      </div>
+      <a href="/tarifs.html#abonnement" class="btn">Voir l'abonnement <span class="arw" aria-hidden="true"></span></a>
+    </div>` : '';
+
+  return `  <section class="sur-sable pad-y arc" id="prix">
+    <div class="container">
+    <div class="sec-head sec-head--centre reveal">
+      <span class="eyebrow">Nos offres</span>
       <h2 class="h2">Le prix est annoncé<br>avant de commencer.</h2>
-      <p class="lead">Et il ne bouge plus ensuite. Pas de frais de dossier, pas de supplément découvert en route.</p>
+      <p class="lead">Et il ne bouge plus ensuite. Pas de frais de dossier, pas de supplément découvert en route, pas d'engagement piège.</p>
     </div>
-    <div class="prix reveal">
-${OFFRES.map(carte).join('\n')}
+    <div class="prix prix--trois reveal">
+${cartes}
+    </div>${aboBloc}
+
+    <div class="garantie reveal">
+      <p class="garantie__t">La garantie MJ Agency</p>
+      <ul class="garantie__l">
+${REASSURANCE.map(([t, d]) => `        <li><b>${t}</b><span>${d}</span></li>`).join('\n')}
+        <li><b>Un interlocuteur à Sète</b><span>Que vous pouvez rencontrer, chez vous ou autour d'un café. Nous nous déplaçons sans frais dans tout le bassin de Thau.</span></li>
+      </ul>
     </div>
-    <div class="rassure reveal">
-${REASSURANCE.map(([t, d]) => `      <div><div class="rassure__t">${t}</div><p class="rassure__d">${d}</p></div>`).join('\n')}
-    </div>
+
     <p class="zone__note reveal" style="text-align:center;margin-top:var(--s4)">
-      <a href="/tarifs.html" class="link-t">Voir tous les tarifs <span class="arw" aria-hidden="true">↗</span></a>
+      <a href="/tarifs.html" class="link-t">Voir le détail de toutes les offres <span class="arw" aria-hidden="true"></span></a>
     </p>
+    </div>
   </section>`;
 }
 
@@ -917,7 +947,7 @@ function blocLdAccueil() {
     currenciesAccepted: 'EUR',
     paymentAccepted: 'Virement, carte bancaire',
     address: {
-      '@type': 'PostalAddress', streetAddress: '',
+      '@type': 'PostalAddress', streetAddress: '54 rue Marceau',
       addressLocality: 'Sète', postalCode: '34200',
       addressRegion: 'Occitanie', addressCountry: 'FR'
     },
@@ -954,14 +984,15 @@ function blocLdAccueil() {
 
 function blocZoneAccueil() {
   const n1 = VILLES.filter(v => v.niveau === 1);
-  return `  <section class="container pad-y sep" id="zone">
+  return `  <section class="sur-foret pad-y arc" id="zone">
+    <div class="container">
     <div class="split reveal">
       <div>
         <span class="eyebrow">Zone d’intervention</span>
         <h2 class="h2 mt-s">Installés à Sète,<br>au bord de l’étang.</h2>
         <p class="lead mt-m">Nous nous déplaçons dans tout l’Hérault, sans frais. Voir votre local, vos produits et votre façon de travailler change tout au moment de concevoir le site.</p>
         <div style="margin-top:var(--s3)">${BADGE_SETE}</div>
-        <p class="mt-m"><a href="/zone-intervention.html" class="link-t">Voir les ${VILLES.length} communes <span class="arw" aria-hidden="true">↗</span></a></p>
+        <p class="mt-m"><a href="/zone-intervention.html" class="link-t">Voir les ${VILLES.length} communes <span class="arw" aria-hidden="true"></span></a></p>
       </div>
       <div>
         <ul class="towns">
@@ -970,6 +1001,7 @@ ${SECTEURS.map(s => `          <li><a href="/${s.slug}.html">${s.lienPied}</a></
         </ul>
         <p class="zone__note">Ailleurs en France&nbsp;? Nous travaillons aussi entièrement à distance&nbsp;: même méthode, même prix.</p>
       </div>
+    </div>
     </div>
   </section>`;
 }

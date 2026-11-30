@@ -18,6 +18,8 @@
 <meta name="theme-color" content="#FFFFFF">
 <meta name="color-scheme" content="light">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23FFFFFF'/%3E%3Ctext x='50' y='68' font-family='Arial' font-weight='700' font-size='54' fill='%230D0D0F' text-anchor='middle'%3EMJ%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="/assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/poppins-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/style.min.css">
 
 <!-- AMORCE DU THÈME DE NOËL ===============================================
@@ -67,7 +69,6 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://www.mjagency.eu/"},{"@type":"ListItem","position":2,"name":"Zone d'intervention","item":"https://www.mjagency.eu/zone-intervention"}]}</script>
 </head>
 <body>
-<canvas id="bg-canvas" aria-hidden="true"></canvas>
 
 <header class="nav">
   <a href="/" class="nav__logo"><span class="dot"></span> MJ <em>Agency</em></a>
@@ -91,7 +92,7 @@
     <a href="/studio">Le studio</a>
     <a href="/contact">Contact</a>
   </nav>
-  <a href="/contact" class="nav__cta" data-magnetic="0.3">Parlons de votre projet <span aria-hidden="true">↗</span></a>
+  <a href="/contact" class="nav__cta" data-magnetic="0.3">Audit gratuit <span class="arw arw--droite" aria-hidden="true"></span></a>
   <button class="nav__burger" aria-label="Ouvrir le menu" aria-expanded="false"><span></span><span></span><span></span></button>
 </header>
 
@@ -110,7 +111,7 @@
   <a href="/zone-intervention"><small>04</small>Zone d’intervention</a>
   <a href="/studio"><small>05</small>Le studio</a>
   <a href="/contact"><small>06</small>Contact</a>
-  <a href="/contact" class="btn btn--glow mobile-menu__cta">Parlons de votre projet <span class="arw" aria-hidden="true">↗</span></a>
+  <a href="/contact" class="btn btn--glow mobile-menu__cta">Parlons de votre projet <span class="arw" aria-hidden="true"></span></a>
 </nav>
 
 <main class="wrap">
@@ -418,13 +419,14 @@
     </svg></span>
           <span class="offre__nom">Essentiel</span>
         </div>
+        <p class="offre__pour">Vous démarrez, ou vous n'avez encore rien en ligne.</p>
         <div class="offre__tarif">
         <span class="offre__amorce">à partir de</span>
         <p class="offre__prix"><span class="offre__chiffre">690</span><span class="offre__devise">€</span></p>
-        <span class="offre__cadence">paiement en 2 ou 3 fois</span>
+        <span class="offre__cadence">ou en 2 ou 3 fois, sans frais</span>
         </div>
-        <p class="offre__pour">Vous démarrez, ou vous n'avez encore rien en ligne.</p>
-        <a href="/tarifs#essentiel" class="link-t">Ce qui est compris <span class="arw" aria-hidden="true">↗</span></a>
+        <p class="offre__resultat">Exister sur Google quand on cherche votre métier près de chez vous, et recevoir les appels.</p>
+        <a href="/tarifs#essentiel" class="link-t">Ce qui est compris <span class="arw" aria-hidden="true"></span></a>
       </div>
       <div class="offre">
         <div class="offre__tete">
@@ -437,13 +439,14 @@
     </svg></span>
           <span class="offre__nom">Vitrine</span>
         </div>
+        <p class="offre__pour">Vous avez plusieurs prestations, ou plusieurs communes à couvrir.</p>
         <div class="offre__tarif">
         <span class="offre__amorce">à partir de</span>
         <p class="offre__prix"><span class="offre__chiffre">1 490</span><span class="offre__devise">€</span></p>
-        <span class="offre__cadence">paiement en 2 ou 3 fois</span>
+        <span class="offre__cadence">ou en 2 ou 3 fois, sans frais</span>
         </div>
-        <p class="offre__pour">Vous avez plusieurs prestations, ou plusieurs communes à couvrir.</p>
-        <a href="/tarifs#vitrine" class="link-t">Ce qui est compris <span class="arw" aria-hidden="true">↗</span></a>
+        <p class="offre__resultat">Sortir dans les premiers résultats sur chacune de vos prestations et chacune de vos communes.</p>
+        <a href="/tarifs#vitrine" class="link-t">Ce qui est compris <span class="arw" aria-hidden="true"></span></a>
       </div>
       <div class="offre">
         <div class="offre__tete">
@@ -455,13 +458,14 @@
     </svg></span>
           <span class="offre__nom">Boutique</span>
         </div>
+        <p class="offre__pour">Vous voulez vendre en ligne, livrer ou faire retirer sur place.</p>
         <div class="offre__tarif">
         <span class="offre__amorce">à partir de</span>
         <p class="offre__prix"><span class="offre__chiffre">2 990</span><span class="offre__devise">€</span></p>
-        <span class="offre__cadence">paiement en 2 ou 3 fois</span>
+        <span class="offre__cadence">ou en 2 ou 3 fois, sans frais</span>
         </div>
-        <p class="offre__pour">Vous voulez vendre en ligne, livrer ou faire retirer sur place.</p>
-        <a href="/tarifs#boutique" class="link-t">Ce qui est compris <span class="arw" aria-hidden="true">↗</span></a>
+        <p class="offre__resultat">Vendre en ligne sans qu'une plateforme prélève sa commission sur chacune de vos ventes.</p>
+        <a href="/tarifs#boutique" class="link-t">Ce qui est compris <span class="arw" aria-hidden="true"></span></a>
       </div>
       <div class="offre offre--mensuel">
         <div class="offre__tete">
@@ -472,17 +476,18 @@
     </svg></span>
           <span class="offre__nom">Abonnement</span>
         </div>
+        <p class="offre__pour">Vous préférez étaler la dépense plutôt que de sortir la somme d'un coup.</p>
         <div class="offre__tarif">
         <span class="offre__amorce">à partir de</span>
         <p class="offre__prix"><span class="offre__chiffre">99</span><span class="offre__devise">€</span></p>
         <span class="offre__cadence">par mois, sans frais de démarrage</span>
         </div>
-        <p class="offre__pour">Vous préférez étaler la dépense plutôt que de sortir la somme d'un coup.</p>
-        <a href="/tarifs#abonnement" class="link-t">Ce qui est compris <span class="arw" aria-hidden="true">↗</span></a>
+        <p class="offre__resultat">Démarrer sans sortir la somme d'un coup, et devenir propriétaire du site au bout de 24 mois.</p>
+        <a href="/tarifs#abonnement" class="link-t">Ce qui est compris <span class="arw" aria-hidden="true"></span></a>
       </div>
     </div>
     <p class="zone__note reveal" style="text-align:center;margin-top:var(--s4)">
-      <a href="/tarifs" class="link-t">Voir tous les tarifs <span class="arw" aria-hidden="true">↗</span></a>
+      <a href="/tarifs" class="link-t">Voir tous les tarifs <span class="arw" aria-hidden="true"></span></a>
     </p>
   </section>
 
@@ -491,8 +496,8 @@
       <span class="eyebrow">Devis gratuit · Réponse sous 24 h</span>
       <h2 class="h2">Un projet&nbsp;?<br>Parlons-en.</h2>
       <div class="hero__actions">
-        <a href="/contact" class="btn btn--glow">Demander un devis <span class="arw" aria-hidden="true">↗</span></a>
-        <a href="tel:+33647571370" class="link-t">06 47 57 13 70</a>
+        <a href="/contact" class="btn btn--glow">Demander un devis <span class="arw" aria-hidden="true"></span></a>
+        <a href="tel:+33611718368" class="link-t">06 11 71 83 68</a>
       </div>
     </div>
   </section>
@@ -500,7 +505,7 @@
 </main>
 
 <footer class="footer container">
-  <div class="footer__big reveal"><a href="/contact" data-cursor="Écrire">Parlons-en <span class="arw" aria-hidden="true">↗</span></a></div>
+  <div class="footer__big reveal"><a href="/contact" data-cursor="Écrire">Parlons-en <span class="arw" aria-hidden="true"></span></a></div>
 
   <div class="footer__cols">
     <div class="footer__col">
@@ -508,8 +513,8 @@
       <p>Agence web et studio créatif à Sète. Sites internet sur mesure, identité de marque et design pour les commerçants et artisans de l’Hérault.</p>
       <address class="nap">
         <span class="nap__line">34200 Sète, Hérault</span>
-        <a href="tel:+33647571370">06 47 57 13 70</a>
-        <a href="mailto:contact@mjagency.eu">contact@mjagency.eu</a>
+        <a href="tel:+33611718368">06 11 71 83 68</a>
+        <a href="mailto:mjagency.officiel@gmail.com">mjagency.officiel@gmail.com</a>
         <span class="nap__line">Lun — Ven · 9 h à 18 h</span>
       </address>
     </div>
@@ -562,7 +567,6 @@
   </div>
 </footer>
 
-<script src="/assets/js/bg.js" defer></script>
 <script src="/assets/js/main.js" defer></script>
 </body>
 </html>

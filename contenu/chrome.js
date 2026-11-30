@@ -17,9 +17,9 @@ const { SECTEURS } = require('./secteurs');
 const { GUIDES } = require('./guides');
 
 const MJFORM = 'https://mjform-zeta.vercel.app';
-const MAIL = 'contact@mjagency.eu';
-const TEL_AFF = '06 47 57 13 70';
-const TEL_URI = '+33647571370';
+const MAIL = 'mjagency.officiel@gmail.com';
+const TEL_AFF = '06 11 71 83 68';
+const TEL_URI = '+33611718368';
 
 /* ---------- En-tête ----------
    Le sous-menu « Services » est un vrai bouton avec aria-expanded, pas
@@ -50,7 +50,7 @@ ${sousServices}
     ${lien('/studio.html', 'Le studio', 'studio')}
     ${lien('/contact.html', 'Contact', 'contact')}
   </nav>
-  <a href="/contact.html" class="nav__cta" data-magnetic="0.3">Parlons de votre projet <span aria-hidden="true">↗</span></a>
+  <a href="/contact.html" class="nav__cta" data-magnetic="0.3">Audit gratuit <span class="arw arw--droite" aria-hidden="true"></span></a>
   <button class="nav__burger" aria-label="Ouvrir le menu" aria-expanded="false"><span></span><span></span><span></span></button>
 </header>`;
 }
@@ -73,7 +73,7 @@ ${services}
   <a href="/zone-intervention.html"><small>04</small>Zone d’intervention</a>
   <a href="/studio.html"><small>05</small>Le studio</a>
   <a href="/contact.html"><small>06</small>Contact</a>
-  <a href="/contact.html" class="btn btn--glow mobile-menu__cta">Parlons de votre projet <span class="arw" aria-hidden="true">↗</span></a>
+  <a href="/contact.html" class="btn btn--glow mobile-menu__cta">Parlons de votre projet <span class="arw" aria-hidden="true"></span></a>
 </nav>`;
 }
 
@@ -93,7 +93,7 @@ ${liens.map(([h, t]) => h.startsWith('http')
     </div>`;
 
   return `<footer class="footer container">
-  <div class="footer__big reveal"><a href="/contact.html" data-cursor="Écrire">Parlons-en <span class="arw" aria-hidden="true">↗</span></a></div>
+  <div class="footer__big reveal"><a href="/contact.html" data-cursor="Écrire">Parlons-en <span class="arw" aria-hidden="true"></span></a></div>
 
   <div class="footer__cols">
     <div class="footer__col">

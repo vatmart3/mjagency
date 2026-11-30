@@ -55,6 +55,14 @@ const PROPS = ['display', 'position', 'width', 'height', 'paddingTop', 'paddingB
              le bandeau d'avis. Comparer deux instants d'une animation ne dit
              rien de la feuille de style, seulement de l'horloge. */
           const anime = e => {
+            /* Deux sources de mouvement, et aucune ne relève de la
+               feuille de style :
+                 — une animation CSS en cours ;
+                 — une transformation posée en ligne par GSAP, sur la
+                   vitrine du hero, que le défilement fait évoluer. Le
+                   relevé source et le relevé minifié tombent alors sur
+                   deux images différentes de la même animation. */
+            if (e.closest('[data-vitrine]')) return true;
             for (let n = e; n && n !== document.body; n = n.parentElement) {
               const cs = getComputedStyle(n);
               if (cs.animationName && cs.animationName !== 'none') return true;
