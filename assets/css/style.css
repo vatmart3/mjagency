@@ -1770,8 +1770,11 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 .carte-h svg{width:100%;height:auto;display:block;overflow:visible}
 .carte-h__fond{fill:#F2F2F4;stroke:var(--rule-2);stroke-width:1.2;stroke-linejoin:round}
 .carte-h__mer{fill:#E6EFFA}
+/* Une cible invisible bien plus large que le point : au doigt, un disque
+   de neuf pixels ne se vise pas. Elle ne se voit pas, elle se touche. */
+.carte-h__cible{fill:transparent;cursor:pointer}
 .carte-h__pt{
-  fill:var(--blue);stroke:#fff;stroke-width:2;cursor:pointer;
+  fill:var(--blue);stroke:#fff;stroke-width:2;cursor:pointer;pointer-events:none;
   transition:transform .22s var(--ease),filter .22s var(--ease);
   transform-box:fill-box;transform-origin:center;
 }

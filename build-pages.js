@@ -88,6 +88,7 @@ const CARTE = (() => {
     const r = v.niveau === 1 ? 7 : 4.6;
     const aGauche = x > L - 160;
     return `    <a class="carte-h__g" href="/${v.slug}.html" tabindex="0" aria-label="Création de site internet à ${nom(v)}">
+      <circle class="carte-h__cible" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="15"></circle>
       <circle class="carte-h__pt${v.niveau === 1 ? ' carte-h__pt--n1' : ''}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}"></circle>
       <text class="carte-h__nom" x="${(x + (aGauche ? -12 : 12)).toFixed(1)}" y="${(y + 4).toFixed(1)}" text-anchor="${aGauche ? 'end' : 'start'}">${nom(v)}</text>
     </a>`;
@@ -144,7 +145,7 @@ function pageZone() {
 ${CARTE}
     </div>
     <p class="zone__note reveal" style="text-align:center;margin-top:var(--s3)">
-      Survolez un point pour voir la commune, cliquez pour ouvrir sa page. La liste complète est juste en dessous.
+      Touchez ou survolez un point pour voir la commune, puis ouvrez sa page. La liste complète est juste en dessous.
     </p>
   </section>
 
