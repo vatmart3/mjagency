@@ -15,22 +15,13 @@
   }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
   document.querySelectorAll('.reveal, .rs').forEach(el => io.observe(el));
 
-  /* ---------------- Count-up ---------------- */
-  const countIO = new IntersectionObserver(entries => {
-    entries.forEach(en => {
-      if (!en.isIntersecting) return;
-      const el = en.target;
-      const target = parseFloat(el.getAttribute('data-count'));
-      const start = performance.now();
-      (function tick(now) {
-        const p = Math.min((now - start) / 1400, 1);
-        el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
-        if (p < 1) requestAnimationFrame(tick);
-      })(start);
-      countIO.unobserve(el);
-    });
-  }, { threshold: 0.5 });
-  document.querySelectorAll('[data-count]').forEach(el => countIO.observe(el));
+  /* ---------------- Les chiffres ----------------
+     Ils étaient à zéro dans le HTML et montaient en JavaScript à
+     l'apparition. Deux défauts : un visiteur sans JavaScript, et tout
+     moteur de recherche qui lit la page, y voyaient « 0 sites livrés » ;
+     et un compteur qui défile est le réflexe le plus reconnaissable d'un
+     site fait à la chaîne. Les valeurs sont maintenant écrites dans le
+     HTML, et c'est l'apparition en fondu du bloc qui les amène. */
 
   /* ---------------- Nav hide on scroll down ---------------- */
   const nav = document.querySelector('.nav');
@@ -184,7 +175,7 @@
      échoue — le repli propose alors d'écrire directement.
      ========================================================= */
   const POINT_ENVOI    = '/api/contact';
-  const DESTINATAIRE   = 'vatmart3@gmail.com';   // boîte qui reçoit, et repli mailto
+  const DESTINATAIRE   = 'contact@mjagency.eu';   // boîte qui reçoit, et repli mailto
 
   document.querySelectorAll('form[data-demo]').forEach(form => {
     const msg = form.querySelector('.form-msg');
@@ -330,7 +321,6 @@
           a.classList.toggle('active', a.getAttribute('data-go') === name));
         const page = pages[name];
         page.querySelectorAll('.reveal, .rs').forEach(el => { el.classList.remove('in'); io.observe(el); });
-        page.querySelectorAll('[data-count]').forEach(el => countIO.observe(el));
         revealHero(page);
       });
     });

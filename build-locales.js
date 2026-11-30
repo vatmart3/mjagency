@@ -19,7 +19,7 @@ const path = require('path');
 const SITE = 'https://www.mjagency.eu';
 const TEL_AFF = '06 47 57 13 70';
 const TEL_URI = '+33647571370';
-const MAIL = 'mjagency.officiel@gmail.com';
+const MAIL = 'contact@mjagency.eu';
 
 const VILLES = [
   {

@@ -1635,3 +1635,11 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
     }
   }
 }
+
+/* Pied du bandeau d'avis : la mention légale, et le bouton « Laisser un
+   avis » quand le lien de la fiche Google sera fourni. */
+.ruban__pied{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;
+  gap:var(--s2) var(--s3);
+}
+.ruban__pied .ruban__mention{flex:1 1 32ch}

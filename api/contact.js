@@ -16,7 +16,7 @@
      MAIL_TO         — destinataire, si différent de la valeur par défaut
    ========================================================= */
 
-const DESTINATAIRE_PAR_DEFAUT = 'vatmart3@gmail.com';
+const DESTINATAIRE_PAR_DEFAUT = 'contact@mjagency.eu';
 const EXPEDITEUR_PAR_DEFAUT   = 'MJ Agency <onboarding@resend.dev>';
 
 /* Bornes volontairement larges : elles n'existent que pour empêcher

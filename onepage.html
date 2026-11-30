@@ -1652,6 +1652,14 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
   }
 }
 
+/* Pied du bandeau d'avis : la mention légale, et le bouton « Laisser un
+   avis » quand le lien de la fiche Google sera fourni. */
+.ruban__pied{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;
+  gap:var(--s2) var(--s3);
+}
+.ruban__pied .ruban__mention{flex:1 1 32ch}
+
 /* =========================================================
    MJ AGENCY — Thème de Noël
 
@@ -2251,9 +2259,9 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
       </div>
     </div>
     <ul class="trust" aria-label="Chiffres clés">
-      <li><b><span data-count="11">0</span></b> sites livrés</li>
-      <li><b><span data-count="2">0</span></b> ans d’activité</li>
-      <li><b><span data-count="30">0</span><span class="u"> j</span></b> de délai moyen</li>
+      <li><b><span>11</span></b> sites livrés</li>
+      <li><b><span>2</span></b> ans d’activité</li>
+      <li><b><span>30</span><span class="u"> j</span></b> de délai moyen</li>
     </ul>
   </section>
 
@@ -2431,11 +2439,15 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
       <div class="sec-head reveal">
         <span class="eyebrow">Avis clients</span>
         <h2 class="h2" id="avis-t">Ce qu’ils en disent.</h2>
-        <!-- Rendre cliquable vers la fiche :
-             <a class="ruban__note" href="VOTRE-LIEN-FICHE-GOOGLE" target="_blank" rel="noopener"> … </a> -->
+        <!-- Le compte annoncé suit le nombre d'avis réellement affichés
+             ci-dessous. Il disait « 4 » pour trois avis montrés : un
+             visiteur qui ouvre la fiche Google le remarque, et c'est
+             précisément la crédibilité que cette section doit servir.
+             Quand le quatrième avis sera fourni, ajouter son <li> ET
+             remonter ce chiffre — les deux vont ensemble. -->
         <div class="ruban__note">
           <span class="ruban__eto" aria-hidden="true">★★★★★</span>
-          <span class="ruban__chiffre"><b>5,0</b> sur 5 · 4 avis Google</span>
+          <span class="ruban__chiffre"><b>5,0</b> sur 5 · 3 avis Google</span>
         </div>
       </div>
     </div>
@@ -2463,8 +2475,14 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
     </div>
 
     <div class="container">
-      <p class="ruban__mention">Avis publiés sur notre fiche Google et reproduits ici
-      mot pour mot, sans correction. Nous n’en modifions ni le contenu ni l’ordre.</p>
+      <div class="ruban__pied">
+        <p class="ruban__mention">Avis publiés sur notre fiche Google et reproduits ici
+        mot pour mot, sans correction. Nous n’en modifions ni le contenu ni l’ordre.</p>
+        <!-- TODO : LIEN_AVIS_GOOGLE — coller ici le lien « laisser un avis »
+             de la fiche Google (Google Business → Demander des avis). Tant
+             qu'il manque, le bouton reste absent plutôt que de pointer dans
+             le vide. -->
+      </div>
     </div>
   </section>
 
@@ -2715,9 +2733,9 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 
   <section class="container pad-y sep">
     <div class="stats rs">
-      <div class="stat"><div class="stat__num"><span data-count="11">0</span></div><div class="stat__label">Sites livrés</div></div>
-      <div class="stat"><div class="stat__num"><span data-count="2">0</span></div><div class="stat__label">Ans d’activité</div></div>
-      <div class="stat"><div class="stat__num"><span data-count="2">0</span></div><div class="stat__label">Créatifs</div></div>
+      <div class="stat"><div class="stat__num"><span>11</span></div><div class="stat__label">Sites livrés</div></div>
+      <div class="stat"><div class="stat__num"><span>2</span></div><div class="stat__label">Ans d’activité</div></div>
+      <div class="stat"><div class="stat__num"><span>2</span></div><div class="stat__label">Créatifs</div></div>
     </div>
   </section>
 
@@ -2857,8 +2875,8 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
     <div class="direct">
       <h2 class="h2 reveal">Ou écrivez-nous directement.</h2>
       <div class="direct__liste reveal">
-        <a href="mailto:mjagency.officiel@gmail.com" class="direct__ligne" data-cursor="Email">
-          <span class="direct__val">mjagency.officiel@gmail.com</span>
+        <a href="mailto:contact@mjagency.eu" class="direct__ligne" data-cursor="Email">
+          <span class="direct__val">contact@mjagency.eu</span>
           <span class="direct__lab">Email</span>
         </a>
         <a href="tel:+33647571370" class="direct__ligne" data-cursor="Appeler">
@@ -2908,7 +2926,7 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
       <address class="nap">
         <span class="nap__line">34200 Sète, Hérault</span>
         <a href="tel:+33647571370">06 47 57 13 70</a>
-        <a href="mailto:mjagency.officiel@gmail.com">mjagency.officiel@gmail.com</a>
+        <a href="mailto:contact@mjagency.eu">contact@mjagency.eu</a>
       </address>
       <p class="dim nap__horaires">Lun — Ven · 9 h à 18 h</p>
     </div>
@@ -3211,22 +3229,13 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
   }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
   document.querySelectorAll('.reveal, .rs').forEach(el => io.observe(el));
 
-  /* ---------------- Count-up ---------------- */
-  const countIO = new IntersectionObserver(entries => {
-    entries.forEach(en => {
-      if (!en.isIntersecting) return;
-      const el = en.target;
-      const target = parseFloat(el.getAttribute('data-count'));
-      const start = performance.now();
-      (function tick(now) {
-        const p = Math.min((now - start) / 1400, 1);
-        el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
-        if (p < 1) requestAnimationFrame(tick);
-      })(start);
-      countIO.unobserve(el);
-    });
-  }, { threshold: 0.5 });
-  document.querySelectorAll('[data-count]').forEach(el => countIO.observe(el));
+  /* ---------------- Les chiffres ----------------
+     Ils étaient à zéro dans le HTML et montaient en JavaScript à
+     l'apparition. Deux défauts : un visiteur sans JavaScript, et tout
+     moteur de recherche qui lit la page, y voyaient « 0 sites livrés » ;
+     et un compteur qui défile est le réflexe le plus reconnaissable d'un
+     site fait à la chaîne. Les valeurs sont maintenant écrites dans le
+     HTML, et c'est l'apparition en fondu du bloc qui les amène. */
 
   /* ---------------- Nav hide on scroll down ---------------- */
   const nav = document.querySelector('.nav');
@@ -3380,7 +3389,7 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
      échoue — le repli propose alors d'écrire directement.
      ========================================================= */
   const POINT_ENVOI    = '/api/contact';
-  const DESTINATAIRE   = 'vatmart3@gmail.com';   // boîte qui reçoit, et repli mailto
+  const DESTINATAIRE   = 'contact@mjagency.eu';   // boîte qui reçoit, et repli mailto
 
   document.querySelectorAll('form[data-demo]').forEach(form => {
     const msg = form.querySelector('.form-msg');
@@ -3526,7 +3535,6 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
           a.classList.toggle('active', a.getAttribute('data-go') === name));
         const page = pages[name];
         page.querySelectorAll('.reveal, .rs').forEach(el => { el.classList.remove('in'); io.observe(el); });
-        page.querySelectorAll('[data-count]').forEach(el => countIO.observe(el));
         revealHero(page);
       });
     });
