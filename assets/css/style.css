@@ -1913,3 +1913,26 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 /* Une démo sans lien reste une ligne de liste, pas un lien mort. */
 .work-item--muet{cursor:default}
 .work-item--muet:hover{background:transparent}
+
+/* =========================================================
+   LE PREMIER ÉCRAN NE SE FOND PAS
+
+   Le hero est visible sans défiler : le faire apparaître en fondu
+   retarde sa peinture sans rien apporter. Mesuré sur l'accueil : le
+   titre était l'élément chronométré par Lighthouse, et les deux tiers
+   de son délai venaient de ce fondu, pas du réseau.
+
+   C'est aussi la règle : un contenu déjà à l'écran s'affiche, il
+   n'arrive pas. Les apparitions restent pour ce qu'on découvre en
+   défilant.
+
+   La montée du titre sur téléphone, elle, est conservée : c'est un
+   transform, il ne retarde pas la peinture, et c'est le seul endroit
+   où la page se construit sous le pouce.
+   ========================================================= */
+.hero .reveal,
+.hero .rs > *{
+  opacity:1;
+  transform:none;
+  transition:none;
+}

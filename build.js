@@ -82,8 +82,8 @@ const out = `<title>MJ Agency — Studio créatif digital</title>
 </script>
 
 <style>
-${read('assets/css/style.css')}
-${read('assets/css/noel.css')}
+${read('assets/css/style.min.css')}
+${read('assets/css/noel.min.css')}
 /* Le build en fichier unique n'affiche qu'une page à la fois */
 .page{display:none}
 .page.active{display:block}

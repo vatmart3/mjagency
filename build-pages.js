@@ -26,6 +26,10 @@ const racine = __dirname;
    à chaque clic, et aligne les liens sur les adresses canoniques. */
 function liensPropres(html) {
   return html
+    /* Les pages chargent la feuille minifiée ; style.css reste la source
+       commentée, que l'on édite. Voir build-css.js. */
+    .replace(/\/?assets\/css\/style\.css/g, '/assets/css/style.min.css')
+    .replace(/\/?assets\/css\/noel\.css/g, '/assets/css/noel.min.css')
     .replace(/href="\/guides\/index\.html"/g, 'href="/guides"')
     .replace(/href="\/index\.html"/g, 'href="/"')
     .replace(/href="(\/[^"]+)\.html(#[^"]*)?"/g, 'href="$1$2"');

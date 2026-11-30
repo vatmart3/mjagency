@@ -460,4 +460,7 @@ Object.assign(module.exports, {
 });
 
 /* Lancé directement : on génère tout. */
-if (require.main === module) require('./build-pages.js');
+if (require.main === module) {
+  require('./build-css.js');      // les .min doivent exister avant la génération
+  require('./build-pages.js');
+}
