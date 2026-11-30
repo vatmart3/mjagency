@@ -86,7 +86,7 @@ function pied(villes) {
 
   const col = (titre, liens) =>
     `    <div class="footer__col">
-      <h4>${titre}</h4>
+      <h2>${titre}</h2>
 ${liens.map(([h, t]) => h.startsWith('http')
       ? `      <a href="${h}" target="_blank" rel="noopener">${t}</a>`
       : `      <a href="${h}">${t}</a>`).join('\n')}
@@ -97,7 +97,7 @@ ${liens.map(([h, t]) => h.startsWith('http')
 
   <div class="footer__cols">
     <div class="footer__col">
-      <h4>MJ Agency</h4>
+      <h2>MJ Agency</h2>
       <p>Agence web et studio créatif à Sète. Sites internet sur mesure, identité de marque et design pour les commerçants et artisans de l’Hérault.</p>
       <address class="nap">
         <span class="nap__line">34200 Sète, Hérault</span>

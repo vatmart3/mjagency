@@ -67,8 +67,13 @@
          emplacement libre et non comme un champ déjà rempli ;
        — l'état éteint d'un bouton à bascule, qui doit se distinguer de
          l'état allumé.
-     Toute vraie phrase, elle, est en noir. */
-  --gris-muet: #86868B;
+     Toute vraie phrase, elle, est en noir.
+
+     Valeur relevée de #86868B à #6B6B70 : sur le fond gris des champs de
+     formulaire, l'ancienne donnait 3,32:1, sous le minimum lisible. La
+     nouvelle donne 4,82:1 sur ce fond et 5,30:1 sur blanc, tout en restant
+     nettement plus claire que l'encre du texte. */
+  --gris-muet: #6B6B70;
 
   /* Hauteur du bandeau saisonnier en tête de page, 0 le reste de l'année.
      main.js y pose la hauteur mesurée ; la barre et le hero s'y décalent. */
@@ -153,7 +158,11 @@ body{
   overflow-x:clip;
 }
 a{color:inherit;text-decoration:none}
-img{max-width:100%;display:block}
+/* height:auto n'est pas décoratif : sans lui, une image qui porte des
+   attributs width et height garde sa hauteur d'origine pendant que
+   max-width réduit sa largeur. Elle se retrouve étirée — mesuré à
+   371×875 là où il fallait 371×232. */
+img{max-width:100%;height:auto;display:block}
 button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 ::selection{background:rgba(0,113,227,.16)}
 :focus-visible{outline:3px solid rgba(0,113,227,.5);outline-offset:3px;border-radius:6px}
@@ -812,7 +821,7 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
   display:grid;grid-template-columns:1.6fr 1fr 1.2fr 1fr;gap:var(--s4);
   margin-top:var(--s6);padding-block:var(--s6);border-top:1px solid var(--rule);
 }
-.footer__col h4{font-size:13px;font-weight:600;color:var(--black);margin-bottom:var(--s2)}
+.footer__col h2{font-size:13px;font-weight:600;color:var(--black);margin-bottom:var(--s2)}
 .footer__col a,.footer__col p{display:block;color:var(--gray);font-size:15px;margin-bottom:10px;transition:color .2s}
 .footer__bottom{
   display:flex;justify-content:space-between;flex-wrap:wrap;gap:var(--s2);
@@ -3452,7 +3461,7 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 
   <div class="footer__cols">
     <div class="footer__col">
-      <h4>MJ Agency</h4>
+      <h2>MJ Agency</h2>
       <p>Agence web et studio créatif à Sète. Sites internet sur mesure, identité de marque et design pour les commerçants et artisans de l’Hérault.</p>
       <address class="nap">
         <span class="nap__line">34200 Sète, Hérault</span>
@@ -3462,7 +3471,7 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
       </address>
     </div>
     <div class="footer__col">
-      <h4>Services</h4>
+      <h2>Services</h2>
       <a href="https://www.mjagency.eu/creation-site-vitrine" target="_blank" rel="noopener">Site vitrine</a>
       <a href="https://www.mjagency.eu/creation-boutique-en-ligne" target="_blank" rel="noopener">Boutique en ligne</a>
       <a href="https://www.mjagency.eu/refonte-site-internet" target="_blank" rel="noopener">Refonte</a>
@@ -3471,7 +3480,7 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
       <a href="https://www.mjagency.eu/identite-de-marque" target="_blank" rel="noopener">Identité de marque</a>
     </div>
     <div class="footer__col">
-      <h4>Secteurs</h4>
+      <h2>Secteurs</h2>
       <a href="https://www.mjagency.eu/agence-web-bassin-de-thau" target="_blank" rel="noopener">Bassin de Thau</a>
       <a href="https://www.mjagency.eu/agence-web-montpellier-metropole" target="_blank" rel="noopener">Montpellier Métropole</a>
       <a href="https://www.mjagency.eu/agence-web-biterrois" target="_blank" rel="noopener">Biterrois</a>
@@ -3480,7 +3489,7 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
       <a href="https://www.mjagency.eu/agence-web-coeur-herault" target="_blank" rel="noopener">Cœur d’Hérault</a>
     </div>
     <div class="footer__col">
-      <h4>Villes</h4>
+      <h2>Villes</h2>
       <a href="https://www.mjagency.eu/creation-site-internet-sete" target="_blank" rel="noopener">Sète</a>
       <a href="https://www.mjagency.eu/creation-site-internet-frontignan-bassin-de-thau" target="_blank" rel="noopener">Frontignan</a>
       <a href="https://www.mjagency.eu/creation-site-internet-balaruc-les-bains" target="_blank" rel="noopener">Balaruc-les-Bains</a>
@@ -3492,7 +3501,7 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
       <a href="https://www.mjagency.eu/creation-site-internet-pezenas" target="_blank" rel="noopener">Pézenas</a>
     </div>
     <div class="footer__col">
-      <h4>Ressources</h4>
+      <h2>Ressources</h2>
       <a href="https://www.mjagency.eu/guides" target="_blank" rel="noopener">Guides</a>
       <a href="https://www.mjagency.eu/tarifs" target="_blank" rel="noopener">Tarifs</a>
       <a href="https://www.mjagency.eu/outils-commercants" target="_blank" rel="noopener">Outils commerçants</a>

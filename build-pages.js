@@ -587,10 +587,14 @@ function pageCouvreur() {
   </section>
 
   <section class="container" style="padding-bottom:var(--sec)">
+    <!-- Image d'ouverture : c'est l'élément le plus grand de l'écran, donc
+         celui que Lighthouse chronomètre. La différer retardait le LCP de
+         près d'une seconde. -->
     <div class="figure reveal" style="aspect-ratio:16/10">
       <picture>
         <source srcset="/assets/img/couvreur-bureau.avif" type="image/avif">
-        <img src="/assets/img/couvreur-bureau.webp" width="1400" height="875" loading="lazy" decoding="async"
+        <img src="/assets/img/couvreur-bureau.webp" width="1400" height="875"
+             loading="eager" fetchpriority="high" decoding="async"
              alt="Page d’accueil du site Couvreur Proximité 34 : titre « Couvreur à Frontignan, votre toiture entre de bonnes mains »">
       </picture>
     </div>
@@ -631,10 +635,13 @@ function pageCouvreur() {
         <p class="lead mt-m">C’est là que se cherche un artisan : en déplacement, souvent dans l’urgence, parfois sur un toit. Le numéro est visible en permanence, et la page s’affiche avant qu’on ait le temps de repartir.</p>
         <a href="https://couvreurproximite34.fr" target="_blank" rel="noopener" class="btn btn--glow mt-m">Voir le site en ligne <span class="arw" aria-hidden="true">↗</span></a>
       </div>
+      <!-- La capture fait 520×1125. On la recadre par le haut plutôt que
+           de la déformer dans un cadre qui n'a pas ses proportions. -->
       <div class="figure reveal" style="aspect-ratio:3/4;max-width:340px;margin-inline:auto">
         <picture>
           <source srcset="/assets/img/couvreur-mobile.avif" type="image/avif">
           <img src="/assets/img/couvreur-mobile.webp" width="520" height="1125" loading="lazy" decoding="async"
+               style="width:100%;height:100%;object-fit:cover;object-position:top"
                alt="Le site Couvreur Proximité 34 affiché sur un téléphone">
         </picture>
       </div>

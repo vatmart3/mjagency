@@ -51,8 +51,13 @@
          emplacement libre et non comme un champ déjà rempli ;
        — l'état éteint d'un bouton à bascule, qui doit se distinguer de
          l'état allumé.
-     Toute vraie phrase, elle, est en noir. */
-  --gris-muet: #86868B;
+     Toute vraie phrase, elle, est en noir.
+
+     Valeur relevée de #86868B à #6B6B70 : sur le fond gris des champs de
+     formulaire, l'ancienne donnait 3,32:1, sous le minimum lisible. La
+     nouvelle donne 4,82:1 sur ce fond et 5,30:1 sur blanc, tout en restant
+     nettement plus claire que l'encre du texte. */
+  --gris-muet: #6B6B70;
 
   /* Hauteur du bandeau saisonnier en tête de page, 0 le reste de l'année.
      main.js y pose la hauteur mesurée ; la barre et le hero s'y décalent. */
@@ -137,7 +142,11 @@ body{
   overflow-x:clip;
 }
 a{color:inherit;text-decoration:none}
-img{max-width:100%;display:block}
+/* height:auto n'est pas décoratif : sans lui, une image qui porte des
+   attributs width et height garde sa hauteur d'origine pendant que
+   max-width réduit sa largeur. Elle se retrouve étirée — mesuré à
+   371×875 là où il fallait 371×232. */
+img{max-width:100%;height:auto;display:block}
 button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 ::selection{background:rgba(0,113,227,.16)}
 :focus-visible{outline:3px solid rgba(0,113,227,.5);outline-offset:3px;border-radius:6px}
@@ -796,7 +805,7 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
   display:grid;grid-template-columns:1.6fr 1fr 1.2fr 1fr;gap:var(--s4);
   margin-top:var(--s6);padding-block:var(--s6);border-top:1px solid var(--rule);
 }
-.footer__col h4{font-size:13px;font-weight:600;color:var(--black);margin-bottom:var(--s2)}
+.footer__col h2{font-size:13px;font-weight:600;color:var(--black);margin-bottom:var(--s2)}
 .footer__col a,.footer__col p{display:block;color:var(--gray);font-size:15px;margin-bottom:10px;transition:color .2s}
 .footer__bottom{
   display:flex;justify-content:space-between;flex-wrap:wrap;gap:var(--s2);
