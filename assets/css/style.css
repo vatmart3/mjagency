@@ -27,131 +27,47 @@
 :root{
   color-scheme: light;
 
-  /* =========================================================
-     01 — LA PALETTE 60 / 30 / 10
+  /* 01 — Palette, aux valeurs exactes de la charte */
+  --white:      #FFFFFF;
+  --off-white:  #F5F5F7;
+  --light-gray: #F2F2F4;
+  --dark-gray:  #1D1D1F;
+  --black:      #0D0D0F;
+  --blue:       #0071E3;
+  --blue-dark:  #0058B0;
 
-     Trois familles, et une seule règle de répartition qui tient tout :
+  /* --gray portait le #86868B de la charte : 3,62:1 sur blanc, sous le
+     minimum lisible de 4,5:1. Toute la prose secondaire du site passait par
+     lui — chapôs, descriptions, réponses de la FAQ, pied de page. Il prend
+     l'encre du corps de texte : 16,9:1. Le nom reste, il est appelé à
+     quarante-six endroits ; seule la valeur change. */
+  --gray:       #1D1D1F;
 
-       60 %  FORÊT   le fond dominant. Hero, barre de navigation, pied de
-                     page, et une section sur deux.
-       30 %  SABLE   l'autre section sur deux, les cartes, les formulaires,
-                     et le texte posé sur fond forêt.
-       10 %  VIOLET  rien d'autre que ce qui doit faire agir : les boutons
-                     principaux, le badge de l'offre mise en avant, un mot
-                     souligné par titre, l'état actif de la nav, le focus.
+  /* Le gris d'origine, gardé là où il ne porte pas de prose mais un signal,
+     et où du noir serait donc un défaut :
+       — les étiquettes des illustrations (fausse barre d'adresse, planche de
+         charte, grille de cohérence) : des dessins, pas du texte à lire ;
+       — le libellé flottant d'un champ vide, qui doit se lire comme un
+         emplacement libre et non comme un champ déjà rempli ;
+       — l'état éteint d'un bouton à bascule, qui doit se distinguer de
+         l'état allumé.
+     Toute vraie phrase, elle, est en noir.
 
-     Le violet ne sert jamais de fond de section ni de texte courant. Mis
-     partout, il ne capterait plus rien : c'est tout l'intérêt des 10 %.
-     ========================================================= */
-  --forest:      #1F3D2B;
-  --forest-deep: #162D20;
-  --forest-soft: #2A4F39;
-
-  --sand:        #E8DCC4;
-  --sand-light:  #F4EDE0;
-  --sand-deep:   #D6C6A6;
-
-  /* =========================================================
-     LE 10 % : TERRE CUITE
-
-     C'était un violet #8B5CF6. C'est la couleur qu'un modèle choisit
-     quand personne ne lui dit quoi choisir — au point qu'elle figure
-     deux fois dans la liste des réflexes à éviter. Elle était aussi la
-     seule note froide d'une palette entièrement chaude.
-
-     La terre cuite est celle des toits de Sète. Trois déclinaisons,
-     chacune mesurée pour l'endroit où elle sert :
-       --terre        les surfaces d'action. Blanc dessus : 5,19:1.
-       --terre-encre  le texte sur sable.   5,06:1 sur sable, 5,90 sur
-                      sable clair.
-       --terre-claire le texte sur forêt.   5,76:1.
-     ========================================================= */
-  --terre:        #B84A26;
-  --terre-sombre: #9C3B1C;
-  --terre-encre:  #9C3B1C;
-  --terre-claire: #EBA47E;
-  --terre-halo:   rgba(184, 74, 38, .34);
-
-  /* Les anciens noms restent et pointent vers les nouveaux : ils sont
-     appelés à des dizaines d'endroits dans cette feuille. */
-  --violet:       var(--terre);
-  --violet-hover: var(--terre-sombre);
-  --violet-glow:  var(--terre-halo);
-  /* Le violet de la charte sur sable ne donne que 3,12:1 : illisible
-     en texte. Il reste la couleur des surfaces qui appellent l'action.
-     Pour le TEXTE violet, deux déclinaisons mesurées : 6,29:1 sur
-     sable, 5,94:1 sur forêt. */
-  --violet-texte: var(--terre-encre);
-  --violet-clair: var(--terre-claire);
-
-  --ink-on-sand:     #1F3D2B;
-  --ink-on-forest:   #F4EDE0;
-  --muted-on-forest: rgba(244, 237, 224, .78);
-  --muted-on-sand:   rgba(31, 61, 43, .78);
-
-  /* =========================================================
-     01 bis — LES JETONS CONTEXTUELS
-
-     Ce sont eux que lisent les composants. Ils ne portent pas une
-     couleur fixe mais « l'encre d'ici » et « la surface d'ici », et les
-     classes .sur-sable / .sur-foret plus bas les redéfinissent.
-
-     Les anciens noms de la charte bleue — --white, --black, --blue… —
-     sont conservés et pointent vers les nouveaux. Ils sont appelés à
-     plusieurs centaines d'endroits dans cette feuille ; les renommer un
-     par un aurait été une occasion de casser quelque chose sans rien
-     gagner. Ils basculent donc eux aussi d'une section à l'autre.
-     ========================================================= */
-  --ink:     var(--ink-on-sand);
-  --muted:   var(--muted-on-sand);
-  --surface: var(--sand-light);
-  --fond:    var(--sand);
-
-  --white:      var(--sand-light);
-  --off-white:  var(--sand);
-  --light-gray: var(--sand);
-  --dark-gray:  var(--ink);
-  --black:      var(--ink);
-  --gray:       var(--muted);
-  --gris-muet:  var(--muted);
-  --blue:       var(--violet);
-  --blue-dark:  var(--violet-hover);
-
-  --rule:   rgba(31, 61, 43, .14);
-  --rule-2: rgba(31, 61, 43, .26);
+     Valeur relevée de #86868B à #6B6B70 : sur le fond gris des champs de
+     formulaire, l'ancienne donnait 3,32:1, sous le minimum lisible. La
+     nouvelle donne 4,82:1 sur ce fond et 5,30:1 sur blanc, tout en restant
+     nettement plus claire que l'encre du texte. */
+  --gris-muet: #6B6B70;
 
   /* Hauteur du bandeau saisonnier en tête de page, 0 le reste de l'année.
      main.js y pose la hauteur mesurée ; la barre et le hero s'y décalent. */
   --bandeau-h: 0px;
 
-  /* =========================================================
-     02 — L'ÉCHELLE TYPOGRAPHIQUE
+  --rule:  rgba(0,0,0,.08);
+  --rule-2:rgba(0,0,0,.14);
 
-     Quatre marches pour ce qui se lit, plus les deux titres. Un pixel
-     d'écart ne dit rien au lecteur ; six, oui.
-     ========================================================= */
-  --t-h3:    22px;
-  --t-lead:  19px;
-  --t-corps: 17px;
-  --t-petit: 15px;
-
-  /* =========================================================
-     02 bis — LES DEUX POLICES
-
-     Fraunces pour les titres : une serif chaleureuse, avec un italique
-     dont on se sert pour le mot qui porte l'émotion. Poppins pour tout
-     le reste, en accord avec le logo.
-
-     Les deux sont hébergées ici, pas appelées chez Google : un site qui
-     promet d'être rapide ne va pas chercher ses polices sur un troisième
-     domaine, et la CNIL regarde de près les requêtes vers fonts.gstatic.
-
-     Fraunces est variable sur la graisse seule : son axe de taille
-     optique a été figé à 72, ce qui fait passer les deux fichiers de
-     145 à 82 Ko sans rien changer au rendu aux corps où on l'emploie.
-     ========================================================= */
-  --font:       Archivo, var(--sf, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif);
-  --font-titre: Newsreader, Georgia, "Times New Roman", serif;
+  /* 02 — Typographie : SF Pro via la pile système (voir fonts.css) */
+  --font: var(--sf, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif);
 
   /* 07 — Espacement, unité de base 8 px */
   --s1: 8px;  --s2: 16px; --s3: 24px; --s4: 32px;
@@ -161,104 +77,16 @@
   --maxw: 1440px;
   --gutter: 24px;
   --pad: clamp(20px, 5vw, 60px);
-  --sec: clamp(80px, 9vw, 136px);
+  --sec: clamp(72px, 9vw, 128px);
 
-  /* =========================================================
-     03 — LES OMBRES SONT CHAUDES
+  /* 03 — Ombres douces, jamais lourdes */
+  --shadow-s: 0 1px 3px rgba(0,0,0,.04), 0 6px 16px rgba(0,0,0,.05);
+  --shadow-m: 0 2px 6px rgba(0,0,0,.05), 0 12px 32px rgba(0,0,0,.07);
 
-     Une ombre grise sur un fond sable grise le sable : c'est exactement
-     ce qui donnait au site son air de laboratoire. Elles sont désormais
-     teintées du vert du fond, et portent plus loin.
-     ========================================================= */
-  --shadow-s: 0 2px 8px rgba(22, 45, 32, .07), 0 8px 24px rgba(22, 45, 32, .08);
-  --shadow-m: 0 8px 24px rgba(22, 45, 32, .10), 0 20px 60px rgba(22, 45, 32, .16);
-  --shadow-l: 0 20px 60px rgba(22, 45, 32, .25);
-
-  /* 04 — Des formes rondes, pas des angles de tableur */
-  /* Les angles.
-
-     Ils étaient à 24 px partout. Un arrondi maximal sur chaque élément
-     est le réflexe le plus reconnaissable d'une page sortie d'un
-     gabarit : tout y flotte, rien n'y tient. La page est désormais
-     composée de filets et d'aplats, et ses angles sont presque nets.
-     Trois pixels sur ce qui se clique, zéro sur le reste. */
-  --radius:    0px;
-  --radius-s:  0px;
-  --radius-xs: 3px;
-  --pilule:    3px;
-
+  --radius:   18px;
+  --radius-s: 12px;
   --ease: cubic-bezier(.28,.11,.32,1);
 }
-
-/* =========================================================
-   LES DEUX CONTEXTES DE COULEUR
-
-   Une section déclare sur quoi elle est posée, et tout ce qu'elle
-   contient suit : le texte, les filets, les cartes, les champs. Aucun
-   composant n'a besoin de savoir où il se trouve.
-   ========================================================= */
-.sur-sable{
-  background:var(--sand);
-  --ink: var(--ink-on-sand);
-  --muted: var(--muted-on-sand);
-  --surface: var(--sand-light);
-  --fond: var(--sand);
-  --white: var(--sand-light);
-  --off-white: #EFE6D4;
-  --light-gray: #EFE6D4;
-  --dark-gray: var(--ink-on-sand);
-  --black: var(--ink-on-sand);
-  --gray: var(--muted-on-sand);
-  --gris-muet: var(--muted-on-sand);
-  --blue: var(--violet-texte);
-  --blue-dark: var(--violet-texte);
-  --rule: rgba(31, 61, 43, .14);
-  --rule-2: rgba(31, 61, 43, .26);
-  color:var(--ink-on-sand);
-}
-
-.sur-foret{
-  background:var(--forest);
-  --ink: var(--ink-on-forest);
-  --muted: var(--muted-on-forest);
-  --surface: var(--forest-soft);
-  --fond: var(--forest);
-  --white: var(--forest-soft);
-  --off-white: var(--forest-deep);
-  --light-gray: var(--forest-soft);
-  --dark-gray: var(--ink-on-forest);
-  --black: var(--ink-on-forest);
-  --gray: var(--muted-on-forest);
-  --gris-muet: var(--muted-on-forest);
-  --blue: var(--violet-clair);
-  --blue-dark: var(--violet-clair);
-  --rule: rgba(244, 237, 224, .16);
-  --rule-2: rgba(244, 237, 224, .30);
-  color:var(--ink-on-forest);
-}
-
-.sur-foret--profond{ background:var(--forest-deep); --fond: var(--forest-deep) }
-
-/* =========================================================
-   LE GRAIN
-
-   Un bruit très fin, posé sur les grandes surfaces de couleur. C'est le
-   détail qui fait la différence entre un aplat imprimé et un aplat
-   d'écran : sans lui, le vert est parfaitement lisse, donc parfaitement
-   numérique, et c'est une bonne part de l'effet « clinique » qu'on
-   cherche à faire disparaître.
-
-   Le motif est un filtre SVG embarqué dans la feuille : aucune requête,
-   aucun fichier, et il ne pèse que le poids de ces quelques lignes.
-   ========================================================= */
-.sur-sable,.sur-foret{position:relative;isolation:isolate}
-.sur-sable::after,.sur-foret::after{
-  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.86' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23g)'/%3E%3C/svg%3E");
-  background-size:160px 160px;
-}
-.sur-sable::after{opacity:.045;mix-blend-mode:multiply}
-.sur-foret::after{opacity:.055;mix-blend-mode:overlay}
 
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{
@@ -309,7 +137,7 @@ body{
   background:transparent;
   color:var(--dark-gray);
   font-family:var(--font);
-  font-size:var(--t-lead);line-height:1.55;
+  font-size:18px;line-height:1.55;
   letter-spacing:-.01em;
   overflow-x:clip;
 }
@@ -354,20 +182,20 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
   line-height:1.14;letter-spacing:-.021em;font-weight:700;
   color:var(--black);text-wrap:balance;
 }
-.lead{font-size:clamp(var(--t-corps),1.4vw,var(--t-lead));line-height:1.5;color:var(--gray);max-width:38ch;font-weight:400}
+.lead{font-size:clamp(17px,1.4vw,21px);line-height:1.5;color:var(--gray);max-width:38ch;font-weight:400}
 .lead strong{color:var(--dark-gray);font-weight:600}
 .dim{color:var(--gray)}
 .outline{color:var(--gray)}
 
 .eyebrow{
-  font-size:var(--t-petit);font-weight:600;letter-spacing:0;
+  font-size:14px;font-weight:600;letter-spacing:0;
   color:var(--blue);display:inline-block;
 }
 
 /* ---------- 08 · Boutons ---------- */
 .btn{
   display:inline-flex;align-items:center;justify-content:center;gap:8px;
-  font-size:var(--t-corps);font-weight:400;letter-spacing:-.01em;
+  font-size:17px;font-weight:400;letter-spacing:-.01em;
   padding:13px 26px;min-height:50px;border-radius:980px;   /* pilule Apple */
   border:1px solid var(--rule-2);color:var(--dark-gray);background:var(--white);
   transition:background .25s var(--ease),color .25s var(--ease),border-color .25s var(--ease),transform .25s var(--ease);
@@ -378,7 +206,7 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 .btn--glow{background:var(--blue);color:#fff;border-color:var(--blue)}
 
 /* Lien tertiaire — la troisième marche de la charte */
-.link-t{color:var(--blue);font-size:var(--t-corps);display:inline-flex;align-items:center;gap:5px}
+.link-t{color:var(--blue);font-size:17px;display:inline-flex;align-items:center;gap:5px}
 
 /* ---------- Hero ---------- */
 .hero{
@@ -433,25 +261,11 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 }
 
 /* ---------- En-tête de section ---------- */
-/* =========================================================
-   EN-TÊTE DE SECTION
-
-   Aligné à gauche. Centrer supprime le bord sur lequel l'œil s'appuie
-   pour balayer : sur une page d'accueil c'est un parti pris, sur une
-   page de neuf cents mots qu'on lit pour trouver une information, ça
-   ralentit tout le monde. Cinq en-têtes centrés sur neuf, c'était cinq
-   fois le même ralentissement.
-
-   Le centrage reste là où il a un sens : le hero, et la bande d'appel
-   en fin de page, qui sont des affiches et non du texte à parcourir.
-   .sec-head--centre le rend sur demande.
-   ========================================================= */
 .sec-head{
-  display:flex;flex-direction:column;align-items:flex-start;text-align:left;
-  gap:var(--s2);margin-bottom:var(--s6);max-width:720px;
+  display:flex;flex-direction:column;align-items:center;text-align:center;
+  gap:var(--s2);margin-bottom:var(--s6);max-width:720px;margin-inline:auto;
 }
-.sec-head--centre{align-items:center;text-align:center;margin-inline:auto}
-.sec-head__t{display:flex;flex-direction:column;align-items:inherit;gap:var(--s2)}
+.sec-head__t{display:flex;flex-direction:column;align-items:center;gap:var(--s2)}
 .sec-head .btn{margin-top:var(--s1)}
 
 /* ---------- Navigation ---------- */
@@ -463,14 +277,14 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
   border-bottom:1px solid var(--rule);
   transition:transform .4s var(--ease);
 }
-.nav__logo{font-size:var(--t-lead);font-weight:600;letter-spacing:-.02em;color:var(--black);display:inline-flex;align-items:center;gap:8px}
+.nav__logo{font-size:19px;font-weight:600;letter-spacing:-.02em;color:var(--black);display:inline-flex;align-items:center;gap:8px}
 .nav__logo .dot{width:7px;height:7px;border-radius:50%;background:var(--blue);flex:none}
-.nav__logo em{font-style:normal;font-weight:400;color:var(--gray);font-size:var(--t-petit)}
+.nav__logo em{font-style:normal;font-weight:400;color:var(--gray);font-size:15px}
 .nav__links{display:flex;gap:var(--s4);align-items:center}
-.nav__links a{font-size:var(--t-petit);color:var(--dark-gray);opacity:.85;transition:opacity .2s}
+.nav__links a{font-size:14px;color:var(--dark-gray);opacity:.85;transition:opacity .2s}
 .nav__links a.active{color:var(--black);font-weight:500;opacity:1}
 .nav__cta{
-  font-size:var(--t-petit);padding:7px 16px;border-radius:980px;
+  font-size:14px;padding:7px 16px;border-radius:980px;
   background:var(--blue);color:#fff;display:inline-flex;align-items:center;gap:6px;
   transition:background .25s var(--ease);
 }
@@ -502,8 +316,8 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
   font-size:clamp(28px,7vw,40px);font-weight:600;letter-spacing:-.022em;color:var(--black);
   padding:var(--s3) 0;border-bottom:1px solid var(--rule);display:flex;align-items:baseline;gap:var(--s2);
 }
-.mobile-menu a small{font-size:var(--t-petit);color:var(--gray);font-weight:400}
-.mobile-menu .btn{font-size:var(--t-corps);padding:14px 26px;border-bottom:0;align-self:flex-start;margin-top:var(--s4)}
+.mobile-menu a small{font-size:14px;color:var(--gray);font-weight:400}
+.mobile-menu .btn{font-size:17px;padding:14px 26px;border-bottom:0;align-self:flex-start;margin-top:var(--s4)}
 /* .mobile-menu a plus haut est plus spécifique que .btn--glow : sans cette
    ligne le bouton bleu du menu reprend l'encre des liens, soit du gris
    foncé sur bleu — 4,13:1, sous le minimum lisible. */
@@ -517,7 +331,7 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 }
 .stat__num{font-size:clamp(34px,3.4vw,44px);font-weight:700;letter-spacing:-.024em;color:var(--black);line-height:1.1;font-variant-numeric:tabular-nums}
 .stat__num .u{color:var(--blue)}
-.stat__label{font-size:var(--t-petit);color:var(--gray)}
+.stat__label{font-size:14px;color:var(--gray)}
 
 /* ---------- Liste de travaux ---------- */
 .work-list{border-top:1px solid var(--rule)}
@@ -527,7 +341,7 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
   border-radius:var(--radius-s);transition:background .25s var(--ease),padding-left .3s var(--ease);
 }
 .work-item__title{font-size:clamp(21px,2.4vw,28px);font-weight:600;letter-spacing:-.021em;color:var(--black);transition:color .25s}
-.work-item__meta{font-size:var(--t-petit);color:var(--gray);white-space:nowrap}
+.work-item__meta{font-size:15px;color:var(--gray);white-space:nowrap}
 
 
 /* ---------- 08 · Cartes ---------- */
@@ -539,11 +353,11 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 .card .thumb{aspect-ratio:16/10;position:relative;overflow:hidden;background:var(--light-gray)}
 .card .thumb .ph{position:absolute;inset:0;transition:transform .7s var(--ease)}
 .card__body{padding:var(--s3);display:flex;justify-content:space-between;align-items:flex-end;gap:var(--s2)}
-.card__meta{font-size:var(--t-petit);color:var(--gray)}
+.card__meta{font-size:13px;color:var(--gray)}
 .card__title{font-size:22px;font-weight:600;letter-spacing:-.02em;color:var(--black);margin-top:6px}
 .card__go{
   width:38px;height:38px;border-radius:50%;background:var(--light-gray);color:var(--dark-gray);
-  display:grid;place-items:center;flex:none;font-size:var(--t-petit);transition:background .25s,color .25s;
+  display:grid;place-items:center;flex:none;font-size:14px;transition:background .25s,color .25s;
 }
 .col-4{grid-column:span 4}.col-6{grid-column:span 6}.col-8{grid-column:span 8}
 .col-12{grid-column:span 12}
@@ -596,7 +410,7 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
   transition:transform .35s var(--ease),box-shadow .35s var(--ease);
 }
 .cap__name{font-size:24px;font-weight:600;letter-spacing:-.02em;color:var(--black);line-height:1.2}
-.cap__desc{color:var(--gray);font-size:var(--t-corps);line-height:1.5;max-width:46ch}
+.cap__desc{color:var(--gray);font-size:17px;line-height:1.5;max-width:46ch}
 @media (max-width:760px){.cap-list{grid-template-columns:1fr}}
 
 /* ---------- Méthode ---------- */
@@ -605,9 +419,9 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
   background:var(--white);border-radius:var(--radius);padding:var(--s4) var(--s3);
   box-shadow:var(--shadow-s);display:flex;flex-direction:column;gap:var(--s1);
 }
-.step__no{font-size:var(--t-petit);font-weight:600;color:var(--blue)}
-.step__name{font-size:var(--t-h3);font-weight:600;letter-spacing:-.018em;color:var(--black)}
-.step__desc{font-size:var(--t-corps);color:var(--gray);line-height:1.5}
+.step__no{font-size:14px;font-weight:600;color:var(--blue)}
+.step__name{font-size:20px;font-weight:600;letter-spacing:-.018em;color:var(--black)}
+.step__desc{font-size:16px;color:var(--gray);line-height:1.5}
 
 /* ---------- Bande d'appel ---------- */
 .cta-band{
@@ -620,14 +434,14 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 .booking{display:grid;grid-template-columns:1fr 1fr;gap:var(--s6);align-items:start;max-width:1100px;margin-inline:auto}
 .cal{background:var(--white);border-radius:var(--radius);box-shadow:var(--shadow-s);padding:var(--s3)}
 .cal__head{display:flex;justify-content:space-between;align-items:center;margin-bottom:var(--s2);gap:var(--s2)}
-.cal__month{font-size:var(--t-lead);font-weight:600;letter-spacing:-.018em;color:var(--black)}
+.cal__month{font-size:18px;font-weight:600;letter-spacing:-.018em;color:var(--black)}
 .cal__nav{display:flex;gap:6px}
-.cal__nav button{width:38px;height:38px;border-radius:50%;background:var(--light-gray);display:grid;place-items:center;font-size:var(--t-corps);color:var(--dark-gray);transition:background .2s}
+.cal__nav button{width:38px;height:38px;border-radius:50%;background:var(--light-gray);display:grid;place-items:center;font-size:16px;color:var(--dark-gray);transition:background .2s}
 .cal__grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
 .cal__dow{font-size:12px;color:var(--gray);text-align:center;padding-bottom:6px}
 .cal__day{
   aspect-ratio:1;min-height:40px;border-radius:50%;display:grid;place-items:center;
-  font-size:var(--t-petit);color:var(--dark-gray);position:relative;transition:background .2s,color .2s;
+  font-size:15px;color:var(--dark-gray);position:relative;transition:background .2s,color .2s;
 }
 .cal__day.empty{pointer-events:none}
 .cal__day.disabled{color:#C7C7CC;pointer-events:none}
@@ -636,11 +450,11 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 .cal__day.selected::after{background:#fff}
 
 .slots{margin-top:var(--s3)}
-.slots__title{font-size:var(--t-petit);color:var(--gray);margin-bottom:var(--s2)}
+.slots__title{font-size:14px;color:var(--gray);margin-bottom:var(--s2)}
 .slots__grid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s1)}
 .slot{
   background:var(--light-gray);border-radius:var(--radius-s);padding:13px 6px;min-height:48px;
-  text-align:center;font-size:var(--t-petit);color:var(--dark-gray);transition:background .2s,color .2s;
+  text-align:center;font-size:15px;color:var(--dark-gray);transition:background .2s,color .2s;
 }
 .slot.selected{background:var(--blue);color:#fff}
 .slot.disabled{opacity:.4;pointer-events:none;text-decoration:line-through}
@@ -650,11 +464,11 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 .field{position:relative}
 .field input,.field textarea,.field select{
   width:100%;background:var(--off-white);border:1px solid transparent;border-radius:var(--radius-s);
-  padding:22px 16px 10px;color:var(--dark-gray);font-size:var(--t-corps);font-family:inherit;
+  padding:22px 16px 10px;color:var(--dark-gray);font-size:17px;font-family:inherit;
   transition:border-color .2s,background .2s;
 }
 .field textarea{resize:none;min-height:104px;padding-top:26px}
-.field label{position:absolute;left:16px;top:17px;color:var(--gris-muet);font-size:var(--t-corps);pointer-events:none;transition:transform .2s var(--ease),font-size .2s var(--ease)}
+.field label{position:absolute;left:16px;top:17px;color:var(--gris-muet);font-size:17px;pointer-events:none;transition:transform .2s var(--ease),font-size .2s var(--ease)}
 .field input:focus,.field textarea:focus,.field select:focus{outline:none;background:var(--white);border-color:var(--blue)}
 .field input:focus+label,.field input:not(:placeholder-shown)+label,
 .field textarea:focus+label,.field textarea:not(:placeholder-shown)+label{
@@ -663,11 +477,11 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 .field select{padding-top:20px;padding-bottom:12px}
 .booking-summary{
   background:var(--off-white);border-radius:var(--radius-s);padding:var(--s2) var(--s3);
-  display:flex;justify-content:space-between;gap:var(--s2);font-size:var(--t-corps);
+  display:flex;justify-content:space-between;gap:var(--s2);font-size:16px;
 }
-.booking-summary .lab{font-size:var(--t-petit);color:var(--gray);margin-bottom:2px}
+.booking-summary .lab{font-size:13px;color:var(--gray);margin-bottom:2px}
 .form-msg{
-  font-size:var(--t-corps);line-height:1.5;padding:14px 16px;border-radius:var(--radius-s);
+  font-size:16px;line-height:1.5;padding:14px 16px;border-radius:var(--radius-s);
   background:rgba(0,113,227,.08);color:#0B4F9E;display:none;
 }
 .form-msg.show{display:block}
@@ -679,7 +493,7 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 /* ---------- Filtres ---------- */
 .filters{display:flex;flex-wrap:wrap;gap:var(--s1);justify-content:center}
 .tag{
-  font-size:var(--t-petit);color:var(--dark-gray);background:var(--light-gray);
+  font-size:15px;color:var(--dark-gray);background:var(--light-gray);
   border-radius:980px;padding:9px 18px;min-height:40px;display:inline-flex;align-items:center;
   transition:background .2s,color .2s;
 }
@@ -687,11 +501,11 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 
 /* ---------- Zone d'intervention ---------- */
 .zone{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s4)}
-.zone__title{font-size:var(--t-petit);font-weight:600;color:var(--black);margin-bottom:var(--s2)}
+.zone__title{font-size:15px;font-weight:600;color:var(--black);margin-bottom:var(--s2)}
 .towns{list-style:none;display:flex;flex-wrap:wrap;gap:var(--s1)}
-.towns li{font-size:var(--t-petit);color:var(--dark-gray);background:var(--light-gray);border-radius:980px;padding:8px 16px;transition:background .2s}
+.towns li{font-size:15px;color:var(--dark-gray);background:var(--light-gray);border-radius:980px;padding:8px 16px;transition:background .2s}
 .towns li a{display:block;margin:-8px -16px;padding:8px 16px;color:inherit}
-.zone__note{margin-top:var(--s2);font-size:var(--t-petit);color:var(--gray)}
+.zone__note{margin-top:var(--s2);font-size:15px;color:var(--gray)}
 
 /* ---------- Questions fréquentes ---------- */
 .faq{max-width:820px;margin-inline:auto;border-top:1px solid var(--rule)}
@@ -721,11 +535,11 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
   background:linear-gradient(var(--blue),var(--blue)) center/13px 1.5px no-repeat;
   transform:rotate(180deg);
 }
-.faq__a{color:var(--gray);font-size:var(--t-corps);line-height:1.6;padding-bottom:var(--s3);max-width:70ch}
+.faq__a{color:var(--gray);font-size:17px;line-height:1.6;padding-bottom:var(--s3);max-width:70ch}
 
 /* ---------- Coordonnées ---------- */
 .nap{font-style:normal;display:flex;flex-direction:column;gap:4px;margin-bottom:var(--s2)}
-.nap__line,.nap a{font-size:var(--t-petit);color:var(--gray)}
+.nap__line,.nap a{font-size:15px;color:var(--gray)}
 .nap a{margin-bottom:0}
 
 /* ---------- Deux colonnes ---------- */
@@ -819,9 +633,9 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
   width:100%;height:120%;object-fit:cover;object-position:50% 18%;display:block;
 }
 .membre__texte{padding:var(--s3) var(--s3) var(--s4)}
-.membre__nom{font-size:var(--t-h3);font-weight:600;letter-spacing:-.018em;color:var(--black)}
-.membre__role{font-size:var(--t-petit);font-weight:600;color:var(--blue);margin-top:2px}
-.membre__desc{margin-top:10px;color:var(--gray);font-size:var(--t-corps);line-height:1.55}
+.membre__nom{font-size:20px;font-weight:600;letter-spacing:-.018em;color:var(--black)}
+.membre__role{font-size:14px;font-weight:600;color:var(--blue);margin-top:2px}
+.membre__desc{margin-top:10px;color:var(--gray);font-size:16px;line-height:1.55}
 
 @media (max-width:860px){
   /* Deux portraits 4/5 côte à côte sur un téléphone, ce sont deux timbres :
@@ -910,13 +724,13 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
   color:var(--black);line-height:1.25;
   padding-bottom:10px;border-bottom:1px solid var(--rule);
 }
-.legal p{color:var(--dark-gray);font-size:var(--t-corps);line-height:1.65}
+.legal p{color:var(--dark-gray);font-size:17px;line-height:1.65}
 .legal b{font-weight:600;color:var(--black)}
 .legal a{color:var(--blue);text-decoration:underline;text-underline-offset:2px}
 .legal ul{list-style:none;display:flex;flex-direction:column;gap:9px;margin-top:2px}
 .legal li{
   position:relative;padding-left:18px;
-  color:var(--dark-gray);font-size:var(--t-corps);line-height:1.6;
+  color:var(--dark-gray);font-size:17px;line-height:1.6;
 }
 .legal li::before{
   content:"";position:absolute;left:0;top:.66em;
@@ -929,7 +743,7 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 .aremplir{
   background:#FFF4D6;color:#7A4A00;
   border:1px solid #E8C05A;border-radius:6px;
-  padding:1px 8px;font-size:var(--t-petit);font-weight:600;
+  padding:1px 8px;font-size:15px;font-weight:600;
   white-space:nowrap;
 }
 
@@ -938,8 +752,8 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 
 @media (max-width:640px){
   .legal{gap:var(--s4)}
-  .legal__bloc h2{font-size:var(--t-lead)}
-  .legal p,.legal li{font-size:var(--t-corps)}
+  .legal__bloc h2{font-size:19px}
+  .legal p,.legal li{font-size:16px}
   .aremplir{white-space:normal;display:inline-block}
 }
 
@@ -955,11 +769,11 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
   display:grid;grid-template-columns:1.6fr 1fr 1.2fr 1fr;gap:var(--s4);
   margin-top:var(--s6);padding-block:var(--s6);border-top:1px solid var(--rule);
 }
-.footer__col h2{font-size:var(--t-petit);font-weight:600;color:var(--black);margin-bottom:var(--s2)}
-.footer__col a,.footer__col p{display:block;color:var(--gray);font-size:var(--t-petit);margin-bottom:10px;transition:color .2s}
+.footer__col h2{font-size:13px;font-weight:600;color:var(--black);margin-bottom:var(--s2)}
+.footer__col a,.footer__col p{display:block;color:var(--gray);font-size:15px;margin-bottom:10px;transition:color .2s}
 .footer__bottom{
   display:flex;justify-content:space-between;flex-wrap:wrap;gap:var(--s2);
-  padding-block:var(--s3);border-top:1px solid var(--rule);font-size:var(--t-petit);color:var(--gray);
+  padding-block:var(--s3);border-top:1px solid var(--rule);font-size:13px;color:var(--gray);
 }
 
 /* ---------- Hero : actions et chiffres de confiance ---------- */
@@ -967,7 +781,7 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 .trust{
   list-style:none;display:flex;flex-wrap:wrap;justify-content:center;
   gap:var(--s2) var(--s6);margin-top:var(--s8);
-  font-size:var(--t-petit);color:var(--gray);
+  font-size:15px;color:var(--gray);
 }
 .trust b{font-weight:600;color:var(--black);font-variant-numeric:tabular-nums}
 .trust .u{color:var(--blue)}
@@ -983,7 +797,7 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 }
 .feature--rev .feature__txt{order:2}
 .feature__t{font-size:clamp(24px,2.6vw,32px);font-weight:700;letter-spacing:-.021em;color:var(--black)}
-.feature__d{margin-top:var(--s2);color:var(--gray);font-size:var(--t-lead);line-height:1.55;max-width:42ch}
+.feature__d{margin-top:var(--s2);color:var(--gray);font-size:18px;line-height:1.55;max-width:42ch}
 .feature__viz{aspect-ratio:16/10;border-radius:var(--radius-s);overflow:hidden}
 .feature__viz .ph{width:100%;height:100%}
 
@@ -1220,7 +1034,7 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 }
 
 .ticks{list-style:none;margin-top:var(--s3);display:flex;flex-direction:column;gap:10px}
-.ticks li{position:relative;padding-left:26px;font-size:var(--t-corps);color:var(--dark-gray)}
+.ticks li{position:relative;padding-left:26px;font-size:16px;color:var(--dark-gray)}
 .ticks li::before{
   content:"";position:absolute;left:0;top:.42em;width:14px;height:8px;
   border-left:2px solid var(--blue);border-bottom:2px solid var(--blue);
@@ -1269,7 +1083,7 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
   .tag{min-height:44px;padding-block:0;display:inline-flex;align-items:center}
 
   /* La page faisait 7 400 px de haut : on resserre sans tasser. */
-  .footer__bottom,.nap__horaires{font-size:var(--t-petit)}
+  .footer__bottom,.nap__horaires{font-size:14px}
   /* Le grand lien de pied de page se touche comme un bouton. */
   .footer__big a{min-height:44px;display:inline-flex;align-items:center}
 }
@@ -1334,7 +1148,7 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
   /* On resserre la typographie, pas la cible : 36 px, c'est sous le seuil
      du doigt. (Dernière règle du fichier sur .cal__day — c'est elle qui
      l'emporte sur celle du bloc 860 px.) */
-  .cal__day{min-height:44px;font-size:var(--t-petit)}
+  .cal__day{min-height:44px;font-size:14px}
 }
 
 @media (prefers-reduced-motion:reduce){
@@ -1363,7 +1177,7 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
   display:flex;align-items:center;justify-content:center;gap:10px;
   padding:9px max(14px, env(safe-area-inset-left, 0px));
   padding-top:max(9px, env(safe-area-inset-top, 0px));
-  font-size:var(--t-petit);line-height:1.35;text-align:center;
+  font-size:14px;line-height:1.35;text-align:center;
 }
 .oct__ruban{width:19px;height:19px;flex:none;color:#D81B60}
 .oct__txt{text-wrap:balance}
@@ -1371,7 +1185,7 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 .oct__fermer{
   position:absolute;right:4px;top:50%;translate:0 -50%;
   width:44px;height:44px;border-radius:50%;
-  display:grid;place-items:center;color:#9C1049;font-size:var(--t-petit);line-height:1;
+  display:grid;place-items:center;color:#9C1049;font-size:15px;line-height:1;
   transition:background .2s var(--ease);
 }
 
@@ -1386,7 +1200,7 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 
 .oct-pied{
   display:inline-flex;align-items:center;gap:7px;
-  margin-top:6px;font-size:var(--t-petit);color:#AD1457;
+  margin-top:6px;font-size:13px;color:#AD1457;
 }
 .oct-pied svg{width:15px;height:15px;flex:none}
 /* Le lien mène à un don : il doit se viser au doigt comme le reste du
@@ -1398,7 +1212,7 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 }
 
 @media (max-width:620px){
-  .oct{font-size:var(--t-petit);gap:8px;padding-right:46px}
+  .oct{font-size:13px;gap:8px;padding-right:46px}
   .oct__ruban{width:17px;height:17px}
 }
 
@@ -1420,8 +1234,8 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
   background:var(--white);border:1px solid var(--rule-2);box-shadow:var(--shadow-s);
   transition:background .25s var(--ease);
 }
-.ruban__eto{color:#F5A623;font-size:var(--t-petit);letter-spacing:.1em;flex:none;line-height:1}
-.ruban__chiffre{font-size:var(--t-petit);color:var(--dark-gray)}
+.ruban__eto{color:#F5A623;font-size:14px;letter-spacing:.1em;flex:none;line-height:1}
+.ruban__chiffre{font-size:15px;color:var(--dark-gray)}
 .ruban__chiffre b{font-weight:600;color:var(--black);font-variant-numeric:tabular-nums}
 
 /* Pleine largeur, hors de la colonne de texte : un bandeau qui s'arrête
@@ -1453,14 +1267,14 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
   display:flex;flex-direction:column;gap:12px;
 }
 .ruban__txt{
-  font-size:var(--t-corps);line-height:1.55;color:var(--dark-gray);
+  font-size:16px;line-height:1.55;color:var(--dark-gray);
   text-wrap:pretty;flex:1;
 }
-.ruban__qui{font-size:var(--t-petit);font-weight:600;color:var(--black)}
+.ruban__qui{font-size:14px;font-weight:600;color:var(--black)}
 .ruban__qui span{font-weight:400;color:var(--gray)}
 .ruban__mention{
   margin-top:var(--s3);max-width:74ch;
-  font-size:var(--t-petit);line-height:1.55;color:var(--gray);
+  font-size:13px;line-height:1.55;color:var(--gray);
 }
 
 /* Moins d'animations : le bandeau ne bouge plus et devient une rangée que
@@ -1474,7 +1288,7 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 
 @media (max-width:520px){
   .ruban__avis{padding:var(--s2);width:min(84vw,320px)}
-  .ruban__txt{font-size:var(--t-petit)}
+  .ruban__txt{font-size:15px}
 }
 
 /* ---------- Vignette « Brume » (institut de soins) ----------
@@ -1617,7 +1431,7 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
   color:var(--black);line-height:1.2;overflow-wrap:anywhere;
   transition:color .25s var(--ease);
 }
-.direct__lab{font-size:var(--t-petit);color:var(--gray)}
+.direct__lab{font-size:14px;color:var(--gray)}
 
 /* ---------- Bandeau cookies ----------
    À l'enseigne du studio : la pastille bleue du logo et un cookie dessiné
@@ -1645,17 +1459,17 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 .bandeau__tete{display:flex;align-items:center;gap:11px}
 .bandeau__cookie{width:32px;height:32px;flex:none;display:block}
 .bandeau__marque{
-  font-size:var(--t-corps);font-weight:600;letter-spacing:-.02em;color:var(--black);
+  font-size:16px;font-weight:600;letter-spacing:-.02em;color:var(--black);
   display:inline-flex;align-items:center;gap:7px;
 }
 .bandeau__marque i{width:7px;height:7px;border-radius:50%;background:var(--blue);flex:none}
 .bandeau__marque em{font-style:normal;font-weight:400;color:var(--gray)}
-.bandeau__t{font-size:var(--t-petit);line-height:1.5;color:var(--dark-gray)}
+.bandeau__t{font-size:14.5px;line-height:1.5;color:var(--dark-gray)}
 .bandeau__t a{color:var(--blue);text-decoration:underline;text-underline-offset:2px}
 .bandeau__actions{display:flex;gap:10px}
 .bandeau__btn{
   flex:1 1 0;min-height:44px;border-radius:980px;
-  font-size:var(--t-petit);font-weight:500;padding:11px 18px;
+  font-size:15px;font-weight:500;padding:11px 18px;
   display:inline-flex;align-items:center;justify-content:center;
   transition:background .25s var(--ease),border-color .25s var(--ease);
 }
@@ -1691,11 +1505,11 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 .pop.vu .pop__boite{transform:none}
 .pop__fermer{
   position:absolute;top:6px;right:6px;width:44px;height:44px;border-radius:50%;
-  display:grid;place-items:center;color:var(--gray);font-size:var(--t-lead);line-height:1;
+  display:grid;place-items:center;color:var(--gray);font-size:19px;line-height:1;
   transition:background .2s var(--ease),color .2s var(--ease);
 }
 .pop__marque{
-  font-size:var(--t-petit);font-weight:600;letter-spacing:-.02em;color:var(--black);
+  font-size:15px;font-weight:600;letter-spacing:-.02em;color:var(--black);
   display:inline-flex;align-items:center;gap:7px;margin-bottom:var(--s3);
 }
 .pop__marque i{width:7px;height:7px;border-radius:50%;background:var(--blue);flex:none}
@@ -1706,7 +1520,7 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 }
 .pop__d{margin-top:10px;font-size:15.5px;line-height:1.5;color:var(--gray)}
 .pop__pts{list-style:none;display:flex;flex-direction:column;gap:9px;margin:var(--s3) 0}
-.pop__pts li{display:flex;align-items:flex-start;gap:10px;font-size:var(--t-petit);line-height:1.4;color:var(--dark-gray)}
+.pop__pts li{display:flex;align-items:flex-start;gap:10px;font-size:15px;line-height:1.4;color:var(--dark-gray)}
 .pop__pts b{
   flex:none;width:21px;height:21px;border-radius:50%;margin-top:1px;
   background:rgba(0,113,227,.1);color:var(--blue);
@@ -1718,7 +1532,7 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 
 @media (max-width:400px){
   .pop__boite{padding:var(--s2) var(--s2) var(--s3)}
-  .pop__pts li{font-size:var(--t-petit)}
+  .pop__pts li{font-size:14.5px}
 }
 
 @media (prefers-reduced-motion:reduce){
@@ -1813,7 +1627,7 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 .nav__sous{position:relative}
 .nav__sous-b{
   display:inline-flex;align-items:center;gap:6px;
-  font-size:var(--t-petit);color:var(--dark-gray);opacity:.85;
+  font-size:14px;color:var(--dark-gray);opacity:.85;
   padding:0;line-height:inherit;
   transition:opacity .2s;
 }
@@ -1842,7 +1656,7 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 }
 .nav__sous-l a{
   display:block;padding:9px 12px;border-radius:8px;
-  font-size:var(--t-petit);color:var(--dark-gray);
+  font-size:14px;color:var(--dark-gray);
   transition:background .15s var(--ease);
 }
 .nav__sous-l a:hover{background:var(--off-white)}
@@ -1855,160 +1669,47 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
   display:flex;align-items:baseline;gap:var(--s2);
   font-size:clamp(28px,7vw,40px);font-weight:600;letter-spacing:-.022em;color:var(--black);
 }
-.mobile-menu__t small{font-size:var(--t-petit);color:var(--gray);font-weight:400}
+.mobile-menu__t small{font-size:14px;color:var(--gray);font-weight:400}
 .mobile-menu .mobile-menu__s{
-  font-size:var(--t-lead);font-weight:400;color:var(--dark-gray);
+  font-size:19px;font-weight:400;color:var(--dark-gray);
   padding:9px 0 0 calc(14px + var(--s2));border-bottom:0;display:block;
 }
 
 /* =========================================================
    LES PRIX
 
-   Quatre cartes de même taille : aucune n'est décorée d'un bandeau qui
-   la recommande, aucune n'est agrandie au milieu. On guide par la clarté
-   du contenu, pas par un artifice visuel qui pousse vers une offre.
-
-   Ce qui porte le regard, à la place :
-     — une marque dessinée par offre, dans son sceau (voir MARQUES
-       dans build-locales.js) ;
-     — un bloc de prix COMPOSÉ : l'étiquette au-dessus du chiffre,
-       l'euro surélevé, les chiffres en chasse fixe ;
-     — une ligne de délai en bas, lue comme une fiche technique :
-       libellé à gauche, valeur à droite ;
-     — et pour l'abonnement seul, un filet bleu et la promesse qui le
-       distingue vraiment d'une location : au bout, il est à vous.
+   Ce bloc décrit l'ancienne grille à quatre colonnes. La page d'accueil
+   n'en affiche plus que trois, et désigne celle du milieu : le libellé
+   qu'elle porte annonce l'offre réellement la plus souscrite, pas une
+   suggestion — c'est une affirmation vérifiable, et elle a été
+   confirmée avant d'être écrite.
    ========================================================= */
 .prix{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--gutter);align-items:stretch}
 @media (max-width:1080px){.prix{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:620px){.prix{grid-template-columns:1fr}}
 
 .offre{
-  position:relative;overflow:hidden;
   background:var(--white);border:1px solid var(--rule);border-radius:var(--radius);
-  padding:var(--s4) var(--s3) var(--s3);display:flex;flex-direction:column;gap:var(--s2);
+  padding:var(--s4) var(--s3);display:flex;flex-direction:column;gap:var(--s2);
 }
-
-/* 01 — La tête : le sceau et le nom, sur la même ligne de base optique. */
-.offre__tete{display:flex;align-items:center;gap:12px}
-.offre__sceau{
-  flex:none;width:42px;height:42px;border-radius:12px;
-  background:var(--off-white);border:1px solid var(--rule);
-  display:grid;place-items:center;color:var(--dark-gray);
-}
-.offre__m{width:24px;height:24px;display:block}
-.offre__nom{font-size:var(--t-h3);font-weight:600;letter-spacing:-.018em;color:var(--black)}
-
-/* 02 — Le prix.
-
-   L'ordre de lecture compte : « à partir de » d'abord, le chiffre ensuite.
-   Mis sous le nombre, il se lit comme une restriction ajoutée après coup ;
-   mis au-dessus, il se lit comme ce qu'il est, une précision honnête.
-
-   tabular-nums n'est pas un détail d'esthète : sans lui, 690, 1 490 et
-   2 990 n'ont pas la même largeur de chiffre et les quatre prix ne
-   s'alignent pas d'une carte à l'autre. */
-.offre__tarif{
-  display:flex;flex-direction:column;align-items:flex-start;gap:4px;
-  padding-bottom:var(--s3);border-bottom:1px solid var(--rule);
-}
-.offre__amorce{
-  font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;
-  color:var(--gris-muet);
-}
-.offre__prix{
-  font-size:clamp(34px,3.2vw,42px);font-weight:700;letter-spacing:-.03em;
-  color:var(--black);line-height:1;font-variant-numeric:tabular-nums;
-  display:flex;align-items:flex-start;
-}
-/* L'euro surélevé, à la manière d'une vraie composition : plus petit,
-   plus léger, remonté sur la hauteur du chiffre. L'opacité plutôt qu'une
-   couleur fixe, pour qu'il suive l'encre ou le bleu selon la carte. */
-.offre__devise{
-  font-size:.5em;font-weight:500;line-height:1;margin-left:.1em;
-  padding-top:.2em;opacity:.62;letter-spacing:0;
-}
-.offre__prix--devis{
-  font-size:var(--t-lead);font-weight:600;letter-spacing:-.01em;color:var(--black);
-}
-.offre__cadence{font-size:var(--t-petit);color:var(--gray);line-height:1.4}
-
-/* La promesse de l'abonnement. Une pastille, pas une bannière : c'est un
-   fait, pas une urgence fabriquée. */
-.offre__promesse{
-  align-self:flex-start;display:inline-flex;align-items:center;gap:7px;margin-top:var(--s2);
-  padding:5px 11px 5px 9px;border-radius:999px;
-  background:rgba(0,113,227,.07);color:var(--blue-dark);
-  font-size:12px;font-weight:500;line-height:1.3;letter-spacing:-.005em;
-}
-.offre__promesse::before{
-  content:"";flex:none;width:5px;height:5px;border-radius:50%;background:var(--blue);
-}
-
-/* 03 — Le texte et la liste. */
-.offre__pour{font-size:var(--t-petit);color:var(--gray);line-height:1.5}
-.offre__resume{font-size:var(--t-corps);color:var(--dark-gray);line-height:1.5}
-.offre__liste{list-style:none;display:flex;flex-direction:column;gap:10px;margin-top:var(--s1)}
+.offre__nom{font-size:20px;font-weight:600;letter-spacing:-.018em;color:var(--black)}
+.offre__prix{font-size:clamp(26px,2.6vw,32px);font-weight:700;letter-spacing:-.022em;color:var(--black);line-height:1.1;font-variant-numeric:tabular-nums}
+.offre__prix small{font-size:14px;font-weight:400;color:var(--gray);display:block;letter-spacing:0}
+.offre__pour{font-size:15px;color:var(--gray);line-height:1.5}
+.offre__resume{font-size:16px;color:var(--dark-gray);line-height:1.5}
+.offre__liste{list-style:none;display:flex;flex-direction:column;gap:9px;margin-top:var(--s1)}
 .offre__liste li{
-  position:relative;padding-left:19px;font-size:var(--t-petit);line-height:1.5;color:var(--dark-gray);
+  position:relative;padding-left:16px;font-size:15px;line-height:1.5;color:var(--dark-gray);
 }
-/* Une coche tracée au filet, pas une coche verte dans un rond : la coche
-   verte devant chaque ligne est le réflexe le plus usé des pages de prix.
-   Celle-ci est un « L » de 1,5 px tourné de 45°, dans l'encre du texte et
-   assez pâle pour marquer sans crier. */
+/* Un point, pas une coche verte : la coche verte devant chaque ligne est
+   le réflexe le plus usé des pages de prix. */
 .offre__liste li::before{
-  content:"";position:absolute;left:1px;top:.34em;width:9px;height:5px;
-  border-left:1.5px solid currentColor;border-bottom:1.5px solid currentColor;
-  transform:rotate(-45deg);opacity:.38;
+  content:"";position:absolute;left:0;top:.62em;width:4px;height:4px;border-radius:50%;
+  background:var(--rule-2);
 }
-
-/* 04 — La ligne de délai, lue comme une fiche technique. */
-.offre__delai{
-  display:flex;align-items:baseline;justify-content:space-between;gap:var(--s2);
-  margin-top:auto;padding-top:var(--s3);border-top:1px solid var(--rule);
-  font-size:var(--t-petit);color:var(--dark-gray);font-variant-numeric:tabular-nums;
-  text-align:right;
-}
-.offre__delai span{
-  flex:none;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;
-  color:var(--gris-muet);text-align:left;
-}
-.offre .btn{margin-top:var(--s2);width:100%}
-.offre .link-t{margin-top:auto}
-
-/* 05 — L'abonnement : le filet bleu en haut de carte, et le prix en bleu.
-   Le filet déborde d'un pixel pour recouvrir la bordure ; overflow:hidden
-   sur la carte le fait suivre l'arrondi des coins. */
-.offre--mensuel::before{
-  content:"";position:absolute;inset:-1px -1px auto;height:3px;background:var(--blue);
-}
+.offre__delai{font-size:14px;color:var(--gray);margin-top:auto;padding-top:var(--s2)}
+.offre .btn{margin-top:var(--s1);width:100%}
 .offre--mensuel .offre__prix{color:var(--blue)}
-
-/* La carte mise en avant sur une page métier : celle qui correspond à
-   l'activité de la page. Un liseré, rien de plus — c'est une pertinence
-   contextuelle, pas un « choix des clients ». */
-.offre--mise{border-color:rgba(0,113,227,.3)}
-
-@media (hover:hover){
-  .offre{transition:border-color .25s ease}
-  .offre__sceau{transition:background-color .25s ease, border-color .25s ease}
-  .offre:hover{border-color:var(--rule-2)}
-  .offre:hover .offre__sceau{background:var(--white);border-color:var(--rule-2)}
-}
-
-@media (max-width:620px){
-  .offre{padding:var(--s3) var(--s3) var(--s3)}
-  .offre__prix{font-size:38px}
-}
-
-/* Un prix annoncé en pleine prose — sur une page service, sous une
-   prestation complémentaire. Ce n'est pas le bloc composé d'une carte :
-   c'est une phrase (« à partir de 690 € », « sur devis »), et elle se lit
-   comme telle. Elle avait hérité de .offre__prix, qui l'aurait affichée en
-   42 px depuis que ce bloc est vraiment composé. */
-.prix-ligne{
-  font-size:clamp(22px,2vw,26px);font-weight:700;letter-spacing:-.022em;
-  color:var(--black);line-height:1.15;font-variant-numeric:tabular-nums;
-}
 
 /* La bande de réassurance, sous les prix */
 .rassure{
@@ -2016,8 +1717,8 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
   margin-top:var(--s6);padding-top:var(--s4);border-top:1px solid var(--rule);
 }
 @media (max-width:860px){.rassure{grid-template-columns:1fr;gap:var(--s3)}}
-.rassure__t{font-size:var(--t-corps);font-weight:600;color:var(--black)}
-.rassure__d{font-size:var(--t-petit);color:var(--gray);line-height:1.5;margin-top:5px}
+.rassure__t{font-size:16px;font-weight:600;color:var(--black)}
+.rassure__d{font-size:15px;color:var(--gray);line-height:1.5;margin-top:5px}
 
 /* Le tableau « ce qui est compris » devient des cartes empilées sur
    mobile : un tableau à cinq colonnes sur un téléphone déborde ou
@@ -2026,12 +1727,12 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 .compare__bloc{border:1px solid var(--rule);border-radius:var(--radius);overflow:hidden}
 .compare__tete{
   background:var(--off-white);padding:14px var(--s3);
-  font-size:var(--t-corps);font-weight:600;color:var(--black);
+  font-size:16px;font-weight:600;color:var(--black);
 }
 .compare__l{display:grid;grid-template-columns:1fr auto;gap:var(--s2);
   padding:12px var(--s3);border-top:1px solid var(--rule);align-items:baseline}
-.compare__l span{font-size:var(--t-petit);color:var(--dark-gray)}
-.compare__l b{font-size:var(--t-petit);font-weight:600;color:var(--black);white-space:nowrap}
+.compare__l span{font-size:15px;color:var(--dark-gray)}
+.compare__l b{font-size:15px;font-weight:600;color:var(--black);white-space:nowrap}
 .compare__l b.non{color:var(--gray);font-weight:400}
 
 /* =========================================================
@@ -2083,7 +1784,7 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
   display:inline-flex;align-items:center;gap:10px;
   border:1px solid var(--rule-2);border-radius:980px;
   padding:9px 18px 9px 12px;background:var(--white);
-  font-size:var(--t-petit);color:var(--dark-gray);
+  font-size:15px;color:var(--dark-gray);
 }
 .badge-sete svg{width:22px;height:22px;flex:none}
 .badge-sete b{font-weight:600;color:var(--blue)}
@@ -2100,14 +1801,14 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
   transition:border-color .2s var(--ease);
 }
 .secteur:hover{border-color:var(--rule-2)}
-.secteur__n{font-size:var(--t-lead);font-weight:600;letter-spacing:-.018em;color:var(--black)}
-.secteur__d{font-size:var(--t-petit);color:var(--gray);line-height:1.5}
-.secteur__v{font-size:var(--t-petit);color:var(--dark-gray);line-height:1.6}
+.secteur__n{font-size:19px;font-weight:600;letter-spacing:-.018em;color:var(--black)}
+.secteur__d{font-size:15px;color:var(--gray);line-height:1.5}
+.secteur__v{font-size:14px;color:var(--dark-gray);line-height:1.6}
 
 .villes-liste{columns:3;column-gap:var(--s4);list-style:none}
 @media (max-width:860px){.villes-liste{columns:2}}
 @media (max-width:520px){.villes-liste{columns:1}}
-.villes-liste li{break-inside:avoid;padding:5px 0;font-size:var(--t-petit)}
+.villes-liste li{break-inside:avoid;padding:5px 0;font-size:15px}
 .villes-liste a{color:var(--dark-gray)}
 .villes-liste a:hover{color:var(--blue)}
 .villes-liste .n1 a{font-weight:600;color:var(--black)}
@@ -2120,10 +1821,10 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
   transition:border-color .2s var(--ease);
 }
 .guide:hover{border-color:var(--rule-2)}
-.guide__meta{font-size:var(--t-petit);color:var(--gray)}
-.guide__t{font-size:var(--t-h3);font-weight:600;letter-spacing:-.018em;color:var(--black);line-height:1.25}
-.guide__r{font-size:var(--t-petit);color:var(--gray);line-height:1.55}
-.guide__go{margin-top:auto;padding-top:var(--s1);font-size:var(--t-petit);color:var(--blue)}
+.guide__meta{font-size:13px;color:var(--gray)}
+.guide__t{font-size:21px;font-weight:600;letter-spacing:-.018em;color:var(--black);line-height:1.25}
+.guide__r{font-size:15px;color:var(--gray);line-height:1.55}
+.guide__go{margin-top:auto;padding-top:var(--s1);font-size:15px;color:var(--blue)}
 
 /* Corps d'article : une seule colonne, mesure de lecture tenue. */
 .article{max-width:72ch;margin-inline:auto;display:flex;flex-direction:column;gap:var(--s6)}
@@ -2132,9 +1833,9 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
   font-size:clamp(21px,2.3vw,27px);font-weight:600;letter-spacing:-.018em;
   color:var(--black);line-height:1.25;
 }
-.article p{font-size:var(--t-corps);line-height:1.65;color:var(--dark-gray)}
+.article p{font-size:17px;line-height:1.65;color:var(--dark-gray)}
 .article__chapo{
-  font-size:var(--t-lead);line-height:1.6;color:var(--dark-gray);
+  font-size:19px;line-height:1.6;color:var(--dark-gray);
   padding-left:var(--s3);border-left:2px solid var(--blue);
 }
 
@@ -2144,8 +1845,8 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 .pourquoi{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gutter)}
 @media (max-width:860px){.pourquoi{grid-template-columns:1fr}}
 .pq{display:flex;flex-direction:column;gap:10px;padding-top:var(--s2);border-top:2px solid var(--blue)}
-.pq__t{font-size:var(--t-lead);font-weight:600;letter-spacing:-.018em;color:var(--black)}
-.pq__d{font-size:var(--t-corps);color:var(--gray);line-height:1.55}
+.pq__t{font-size:19px;font-weight:600;letter-spacing:-.018em;color:var(--black)}
+.pq__d{font-size:16px;color:var(--gray);line-height:1.55}
 
 /* Bloc MJ FORM, sobre, dans la charte */
 .mjform{
@@ -2153,8 +1854,8 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
   gap:var(--s3);padding:var(--s4);background:var(--white);
   border:1px solid var(--rule);border-radius:var(--radius);
 }
-.mjform__t{font-size:var(--t-h3);font-weight:600;letter-spacing:-.018em;color:var(--black)}
-.mjform__d{font-size:var(--t-corps);color:var(--gray);margin-top:6px;max-width:52ch}
+.mjform__t{font-size:21px;font-weight:600;letter-spacing:-.018em;color:var(--black)}
+.mjform__d{font-size:16px;color:var(--gray);margin-top:6px;max-width:52ch}
 
 /* Outils commerçants */
 .outil{display:grid;grid-template-columns:1fr 1fr;gap:var(--s6);align-items:center}
@@ -2163,7 +1864,7 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 .outil__etapes li{display:grid;grid-template-columns:auto 1fr;gap:var(--s2);align-items:baseline}
 .outil__etapes b{
   width:26px;height:26px;border-radius:50%;background:var(--off-white);
-  display:inline-grid;place-items:center;font-size:var(--t-petit);font-weight:600;color:var(--blue);
+  display:inline-grid;place-items:center;font-size:13px;font-weight:600;color:var(--blue);
 }
 
 /* Badge sur une réalisation : client réel ou démonstration. La distinction
@@ -2194,1431 +1895,706 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
    La montée du titre sur téléphone, elle, est conservée : c'est un
    transform, il ne retarde pas la peinture, et c'est le seul endroit
    où la page se construit sous le pouce.
-
-   La règle visait d'abord .hero, c'est-à-dire l'accueil. Mais toutes les
-   pages n'ouvrent pas sur un hero : tarifs.html, par exemple, ouvre sur
-   une simple section titrée. Son h1 gardait donc son fondu, et Lighthouse
-   le mesurait à 2,87 s — dont 2,82 s de pur délai d'affichage, pour une
-   page dont le réseau avait fini en 49 ms. Le premier bloc de <main>,
-   quel qu'il soit, est déjà à l'écran : il s'affiche.
    ========================================================= */
 .hero .reveal,
-.hero .rs > *,
-main > section:first-of-type .reveal,
-main > section:first-of-type .rs > *{
+.hero .rs > *{
   opacity:1;
   transform:none;
   transition:none;
 }
 
 /* =========================================================
-   MOINS DE CARTES, PLUS DE TEXTE
+   LA CHARTE 60 / 30 / 10 — BLEU NUIT, BLANC, AMBRE
 
-   Treize surfaces blanches sur une seule page ville, toutes au même
-   rayon, à la même ombre, à la même bordure. Le problème n'était pas la
-   carte blanche : c'est qu'il n'y avait que ça, sur soixante pages.
+   La charte d'origine est blanche et bleue, et elle revient. Son défaut
+   n'était pas sa couleur : c'était qu'il n'y en avait qu'une. Du blanc
+   partout, un filet gris entre deux sections, et rien pour marquer le
+   rythme. D'où l'impression de laboratoire.
 
-   On garde la carte pour ce qui est vraiment un objet qu'on peut
-   saisir — une offre, une réalisation, un guide, un portrait. Tout ce
-   qui n'est qu'un paragraphe avec un titre redevient du texte, séparé
-   par un filet. C'est plus calme, et ça laisse les vraies cartes
-   ressortir.
+   La répartition devient :
+
+     60 %  BLEU NUIT #0A2540   le hero, la barre, le pied, et une
+                               section sur deux. C'est lui la masse.
+     30 %  BLANC               l'autre section sur deux, les cartes,
+                               les formulaires.
+     10 %  BLEU #0071E3        ce qui se clique, et rien d'autre.
+           AMBRE #F5A623       le rappel chaud : un mot souligné, un
+                               chiffre, une pastille. C'est le
+                               complémentaire exact du bleu sur la roue
+                               chromatique, et c'est ce qui réchauffe
+                               sans jurer.
+
+   Chaque valeur est mesurée :
+     blanc sur nuit    15,54:1      nuit sur blanc    15,54:1
+     #C8D8EA sur nuit  10,70:1      blanc sur bleu     4,70:1
+     ambre sur nuit     7,67:1      nuit sur ambre     7,67:1
+     bleu sur nuit      3,31:1      — seuil d'un composant, pas d'un texte
    ========================================================= */
-.step,
-.cap,
-.stat{
-  background:transparent;
-  box-shadow:none;
-  border-radius:0;
-  padding:var(--s3) 0 0;
-  border-top:1px solid var(--rule-2);
-}
-.step__no{
-  font-size:var(--t-petit);font-weight:600;color:var(--blue);
-  letter-spacing:.02em;margin-bottom:2px;
-}
-.stat{align-items:flex-start;text-align:left}
-.cap{gap:10px}
+:root{
+  --nuit:        #0A2540;
+  --nuit-fonce:  #071A2F;
+  --nuit-clair:  #143052;
+  --bleu:        #0071E3;
+  --bleu-fonce:  #0058B0;
+  --ambre:       #F5A623;
+  --ambre-encre: #965806;   /* ambre lisible en TEXTE sur blanc : 5,68:1 */
+  --encre-nuit:  #C8D8EA;   /* texte atténué sur le bleu nuit */
 
-/* =========================================================
-   LA BANDE D'APPEL PREND LA COULEUR DE LA MARQUE
+  /* Les jetons contextuels. Les anciens noms de la charte sont
+     conservés et repointés : ils sont appelés à des centaines
+     d'endroits dans cette feuille, et les renommer un par un aurait
+     été une occasion de casser quelque chose sans rien gagner. */
+  --ink:     var(--dark-gray);
+  --muted:   var(--gris-muet);
+  --surface: #FFFFFF;
 
-   Le bleu de la charte n'apparaissait que deux fois sur une page
-   entière : il était une rumeur plus qu'une couleur de marque. Plutôt
-   que de le saupoudrer partout — ce qui casserait le calme du reste —
-   une seule section l'assume franchement, et c'est celle où l'on
-   demande au visiteur de faire quelque chose.
+  --radius:   18px;
+  --radius-s: 12px;
+  --pilule:   980px;
 
-   Elle rompt aussi le blanc continu : c'est le seul aplat de couleur
-   de la page, donc le point où l'œil s'arrête.
-   ========================================================= */
-.cta-band{
-  background:var(--blue);
-  box-shadow:none;
-  color:#fff;
-}
-.cta-band .eyebrow{color:rgba(255,255,255,.82)}
-.cta-band .h2{color:#fff}
-.cta-band .lead{color:rgba(255,255,255,.88)}
-/* Un bouton bleu sur fond bleu ne se voit pas : il s'inverse. */
-.cta-band .btn--glow{
-  background:#fff;color:var(--blue);border-color:#fff;
-}
-.cta-band .btn--glow:hover{background:var(--off-white)}
-.cta-band .link-t,
-.cta-band a:not(.btn){color:#fff;text-decoration:underline;text-underline-offset:3px}
-.cta-band .btn:not(.btn--glow){
-  background:transparent;color:#fff;border-color:rgba(255,255,255,.45);
+  /* Les ombres portent plus loin et prennent la teinte du bleu nuit :
+     une ombre grise sur du blanc grise le blanc. */
+  --shadow-s: 0 1px 2px rgba(10,37,64,.05), 0 8px 24px rgba(10,37,64,.07);
+  --shadow-m: 0 4px 12px rgba(10,37,64,.07), 0 18px 48px rgba(10,37,64,.11);
+  --shadow-l: 0 24px 70px rgba(10,37,64,.22);
 }
 
 /* =========================================================
-   RYTHME
+   LES DEUX CONTEXTES
 
-   Neuf sections mesurées entre 463 et 841 px : toutes faisaient à peu
-   près un écran. La page ne respirait jamais et ne culminait jamais, on
-   défilait dans un couloir.
-
-   Les sections qui ne portent que du texte ou des liens n'ont pas
-   besoin d'un écran entier. Elles se resserrent, ce qui laisse de
-   l'ampleur à celles qui le méritent : la preuve, les prix, l'appel.
+   Une section déclare sur quoi elle est posée, et tout ce qu'elle
+   contient suit : le texte, les filets, les cartes, les champs.
    ========================================================= */
-.pad-y--serre{padding-block:calc(var(--sec) * .55)}
+.sur-clair{
+  background:#FFFFFF;
+  --white:#FFFFFF; --off-white:#F5F5F7; --light-gray:#F2F2F4;
+  --black:#0A2540; --dark-gray:#0A2540; --gray:#3C4A5C; --gris-muet:#5A6B7F;
+  --ink:#0A2540; --muted:#3C4A5C; --surface:#F5F5F7;
+  --rule:rgba(10,37,64,.10); --rule-2:rgba(10,37,64,.18);
+  --blue:var(--bleu); --blue-dark:var(--bleu-fonce);
+  color:#0A2540;
+}
+.sur-clair--casse{background:#F5F5F7; --surface:#FFFFFF}
+
+.sur-nuit{
+  background:var(--nuit);
+  --white:var(--nuit-clair); --off-white:var(--nuit-fonce); --light-gray:var(--nuit-clair);
+  --black:#FFFFFF; --dark-gray:#FFFFFF; --gray:var(--encre-nuit); --gris-muet:var(--encre-nuit);
+  --ink:#FFFFFF; --muted:var(--encre-nuit); --surface:var(--nuit-clair);
+  --rule:rgba(255,255,255,.14); --rule-2:rgba(255,255,255,.26);
+  --blue:#6FB4FF; --blue-dark:#9ACCFF;
+  color:#FFFFFF;
+}
+.sur-nuit--profond{background:var(--nuit-fonce)}
 
 /* =========================================================
-   FIL D'ARIANE
+   LA FLÈCHE N'EST PLUS UN CARACTÈRE
 
-   Soixante pages qui se ressemblent trait pour trait, et rien qui dise
-   au visiteur où il se trouve. Le fil d'Ariane répond à la question
-   avant qu'on se la pose, et il distingue enfin une page ville d'une
-   page service d'un guide — par le contenu, pas par un ornement.
-
-   Les données BreadcrumbList existaient déjà pour Google ; il était
-   temps que les humains y aient droit aussi.
+   Les 721 « ↗ » du site ont été remplacés par un span vide : le glyphe
+   manquait au sous-ensemble des polices précédentes et se dessinait
+   dans une troisième. Le span est maintenant un carré masqué par un
+   tracé, à la couleur du texte — ce qui reste juste quelle que soit la
+   police, et permet de l'animer proprement.
    ========================================================= */
-.fil{
-  display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;
-  font-size:var(--t-petit);color:var(--gray);
-  margin-bottom:var(--s2);list-style:none;
-}
-.fil li{display:flex;align-items:center;gap:10px}
-.fil li + li::before{
-  content:"";width:4px;height:4px;border-radius:50%;background:var(--rule-2);flex:none;
-}
-.fil a{color:var(--gray)}
-.fil a:hover{color:var(--blue)}
-.fil [aria-current]{color:var(--black);font-weight:600}
-
-/* =========================================================
-   LA PREUVE PREND DE LA PLACE
-
-   La capture du site d'un vrai client est, de loin, l'image la plus
-   convaincante du site : elle est vraie, là où les illustrations
-   dessinées en HTML sont des abstractions. Elle méritait mieux qu'une
-   demi-colonne.
-   ========================================================= */
-.preuve{display:grid;grid-template-columns:5fr 7fr;gap:var(--s6);align-items:center}
-@media (max-width:980px){.preuve{grid-template-columns:1fr;gap:var(--s4)}}
-.preuve .figure{box-shadow:var(--shadow-m)}
-
-/* Les deux visages du studio, sur l'accueil. Un site d'agence qui ne
-   montre personne ressemble à tous les autres sites d'agence. */
-.visages{display:flex;align-items:center;gap:var(--s3);flex-wrap:wrap}
-.visages__photos{display:flex}
-.visages__photos img{
-  width:74px;height:74px;border-radius:50%;object-fit:cover;
-  border:3px solid var(--white);
-}
-.visages__photos img + img{margin-left:-22px}
-
-/* Le fil se pose en haut à gauche du conteneur, pas dans le bloc centré
-   du hero : centré, il contredisait le bord gauche qu'on vient de rendre
-   aux en-têtes. */
-.fil{margin-top:0}
-.stack > .fil,.legal-tete > .fil{align-self:flex-start}
-.visages{margin-top:var(--s6);padding-top:var(--s4);border-top:1px solid var(--rule)}
-.visages .link-t{display:inline;white-space:nowrap}
-
-/* =========================================================
-   LA CHARTE CHALEUREUSE
-
-   Ce bloc est posé en fin de feuille à dessein : il redéfinit des
-   composants déclarés plus haut, et à spécificité égale c'est le dernier
-   écrit qui gagne. Tout ce qui suit est donc une surcharge assumée de
-   l'ancienne direction bleue et blanche, pas une règle neuve isolée.
-   ========================================================= */
-
-/* ---------- Les polices, hébergées ici ----------
-   Newsreader pour les titres : une serif de presse, chaleureuse, dont
-   l'italique porte assez de caractère pour servir d'emphase à lui seul.
-   Archivo pour tout le reste : une néo-grotesque qui a de la tenue sans
-   être la sans-serif que tout le monde emploie.
-
-   Les deux sont variables sur la graisse, et l'axe de taille optique de
-   Newsreader est figé : 408 Ko de fichiers au départ, 160 à l'arrivée. */
-@font-face{
-  font-family:Newsreader;
-  src:url("../fonts/newsreader.woff2") format("woff2-variations"),
-      url("../fonts/newsreader.woff2") format("woff2");
-  font-weight:200 800;font-style:normal;font-display:swap;
-}
-@font-face{
-  font-family:Newsreader;
-  src:url("../fonts/newsreader-italic.woff2") format("woff2-variations"),
-      url("../fonts/newsreader-italic.woff2") format("woff2");
-  font-weight:200 800;font-style:italic;font-display:swap;
-}
-@font-face{
-  font-family:Archivo;
-  src:url("../fonts/archivo.woff2") format("woff2-variations"),
-      url("../fonts/archivo.woff2") format("woff2");
-  font-weight:100 900;font-style:normal;font-display:swap;
-}
-
-html{background:var(--forest)}
-body{
-  background:transparent;color:var(--ink);
-  font-family:var(--font);font-size:var(--t-corps);line-height:1.6;
-  letter-spacing:0;
-}
-
-/* ---------- Les titres passent en Fraunces ----------
-   Fraunces est une serif : elle n'a pas besoin du resserrement qu'on
-   applique aux sans-serif, et son interlettrage revient donc près de
-   zéro. La graisse descend à 600 : au-delà, la serif devient lourde. */
-.display,.h2,.h3,.card__title,.offre__nom,.footer__big,.faq__q h3{
-  font-family:var(--font-titre);
-  font-weight:600;letter-spacing:-.02em;
-}
-.display{font-size:clamp(40px,5.4vw,72px);line-height:1.04;color:var(--ink)}
-.h2{font-size:clamp(32px,3.8vw,52px);line-height:1.1;color:var(--ink)}
-.h3{font-size:var(--t-h3);line-height:1.25;color:var(--ink)}
-.lead{
-  font-family:var(--font);font-size:clamp(var(--t-corps),1.25vw,var(--t-lead));
-  line-height:1.6;color:var(--muted);max-width:46ch;font-weight:400;
-}
-.lead strong{color:var(--ink);font-weight:500}
-.dim,.outline{color:var(--muted)}
-
-/* Le mot qui porte l'émotion : italique de Fraunces, et un trait tracé
-   à la main dessous. Le trait n'est pas un soulignement du navigateur —
-   c'est un chemin SVG, irrégulier, qui se dessine au défilement. */
-.mot{font-style:italic;font-weight:500;position:relative;white-space:nowrap}
-.mot__trait{
-  position:absolute;left:-2%;bottom:-.22em;width:104%;height:.32em;
-  overflow:visible;pointer-events:none;
-}
-.mot__trait path{
-  fill:none;stroke:var(--violet);stroke-width:7;stroke-linecap:round;
-  stroke-dasharray:1;stroke-dashoffset:1;
-  /* pathLength=1 sur le chemin : l'animation se règle alors en fraction,
-     sans avoir à connaître la longueur réelle du tracé. */
-  transition:stroke-dashoffset .7s var(--ease) .25s;
-}
-.mot__trait.tracee path,.in .mot__trait path{stroke-dashoffset:0}
-
-/* ---------- Les sur-titres ---------- */
-.eyebrow{
-  font-family:var(--font);font-size:13px;font-weight:600;
-  text-transform:uppercase;letter-spacing:.18em;
-  color:var(--muted);display:inline-block;
-}
-
-/* ---------- Les boutons ----------
-   Le violet sur le vert forêt ne contraste qu'à 2,8:1 : trop peu pour
-   que la forme du bouton se détache. Il reçoit donc un anneau sable de
-   2 px, qui lui rend un bord net sans toucher à sa couleur. Le texte,
-   lui, est blanc sur violet à 18 px et en 700 : à cette taille et à
-   cette graisse, 4,2:1 passe le seuil des grands textes. */
-.btn{
-  font-family:var(--font);font-size:18px;font-weight:700;letter-spacing:0;
-  padding:16px 28px;min-height:56px;border-radius:var(--pilule);
-  border:1.5px solid var(--rule-2);color:var(--ink);background:transparent;
-  gap:10px;
-  transition:background .2s var(--ease),color .2s var(--ease),
-             border-color .2s var(--ease),box-shadow .2s var(--ease),
-             transform .2s var(--ease);
-}
-.btn:active{transform:scale(.97)}
-.btn--glow{
-  background:var(--violet);color:#FFFFFF;border-color:var(--violet);
-  box-shadow:0 0 0 2px transparent, 0 10px 28px rgba(22,45,32,.18);
-}
-.sur-foret .btn--glow{box-shadow:0 0 0 2px var(--sand), 0 10px 28px rgba(22,45,32,.3)}
-.btn--glow:hover{
-  background:var(--violet-hover);border-color:var(--violet-hover);
-  box-shadow:0 0 0 2px var(--sand), 0 0 32px var(--violet-glow);
-}
-.btn--glow .arw{background:#FFFFFF}
-.btn:not(.btn--glow):hover{background:rgba(139,92,246,.08);border-color:var(--violet)}
-
-/* La flèche n'est plus un caractère.
-   « ↗ » et « → » manquent au sous-ensemble latin des deux polices : le
-   navigateur allait les chercher dans une police système, et 718 flèches
-   du site se dessinaient donc dans un autre caractère que leur texte.
-   C'est un carré masqué par un tracé, à la couleur du texte. */
 .arw{
   width:1em;height:1em;flex:none;display:inline-block;background:currentColor;
+  font-size:.86em;
   -webkit-mask:var(--fleche) center/contain no-repeat;
           mask:var(--fleche) center/contain no-repeat;
   --fleche:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17 17 7M9 7h8v8'/%3E%3C/svg%3E");
-  transition:transform .2s var(--ease);
+  transition:transform .25s var(--ease);
 }
 .arw--droite{
   --fleche:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12h15M13 6l6 6-6 6'/%3E%3C/svg%3E");
 }
-.btn:hover .arw--droite{transform:translateX(4px)}
-.btn:hover .arw:not(.arw--droite){transform:translate(3px,-3px)}
-.link-t:hover .arw{transform:translate(3px,-3px)}
-
-.link-t{
-  color:var(--violet);font-size:var(--t-corps);font-weight:500;
-  display:inline-flex;align-items:center;gap:7px;
-}
-.sur-foret .link-t{color:#C4A9FF}
-
-/* ---------- Les cartes ---------- */
-.card,.offre,.compare__bloc,.field input,.field textarea,.field select{
-  border-radius:var(--radius);
-}
-.card{background:var(--surface);box-shadow:var(--shadow-s);border:0}
-.card .thumb,.card .thumb img{border-radius:var(--radius-s)}
-.badge{
-  display:inline-flex;align-items:center;gap:7px;
-  padding:6px 14px;border-radius:var(--pilule);
-  background:var(--forest-soft);color:var(--sand);
-  font-family:var(--font);font-size:13px;font-weight:600;letter-spacing:.01em;
-}
-.sur-foret .badge{background:rgba(244,237,224,.14)}
-.badge--violet{background:var(--violet);color:#FFFFFF;font-weight:700}
-
-/* ---------- Navigation et pied de page ---------- */
-.nav{
-  height:64px;
-  background:rgba(31,61,43,.82);backdrop-filter:saturate(160%) blur(18px);
-  -webkit-backdrop-filter:saturate(160%) blur(18px);
-  border-bottom:1px solid rgba(244,237,224,.12);
-  --ink: var(--ink-on-forest);
-  --muted: var(--muted-on-forest);
-  --black: var(--ink-on-forest);
-  --dark-gray: var(--ink-on-forest);
-  --gray: var(--muted-on-forest);
-}
-.nav__logo{font-family:var(--font);font-weight:700;color:var(--sand-light)}
-.nav__logo .dot{background:var(--violet)}
-.nav__logo em{color:var(--muted-on-forest)}
-.nav__links a{font-size:var(--t-petit);color:var(--sand-light);opacity:.78;font-weight:400}
-.nav__links a:hover{opacity:1}
-.nav__links a.active{color:#FFFFFF;opacity:1;font-weight:500;text-decoration:underline;
-  text-decoration-color:var(--violet);text-decoration-thickness:2px;text-underline-offset:6px}
-.nav__cta{
-  font-size:15px;font-weight:700;padding:10px 20px;border-radius:var(--pilule);
-  background:var(--violet);color:#FFFFFF;box-shadow:0 0 0 2px rgba(244,237,224,.9);
-}
-.nav__cta:hover{background:var(--violet-hover)}
-
-.footer{
-  background:var(--forest-deep);backdrop-filter:none;padding-top:var(--s8);
-  --ink: var(--ink-on-forest);
-  --muted: var(--muted-on-forest);
-  --black: var(--ink-on-forest);
-  --dark-gray: var(--ink-on-forest);
-  --gray: var(--muted-on-forest);
-  --rule: rgba(244,237,224,.14);
-  --rule-2: rgba(244,237,224,.26);
-  color:var(--ink-on-forest);
-}
-.footer__big{font-family:var(--font-titre);font-weight:600;color:var(--sand-light)}
-.footer a{color:var(--muted-on-forest)}
-.footer a:hover{color:var(--sand-light)}
-
-/* ---------- Champs de formulaire ---------- */
-.field input,.field textarea,.field select{
-  background:var(--sand-light);border:1.5px solid var(--sand-deep);
-  color:var(--ink-on-sand);font-family:var(--font);
-}
-.sur-foret .field input,.sur-foret .field textarea,.sur-foret .field select{
-  background:var(--sand-light);border-color:transparent;
-}
-.field label{color:rgba(31,61,43,.62);font-family:var(--font)}
-.field input:focus,.field textarea:focus,.field select:focus{
-  background:#FFFFFF;border-color:var(--violet);
-}
-
-/* ---------- Focus et sélection ---------- */
-::selection{background:var(--violet);color:#FFFFFF}
-:focus-visible{outline:2px solid var(--violet);outline-offset:3px;border-radius:8px}
-.sur-foret :focus-visible,.nav :focus-visible,.footer :focus-visible{
-  outline-color:#C4A9FF;
-}
-
-/* ---------- La découpe arrondie entre deux sections ----------
-   Une arête franche entre le vert et le sable découpe la page au
-   cutter. Un arc de 56 px la rend organique, et il est dessiné par la
-   section elle-même : aucune image, aucun élément en plus. */
-.arc{position:relative}
-.arc::before{
-  content:"";position:absolute;left:0;right:0;top:-1px;height:56px;
-  background:inherit;border-radius:50% 50% 0 0 / 56px 56px 0 0;
-  transform:translateY(-55px);z-index:0;pointer-events:none;
-}
-@media (max-width:700px){ .arc::before{height:32px;transform:translateY(-31px);
-  border-radius:50% 50% 0 0 / 32px 32px 0 0} }
-
-/* ---------- Ce qui n'a plus lieu d'être ---------- */
-.sep::before{display:none}
+.btn:hover .arw--droite,.nav__cta:hover .arw--droite{transform:translateX(3px)}
+.btn:hover .arw:not(.arw--droite),.link-t:hover .arw{transform:translate(2px,-2px)}
+.footer__big .arw{font-size:.55em}
 
 /* =========================================================
-   L'ACCUEIL — LES BLOCS DE LA REFONTE
+   LE PREMIER ÉCRAN NE SE FOND PAS
+
+   Le hero est visible sans défiler : le faire apparaître en fondu
+   retarde sa peinture sans rien apporter. Mesuré : sur les pages dont
+   le titre n'est pas dans un .hero, Lighthouse le chronométrait à
+   2,87 s dont 2,82 de pur délai d'affichage.
    ========================================================= */
+.hero .reveal,.hero .rs > *,
+main > section:first-of-type .reveal,
+main > section:first-of-type .rs > *{opacity:1;transform:none;transition:none}
 
-/* ---------- Le hero ---------- */
-.hero{
-  min-height:auto;display:block;text-align:left;
-  padding-top:calc(150px + var(--bandeau-h));padding-bottom:0;
+/* =========================================================
+   LA SCÈNE DE BUREAU, ET LE ZOOM DANS L'ÉCRAN
+
+   Le principe : la section fait deux fois la hauteur de la fenêtre et
+   son contenu y est collé. Pendant qu'on traverse cette hauteur,
+   l'écran grandit ET se recentre, jusqu'à remplir la fenêtre. On entre
+   dedans. Puis la section se termine et la page reprend.
+
+   Le texte et l'écran ne se superposent pas : deux colonnes, le titre
+   à gauche, l'écran à droite. C'est le recentrage pendant le zoom qui
+   amène l'écran au milieu — sans lui, il sortirait par la droite en
+   grandissant.
+
+   Tout se joue sur transform et opacity, les deux seules propriétés
+   qu'un navigateur peut animer sans recalculer la page. Sans
+   JavaScript, et sous prefers-reduced-motion, la scène est simplement
+   posée : lisible, complète, immobile.
+   ========================================================= */
+.scene{
+  position:relative;height:230svh;padding:0;
+  --z:1; --dx:0px; --dy:0px; --texte:1;
 }
-.hero__texte{display:flex;flex-direction:column;align-items:flex-start;gap:var(--s3);max-width:900px}
-.hero .display{max-width:17ch}
-.hero .lead{max-width:52ch;font-size:clamp(17px,1.5vw,21px)}
-.hero__actions{display:flex;flex-wrap:wrap;gap:var(--s2);align-items:center}
-.hero__preuve{
+.scene__colle{
+  position:sticky;top:0;height:100svh;overflow:hidden;
+  display:grid;align-items:center;
+  grid-template-columns:minmax(0,1fr) minmax(0,1.14fr);
+  gap:clamp(24px,3vw,64px);
+  padding:calc(84px + var(--bandeau-h)) var(--pad) var(--s6);
+  background:var(--nuit);
+}
+
+/* La photo du studio, derrière tout. Assombrie et désaturée : c'est un
+   décor, pas un sujet. */
+.scene__fond{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  opacity:.4;filter:saturate(.62) brightness(.82);
+  transform:scale(calc(1 + (var(--z) - 1) * .16));transform-origin:62% 50%;
+}
+.scene__colle::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:
+    linear-gradient(260deg, var(--nuit) 0%, rgba(10,37,64,.9) 30%, rgba(10,37,64,.46) 62%, rgba(10,37,64,.66) 100%),
+    linear-gradient(180deg, rgba(10,37,64,.85) 0%, rgba(10,37,64,0) 22%, rgba(10,37,64,0) 70%, var(--nuit) 100%);
+}
+
+/* Le texte, à gauche, devant. Il s'efface quand on entre dans l'écran. */
+.scene__texte{
+  position:relative;z-index:3;max-width:none;padding:0;
+  display:flex;flex-direction:column;align-items:flex-start;gap:var(--s2);
+  opacity:var(--texte);
+  transform:translateY(calc((1 - var(--texte)) * -24px));
+}
+.scene__texte .display{color:#FFFFFF;max-width:14ch;font-size:clamp(38px,4.6vw,64px)}
+.scene__texte .lead{color:var(--encre-nuit);max-width:44ch}
+.scene__texte .eyebrow{color:var(--ambre)}
+
+/* L'écran. C'est un vrai élément du document : le zoom reste net à
+   n'importe quelle taille, et son contenu est lisible par un moteur de
+   recherche. */
+.scene__zoom{
+  position:relative;z-index:2;justify-self:end;width:100%;max-width:760px;
+  transform:translate3d(var(--dx),var(--dy),0) scale(var(--z));
+  transform-origin:50% 50%;
+  will-change:transform;
+}
+.ecran{
+  border-radius:12px;overflow:hidden;background:#0B1B2C;
+  border:1px solid rgba(255,255,255,.18);
+  box-shadow:0 40px 120px rgba(0,0,0,.55), 0 2px 0 rgba(255,255,255,.08) inset;
+}
+.ecran__barre{
+  display:flex;align-items:center;gap:6px;padding:9px 14px;
+  background:#132B44;border-bottom:1px solid rgba(255,255,255,.08);
+}
+.ecran__barre i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.26);flex:none}
+.ecran__url{
+  margin-left:12px;font-size:11px;letter-spacing:.02em;color:rgba(255,255,255,.58);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.ecran__vitre{position:relative;overflow:hidden}
+.ecran__vitre img{width:100%;height:auto;display:block}
+/* Le reflet en diagonale : c'est ce qui fait qu'on lit « un écran »
+   plutôt que « une capture d'écran posée là ». Il s'efface quand on
+   entre dedans, sinon il barrerait la page qu'on vient voir. */
+.ecran__vitre::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  opacity:calc(1 - (var(--z) - 1) / 1.2);
+  background:linear-gradient(104deg, rgba(255,255,255,.16) 0%, rgba(255,255,255,0) 34%, rgba(255,255,255,0) 70%, rgba(255,255,255,.06) 100%);
+}
+/* Le pied, qui pose l'écran sur un bureau plutôt que dans le vide. */
+.ecran__pied{
+  display:block;width:24%;height:11px;margin:0 auto;
+  background:linear-gradient(180deg,#1B3550,#0E2338);
+  border-radius:0 0 7px 7px;box-shadow:0 18px 40px rgba(0,0,0,.45);
+  opacity:calc(1 - (var(--z) - 1) / .9);
+}
+
+.scene__preuve{
   display:flex;flex-wrap:wrap;align-items:center;gap:10px;
-  font-size:var(--t-petit);color:var(--muted-on-forest);max-width:62ch;line-height:1.5;
+  font-size:var(--t-petit);color:var(--encre-nuit);max-width:52ch;line-height:1.5;
 }
-.hero__preuve b{color:var(--sand-light);font-weight:600}
-
-/* Les étoiles, dessinées et non écrites : « ★ » manque au sous-ensemble
-   latin des deux polices et se serait affiché dans une troisième. */
+.scene__preuve b{color:#FFFFFF;font-weight:600}
 .etoiles{display:inline-flex;gap:2px;flex:none}
-.etoiles svg{width:16px;height:16px;fill:#E4B64C;display:block}
+.etoiles svg{width:15px;height:15px;fill:var(--ambre);display:block}
 
-/* ---------- La vitrine ----------
-   Les trois cadres sont déjà à leur place définitive ici : un visiteur
-   sans JavaScript, ou qui refuse les animations, voit la composition
-   finale. GSAP ne fait que l'amener depuis la profondeur. */
-.vitrine{
-  margin-top:var(--s6);
-  /* Le débordement est voulu : les maquettes mordent sur la bande
-     suivante. C'est ce qui fait qu'on regarde le produit et pas le bord
-     d'une section. */
-  margin-bottom:clamp(-170px,-11vw,-90px);
-  position:relative;z-index:3;
+.scene__invite{
+  display:inline-flex;align-items:center;gap:8px;margin-top:var(--s1);
+  font-size:12px;text-transform:uppercase;letter-spacing:.16em;
+  color:rgba(255,255,255,.52);
 }
-.vitrine__chapo{
-  text-align:center;font-size:13px;font-weight:600;text-transform:uppercase;
-  letter-spacing:.18em;color:rgba(244,237,224,.5);margin-bottom:var(--s3);
-}
-.vitrine__scene{
-  position:relative;display:flex;align-items:flex-end;justify-content:center;
-  gap:clamp(-60px,-3vw,0px);
-  perspective:1600px;perspective-origin:50% 30%;
-  padding-inline:var(--pad);
-}
-.vitrine__cadre{
-  position:relative;transform-style:preserve-3d;
-  transition:transform .45s var(--ease),filter .45s var(--ease);
-}
-.vitrine__cadre--gauche{width:clamp(180px,26vw,420px);z-index:1;
-  transform:translateZ(-180px) translateX(6%) rotateY(13deg) rotate(-2.5deg)}
-.vitrine__cadre--centre{width:clamp(280px,46vw,660px);z-index:3;
-  transform:translateZ(0) rotateX(3deg)}
-.vitrine__cadre--tel{width:clamp(84px,11vw,168px);z-index:4;margin-left:clamp(-70px,-4vw,-24px);
-  transform:translateZ(90px) rotateY(-11deg) rotate(3deg)}
+.scene__invite svg{width:15px;height:15px;animation:invite 2.4s var(--ease) infinite}
+@keyframes invite{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
 
-/* Le cadre de navigateur, dessiné : pas une capture d'écran de Chrome,
-   qui daterait la maquette dès la prochaine version du navigateur. */
-.fenetre{
-  background:#0F1F16;border-radius:var(--radius-s);overflow:hidden;
-  box-shadow:var(--shadow-l);border:1px solid rgba(244,237,224,.1);
-}
-.fenetre__barre{
-  display:flex;align-items:center;gap:5px;padding:8px 12px;background:#17301F;
-}
-.fenetre__barre i{width:7px;height:7px;border-radius:50%;background:rgba(244,237,224,.26);flex:none}
-.fenetre__barre em{
-  font-style:normal;margin-left:10px;font-size:10px;letter-spacing:.02em;
-  color:rgba(244,237,224,.5);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
-}
-.fenetre img{width:100%;height:auto;display:block}
-.telephone{
-  border-radius:clamp(14px,1.6vw,22px);overflow:hidden;background:#0F1F16;
-  border:3px solid #17301F;box-shadow:var(--shadow-l);
-}
-.telephone img{width:100%;height:auto;display:block}
-
-.vitrine__nom{
-  position:absolute;left:50%;bottom:14px;transform:translate(-50%,8px);
-  display:flex;flex-direction:column;align-items:center;gap:1px;
-  padding:9px 16px;border-radius:var(--pilule);
-  background:rgba(22,45,32,.86);backdrop-filter:blur(10px);
-  opacity:0;pointer-events:none;transition:opacity .25s var(--ease),transform .25s var(--ease);
-  white-space:nowrap;
-}
-.vitrine__nom b{font-size:13px;font-weight:700;color:var(--sand-light)}
-.vitrine__nom span{font-size:11px;color:rgba(244,237,224,.66)}
-@media (hover:hover){
-  .vitrine__cadre:hover{transform:translateY(-10px) translateZ(60px) rotate(0deg);z-index:6}
-  .vitrine__cadre:hover .vitrine__nom{opacity:1;transform:translate(-50%,0)}
-}
-@media (max-width:860px){
-  .vitrine__cadre--gauche{display:none}
-  .vitrine__scene{gap:0}
-  .vitrine__cadre--centre{width:76vw;transform:none}
-  .vitrine__cadre--tel{width:24vw;margin-left:-10vw;transform:rotate(3deg)}
+/* Le mot souligné : un trait ambre sous l'expression qui porte la
+   promesse. Dessiné, pas un soulignement du navigateur. */
+.souligne{position:relative;white-space:nowrap}
+.souligne::after{
+  content:"";position:absolute;left:0;right:0;bottom:-.08em;height:.09em;
+  background:var(--ambre);border-radius:2px;
 }
 
-/* ---------- La bande de confiance ---------- */
-.bande{padding-block:var(--s4);overflow:hidden}
-.bande__defile{display:flex;width:max-content}
-.bande__piste{
-  display:flex;align-items:center;gap:var(--s4);list-style:none;
-  padding-right:var(--s4);
-  font-size:clamp(15px,1.5vw,19px);font-weight:500;
-  color:rgba(31,61,43,.7);white-space:nowrap;
-  animation:bande-defile 48s linear infinite;
+@media (max-width:1000px){
+  .scene{height:195svh}
+  .scene__colle{
+    grid-template-columns:1fr;align-content:start;gap:var(--s4);
+    padding-top:calc(96px + var(--bandeau-h));
+  }
+  .scene__zoom{justify-self:center;max-width:none;width:100%}
+  .scene__texte .display{max-width:none}
+  .scene__invite{display:none}
 }
-.bande__piste li[aria-hidden]{color:var(--violet);font-weight:700}
-@keyframes bande-defile{from{transform:translateX(0)}to{transform:translateX(-100%)}}
-.bande:hover .bande__piste,.bande:focus-within .bande__piste{animation-play-state:paused}
-
-/* ---------- Les constats ---------- */
-.constats{list-style:none;display:flex;flex-direction:column;gap:var(--s6);margin-top:var(--s6);counter-reset:c}
-.constat{display:grid;grid-template-columns:auto 1fr;column-gap:var(--s4);row-gap:var(--s2);align-items:start}
-.constat__no{
-  font-family:var(--font-titre);font-size:clamp(34px,4vw,56px);font-weight:600;
-  color:rgba(244,237,224,.22);line-height:1;
-}
-.constat__t{
-  font-family:var(--font-titre);font-size:clamp(23px,2.8vw,36px);font-weight:600;
-  line-height:1.22;letter-spacing:-.015em;color:var(--sand-light);
-}
-.constat__t em{font-style:italic;color:#C4A9FF}
-.constat__d{grid-column:2;font-size:var(--t-corps);line-height:1.65;color:var(--muted-on-forest);max-width:62ch}
-@media (max-width:640px){
-  .constat{grid-template-columns:1fr;row-gap:10px}
-  .constat__d{grid-column:1}
+@media (prefers-reduced-motion:reduce){
+  .scene{height:auto}
+  .scene__colle{position:static;height:auto;padding-block:calc(120px + var(--bandeau-h)) var(--s8)}
+  .scene__texte{transform:none;opacity:1}
+  .scene__zoom{transform:none}
+  .scene__invite{display:none}
+  .scene__invite svg{animation:none}
 }
 
-/* ---------- Les trois étapes ---------- */
-.etapes{
-  list-style:none;display:grid;grid-template-columns:repeat(3,1fr);
-  gap:var(--gutter);margin-top:var(--s8);position:relative;
-}
-.etapes__ligne{
-  position:absolute;left:8%;right:8%;top:28px;width:84%;height:8px;overflow:visible;
-}
-.etapes__ligne path{
-  fill:none;stroke:var(--sand-deep);stroke-width:2;stroke-dasharray:1;stroke-dashoffset:1;
-  stroke-linecap:round;transition:stroke-dashoffset 1.1s var(--ease);
-}
-.etapes.tracee .etapes__ligne path{stroke-dashoffset:0}
-.etape{display:flex;flex-direction:column;align-items:flex-start;gap:var(--s2);position:relative;z-index:1}
-.etape__pastille{
-  width:56px;height:56px;border-radius:50%;flex:none;display:grid;place-items:center;
-  background:var(--sand-light);color:var(--forest);border:2px solid var(--sand-deep);
-}
-.etape__pastille svg{width:24px;height:24px}
-.etape h3{font-size:clamp(20px,2vw,26px)}
-.etape p{font-size:var(--t-corps);line-height:1.65;color:var(--muted-on-sand);max-width:40ch}
-.etape__duree{
-  margin-top:auto;font-size:13px;font-weight:600;text-transform:uppercase;
-  letter-spacing:.14em;color:var(--violet-hover);
-}
-@media (max-width:820px){
-  .etapes{grid-template-columns:1fr;gap:var(--s6)}
-  .etapes__ligne{display:none}
-}
+/* Le bouton principal garde le vrai bleu de la marque, même posé sur
+   le bleu nuit : le --blue contextuel y est éclairci pour les liens,
+   ce qui donnait un bouton délavé. */
+.btn--glow{background:var(--bleu);color:#FFFFFF;border-color:var(--bleu)}
+.btn--glow:hover{background:#2A8BF0;border-color:#2A8BF0}
+.sur-nuit .btn:not(.btn--glow){border-color:rgba(255,255,255,.4);color:#FFFFFF;background:transparent}
+.sur-nuit .btn:not(.btn--glow):hover{background:rgba(255,255,255,.1);border-color:#FFFFFF}
 
-/* ---------- Les réalisations ---------- */
+/* =========================================================
+   CE QUE ÇA CHANGE — trois gains
+   ========================================================= */
+.gains{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gutter);margin-top:var(--s6)}
+.gain{
+  background:var(--surface);border-radius:var(--radius);padding:var(--s4);
+  display:flex;flex-direction:column;align-items:flex-start;gap:12px;
+  box-shadow:var(--shadow-s);
+}
+.gain__icone{
+  width:54px;height:54px;border-radius:14px;flex:none;display:grid;place-items:center;
+  background:rgba(0,113,227,.09);color:var(--bleu);
+}
+.gain__icone svg{width:26px;height:26px}
+.gain h3{margin-top:4px}
+.gain p{font-size:var(--t-corps);line-height:1.6;color:var(--muted)}
+.gain__chiffre{
+  margin-top:auto;padding-top:var(--s3);border-top:1px solid var(--rule);
+  font-size:13px;line-height:1.5;color:var(--muted);width:100%;
+}
+.gain__chiffre b{
+  font-size:19px;font-weight:700;color:var(--ambre-encre);
+  font-variant-numeric:tabular-nums;
+}
+@media (max-width:900px){.gains{grid-template-columns:1fr;max-width:540px;margin-inline:auto}}
+
+/* =========================================================
+   LES TROIS TEMPS, AVEC LEUR PHOTO
+   ========================================================= */
+.temps{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gutter);margin-top:var(--s6)}
+.temps__t{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.temps__img{
+  width:100%;aspect-ratio:4/3;overflow:hidden;border-radius:var(--radius);
+  margin-bottom:var(--s2);background:var(--nuit-clair);
+}
+.temps__img img{width:100%;height:100%;object-fit:cover;display:block;
+  transition:transform .6s var(--ease)}
+@media (hover:hover){.temps__t:hover .temps__img img{transform:scale(1.04)}}
+.temps__no{
+  font-size:12px;font-weight:600;letter-spacing:.2em;color:var(--ambre);
+}
+.temps__t p{font-size:var(--t-corps);line-height:1.6;color:var(--muted);max-width:40ch}
+.temps__quand{
+  margin-top:auto;padding-top:var(--s2);
+  font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.14em;
+  color:var(--encre-nuit);
+}
+@media (max-width:900px){.temps{grid-template-columns:1fr;max-width:540px;margin-inline:auto;gap:var(--s6)}}
+
+/* =========================================================
+   LES RÉALISATIONS
+   ========================================================= */
 .oeuvres{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--gutter);margin-top:var(--s6)}
 .oeuvre{
   display:flex;flex-direction:column;gap:var(--s3);
-  background:var(--forest-soft);border-radius:var(--radius);padding:var(--s3);
-  box-shadow:var(--shadow-m);
-  transition:transform .3s var(--ease),box-shadow .3s var(--ease);
+  background:var(--surface);border-radius:var(--radius);padding:var(--s3);
+  box-shadow:var(--shadow-s);
+  transition:box-shadow .3s var(--ease);
 }
 .oeuvre--large{grid-column:1 / -1;flex-direction:row;align-items:center;gap:var(--s6);padding:var(--s4)}
 .oeuvre__image{flex:1 1 56%;min-width:0;border-radius:var(--radius-s);overflow:hidden;display:block}
 .oeuvre__image img{width:100%;height:auto;display:block;transition:transform .5s var(--ease)}
-.oeuvre__corps{display:flex;flex-direction:column;align-items:flex-start;gap:12px;flex:1 1 40%}
-.oeuvre__t{font-family:var(--font-titre);font-size:clamp(22px,2.2vw,30px);font-weight:600;
-  letter-spacing:-.02em;color:var(--sand-light);display:block}
-.oeuvre__d{font-size:var(--t-corps);line-height:1.65;color:var(--muted-on-forest);max-width:46ch;display:block}
-.oeuvre__lien{color:#C4A9FF;font-weight:500;display:inline-flex;align-items:center;gap:7px;margin-top:4px}
+.oeuvre__corps{display:flex;flex-direction:column;align-items:flex-start;gap:11px;flex:1 1 40%}
+.oeuvre__t{font-size:clamp(21px,2vw,28px);font-weight:600;letter-spacing:-.02em;color:var(--ink);display:block}
+.oeuvre__d{font-size:var(--t-corps);line-height:1.6;color:var(--muted);max-width:46ch;display:block}
+.oeuvre__lien{color:var(--blue);font-weight:500;display:inline-flex;align-items:center;gap:7px;margin-top:2px}
 @media (hover:hover){
-  .oeuvre:hover{box-shadow:var(--shadow-l)}
+  .oeuvre:hover{box-shadow:var(--shadow-m)}
   .oeuvre:hover .oeuvre__image img{transform:scale(1.03)}
-  .oeuvre:hover .oeuvre__lien .arw{transform:translate(3px,-3px)}
 }
 @media (max-width:860px){
   .oeuvres{grid-template-columns:1fr}
   .oeuvre--large{flex-direction:column;align-items:stretch;gap:var(--s3);padding:var(--s3)}
 }
 
-/* ---------- Les témoignages ---------- */
-.temoins{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gutter);margin-top:var(--s6)}
-.temoin{
-  display:flex;flex-direction:column;gap:var(--s2);
-  background:var(--forest-soft);border-radius:var(--radius);padding:var(--s4);
-  box-shadow:var(--shadow-m);
+/* =========================================================
+   LES AVIS
+   ========================================================= */
+.note-avis{display:inline-flex;align-items:center;gap:10px;font-size:var(--t-petit);color:var(--muted)}
+.note-avis b{color:var(--ink);font-weight:700}
+.paroles{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gutter);margin-top:var(--s6)}
+.parole{
+  background:var(--surface);border-radius:var(--radius);padding:var(--s4);
+  display:flex;flex-direction:column;gap:var(--s3);
 }
-.temoin__txt{
-  font-family:var(--font-titre);font-size:19px;font-weight:400;line-height:1.5;
-  color:var(--sand-light);font-style:italic;
+.parole blockquote{font-size:18px;line-height:1.55;color:var(--ink)}
+.parole blockquote::before{content:"\00ab\00a0"}
+.parole blockquote::after{content:"\00a0\00bb"}
+.parole__qui{
+  margin-top:auto;padding-top:var(--s2);border-top:1px solid var(--rule);
+  font-size:var(--t-petit);font-weight:600;color:var(--ink);
+  display:flex;flex-direction:column;gap:2px;
 }
-.temoin__txt::before{content:"\00ab\00a0"}
-.temoin__txt::after{content:"\00a0\00bb"}
-.temoin__qui{margin-top:auto;padding-top:var(--s2);border-top:1px solid rgba(244,237,224,.14);
-  display:flex;flex-direction:column;gap:2px}
-.temoin__qui b{font-size:var(--t-petit);font-weight:600;color:var(--sand-light)}
-.temoin__qui span{font-size:13px;color:rgba(244,237,224,.6)}
-.ruban__note{display:inline-flex;align-items:center;gap:10px;font-size:var(--t-petit);color:var(--muted)}
-.ruban__chiffre b{color:var(--ink);font-weight:700}
-.ruban__mention{margin-top:var(--s4);font-size:13px;line-height:1.6;color:rgba(244,237,224,.58);max-width:76ch}
-@media (max-width:860px){ .temoins{grid-template-columns:1fr} }
+.parole__qui span{font-weight:400;font-size:13px;color:var(--muted)}
+.mention{margin-top:var(--s4);font-size:13px;line-height:1.6;color:var(--muted);max-width:76ch}
+@media (max-width:900px){.paroles{grid-template-columns:1fr;max-width:540px;margin-inline:auto}}
 
-/* ---------- L'appel final ---------- */
+/* =========================================================
+   L'APPEL FINAL
+   ========================================================= */
 .appel{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(var(--s4),5vw,var(--s8));align-items:center}
 .appel__texte{display:flex;flex-direction:column;align-items:flex-start;gap:var(--s3)}
-.appel__points{list-style:none;display:flex;flex-direction:column;gap:12px;margin-top:var(--s1)}
-.appel__points li{position:relative;padding-left:28px;font-size:var(--t-corps);color:var(--muted-on-forest);line-height:1.5}
+.appel__points{list-style:none;display:flex;flex-direction:column;gap:11px;margin-top:var(--s1)}
+.appel__points li{position:relative;padding-left:28px;font-size:var(--t-corps);color:var(--muted);line-height:1.5}
 .appel__points li::before{
-  content:"";position:absolute;left:0;top:.28em;width:11px;height:6px;
-  border-left:2px solid var(--violet);border-bottom:2px solid var(--violet);
+  content:"";position:absolute;left:0;top:.3em;width:11px;height:6px;
+  border-left:2px solid var(--ambre);border-bottom:2px solid var(--ambre);
   transform:rotate(-45deg);
 }
 .appel__form{
-  background:var(--sand-light);border-radius:var(--radius);padding:clamp(var(--s3),3vw,var(--s4));
+  background:#FFFFFF;border-radius:var(--radius);padding:clamp(var(--s3),3vw,var(--s4));
   display:flex;flex-direction:column;gap:var(--s2);box-shadow:var(--shadow-l);
-  --ink: var(--ink-on-sand);
-  --muted: var(--muted-on-sand);
-  --black: var(--ink-on-sand);
-  --dark-gray: var(--ink-on-sand);
-  --gray: var(--muted-on-sand);
-  color:var(--ink-on-sand);
+  --white:#FFFFFF; --off-white:#F5F5F7; --light-gray:#F2F2F4;
+  --black:#0A2540; --dark-gray:#0A2540; --gray:#3C4A5C; --gris-muet:#5A6B7F;
+  --ink:#0A2540; --muted:#3C4A5C;
+  --rule:rgba(10,37,64,.10); --rule-2:rgba(10,37,64,.18);
+  --blue:var(--bleu);
+  color:#0A2540;
 }
-.appel__form-t{font-family:var(--font-titre);font-size:24px;font-weight:600;color:var(--forest);margin-bottom:4px}
-.appel__form .field input{background:#FFFFFF;border-color:var(--sand-deep)}
+.appel__form-t{font-size:21px;font-weight:600;letter-spacing:-.02em;color:#0A2540;margin-bottom:4px}
 .appel__form .btn{width:100%;margin-top:var(--s1)}
-.appel__form .btn--glow{box-shadow:0 10px 28px rgba(22,45,32,.18)}
-.appel__promesse{font-size:13px;line-height:1.5;color:var(--muted-on-sand);text-align:center}
-.appel__promesse a{color:var(--violet-hover);font-weight:600}
-.appel__etat{font-size:var(--t-petit);text-align:center;color:var(--forest);min-height:0}
+.appel__promesse{font-size:13px;line-height:1.5;color:#3C4A5C;text-align:center}
+.appel__promesse a{color:var(--bleu);font-weight:600}
+.appel__etat{font-size:var(--t-petit);text-align:center;color:#0A2540;min-height:0}
 .appel__etat:empty{display:none}
 .appat{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
-@media (max-width:900px){ .appel{grid-template-columns:1fr;gap:var(--s4)} }
+@media (max-width:900px){.appel{grid-template-columns:1fr;gap:var(--s4)}}
 
-/* ---------- Le bouton collant du mobile ---------- */
+/* =========================================================
+   LE BOUTON QUI SUIT LE POUCE
+   ========================================================= */
 .cta-collant{
   position:fixed;left:16px;right:16px;bottom:16px;z-index:400;
   display:none;align-items:center;justify-content:center;gap:10px;
   padding:16px 24px;border-radius:var(--pilule);
-  background:var(--violet);color:#FFFFFF;font-size:17px;font-weight:700;
-  box-shadow:0 0 0 2px var(--sand), 0 10px 30px rgba(22,45,32,.4);
+  background:var(--bleu);color:#FFFFFF;font-size:17px;font-weight:600;
+  box-shadow:0 10px 30px rgba(10,37,64,.4);
   transform:translateY(130%);transition:transform .3s var(--ease);
 }
 .cta-collant .arw{background:#FFFFFF}
 @media (max-width:900px){
   .cta-collant{display:flex}
   .cta-collant.visible{transform:translateY(0)}
-  body{padding-bottom:0}
 }
-
-/* ---------- Le hero ne se fond pas ---------- */
-.hero .reveal,.hero .vitrine{opacity:1;transform:none}
 
 /* =========================================================
-   LES CARTES D'OFFRES, VERSION CHALEUREUSE
+   LES CARTES D'OFFRES
 
-   Trois colonnes, celle du milieu plus haute de 24 px et posée sur le
-   vert forêt. C'est l'ancrage : on ne montre pas trois options de même
-   poids, on en désigne une, et les deux autres servent de repère. Le
-   badge qui la coiffe annonce un fait vérifié, pas une suggestion.
+   Trois cartes, celle du milieu posée sur le bleu nuit et surélevée.
+   C'est l'ancrage : on ne montre pas trois options de même poids, on en
+   désigne une, et les deux autres servent de repère.
    ========================================================= */
 .prix--trois{
-  grid-template-columns:repeat(3,1fr);gap:clamp(var(--s2),2vw,var(--gutter));
-  align-items:stretch;margin-top:var(--s6);
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:clamp(var(--s2),2vw,var(--gutter));align-items:stretch;margin-top:var(--s6);
 }
-@media (max-width:980px){ .prix--trois{grid-template-columns:1fr;max-width:520px;margin-inline:auto} }
+@media (max-width:980px){.prix--trois{grid-template-columns:1fr;max-width:520px;margin-inline:auto}}
 
 .offre{
-  background:var(--sand-light);border:0;border-radius:var(--radius);
+  position:relative;background:var(--surface);border-radius:var(--radius);
   padding:var(--s4) clamp(var(--s3),2.2vw,var(--s4)) var(--s3);
-  box-shadow:var(--shadow-s);gap:var(--s2);overflow:visible;
+  display:flex;flex-direction:column;gap:var(--s2);
+  box-shadow:var(--shadow-s);
 }
 .offre__tete{display:flex;align-items:center;gap:12px}
 .offre__sceau{
-  width:46px;height:46px;border-radius:14px;background:var(--sand);
-  border:1px solid var(--sand-deep);color:var(--forest);
+  width:46px;height:46px;border-radius:13px;flex:none;display:grid;place-items:center;
+  background:rgba(0,113,227,.09);color:var(--bleu);
 }
-.offre__m{width:26px;height:26px}
-.offre__nom{font-family:var(--font-titre);font-size:26px;font-weight:600;color:var(--forest)}
-.offre__pour{font-size:var(--t-petit);color:var(--muted-on-sand);line-height:1.5;min-height:3em}
+.offre__m{width:26px;height:26px;display:block}
+.offre__nom{font-size:24px;font-weight:600;letter-spacing:-.022em;color:var(--ink)}
+.offre__pour{font-size:var(--t-petit);color:var(--muted);line-height:1.5;min-height:3em}
 
 .offre__tarif{
   display:flex;flex-direction:column;align-items:flex-start;gap:3px;
-  padding-block:var(--s2) var(--s3);border-bottom:1px solid var(--sand-deep);border-top:0;
+  padding-block:var(--s2) var(--s3);border-bottom:1px solid var(--rule);
 }
 .offre__amorce{
-  font-family:var(--font);font-size:12px;font-weight:600;text-transform:uppercase;
-  letter-spacing:.18em;color:var(--muted-on-sand);
+  font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.16em;color:var(--muted);
 }
 .offre__prix{
-  font-family:var(--font-titre);font-size:clamp(42px,4.2vw,56px);font-weight:600;
-  letter-spacing:-.03em;color:var(--forest);line-height:1;
-  display:flex;align-items:flex-start;font-variant-numeric:tabular-nums;
+  font-size:clamp(40px,4vw,52px);font-weight:700;letter-spacing:-.035em;
+  color:var(--ink);line-height:1;display:flex;align-items:flex-start;
+  font-variant-numeric:tabular-nums;
 }
-.offre__devise{font-size:.44em;font-weight:500;line-height:1;margin-left:.12em;padding-top:.2em;opacity:.6}
-.offre__cadence{font-size:13px;color:var(--muted-on-sand)}
-.offre__prix--devis{font-family:var(--font-titre);font-size:28px;font-weight:600;color:var(--forest)}
-
-.offre__resultat{
-  font-family:var(--font-titre);font-size:19px;font-style:italic;font-weight:400;
-  line-height:1.45;color:var(--forest);
-}
+.offre__devise{font-size:.44em;font-weight:500;line-height:1;margin-left:.12em;padding-top:.2em;opacity:.55}
+.offre__cadence{font-size:13px;color:var(--muted)}
+.offre__prix--devis{font-size:26px;font-weight:600;color:var(--ink)}
+.offre__resultat{font-size:17px;line-height:1.5;color:var(--ink);font-weight:500}
 
 .offre__liste{list-style:none;display:flex;flex-direction:column;gap:11px;margin-top:4px}
-.offre__liste li{
-  display:flex;align-items:flex-start;gap:10px;padding-left:0;position:static;
-  font-size:var(--t-petit);line-height:1.5;color:var(--ink-on-sand);
-}
-.offre__liste li::before{display:none}
-.coche{
-  width:17px;height:17px;flex:none;margin-top:.12em;
-  color:var(--forest);opacity:.75;
-}
+.offre__liste li{display:flex;align-items:flex-start;gap:10px;
+  font-size:var(--t-petit);line-height:1.5;color:var(--ink)}
+.coche{width:17px;height:17px;flex:none;margin-top:.12em;color:var(--bleu)}
 
 .offre__delai{
-  margin-top:auto;padding-top:var(--s3);border-top:1px solid var(--sand-deep);
-  display:block;text-align:left;
-  font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.14em;
-  color:var(--violet-hover);
+  margin-top:auto;padding-top:var(--s3);border-top:1px solid var(--rule);
+  font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.14em;
+  color:var(--ambre-encre);
 }
 .offre .btn{margin-top:var(--s2);width:100%}
-.offre__rassure{
-  margin-top:10px;text-align:center;font-size:13px;color:var(--muted-on-sand);
-}
+.offre__rassure{margin-top:10px;text-align:center;font-size:13px;color:var(--muted)}
 
 /* La carte mise en avant */
 .offre--phare{
-  background:var(--forest);color:var(--ink-on-forest);
-  margin-top:-24px;padding-top:calc(var(--s4) + 24px);
-  box-shadow:var(--shadow-l);position:relative;
-  --ink: var(--ink-on-forest);
-  --muted: var(--muted-on-forest);
+  background:var(--nuit);margin-top:-22px;padding-top:calc(var(--s4) + 22px);
+  box-shadow:var(--shadow-l);
+  --white:var(--nuit-clair); --off-white:var(--nuit-fonce); --light-gray:var(--nuit-clair);
+  --black:#FFFFFF; --dark-gray:#FFFFFF; --gray:var(--encre-nuit); --gris-muet:var(--encre-nuit);
+  --ink:#FFFFFF; --muted:var(--encre-nuit);
+  --rule:rgba(255,255,255,.18); --rule-2:rgba(255,255,255,.3);
+  color:#FFFFFF;
 }
-.offre--phare .offre__nom,.offre--phare .offre__prix,.offre--phare .offre__resultat{color:var(--sand-light)}
-.offre--phare .offre__pour,.offre--phare .offre__cadence,
-.offre--phare .offre__amorce,.offre--phare .offre__rassure{color:var(--muted-on-forest)}
-.offre--phare .offre__liste li{color:var(--sand-light)}
-.offre--phare .coche{color:#C4A9FF;opacity:1}
-.offre--phare .offre__sceau{background:var(--forest-soft);border-color:rgba(244,237,224,.22);color:var(--sand-light)}
-.offre--phare .offre__tarif,.offre--phare .offre__delai{border-color:rgba(244,237,224,.2)}
-.offre--phare .offre__delai{color:#C4A9FF}
+.offre--phare .offre__sceau{background:rgba(255,255,255,.12);color:#6FB4FF}
+.offre--phare .coche{color:#6FB4FF}
+.offre--phare .offre__delai{color:var(--ambre)}
 .offre__badge{
   position:absolute;top:0;left:50%;transform:translate(-50%,-50%);
-  white-space:nowrap;box-shadow:0 6px 18px rgba(22,45,32,.3);
+  white-space:nowrap;box-shadow:0 6px 18px rgba(10,37,64,.28);
 }
-@media (max-width:980px){
-  .offre--phare{margin-top:var(--s3);padding-top:var(--s4)}
+.badge{
+  display:inline-flex;align-items:center;gap:7px;padding:6px 14px;border-radius:var(--pilule);
+  background:rgba(0,113,227,.1);color:var(--bleu-fonce);
+  font-size:13px;font-weight:600;letter-spacing:.01em;
 }
+.sur-nuit .badge{background:rgba(255,255,255,.12);color:#FFFFFF}
+.badge--violet{background:var(--ambre);color:#0A2540;font-weight:700}
+@media (max-width:980px){.offre--phare{margin-top:var(--s3);padding-top:var(--s4)}}
 
-/* ---------- L'abonnement, présenté à part ---------- */
+/* L'abonnement, présenté à part : ce n'est pas un quatrième produit,
+   c'est une façon de payer les trois autres. */
 .abo{
   margin-top:var(--s4);padding:var(--s4);border-radius:var(--radius);
-  background:transparent;border:1.5px dashed var(--sand-deep);
+  border:1.5px dashed var(--rule-2);
   display:flex;align-items:center;justify-content:space-between;gap:var(--s4);flex-wrap:wrap;
 }
 .abo__texte{flex:1 1 440px;display:flex;flex-direction:column;align-items:flex-start;gap:10px}
-.abo__texte p{font-size:var(--t-corps);line-height:1.6;color:var(--muted-on-sand);max-width:64ch}
-.abo__texte p b{color:var(--forest);font-weight:600}
+.abo__texte p{font-size:var(--t-corps);line-height:1.6;color:var(--muted);max-width:64ch}
+.abo__texte p b{color:var(--ink);font-weight:600}
 .abo .btn{flex:none}
 
-/* ---------- La garantie ---------- */
-.garantie{
-  margin-top:var(--s6);padding-top:var(--s4);border-top:1px solid var(--sand-deep);
-}
+/* La garantie */
+.garantie{margin-top:var(--s6);padding-top:var(--s4);border-top:1px solid var(--rule)}
 .garantie__t{
-  font-family:var(--font);font-size:12px;font-weight:600;text-transform:uppercase;
-  letter-spacing:.18em;color:var(--muted-on-sand);margin-bottom:var(--s3);text-align:center;
+  font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.16em;
+  color:var(--muted);margin-bottom:var(--s3);text-align:center;
 }
-.garantie__l{
-  list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:var(--gutter);
-}
+.garantie__l{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:var(--gutter)}
 .garantie__l li{display:flex;flex-direction:column;gap:6px}
-.garantie__l b{font-size:var(--t-petit);font-weight:600;color:var(--forest)}
-.garantie__l span{font-size:13px;line-height:1.55;color:var(--muted-on-sand)}
-@media (max-width:980px){ .garantie__l{grid-template-columns:repeat(2,1fr)} }
-@media (max-width:560px){ .garantie__l{grid-template-columns:1fr} }
-
-/* =========================================================
-   CORRECTIONS MESURÉES SUR CAPTURE
-
-   1. L'arc d'une section montait de 56 px dans la section précédente et
-      recouvrait son texte. Visible sur la bande de confiance, haute de
-      64 px seulement : l'arc vert en mangeait la moitié. Toute section
-      suivie d'un arc réserve désormais la place.
-
-   2. Le trait sous le mot-clé était deux fois plus fin sous un h2 que
-      sous le titre du hero : la boîte du tracé est exprimée en em, donc
-      sa mise à l'échelle verticale amincissait le trait avec le corps.
-      vector-effect règle l'épaisseur en pixels d'écran, une bonne fois.
-
-   3. La vitrine penchait à droite : le cadre de gauche portait un
-      translateX de 6 % qui décalait tout le groupe.
-   ========================================================= */
-
-.sur-sable:has(+ .arc),
-.sur-foret:has(+ .arc),
-.bande:has(+ .arc){ padding-bottom:calc(var(--sec) * .5 + 64px) }
-.bande:has(+ .arc){ padding-bottom:88px }
-
-.mot__trait{bottom:-.24em;height:.3em}
-.mot__trait path{stroke-width:5;vector-effect:non-scaling-stroke}
-.display .mot__trait path{stroke-width:7}
-
-.vitrine__cadre--gauche{transform:translateZ(-180px) rotateY(13deg) rotate(-2.5deg)}
-.vitrine__scene{padding-left:calc(var(--pad) + 2vw)}
-
-/* Le libellé du formulaire court répétait mot pour mot celui de son
-   bouton. Deux fois la même phrase à dix centimètres d'écart. */
-.appel__form-t{font-size:22px}
-
-/* =========================================================
-   LES CONTRASTES, APRÈS MESURE
-
-   Chaque valeur ci-dessous vient d'un calcul, pas d'une impression.
-   Le rapport atteint est noté en regard.
-   ========================================================= */
-
-/* Le bouton principal passe de 18 à 19 px. Sous WCAG, un texte compte
-   comme « grand » — et bascule donc du seuil de 4,5 à celui de 3 — à
-   partir de 18,66 px en gras. À 18 px il manquait 0,66 px, et le blanc
-   sur violet, à 4,23:1, échouait pour cette seule raison. */
-.btn{font-size:19px}
-
-/* Les petites surfaces violettes ne peuvent pas invoquer la règle des
-   grands textes : elles prennent le violet foncé, 5,70:1 en blanc. */
-.nav__cta,.badge--violet,.bandeau__btn--ok{background:var(--violet-hover)}
-.nav__cta:hover,.badge--violet:hover{background:#6B31D4}
-
-/* Texte violet : la déclinaison foncée sur sable (6,29:1), la claire
-   sur forêt (5,94:1 sur le fond, 4,60:1 sur une carte). */
-.link-t,.sur-sable .link-t{color:var(--violet-texte)}
-.sur-foret .link-t,.sur-foret .oeuvre__lien{color:var(--violet-clair)}
-.etape__duree,.offre__delai,.appel__promesse a{color:var(--violet-texte)}
-.offre--phare .offre__delai{color:var(--violet-clair)}
-.badge-sete b{color:var(--violet-clair)}
-.sur-sable .badge-sete b{color:var(--violet-texte)}
-
-/* Textes atténués relevés un par un, là où ils portaient leur propre
-   opacité au lieu du jeton commun. */
-.vitrine__chapo{color:rgba(244,237,224,.66)}          /* 3,81 → 5,4   */
-.fenetre__barre em{color:rgba(244,237,224,.62)}       /* 4,20 → 5,1   */
-.bande__piste{color:var(--muted-on-sand)}             /* 4,11 → 4,95  */
-.nav__logo em{color:rgba(244,237,224,.82)}            /* 3,94 → 6,9   */
-.temoin__qui span{color:rgba(244,237,224,.72)}        /* 3,99 → 5,0   */
-.ruban__mention{color:rgba(244,237,224,.70)}
-.field label{color:rgba(31,61,43,.78)}                /* 3,61 → 5,6   */
-
-/* Les numéros des constats sont décoratifs et portent aria-hidden : ils
-   ne sont pas soumis au seuil. Ils étaient malgré tout à la limite du
-   visible, à 1,85:1. */
-.constat__no{color:rgba(244,237,224,.34)}
-
-.constat__no{color:rgba(244,237,224,.42)}             /* 2,56 → 3,3   */
-/* Le lien de la politique de confidentialité, dans le bandeau cookies :
-   il héritait du violet des fonds d'action, 3,64:1 sur sable clair. */
-.bandeau a,.bandeau__txt a{color:var(--violet-texte);text-decoration-thickness:1px;text-underline-offset:3px}
-
-/* =========================================================
-   RETOUCHES MESURÉES SUR TÉLÉPHONE
-
-   Le trait passait au ras de la ligne de base : sous « en ligne », il
-   traversait la descendante du g. Mesuré à -12,5 px pour un corps de
-   52 px. Il descend, et son arc gagne en amplitude.
-   ========================================================= */
-.mot__trait{bottom:-.34em;height:.4em}
-.mot__trait path{stroke-width:6}
-.display .mot__trait path{stroke-width:8}
-
-@media (max-width:700px){
-  /* Le bouton principal passait sur deux lignes à 390 px, la flèche
-     seule sur la seconde. Il garde ses 19 px — en-dessous, le blanc sur
-     violet repasse sous le seuil de contraste — et rend des marges. */
-  .btn{padding-inline:20px;gap:8px}
-  .hero__actions .btn{width:100%}
-
-  /* Le retour à la ligne forcé du titre laissait « clients. » seul sur
-     une quatrième ligne. Sur petit écran, le texte se répartit mieux
-     tout seul. */
-  .display br{display:none}
-  .hero .display{max-width:none}
-}
+.garantie__l b{font-size:var(--t-petit);font-weight:600;color:var(--ink)}
+.garantie__l span{font-size:13px;line-height:1.55;color:var(--muted)}
+@media (max-width:980px){.garantie__l{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.garantie__l{grid-template-columns:1fr}}
 
 /* =========================================================
    LA PROPAGATION AUX 59 AUTRES PAGES
 
-   Les pages générées ne portent pas les classes .sur-sable et
-   .sur-foret : elles alignent des <section class="container pad-y">,
-   héritées de la charte précédente où tout le site était blanc.
-
-   Posées telles quelles sur le nouveau fond, leurs titres se
-   retrouvaient en vert foncé sur vert foncé — invisibles. Plutôt que
-   de réécrire soixante gabarits, deux règles :
-
-     1. une section qui porte .container devient pleine largeur, en
-        reportant la gouttière dans son padding — le texte garde donc
-        exactement la même colonne qu'avant ;
-     2. une section sur deux prend le vert, l'autre le sable, et chacune
-        redéfinit l'encre qui va avec.
-
-   Les pages qui déclarent déjà leur fond, comme l'accueil, sont
-   exclues : :not([class*="sur-"]) les laisse tranquilles.
+   Les pages générées alignent des <section class="container pad-y">,
+   héritées d'une charte où tout était blanc. Deux règles suffisent :
+   une section qui porte .container devient pleine largeur en reportant
+   la gouttière dans son padding, et une section sur deux prend le bleu
+   nuit. Les pages qui déclarent déjà leur fond sont exclues.
    ========================================================= */
 main.wrap > section.container:not([class*="sur-"]),
 main.wrap > section:not([class*="sur-"]):not(.container){
   max-width:none;width:100%;
   padding-inline:max(var(--pad), calc((100% - var(--maxw)) / 2 + var(--pad)));
-  position:relative;isolation:isolate;
+  position:relative;
 }
-
 main.wrap > section:not([class*="sur-"]):nth-of-type(odd){
-  background:var(--forest);
-  --ink: var(--ink-on-forest);
-  --muted: var(--muted-on-forest);
-  --surface: var(--forest-soft);
-  --fond: var(--forest);
-  --white: var(--forest-soft);
-  --off-white: var(--forest-deep);
-  --light-gray: var(--forest-soft);
-  --dark-gray: var(--ink-on-forest);
-  --black: var(--ink-on-forest);
-  --gray: var(--muted-on-forest);
-  --gris-muet: var(--muted-on-forest);
-  --blue: var(--violet-clair);
-  --blue-dark: var(--violet-clair);
-  --rule: rgba(244, 237, 224, .16);
-  --rule-2: rgba(244, 237, 224, .30);
-  color:var(--ink-on-forest);
+  background:var(--nuit);
+  --white:var(--nuit-clair); --off-white:var(--nuit-fonce); --light-gray:var(--nuit-clair);
+  --black:#FFFFFF; --dark-gray:#FFFFFF; --gray:var(--encre-nuit); --gris-muet:var(--encre-nuit);
+  --ink:#FFFFFF; --muted:var(--encre-nuit); --surface:var(--nuit-clair);
+  --rule:rgba(255,255,255,.14); --rule-2:rgba(255,255,255,.26);
+  --blue:#6FB4FF; --blue-dark:#9ACCFF;
+  color:#FFFFFF;
 }
 main.wrap > section:not([class*="sur-"]):nth-of-type(even){
-  background:var(--sand);
-  --ink: var(--ink-on-sand);
-  --muted: var(--muted-on-sand);
-  --surface: var(--sand-light);
-  --fond: var(--sand);
-  --white: var(--sand-light);
-  --off-white: #EFE6D4;
-  --light-gray: #EFE6D4;
-  --dark-gray: var(--ink-on-sand);
-  --black: var(--ink-on-sand);
-  --gray: var(--muted-on-sand);
-  --gris-muet: var(--muted-on-sand);
-  --blue: var(--violet-texte);
-  --blue-dark: var(--violet-texte);
-  --rule: rgba(31, 61, 43, .14);
-  --rule-2: rgba(31, 61, 43, .26);
-  color:var(--ink-on-sand);
+  background:#FFFFFF;
+  --white:#FFFFFF; --off-white:#F5F5F7; --light-gray:#F2F2F4;
+  --black:#0A2540; --dark-gray:#0A2540; --gray:#3C4A5C; --gris-muet:#5A6B7F;
+  --ink:#0A2540; --muted:#3C4A5C; --surface:#F5F5F7;
+  --rule:rgba(10,37,64,.10); --rule-2:rgba(10,37,64,.18);
+  --blue:var(--bleu); --blue-dark:var(--bleu-fonce);
+  color:#0A2540;
 }
-
-/* Le grain, sur ces sections-là aussi. */
-main.wrap > section:not([class*="sur-"])::after{
-  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.86' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23g)'/%3E%3C/svg%3E");
-  background-size:160px 160px;
-}
-main.wrap > section:not([class*="sur-"]):nth-of-type(odd)::after{opacity:.055;mix-blend-mode:overlay}
-main.wrap > section:not([class*="sur-"]):nth-of-type(even)::after{opacity:.045;mix-blend-mode:multiply}
-
-/* La bande d'appel était un aplat violet de la largeur de la page :
-   c'est exactement la grande surface violette que la charte interdit.
-   Le violet y revient là où il sert, sur le bouton. */
-.cta-band{
-  background:var(--forest-deep);border-radius:var(--radius);box-shadow:var(--shadow-l);
-  --ink: var(--ink-on-forest);
-  --muted: var(--muted-on-forest);
-  --black: var(--ink-on-forest);
-  --dark-gray: var(--ink-on-forest);
-  --gray: var(--muted-on-forest);
-  color:var(--ink-on-forest);
-}
-.cta-band .h2,.cta-band .display{color:var(--sand-light)}
-.cta-band .eyebrow{color:var(--muted-on-forest)}
-.cta-band .btn--glow{background:var(--violet);color:#FFFFFF;border-color:var(--violet);
-  box-shadow:0 0 0 2px var(--sand), 0 10px 28px rgba(22,45,32,.3)}
-.cta-band .btn--glow:hover{background:var(--violet-hover);border-color:var(--violet-hover)}
-.cta-band .link-t{color:var(--violet-clair)}
-
-/* Le hero des pages générées : il ouvre toujours sur le vert. */
 main.wrap > section:not([class*="sur-"]):first-of-type{padding-top:clamp(140px,18vh,210px)}
 
-/* =========================================================
-   APRÈS MESURE DES 12 AUTRES PAGES
-   ========================================================= */
+/* Le filet entre deux sections n'a plus d'objet : c'est la couleur qui
+   sépare désormais. */
+.sep::before{display:none}
 
-/* Le lien tertiaire portait une couleur fixe : juste sur sable, illisible
-   sur les sections vertes des pages générées, mesuré à 1,39:1. Il lit
-   désormais le jeton contextuel, que chaque section redéfinit. */
-.link-t,.sur-sable .link-t,.sur-foret .link-t{color:var(--blue)}
+/* La barre et le pied prennent le bleu nuit. */
+.nav{
+  background:rgba(10,37,64,.86);backdrop-filter:saturate(170%) blur(18px);
+  -webkit-backdrop-filter:saturate(170%) blur(18px);
+  border-bottom:1px solid rgba(255,255,255,.1);
+  --black:#FFFFFF; --dark-gray:#FFFFFF; --gray:var(--encre-nuit);
+}
+.nav__logo{color:#FFFFFF}
+.nav__logo .dot{background:var(--ambre)}
+.nav__logo em{color:var(--encre-nuit)}
+.nav__links a{color:#FFFFFF;opacity:.8}
+.nav__links a:hover{opacity:1}
+.nav__links a.active{color:#FFFFFF;opacity:1;font-weight:500;
+  text-decoration:underline;text-decoration-color:var(--ambre);
+  text-decoration-thickness:2px;text-underline-offset:6px}
+.nav__cta{background:var(--bleu);color:#FFFFFF;font-weight:600}
+.nav__cta:hover{background:#2A8BF0}
 
-/* Les vignettes des réalisations portent des maquettes dessinées — une
-   carte de fidélité, une fiche de barbier — composées en clair pour un
-   fond sombre. Reposées sur le sable, leur texte devenait blanc sur
-   blanc : 1,04:1. Elles retrouvent leur fond. */
-.card .thumb{background:var(--forest-deep)}
+.footer{
+  background:var(--nuit-fonce);backdrop-filter:none;
+  --white:var(--nuit-clair); --off-white:var(--nuit-fonce);
+  --black:#FFFFFF; --dark-gray:#FFFFFF; --gray:var(--encre-nuit); --gris-muet:var(--encre-nuit);
+  --ink:#FFFFFF; --muted:var(--encre-nuit);
+  --rule:rgba(255,255,255,.12); --rule-2:rgba(255,255,255,.24);
+  --blue:#6FB4FF;
+  color:#FFFFFF;
+}
+.footer__big{color:#FFFFFF}
+.footer__big .arw{color:var(--ambre);background:var(--ambre)}
+.footer a{color:var(--encre-nuit)}
+.footer a:hover{color:#FFFFFF}
 
-/* Un jour indisponible du calendrier : il doit se distinguer d'un jour
-   libre sans disparaître. Le gris froid d'origine donnait 1,45:1 sur le
-   sable clair. */
-.cal__day.disabled{color:rgba(31,61,43,.42)}
-.cal__day.avail::after{background:var(--violet)}
-.cal__day.selected{background:var(--violet);color:#FFFFFF}
+/* La bande d'appel des pages générées */
+.cta-band{
+  background:var(--nuit);border-radius:var(--radius);box-shadow:var(--shadow-m);
+  --black:#FFFFFF; --dark-gray:#FFFFFF; --gray:var(--encre-nuit);
+  --ink:#FFFFFF; --muted:var(--encre-nuit);
+  color:#FFFFFF;
+}
+.cta-band .eyebrow{color:var(--ambre)}
+.cta-band .btn--glow{background:var(--bleu);color:#FFFFFF;border-color:var(--bleu)}
+.cta-band .link-t{color:#6FB4FF}
 
-/* =========================================================
-   LES ÉTIQUETTES DES MAQUETTES DESSINÉES
+/* L'accent ambre, là où il rappelle. */
+/* Le sur-titre : bleu sur fond clair, ambre sur fond sombre.
 
-   Les vignettes des réalisations contiennent des dessins : une carte de
-   fidélité, une fiche de barbier, un institut. Leurs libellés sont des
-   éléments de dessin, au même titre qu'une fausse barre d'adresse — la
-   charte du site les a toujours traités comme tels.
+   Le bleu #0071E3 sur le blanc cassé #F5F5F7 donne 4,31:1 — sous le
+   seuil. Le bleu foncé de la charte le porte à 6,4. L'ambre, lui, ne
+   vaut que sur le bleu nuit : sur blanc il tombe à 2,03. */
+.eyebrow{color:var(--bleu-fonce)}
+.sur-nuit .eyebrow,
+main.wrap > section:not([class*="sur-"]):nth-of-type(odd) .eyebrow,
+.cta-band .eyebrow,.offre--phare .eyebrow{color:var(--ambre)}
+.sur-clair .eyebrow,.appel__form .eyebrow{color:var(--bleu-fonce)}
+.sec-head--centre{align-items:center;text-align:center;margin-inline:auto}
 
-   Ils restaient tout de même sous le seuil là où ils se lisent vraiment,
-   jusqu'à 1,52:1 pour un créneau horaire. Ils sont relevés : ce n'est
-   pas une obligation, c'est la différence entre un dessin lisible et une
-   tache de couleur.
-   ========================================================= */
-.fid__compte{color:#E8A68C}                /* sur vert sombre : 6,0 */
-
-/* La maquette « Brume » est la seule des trois à être composée en clair :
-   son fond mesuré est un rgb(194,200,197). Ses libellés prennent donc des
-   encres foncées, à l'inverse des deux autres. Je les avais d'abord
-   éclaircies par symétrie avec les voisines, ce qui les a fait tomber de
-   4,29 à 1,35 — d'où la mesure du fond réel avant de choisir. */
-.brm__lieu{color:#6B3A28}                  /* 2,45 → 5,47 */
-.brm__ligne em{color:#2A2224}              /* 1,35 → 9,14 */
-.brm__ligne b{color:#34462F}               /* 3,82 → 5,99 */
-
-/* Le créneau libre du barbier porte un dégradé doré en fond. Mon
-   contrôleur ne lit que backgroundColor, qui vaut « transparent » pour
-   un dégradé : il comparait donc ce texte noir au vert de la carte
-   derrière, et annonçait 1,55:1. Sur le doré, le même noir donne 11,9. */
-.barb__creneaux .libre{color:#0A0D0B;font-weight:700}
-
-/* Un jour indisponible du calendrier de prise de rendez-vous.
-   Les composants d'interface inactifs sont explicitement dispensés du
-   critère 1.4.3 : un jour grisé DOIT se lire comme indisponible, et le
-   rendre aussi lisible qu'un jour libre supprimerait l'information.
-   Il est néanmoins remonté de 1,45 à 3,3 pour rester perceptible. */
-.cal__day.disabled{color:rgba(31,61,43,.50)}
-
-/* =========================================================
-   L'ÉDITION
-
-   Une direction différente de tout ce qui précède, et elle tient en
-   trois décisions.
-
-   1. DES FILETS, PAS DES CARTES. Une page où chaque bloc flotte dans sa
-      boîte arrondie à ombre douce est une page qu'on lit comme un
-      tableau de bord. Ici, ce qui sépare est un trait d'un pixel, et
-      ce qui porte est la typographie. L'élévation est réservée à ce qui
-      flotte vraiment.
-
-   2. DES ANGLES PRESQUE NETS. Le rayon passe de 24 px à 3 px sur les
-      commandes, et à zéro partout ailleurs. Un arrondi maximal sur
-      chaque élément est le réflexe le plus reconnaissable d'une page
-      sortie d'un gabarit.
-
-   3. UNE ÉCHELLE LARGE. Le titre d'ouverture monte à 128 px au lieu de
-      72, le corps à 18, et l'écart entre les deux fait la hiérarchie
-      que douze nuances de gris ne feraient pas.
-   ========================================================= */
-.edition{
-  --radius: 0px;
-  --radius-s: 0px;
-  --radius-xs: 3px;
-  --pilule: 3px;
-  --mesure: 1280px;
-  --filet: 1px;
-}
-.edition .mesure{
-  width:100%;max-width:var(--mesure);margin-inline:auto;
-  padding-inline:clamp(20px,5vw,64px);
-}
-
-/* ---------- L'ouverture ---------- */
-.ouverture{
-  min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;
-  padding-top:calc(128px + var(--bandeau-h));padding-bottom:0;
-}
-.enseigne{
-  display:flex;align-items:center;gap:14px;flex-wrap:wrap;
-  font-family:var(--font);font-size:12px;font-weight:500;
-  text-transform:uppercase;letter-spacing:.2em;color:var(--muted);
-}
-.enseigne i{width:18px;height:1px;background:currentColor;opacity:.4;flex:none}
-
-.titre-geant{
-  font-family:var(--font-titre);font-weight:400;
-  font-size:clamp(44px,8.2vw,128px);line-height:.98;letter-spacing:-.035em;
-  color:var(--ink);margin-top:clamp(var(--s4),5vw,var(--s8));
-  max-width:15ch;
-}
-.titre-geant--moyen{font-size:clamp(38px,5.4vw,80px);max-width:16ch}
-.titre-geant em{font-style:italic;font-weight:400;color:var(--terre-claire)}
-.sur-sable .titre-geant em{color:var(--terre-encre)}
-
-/* La révélation ligne par ligne, au masque. Chaque ligne est un bloc
-   qui cache son contenu ; c'est le contenu qui monte, pas le bloc. Sans
-   JavaScript, et sous prefers-reduced-motion, tout est déjà en place. */
-.ligne{display:block;overflow:hidden}
-.ligne > span{display:block;will-change:transform}
-[data-lignes].prete .ligne > span{
-  transform:translateY(102%);
-  transition:transform .72s cubic-bezier(.22,1,.36,1);
-}
-[data-lignes].prete.vue .ligne > span{transform:translateY(0)}
-[data-lignes].prete .ligne:nth-child(2) > span{transition-delay:.07s}
-[data-lignes].prete .ligne:nth-child(3) > span{transition-delay:.14s}
-
-.ouverture__bas{
-  display:flex;align-items:flex-end;justify-content:space-between;gap:var(--s6);
-  flex-wrap:wrap;margin-top:clamp(var(--s4),4vw,var(--s6));
-  padding-bottom:clamp(var(--s4),4vw,var(--s6));
-}
-.chapo{
-  font-family:var(--font);font-size:clamp(16px,1.35vw,19px);line-height:1.55;
-  color:var(--muted);max-width:46ch;
-}
-
-/* ---------- L'action ----------
-   Un libellé et un rond. Au survol, le rond s'élargit vers la gauche et
-   avale le libellé : le mouvement dit « ça part », il ne décore pas. */
-.action{
-  display:inline-flex;align-items:center;gap:16px;flex:none;
-  font-family:var(--font);font-size:17px;font-weight:500;letter-spacing:-.005em;
-  color:var(--ink);padding:0;background:none;border:0;cursor:pointer;
-}
-.action__rond{
-  width:56px;height:56px;border-radius:50%;flex:none;display:grid;place-items:center;
-  background:var(--terre);color:#FFFFFF;
-  transition:transform .3s cubic-bezier(.22,1,.36,1), background-color .2s ease;
-}
-.action__rond svg{width:20px;height:20px;transition:transform .3s cubic-bezier(.22,1,.36,1)}
-.action span:first-child{
-  position:relative;padding-bottom:3px;
-  background-image:linear-gradient(currentColor,currentColor);
-  background-size:0% 1px;background-repeat:no-repeat;background-position:0 100%;
-  transition:background-size .32s cubic-bezier(.22,1,.36,1);
-}
-@media (hover:hover){
-  .action:hover span:first-child{background-size:100% 1px}
-  .action:hover .action__rond{background:var(--terre-sombre)}
-  .action:hover .action__rond svg{transform:translateX(3px)}
-}
-.action--plein{
-  width:100%;justify-content:space-between;
-  border-top:var(--filet) solid var(--rule-2);padding-top:var(--s3);margin-top:var(--s2);
-}
-
-/* ---------- Le sommaire ---------- */
-.sommaire{
-  display:grid;grid-template-columns:repeat(4,1fr);
-  border-top:var(--filet) solid var(--rule);
-}
-.sommaire a{
-  display:flex;align-items:baseline;gap:12px;
-  padding:22px clamp(20px,5vw,64px);
-  font-family:var(--font);font-size:var(--t-petit);font-weight:500;color:var(--ink);
-  border-left:var(--filet) solid var(--rule);
-  transition:background-color .2s ease;
-}
-.sommaire a:first-child{border-left:0}
-.sommaire a span{font-size:12px;letter-spacing:.14em;color:var(--terre-claire)}
-.sur-sable .sommaire a span{color:var(--terre-encre)}
-@media (hover:hover){ .sommaire a:hover{background:rgba(244,237,224,.07)} }
-@media (max-width:760px){
-  .sommaire{grid-template-columns:repeat(2,1fr)}
-  .sommaire a{padding:16px 20px}
-  .sommaire a:nth-child(3){border-left:0}
-  .sommaire a:nth-child(n+3){border-top:var(--filet) solid var(--rule)}
-}
-
-/* ---------- Un chapitre ---------- */
-.chapitre{padding-block:clamp(96px,12vw,180px)}
-.chapitre--serre{padding-block:clamp(72px,8vw,128px)}
-.chapitre__tete{
-  display:grid;grid-template-columns:auto 1fr;gap:clamp(20px,4vw,64px);
-  align-items:start;padding-bottom:clamp(var(--s4),5vw,var(--s6));
-  border-bottom:var(--filet) solid var(--rule);
-}
-.chapitre__tete--simple{grid-template-columns:1fr;gap:var(--s3)}
-.chapitre__no{
-  font-family:var(--font);font-size:12px;font-weight:600;letter-spacing:.2em;
-  color:var(--muted);padding-top:.7em;
-}
-.chapitre__titre{
-  font-family:var(--font-titre);font-weight:400;
-  font-size:clamp(32px,5vw,72px);line-height:1.04;letter-spacing:-.03em;
-  color:var(--ink);max-width:18ch;
-}
-.chapitre__titre--petit{font-size:clamp(28px,3.6vw,52px);max-width:22ch}
-.chapitre__titre em{font-style:italic;color:var(--terre-claire)}
-.sur-sable .chapitre__titre em{color:var(--terre-encre)}
-
-/* ---------- 01 · Les constats ---------- */
-.constats{display:flex;flex-direction:column}
-.releve{
-  display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,4vw,64px);
-  padding-block:clamp(var(--s4),4vw,var(--s6));
-  border-bottom:var(--filet) solid var(--rule);
-}
-.releve__fait{
-  font-family:var(--font-titre);font-size:clamp(21px,2.2vw,30px);line-height:1.28;
-  letter-spacing:-.018em;color:var(--ink);
-}
-.releve__note{font-size:var(--t-corps);line-height:1.65;color:var(--muted);max-width:50ch}
-@media (max-width:820px){ .releve{grid-template-columns:1fr;gap:14px} }
-
-/* ---------- 02 · L'index des réalisations ----------
-   Pas de grille de vignettes. Chaque ligne se lit comme une entrée de
-   catalogue, et l'aperçu suit le curseur. C'est ce que font les studios
-   qui refusent la planche-contact : on parcourt une liste, on ne scanne
-   pas des images. */
-.index{list-style:none;border-top:var(--filet) solid var(--rule)}
-.index__l{border-bottom:var(--filet) solid var(--rule)}
-.index__l > a{
-  display:grid;align-items:baseline;gap:clamp(12px,2vw,32px);
-  grid-template-columns:3.5rem minmax(0,1.5fr) minmax(0,1.2fr) minmax(0,.7fr) auto;
-  padding-block:clamp(22px,2.6vw,36px);
-  color:var(--ink);position:relative;
-  transition:padding-left .4s cubic-bezier(.22,1,.36,1), opacity .25s ease;
-}
-.index__no{font-family:var(--font);font-size:12px;letter-spacing:.14em;color:var(--muted)}
-.index__nom{
-  font-family:var(--font-titre);font-size:clamp(23px,2.6vw,38px);font-weight:400;
-  letter-spacing:-.025em;line-height:1.1;
-}
-.index__quoi,.index__ou{font-size:var(--t-petit);color:var(--muted)}
-.index__an{font-family:var(--font);font-size:12px;letter-spacing:.14em;color:var(--muted);text-align:right}
-
-@media (hover:hover){
-  /* Survoler une ligne efface légèrement les autres : c'est la liste
-     entière qui réagit, pas seulement la ligne touchée. */
-  .index[data-survol] .index__l > a{opacity:.42}
-  .index[data-survol] .index__l:hover > a{opacity:1;padding-left:clamp(12px,1.6vw,28px)}
-}
-@media (max-width:860px){
-  .index__l > a{grid-template-columns:2.5rem 1fr auto;row-gap:4px}
-  .index__quoi{grid-column:2;font-size:13px}
-  .index__ou{grid-column:2;font-size:13px}
-  .index__an{grid-row:1;grid-column:3}
-}
-
-/* L'aperçu au curseur. Il n'existe que sur un écran avec souris ; sur
-   un écran tactile, c'est la vignette sous la ligne qui prend le relais. */
-.apercu{
-  position:fixed;top:0;left:0;z-index:40;width:clamp(260px,24vw,380px);
-  pointer-events:none;opacity:0;
-  transform:translate3d(-50%,-50%,0) scale(.94);
-  transition:opacity .28s ease, transform .4s cubic-bezier(.22,1,.36,1);
-  box-shadow:0 30px 80px rgba(10,22,15,.5);
-}
-.apercu img{width:100%;height:auto;display:block}
-.apercu.vue{opacity:1;transform:translate3d(-50%,-50%,0) scale(1)}
-.index__tactile{display:none}
-@media (hover:none),(max-width:860px){
-  .apercu{display:none}
-  .index__tactile{display:block;padding-bottom:clamp(18px,3vw,28px)}
-  .index__tactile img{width:100%;height:auto;display:block}
-}
-
-.index__pied{margin-top:var(--s4)}
-.lien-filet{
-  font-family:var(--font);font-size:var(--t-corps);font-weight:500;color:var(--ink);
-  padding-bottom:3px;
-  background-image:linear-gradient(currentColor,currentColor);
-  background-size:100% 1px;background-repeat:no-repeat;background-position:0 100%;
-  transition:background-size .32s cubic-bezier(.22,1,.36,1);
-}
-@media (hover:hover){ .lien-filet:hover{background-size:0% 1px} }
-
-/* ---------- 03 · Les trois temps ---------- */
-.temps{list-style:none;display:grid;grid-template-columns:repeat(3,1fr)}
-.temps__t{
-  display:flex;flex-direction:column;align-items:flex-start;gap:12px;
-  padding:clamp(var(--s4),4vw,var(--s6)) clamp(20px,2.4vw,40px) clamp(var(--s4),4vw,var(--s6)) 0;
-  border-right:var(--filet) solid var(--rule);
-}
-.temps__t:last-child{border-right:0}
-.temps__t:not(:first-child){padding-left:clamp(20px,2.4vw,40px)}
-.temps__no{
-  font-family:var(--font);font-size:12px;font-weight:600;letter-spacing:.2em;
-  color:var(--terre-encre);
-}
-.temps__t h3{
-  font-family:var(--font-titre);font-size:clamp(22px,2.2vw,30px);font-weight:400;
-  letter-spacing:-.02em;color:var(--ink);line-height:1.15;
-}
-.temps__t p{font-size:var(--t-corps);line-height:1.65;color:var(--muted);max-width:38ch}
-.temps__quand{
-  margin-top:auto;padding-top:var(--s3);
-  font-family:var(--font);font-size:12px;font-weight:600;
-  text-transform:uppercase;letter-spacing:.16em;color:var(--muted);
-}
-@media (max-width:820px){
-  .temps{grid-template-columns:1fr}
-  .temps__t{border-right:0;border-bottom:var(--filet) solid var(--rule);padding-inline:0}
-  .temps__t:not(:first-child){padding-left:0}
-  .temps__t:last-child{border-bottom:0}
-}
-
-/* ---------- Les avis ---------- */
-.note-avis{display:inline-flex;align-items:center;gap:10px;font-size:var(--t-petit);color:var(--muted)}
-.note-avis b{color:var(--ink);font-weight:600}
-.paroles{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);
-  border-top:0;margin-top:clamp(var(--s4),4vw,var(--s6))}
-.parole{
-  padding:0 clamp(20px,2.4vw,40px) 0 0;
-  border-right:var(--filet) solid var(--rule);
-  display:flex;flex-direction:column;gap:var(--s3);
-}
-.parole:last-child{border-right:0}
-.parole:not(:first-child){padding-left:clamp(20px,2.4vw,40px)}
-.parole blockquote{
-  font-family:var(--font-titre);font-size:clamp(18px,1.6vw,22px);font-style:italic;
-  font-weight:400;line-height:1.45;color:var(--ink);
-}
-.parole blockquote::before{content:"\00ab\00a0"}
-.parole blockquote::after{content:"\00a0\00bb"}
-.parole__qui{
-  margin-top:auto;font-family:var(--font);font-size:var(--t-petit);font-weight:600;
-  color:var(--ink);display:flex;flex-direction:column;gap:2px;
-}
-.parole__qui span{font-weight:400;font-size:13px;color:var(--muted)}
-.mention{margin-top:var(--s4);font-size:13px;line-height:1.6;color:var(--muted);max-width:76ch}
-@media (max-width:860px){
-  .paroles{grid-template-columns:1fr;gap:var(--s4)}
-  .parole{border-right:0;padding-inline:0;padding-bottom:var(--s4);
-    border-bottom:var(--filet) solid var(--rule)}
-  .parole:not(:first-child){padding-left:0}
-  .parole:last-child{border-bottom:0;padding-bottom:0}
-}
-
-/* ---------- Les questions ---------- */
-.demandes{border-top:var(--filet) solid var(--rule);margin-top:clamp(var(--s4),4vw,var(--s6))}
-.demande{border-bottom:var(--filet) solid var(--rule)}
-.demande summary{
-  list-style:none;cursor:pointer;display:flex;align-items:baseline;gap:var(--s3);
-  padding-block:clamp(20px,2.2vw,30px);position:relative;padding-right:48px;
-}
-.demande summary::-webkit-details-marker{display:none}
-.demande summary h3{
-  font-family:var(--font-titre);font-size:clamp(18px,1.8vw,25px);font-weight:400;
-  letter-spacing:-.018em;color:var(--ink);line-height:1.3;
-}
-.demande summary::after{
-  content:"";position:absolute;right:0;top:50%;width:14px;height:14px;
-  background:currentColor;opacity:.55;
-  -webkit-mask:var(--plus) center/contain no-repeat;mask:var(--plus) center/contain no-repeat;
-  --plus:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 1v14M1 8h14' stroke='%23000' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");
-  transform:translateY(-50%) rotate(0deg);
-  transition:transform .3s cubic-bezier(.22,1,.36,1), opacity .2s;
-}
-.demande[open] summary::after{transform:translateY(-50%) rotate(135deg);opacity:1}
-.demande p{
-  font-size:var(--t-corps);line-height:1.7;color:var(--muted);
-  max-width:72ch;padding-bottom:clamp(20px,2.2vw,30px);
-}
-@media (hover:hover){ .demande summary:hover h3{color:var(--terre-encre)} }
-.sur-foret .demande summary:hover h3{color:var(--terre-claire)}
-
-/* ---------- Le mot de la fin ---------- */
-.final{padding-block:clamp(96px,12vw,180px)}
-.final__grille{
-  display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(var(--s4),6vw,var(--s8));
-  align-items:start;
-}
-.final__texte{display:flex;flex-direction:column;align-items:flex-start;gap:var(--s3)}
-.final__points{list-style:none;display:flex;flex-direction:column;margin-top:var(--s2);width:100%}
-.final__points li{
-  padding-block:14px;border-top:var(--filet) solid var(--rule);
-  font-size:var(--t-petit);color:var(--muted);
-}
-.final__points li:last-child{border-bottom:var(--filet) solid var(--rule)}
-
-.rappel{display:flex;flex-direction:column;gap:0;padding-top:8px}
-.champ{display:flex;flex-direction:column;gap:7px;padding-block:var(--s2);
-  border-bottom:var(--filet) solid var(--rule)}
-.champ label{
-  font-family:var(--font);font-size:12px;font-weight:600;
-  text-transform:uppercase;letter-spacing:.16em;color:var(--muted);
-}
-.champ input{
-  background:transparent;border:0;outline:none;padding:0;
-  font-family:var(--font);font-size:18px;color:var(--ink);
-}
-.champ input::placeholder{color:transparent}
-.champ:focus-within{border-color:var(--terre-claire)}
-.champ:focus-within label{color:var(--terre-claire)}
-.rappel__promesse{margin-top:var(--s3);font-size:13px;line-height:1.5;color:var(--muted)}
-.rappel__promesse a{color:var(--terre-claire);font-weight:600}
-.rappel__etat{margin-top:10px;font-size:var(--t-petit);color:var(--terre-claire)}
-.rappel__etat:empty{display:none}
-@media (max-width:900px){ .final__grille{grid-template-columns:1fr;gap:var(--s6)} }
-
-/* ---------- Le bouton collant ---------- */
-.edition ~ .cta-collant,.cta-collant{border-radius:3px;font-weight:600;font-size:16px}
-
-/* ---------- Ce que l'édition neutralise ----------
-   Les blocs générés — les prix, la zone — gardent leurs composants mais
-   perdent les arrondis et les ombres de l'ancienne direction. */
-.edition .offre,.edition .card,.edition .abo,.edition .compare__bloc,
-.edition .cta-band,.edition .towns li,.edition .badge-sete{
-  border-radius:0;box-shadow:none;
-}
-.edition .offre--phare{box-shadow:none}
-.edition .badge,.edition .offre__badge{border-radius:3px}
-.edition .btn{border-radius:3px;font-family:var(--font);font-weight:600}
-
-/* Le chapitre où l'on se trouve, dans le sommaire. */
-.sommaire a.ici{background:rgba(244,237,224,.09)}
-.sommaire a.ici span{color:var(--terre);font-weight:600}
-.sur-foret .sommaire a.ici span{color:var(--terre-claire)}
-
-/* Les derniers arrondis codés en dur, hors jetons. */
-.nav__cta,.btn,.cta-collant,.badge,.offre__badge,.tag,.slot{border-radius:3px}
-.nav__cta{font-family:var(--font);font-weight:600}
-.action__rond,.etape__pastille,.nav__logo .dot,.fenetre__barre i{border-radius:50%}
-/* Le bouton de son du thème d'hiver suivait l'ancienne direction. */
-[class*="grelot"],[class*="son-"]{border-radius:3px !important}
+/* Le lien tertiaire sur le blanc cassé : #0071E3 y donne 4,31:1, et il
+   lui manque donc 0,19 pour le seuil. Le bleu foncé de la charte le
+   porte à 6,38 sans rien changer à sa place dans la hiérarchie. */
+.link-t{color:var(--bleu-fonce)}
+.sur-nuit .link-t,.footer .link-t,.cta-band .link-t,
+main.wrap > section:not([class*="sur-"]):nth-of-type(odd) .link-t{color:#6FB4FF}
 
 /* =========================================================
-   LE BOUTON DE LA NAVIGATION
-
-   La terre cuite sur le vert forêt donne 2,30:1 : au titre du critère
-   1.4.11, le contour d'une commande doit atteindre 3:1 pour qu'on
-   distingue sa forme. Il lui faut donc un bord.
-
-   Un anneau de 2 px sur un bouton désormais carré se lisait comme une
-   étiquette collée. Un filet d'un pixel, de la couleur du texte, dit la
-   même chose sans le bruit. Le sable sur forêt donne 8,8:1.
+   APRÈS MESURE DES DOUZE AUTRES PAGES
    ========================================================= */
-.nav__cta{
-  box-shadow:none;border:1px solid var(--sand);
-  background:var(--terre);color:#FFFFFF;
+
+/* L'euro surélevé portait une opacité de 0,55, ce qui ramenait l'encre
+   à 4,31:1 sur une carte blanche. 0,64 le porte à 5,1 sans qu'il cesse
+   d'être plus discret que le chiffre. */
+.offre__devise{opacity:.64}
+
+/* Les vignettes des réalisations contiennent des maquettes dessinées —
+   une carte de fidélité, une fiche de barbier — composées en clair pour
+   un fond sombre. Reposées sur le gris clair de la charte, leur texte
+   devenait blanc sur blanc : 1,03:1. Elles retrouvent leur fond. */
+.card .thumb{background:var(--nuit)}
+
+/* L'étiquette « Client » d'une réalisation : 4,10:1 en bleu sur le
+   gris de la vignette. */
+.work-item__badge{color:var(--bleu-fonce);background:rgba(0,113,227,.12)}
+
+/* Un jour indisponible du calendrier de prise de rendez-vous. Les
+   composants d'interface inactifs sont dispensés du critère 1.4.3 : un
+   jour grisé DOIT se lire comme indisponible. Il est néanmoins remonté
+   de 1,68 à 3,3 pour rester perceptible. */
+.cal__day.disabled{color:rgba(10,37,64,.46)}
+
+/* L'euro surélevé, relevé une seconde fois : 0,64 donnait encore 4,31
+   au relevé. À 0,78 il est à 7,3 et reste visiblement plus discret que
+   le chiffre qu'il accompagne. */
+.offre__devise{opacity:.78}
+
+/* La maquette « Brume » des réalisations est la seule des trois à être
+   composée en clair : son fond mesuré est un rgba(255,255,255,.74) posé
+   sur le bleu nuit, soit un rgb(191,198,205). Ses encres sont donc
+   foncées, à l'inverse de ses voisines.
+     #6E3F2B → 5,05    #3A3335 → 7,14    #35452F → 5,96 */
+.brm__lieu{color:#6E3F2B}
+.brm__ligne em{color:#3A3335}
+.brm__ligne b{color:#35452F}
+
+/* =========================================================
+   LE BLEU EN TEXTE N'EST PAS LE BLEU EN SURFACE
+
+   #0071E3 donne 4,70:1 sur blanc et 4,31 sur le blanc cassé. Il tient
+   donc tout juste sur l'un et échoue sur l'autre — c'est-à-dire qu'il
+   n'est pas une couleur de texte fiable.
+
+   Dans les contextes clairs, le jeton --blue prend donc la nuance
+   foncée #0058B0 (6,38 sur blanc cassé, 6,95 sur blanc). Les SURFACES
+   bleues, elles, gardent le bleu vif : un aplat n'est pas soumis au
+   même seuil qu'un texte, et c'est lui qui fait la marque.
+   ========================================================= */
+.sur-clair,
+main.wrap > section:not([class*="sur-"]):nth-of-type(even){
+  --blue: var(--bleu-fonce);
+  --blue-dark: var(--bleu-fonce);
 }
-.nav__cta:hover{background:var(--terre-sombre);border-color:var(--sand-light)}
-.sur-foret .btn--glow,.btn--glow{box-shadow:none;border:1px solid transparent}
-.sur-foret .btn--glow{border-color:var(--sand)}
-.btn--glow:hover{box-shadow:none}
-.cta-collant{box-shadow:0 10px 30px rgba(10,22,15,.45);border:1px solid var(--sand)}
+.appel__form{--blue: var(--bleu-fonce)}
 
-/* « Studio sétois » en terre cuite claire sur le vert des cartes :
-   4,46:1, à un cheveu du seuil. La nuance la plus claire de la famille
-   le porte à 6,2. */
-.badge-sete b{color:#F0B894}
+/* Les surfaces qui doivent rester du bleu vif de la marque. */
+.btn--glow,.nav__cta,.cta-collant,.cal__day.selected{background:var(--bleu)}
+.cal__day.avail::after{background:var(--bleu)}
+.btn--glow{border-color:var(--bleu)}
 
-/* L'aperçu au curseur démarre au centre de l'écran plutôt qu'au point
-   zéro : posé en haut à gauche, il dépassait du bord tant qu'aucune
-   ligne n'avait été survolée. Invisible, mais mesurable. */
-.apercu{top:50%;left:50%;transform:translate3d(0,0,0) translate(-50%,-50%) scale(.94)}
+/* Les actions du hero restent alignées à gauche, comme le titre : la
+   charte d'origine les centrait, ce qui n'a de sens que dans un hero
+   lui-même centré. */
+.scene__texte .hero__actions{justify-content:flex-start;width:100%}
+@media (max-width:620px){
+  .scene__texte .hero__actions{flex-direction:column;align-items:stretch}
+  .scene__texte .hero__actions .btn{width:100%}
+}

@@ -25,8 +25,6 @@
 <meta name="twitter:card" content="summary_large_image">
 
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23FFFFFF'/%3E%3Ctext x='50' y='68' font-family='Arial' font-weight='700' font-size='54' fill='%230D0D0F' text-anchor='middle'%3EMJ%3C/text%3E%3C/svg%3E">
-<link rel="preload" href="/assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/style.min.css">
 
 <!-- AMORCE DU THÈME DE NOËL ===============================================
@@ -169,180 +167,227 @@
   <a href="/contact" class="btn btn--glow mobile-menu__cta">Parlons de votre projet <span class="arw" aria-hidden="true"></span></a>
 </nav>
 
-<main class="wrap edition">
+<main class="wrap">
 
   <!-- ============================================================
-       OUVERTURE
+       LE HERO — LA SCÈNE DE BUREAU
 
-       Pas de titre centré avec deux boutons dessous. Le titre occupe
-       la page, aligné à gauche, et une seule action en sort. Le reste
-       de l'écran est tenu par la typographie et par deux filets.
+       Une photo de studio en fond, un écran posé devant, et dedans un
+       vrai site que nous avons livré. Au défilement, la scène grandit
+       jusqu'à ce que l'écran remplisse la fenêtre : on entre dans le
+       site. Puis la page reprend.
+
+       L'écran est un vrai élément du document, pas un pixel de la
+       photo : c'est ce qui permet au zoom d'être net à n'importe quelle
+       taille, et au contenu qu'il contient d'être lu par un moteur de
+       recherche.
        ============================================================ -->
-  <section class="ouverture sur-foret" id="haut">
-    <div class="mesure">
-      <p class="enseigne" aria-hidden="true">
-        <span>MJ Agency</span><i></i><span>Studio web</span><i></i><span>Sète, Hérault</span><i></i><span>Depuis 2024</span>
-      </p>
+  <section class="scene sur-nuit" id="haut" data-scene>
+    <div class="scene__colle">
 
-      <h1 class="titre-geant" data-lignes>
-        <span class="ligne"><span>Nous construisons</span></span>
-        <span class="ligne"><span>des sites qui font</span></span>
-        <span class="ligne"><span><em>entrer</em> des clients.</span></span>
-      </h1>
+      <img class="scene__fond" src="/assets/img/bureau-fond.webp"
+           srcset="/assets/img/bureau-fond-900.webp 900w, /assets/img/bureau-fond.webp 1800w"
+           sizes="100vw" width="1800" height="1125" fetchpriority="high" decoding="async" alt="">
 
-      <div class="ouverture__bas">
-        <p class="chapo">Deux Sétois, onze sites livrés, et une règle&nbsp;: le site
-          vous appartient le jour où il est en ligne. Pas de location, pas
-          d'engagement, pas de chiffre annoncé qui bouge en route.</p>
-        <a href="/contact" class="action">
-          <span>Demander un audit</span>
-          <span class="action__rond" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+      <div class="scene__texte container" data-scene-texte>
+        <span class="eyebrow">Agence web à Sète · Bassin de Thau</span>
+        <h1 class="display">Un site qui fait<br><span class="souligne">entrer des clients</span>.</h1>
+        <p class="lead">Nous sommes deux Sétois. Nous construisons des sites que vos clients
+          trouvent sur Google, et qui vous appartiennent dès le premier jour.</p>
+        <div class="hero__actions">
+          <a href="/contact" class="btn btn--glow">Demander mon audit gratuit <span class="arw arw--droite" aria-hidden="true"></span></a>
+          <a href="/work" class="btn">Voir nos réalisations</a>
+        </div>
+        <p class="scene__preuve">
+          <span class="etoiles" role="img" aria-label="5 sur 5">
+            <svg viewBox="0 0 24 24"><path d="m12 2.6 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5-5.8-3-5.8 3 1.1-6.5L2.6 9.4l6.5-.9z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="m12 2.6 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5-5.8-3-5.8 3 1.1-6.5L2.6 9.4l6.5-.9z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="m12 2.6 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5-5.8-3-5.8 3 1.1-6.5L2.6 9.4l6.5-.9z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="m12 2.6 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5-5.8-3-5.8 3 1.1-6.5L2.6 9.4l6.5-.9z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="m12 2.6 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5-5.8-3-5.8 3 1.1-6.5L2.6 9.4l6.5-.9z"/></svg>
           </span>
-        </a>
+          <b>5,0 sur 5</b> sur Google · 11 sites livrés · Sète, Frontignan, Balaruc, Mèze, Marseillan
+        </p>
+        <span class="scene__invite" aria-hidden="true">
+          <span>Faites défiler</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+        </span>
       </div>
-    </div>
 
-    <!-- Le sommaire tient lieu de navigation secondaire. Il annonce la
-         page entière avant qu'on la parcoure. -->
-    <nav class="sommaire" aria-label="Sommaire de la page">
-      <a href="#constat"><span>01</span> Le constat</a>
-      <a href="#travail"><span>02</span> Le travail</a>
-      <a href="#methode"><span>03</span> La méthode</a>
-      <a href="#prix"><span>04</span> Les prix</a>
-    </nav>
-  </section>
-
-  <!-- ============================================================
-       01 · LE CONSTAT
-       ============================================================ -->
-  <section class="chapitre sur-sable" id="constat">
-    <div class="mesure">
-      <header class="chapitre__tete">
-        <span class="chapitre__no" aria-hidden="true">01</span>
-        <h2 class="chapitre__titre" data-lignes>
-          <span class="ligne"><span>Ce qui coûte le plus cher</span></span>
-          <span class="ligne"><span>à un commerce, c'est de</span></span>
-          <span class="ligne"><span>ne pas <em>être trouvé</em>.</span></span>
-        </h2>
-      </header>
-
-      <div class="constats">
-        <article class="releve">
-          <p class="releve__fait">Vos clients vous cherchent sur Google. Ils tombent sur votre concurrent.</p>
-          <p class="releve__note">Neuf recherches locales sur dix s'arrêtent aux trois premiers résultats. Si votre commerce n'y est pas, il n'existe pas pour celui qui cherche.</p>
-        </article>
-        <article class="releve">
-          <p class="releve__fait">Votre vitrine est impeccable. Votre page en ligne date de 2019.</p>
-          <p class="releve__note">Le soin que vous mettez dans votre boutique ne se voit nulle part sur un écran. C'est pourtant là que se décide la visite.</p>
-        </article>
-        <article class="releve">
-          <p class="releve__fait">On vous a proposé un site en location. Au bout de trois ans, il n'est toujours pas à vous.</p>
-          <p class="releve__note">Les sites modèles en location se paient tous les mois, souvent avec un engagement de douze mois reconductible. Le jour où vous partez, vous partez les mains vides.</p>
-        </article>
+      <div class="scene__zoom" data-zoom>
+        <div class="ecran">
+          <div class="ecran__barre" aria-hidden="true">
+            <i></i><i></i><i></i>
+            <span class="ecran__url">couvreurproximite34.fr</span>
+          </div>
+          <div class="ecran__vitre">
+            <img src="/assets/img/vitrine-couvreur.webp"
+                 srcset="/assets/img/vitrine-couvreur-620.webp 620w, /assets/img/vitrine-couvreur-760.webp 760w, /assets/img/vitrine-couvreur.webp 1100w"
+                 sizes="(max-width:900px) 92vw, 60vw"
+                 width="1100" height="688" decoding="async"
+                 alt="Le site de Couvreur Proximité 34, couvreur zingueur à Frontignan, que nous avons réalisé">
+          </div>
+        </div>
+        <span class="ecran__pied" aria-hidden="true"></span>
       </div>
     </div>
   </section>
 
   <!-- ============================================================
-       02 · LE TRAVAIL
-
-       Un index, pas une grille de vignettes. Chaque ligne se lit comme
-       une entrée de catalogue ; l'aperçu suit le curseur au survol, et
-       s'affiche sous la ligne sur un écran tactile.
+       CE QUE ÇA CHANGE — trois bénéfices, portés par l'icône
        ============================================================ -->
-  <section class="chapitre sur-foret" id="travail">
-    <div class="mesure">
-      <header class="chapitre__tete">
-        <span class="chapitre__no" aria-hidden="true">02</span>
-        <h2 class="chapitre__titre" data-lignes>
-          <span class="ligne"><span>Onze sites livrés.</span></span>
-          <span class="ligne"><span>En voici <em>trois</em>.</span></span>
-        </h2>
-      </header>
+  <section class="sur-clair pad-y" id="pourquoi">
+    <div class="container">
+      <div class="sec-head sec-head--centre reveal">
+        <span class="eyebrow">Ce que ça change</span>
+        <h2 class="h2">Trois choses qu'un site<br>bien fait vous rapporte.</h2>
+      </div>
 
-      <ol class="index" data-index>
-        <li class="index__l">
-          <a href="/realisation-couvreur-proximite-34" data-apercu="/assets/img/vitrine-couvreur-620.webp">
-            <span class="index__no" aria-hidden="true">01</span>
-            <span class="index__nom">Couvreur Proximité 34</span>
-            <span class="index__quoi">Couvreur zingueur</span>
-            <span class="index__ou">Frontignan</span>
-            <span class="index__an">2026</span>
-          </a>
-          <figure class="index__tactile"><img src="/assets/img/vitrine-couvreur-620.webp" width="620" height="388" loading="lazy" decoding="async" alt="Page d’accueil du site de Couvreur Proximité 34"></figure>
-        </li>
-        <li class="index__l">
-          <a href="https://boucherievatuonefidelite.fr" target="_blank" rel="noopener">
-            <span class="index__no" aria-hidden="true">02</span>
-            <span class="index__nom">Boucherie Vatuone</span>
-            <span class="index__quoi">Programme de fidélité</span>
-            <span class="index__ou">Sète</span>
-            <span class="index__an">2026</span>
-          </a>
-        </li>
-        <li class="index__l">
-          <a href="https://mjform-zeta.vercel.app" target="_blank" rel="noopener" data-apercu="/assets/img/vitrine-mjform-620.webp">
-            <span class="index__no" aria-hidden="true">03</span>
-            <span class="index__nom">MJ&nbsp;FORM</span>
-            <span class="index__quoi">Ateliers d'IA pour commerçants</span>
-            <span class="index__ou">Sète</span>
-            <span class="index__an">2026</span>
-          </a>
-          <figure class="index__tactile"><img src="/assets/img/vitrine-mjform-620.webp" width="620" height="388" loading="lazy" decoding="async" alt="Page d’accueil de MJ FORM"></figure>
-        </li>
-      </ol>
+      <div class="gains">
+        <article class="gain reveal">
+          <span class="gain__icone" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="14" cy="14" r="9"/><path d="m21 21 7 7"/><path d="M14 10.5v3.5l2.5 2"/>
+            </svg>
+          </span>
+          <h3 class="h3">On vous trouve</h3>
+          <p>Quand quelqu'un cherche votre métier dans votre commune, vous sortez dans
+            les premiers résultats. Pas en page trois.</p>
+          <span class="gain__chiffre"><b>9</b> recherches locales sur 10 s'arrêtent aux trois premiers résultats</span>
+        </article>
 
-      <p class="index__pied">
-        <a href="/work" class="lien-filet">Toutes les réalisations</a>
-      </p>
+        <article class="gain reveal">
+          <span class="gain__icone" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 8h24v16H4z"/><path d="m4 10 12 8 12-8"/>
+            </svg>
+          </span>
+          <h3 class="h3">On vous contacte</h3>
+          <p>Le formulaire arrive dans votre boîte, pas dans un espace à consulter.
+            Vous répondez depuis votre téléphone, entre deux clients.</p>
+          <span class="gain__chiffre">Appel, message ou devis — <b>trois</b> façons de vous joindre sur chaque page</span>
+        </article>
+
+        <article class="gain reveal">
+          <span class="gain__icone" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M16 3 5 8v8c0 7 4.7 11.8 11 13 6.3-1.2 11-6 11-13V8z"/><path d="m11.5 16 3 3 6-6.5"/>
+            </svg>
+          </span>
+          <h3 class="h3">Le site est à vous</h3>
+          <p>Le nom de domaine est à votre nom, les fichiers sont à vous, les accès
+            vous sont remis. Dès la mise en ligne, sans condition.</p>
+          <span class="gain__chiffre">Pas de location, pas d'engagement de <b>24</b> mois reconductible</span>
+        </article>
+      </div>
     </div>
-
-    <!-- L'aperçu qui suit le curseur. Il n'existe que sur un écran avec
-         souris, et reste vide tant qu'aucune ligne n'est survolée. -->
-    <figure class="apercu" data-apercu-boite aria-hidden="true"><img alt="" width="620" height="388"></figure>
   </section>
 
   <!-- ============================================================
-       03 · LA MÉTHODE
-       Trois temps, pas trois cartes : un filet les relie, les numéros
-       portent le rythme.
+       LA MÉTHODE — trois temps, une photo par temps
        ============================================================ -->
-  <section class="chapitre sur-sable" id="methode">
-    <div class="mesure">
-      <header class="chapitre__tete">
-        <span class="chapitre__no" aria-hidden="true">03</span>
-        <h2 class="chapitre__titre" data-lignes>
-          <span class="ligne"><span>Trois temps, et</span></span>
-          <span class="ligne"><span>vous n'avez <em>rien</em> à faire.</span></span>
-        </h2>
-      </header>
+  <section class="sur-nuit pad-y" id="methode">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="eyebrow">Comment ça se passe</span>
+        <h2 class="h2">Trois étapes, et vous<br>n'avez presque rien à faire.</h2>
+        <p class="lead">Vous savez à chaque instant où en est votre projet. Pas de jargon,
+          pas de rendez-vous inutile, pas de mauvaise surprise sur la facture.</p>
+      </div>
 
       <ol class="temps">
-        <li class="temps__t">
+        <li class="temps__t reveal">
+          <figure class="temps__img">
+            <img src="/assets/img/photo-echange.webp" width="900" height="675" loading="lazy" decoding="async"
+                 alt="Deux personnes assises à une table, en train de dessiner ensemble la structure d’un site">
+          </figure>
           <span class="temps__no" aria-hidden="true">01</span>
-          <h3>On échange</h3>
-          <p>Un café chez vous, ou trente minutes au téléphone. On regarde votre métier, vos clients, et ce qui vous distingue vraiment du voisin.</p>
+          <h3 class="h3">On échange</h3>
+          <p>Un café chez vous, ou trente minutes au téléphone. On regarde votre métier,
+            vos clients, et ce qui vous distingue vraiment du voisin.</p>
           <span class="temps__quand">Jour 1</span>
         </li>
-        <li class="temps__t">
+        <li class="temps__t reveal">
+          <figure class="temps__img">
+            <img src="/assets/img/photo-mains.webp" width="900" height="675" loading="lazy" decoding="async"
+                 alt="Mains sur un clavier, en train de construire un site">
+          </figure>
           <span class="temps__no" aria-hidden="true">02</span>
-          <h3>On construit</h3>
-          <p>Nous dessinons, nous écrivons, nous développons. Vous suivez l'avancée sur un lien privé et vous validez avant chaque étape. Vous ne découvrez rien à la fin.</p>
+          <h3 class="h3">On construit</h3>
+          <p>Nous dessinons, nous écrivons, nous développons. Vous suivez l'avancée sur
+            un lien privé et vous validez avant chaque étape.</p>
           <span class="temps__quand">2 à 4 semaines</span>
         </li>
-        <li class="temps__t">
+        <li class="temps__t reveal">
+          <figure class="temps__img">
+            <img src="/assets/img/photo-equipe.webp" width="900" height="675" loading="lazy" decoding="async"
+                 alt="Une équipe réunie autour d’une table de travail dans un bureau">
+          </figure>
           <span class="temps__no" aria-hidden="true">03</span>
-          <h3>Les demandes arrivent</h3>
-          <p>Le site est en ligne, votre fiche Google est en ordre, et les messages tombent dans votre boîte. Nous vous montrons comment le faire vivre vous-même.</p>
+          <h3 class="h3">Les demandes arrivent</h3>
+          <p>Le site est en ligne, votre fiche Google est en ordre, et les messages
+            tombent dans votre boîte. Nous vous montrons comment le faire vivre.</p>
           <span class="temps__quand">Et on reste joignables</span>
         </li>
       </ol>
     </div>
   </section>
 
+  <!-- ============================================================
+       LES RÉALISATIONS
+       ============================================================ -->
+  <section class="sur-clair sur-clair--casse pad-y" id="travail">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="eyebrow">Nos réalisations</span>
+        <h2 class="h2">Onze sites livrés.<br>En voici trois.</h2>
+        <a href="/work" class="btn">Tout voir <span class="arw" aria-hidden="true"></span></a>
+      </div>
+
+      <div class="oeuvres">
+        <a class="oeuvre oeuvre--large reveal" href="/realisation-couvreur-proximite-34">
+          <span class="oeuvre__image">
+            <img src="/assets/img/vitrine-couvreur.webp"
+                 srcset="/assets/img/vitrine-couvreur-620.webp 620w, /assets/img/vitrine-couvreur-760.webp 760w, /assets/img/vitrine-couvreur.webp 1100w"
+                 sizes="(max-width:860px) 88vw, 54vw"
+                 width="1100" height="688" loading="lazy" decoding="async"
+                 alt="Page d’accueil du site de Couvreur Proximité 34">
+          </span>
+          <span class="oeuvre__corps">
+            <span class="badge">Client</span>
+            <span class="oeuvre__t">Couvreur Proximité 34</span>
+            <span class="oeuvre__d">Couvreur zingueur à Frontignan. Plus de trente pages, onze
+              prestations, quatorze communes couvertes — pour être trouvé jusque dans les villages
+              où personne ne cherche un artisan en ligne.</span>
+            <span class="oeuvre__lien">Voir comment c'est construit <span class="arw" aria-hidden="true"></span></span>
+          </span>
+        </a>
+
+        <a class="oeuvre reveal" href="https://boucherievatuonefidelite.fr" target="_blank" rel="noopener">
+          <span class="oeuvre__corps">
+            <span class="badge">Client</span>
+            <span class="oeuvre__t">Boucherie Vatuone</span>
+            <span class="oeuvre__d">Un programme de fidélité en ligne, tenu depuis le comptoir.
+              Le client scanne, le compteur monte, la récompense tombe toute seule.</span>
+            <span class="oeuvre__lien">Ouvrir le site <span class="arw" aria-hidden="true"></span></span>
+          </span>
+        </a>
+
+        <a class="oeuvre reveal" href="https://mjform-zeta.vercel.app" target="_blank" rel="noopener">
+          <span class="oeuvre__corps">
+            <span class="badge">Notre branche formation</span>
+            <span class="oeuvre__t">MJ&nbsp;FORM</span>
+            <span class="oeuvre__d">Nos ateliers d'intelligence artificielle pour commerçants,
+              à Sète et en ligne. Trois heures, votre téléphone, des résultats dès le lendemain.</span>
+            <span class="oeuvre__lien">Découvrir MJ FORM <span class="arw" aria-hidden="true"></span></span>
+          </span>
+        </a>
+      </div>
+    </div>
+  </section>
+
   <!-- PRIX — bloc généré par build-pages.js, ne pas éditer à la main -->
-  <section class="sur-sable pad-y arc" id="prix">
+  <section class="sur-clair sur-clair--casse pad-y" id="prix">
     <div class="container">
     <div class="sec-head sec-head--centre reveal">
       <span class="eyebrow">Nos offres</span>
@@ -467,13 +512,12 @@
 
   <!-- ============================================================
        LES AVIS
-       Trois avis Google réels, reproduits mot pour mot, fautes
-       comprises. Les corriger reviendrait à les réécrire.
        ============================================================ -->
-  <section class="chapitre chapitre--serre sur-foret" id="avis" aria-labelledby="avis-t">
-    <div class="mesure">
-      <header class="chapitre__tete chapitre__tete--simple">
-        <h2 class="chapitre__titre chapitre__titre--petit" id="avis-t">Ce qu'ils en disent.</h2>
+  <section class="sur-nuit pad-y" id="avis" aria-labelledby="avis-t">
+    <div class="container">
+      <div class="sec-head sec-head--centre reveal">
+        <span class="eyebrow">Avis clients</span>
+        <h2 class="h2" id="avis-t">Ce qu'ils en disent.</h2>
         <p class="note-avis">
           <span class="etoiles" role="img" aria-label="5 sur 5">
             <svg viewBox="0 0 24 24"><path d="m12 2.6 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5-5.8-3-5.8 3 1.1-6.5L2.6 9.4l6.5-.9z"/></svg>
@@ -484,75 +528,75 @@
           </span>
           <span><b>5,0</b> sur 5 · 3 avis Google</span>
         </p>
-      </header>
+      </div>
 
       <ul class="paroles">
-        <li class="parole">
+        <li class="parole reveal">
           <blockquote>Je leurs est demandé de crée mon identité visuel pour ma marque de vêtement. J’en suis très content.</blockquote>
           <p class="parole__qui">powerebook <span>Avis Google</span></p>
         </li>
-        <li class="parole">
+        <li class="parole reveal">
           <blockquote>J’ai fait appel à la MJ AGENCY, pour un événement. Tout s’est très bien passé, je recommande fortement. Équipe professionnelle et à l’écoute.</blockquote>
           <p class="parole__qui">valentin <span>Avis Google</span></p>
         </li>
-        <li class="parole">
+        <li class="parole reveal">
           <blockquote>J’ai choisi de leurs faire confiance, et cela n’a pas loupé. Ont va pas ce mentir ce qui m’a attiré ces leurs prix très variable. Merci encore</blockquote>
           <p class="parole__qui">jerom <span>Avis Google</span></p>
         </li>
       </ul>
-      <p class="mention">Avis publiés sur notre fiche Google et reproduits ici mot pour mot, sans correction.
-        Nous n’en modifions ni le contenu ni l’ordre.</p>
-      <!-- TODO : LIEN_AVIS_GOOGLE — coller ici le lien « laisser un avis » de la
-           fiche Google. Tant qu'il manque, le bouton reste absent plutôt que de
-           pointer dans le vide. -->
-      <!-- TODO : AVIS_4 — le compte annoncé suit le nombre d'avis affichés.
-           Ajouter le <li> ET remonter le chiffre : les deux vont ensemble. -->
+      <p class="mention reveal">Avis publiés sur notre fiche Google et reproduits ici mot pour mot,
+        sans correction. Nous n’en modifions ni le contenu ni l’ordre.</p>
+      <!-- TODO : LIEN_AVIS_GOOGLE — coller ici le lien « laisser un avis » de la fiche
+           Google. Tant qu'il manque, le bouton reste absent plutôt que de pointer dans le vide. -->
+      <!-- TODO : AVIS_4 — le compte annoncé suit le nombre d'avis affichés. Ajouter le
+           <li> ET remonter le chiffre : les deux vont ensemble. -->
     </div>
   </section>
 
   <!-- ============================================================
        LES QUESTIONS
        ============================================================ -->
-  <section class="chapitre sur-sable" id="questions">
-    <div class="mesure">
-      <header class="chapitre__tete chapitre__tete--simple">
-        <h2 class="chapitre__titre chapitre__titre--petit">Ce qu'on nous demande avant de se lancer.</h2>
-      </header>
-      <div class="demandes">
-        <details class="demande">
-          <summary><h3>Combien coûte un site internet à Sète&nbsp;?</h3></summary>
-          <p>Cela dépend de trois choses&nbsp;: le nombre de pages, la présence ou non d'une boutique en ligne, et si l'identité de marque est à créer. Un site vitrine d'artisan et une boutique de cinquante produits n'ont rien à voir. Nos prix de départ sont affichés plus haut, et le devis que vous recevez ne bouge plus ensuite.</p>
+  <section class="sur-clair pad-y" id="questions">
+    <div class="container">
+      <div class="sec-head sec-head--centre reveal">
+        <span class="eyebrow">Questions fréquentes</span>
+        <h2 class="h2">Ce qu'on nous demande<br>avant de se lancer.</h2>
+      </div>
+      <div class="faq">
+        <details class="faq__item">
+          <summary class="faq__q"><h3>Combien coûte un site internet à Sète&nbsp;?</h3></summary>
+          <p class="faq__a">Cela dépend de trois choses&nbsp;: le nombre de pages, la présence ou non d'une boutique en ligne, et si l'identité de marque est à créer. Un site vitrine d'artisan et une boutique de cinquante produits n'ont rien à voir. Nos prix de départ sont affichés plus haut, et le devis que vous recevez ne bouge plus ensuite.</p>
         </details>
-        <details class="demande">
-          <summary><h3>Je n'y connais rien en informatique. C'est un problème&nbsp;?</h3></summary>
-          <p>Non, et c'est le cas de la plupart des commerçants que nous accompagnons. Vous n'avez rien à installer, rien à configurer et aucun mot de passe compliqué à retenir. Nous nous occupons du nom de domaine, de l'hébergement, de la mise en ligne et de la fiche Google. Vous, vous nous racontez votre métier&nbsp;: c'est la seule chose que personne ne peut faire à votre place.</p>
+        <details class="faq__item">
+          <summary class="faq__q"><h3>Je n'y connais rien en informatique. C'est un problème&nbsp;?</h3></summary>
+          <p class="faq__a">Non, et c'est le cas de la plupart des commerçants que nous accompagnons. Vous n'avez rien à installer, rien à configurer et aucun mot de passe compliqué à retenir. Nous nous occupons du nom de domaine, de l'hébergement, de la mise en ligne et de la fiche Google. Vous, vous nous racontez votre métier&nbsp;: c'est la seule chose que personne ne peut faire à votre place.</p>
         </details>
-        <details class="demande">
-          <summary><h3>Et si je veux modifier quelque chose plus tard&nbsp;?</h3></summary>
-          <p>Deux solutions, et vous choisissez. Soit vous les faites vous-même&nbsp;: nous vous formons à la prise en main, vous gardez tous les accès, et cela ne vous coûte rien. Soit vous nous les confiez, et elles entrent dans la formule d'entretien mensuel, qui couvre aussi l'hébergement, les sauvegardes et les mises à jour de sécurité. Dans les deux cas, rien n'est facturé à la ligne.</p>
+        <details class="faq__item">
+          <summary class="faq__q"><h3>Et si je veux modifier quelque chose plus tard&nbsp;?</h3></summary>
+          <p class="faq__a">Deux solutions, et vous choisissez. Soit vous les faites vous-même&nbsp;: nous vous formons à la prise en main, vous gardez tous les accès, et cela ne vous coûte rien. Soit vous nous les confiez, et elles entrent dans la formule d'entretien mensuel, qui couvre aussi l'hébergement, les sauvegardes et les mises à jour de sécurité. Dans les deux cas, rien n'est facturé à la ligne.</p>
         </details>
-        <details class="demande">
-          <summary><h3>Le site m'appartient-il vraiment&nbsp;?</h3></summary>
-          <p>Oui, dès la mise en ligne, et sans condition. Le nom de domaine est déposé à votre nom, les fichiers sont à vous, les accès vous sont remis. Si un jour vous souhaitez partir ailleurs, vous partez avec votre site. C'est la différence de fond avec un site modèle en location, qui reste la propriété du prestataire tant que vous payez, et après aussi.</p>
+        <details class="faq__item">
+          <summary class="faq__q"><h3>Le site m'appartient-il vraiment&nbsp;?</h3></summary>
+          <p class="faq__a">Oui, dès la mise en ligne, et sans condition. Le nom de domaine est déposé à votre nom, les fichiers sont à vous, les accès vous sont remis. Si un jour vous souhaitez partir ailleurs, vous partez avec votre site. C'est la différence de fond avec un site modèle en location, qui reste la propriété du prestataire tant que vous payez, et après aussi.</p>
         </details>
-        <details class="demande">
-          <summary><h3>En combien de temps le site est-il en ligne&nbsp;?</h3></summary>
-          <p>Deux à trois semaines pour une page unique, trois à quatre pour un site vitrine, six à huit pour une boutique en ligne. Le compte à rebours démarre quand nous avons vos textes et vos photos&nbsp;: c'est le délai qui dérape le plus souvent, et c'est pour ça que nous vous aidons à les rassembler.</p>
+        <details class="faq__item">
+          <summary class="faq__q"><h3>En combien de temps le site est-il en ligne&nbsp;?</h3></summary>
+          <p class="faq__a">Deux à trois semaines pour une page unique, trois à quatre pour un site vitrine, six à huit pour une boutique en ligne. Le compte à rebours démarre quand nous avons vos textes et vos photos&nbsp;: c'est le délai qui dérape le plus souvent, et c'est pour ça que nous vous aidons à les rassembler.</p>
         </details>
-        <details class="demande">
-          <summary><h3>Le référencement sur Google est-il compris&nbsp;?</h3></summary>
-          <p>Les fondations le sont toujours&nbsp;: structure des pages, vitesse de chargement, balises, données locales, plan de site. Nous créons ou reprenons aussi votre fiche Google Business, qui pèse plus lourd que le site lui-même sur les recherches du type «&nbsp;couvreur près de moi&nbsp;». Le suivi mensuel du positionnement, en revanche, est une prestation à part.</p>
+        <details class="faq__item">
+          <summary class="faq__q"><h3>Le référencement sur Google est-il compris&nbsp;?</h3></summary>
+          <p class="faq__a">Les fondations le sont toujours&nbsp;: structure des pages, vitesse de chargement, balises, données locales, plan de site. Nous créons ou reprenons aussi votre fiche Google Business, qui pèse plus lourd que le site lui-même sur les recherches du type «&nbsp;couvreur près de moi&nbsp;». Le suivi mensuel du positionnement, en revanche, est une prestation à part.</p>
         </details>
-        <details class="demande">
-          <summary><h3>Faut-il être à Sète pour travailler avec vous&nbsp;?</h3></summary>
-          <p>Non. Nous nous déplaçons sans frais dans tout le bassin de Thau — Sète, Frontignan, Balaruc, Mèze, Marseillan, Bouzigues, Poussan — et jusqu'à Montpellier, Agde et Béziers. Partout ailleurs, nous travaillons entièrement à distance, et la moitié de nos projets se mènent ainsi sans que la qualité en souffre.</p>
+        <details class="faq__item">
+          <summary class="faq__q"><h3>Faut-il être à Sète pour travailler avec vous&nbsp;?</h3></summary>
+          <p class="faq__a">Non. Nous nous déplaçons sans frais dans tout le bassin de Thau — Sète, Frontignan, Balaruc, Mèze, Marseillan, Bouzigues, Poussan — et jusqu'à Montpellier, Agde et Béziers. Partout ailleurs, nous travaillons entièrement à distance, et la moitié de nos projets se mènent ainsi sans que la qualité en souffre.</p>
         </details>
       </div>
     </div>
   </section>
 
   <!-- ZONE — bloc généré par build-pages.js, ne pas éditer à la main -->
-  <section class="sur-foret pad-y arc" id="zone">
+  <section class="sur-clair pad-y" id="zone">
     <div class="container">
     <div class="split reveal">
       <div>
@@ -595,59 +639,54 @@
   <!-- /ZONE -->
 
   <!-- ============================================================
-       LE MOT DE LA FIN
+       L'APPEL FINAL
        ============================================================ -->
-  <section class="final sur-foret--profond sur-foret" id="appel">
-    <div class="mesure">
-      <div class="final__grille">
-        <div class="final__texte">
-          <p class="enseigne" aria-hidden="true"><span>Audit gratuit</span><i></i><span>Sans engagement</span><i></i><span>Réponse sous 24 h</span></p>
-          <h2 class="titre-geant titre-geant--moyen" data-lignes>
-            <span class="ligne"><span>On regarde votre</span></span>
-            <span class="ligne"><span>commerce, et on</span></span>
-            <span class="ligne"><span>vous <em>rappelle</em>.</span></span>
-          </h2>
-          <p class="chapo">Laissez votre prénom, le nom de votre commerce et votre numéro.
-            Nous regardons où vous en êtes, et nous vous disons franchement ce qu'il y a à
-            faire — même si ce n'est pas avec nous.</p>
-          <ul class="final__points">
-            <li>Un interlocuteur à Sète, que vous pouvez rencontrer</li>
-            <li>Aucun engagement, aucune reconduction automatique</li>
-            <li>Nous accompagnons trois nouveaux commerces par mois</li>
-          </ul>
-        </div>
-
-        <form class="rappel" method="post" action="/api/contact" data-form-court novalidate>
-          <input type="hidden" name="type" value="rappel">
-          <div class="champ">
-            <label for="r-nom">Votre prénom</label>
-            <input id="r-nom" name="nom" type="text" autocomplete="given-name" required maxlength="120">
-          </div>
-          <div class="champ">
-            <label for="r-societe">Le nom de votre commerce</label>
-            <input id="r-societe" name="societe" type="text" autocomplete="organization" maxlength="160">
-          </div>
-          <div class="champ">
-            <label for="r-tel">Votre téléphone</label>
-            <input id="r-tel" name="telephone" type="tel" autocomplete="tel" required maxlength="40">
-          </div>
-          <!-- Piège à robots : un champ qu'aucun humain ne voit ni ne remplit. -->
-          <input type="text" name="site" tabindex="-1" autocomplete="off" aria-hidden="true" class="appat">
-          <button type="submit" class="action action--plein">
-            <span>Être rappelé</span>
-            <span class="action__rond" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
-            </span>
-          </button>
-          <p class="rappel__promesse">Réponse sous 24&nbsp;h, promis. Ou appelez directement le
-            <a href="tel:+33611718368">06 11 71 83 68</a>.</p>
-          <p class="rappel__etat" role="status" aria-live="polite"></p>
-        </form>
+  <section class="sur-nuit sur-nuit--profond pad-y" id="appel">
+    <div class="container appel">
+      <div class="appel__texte reveal">
+        <span class="eyebrow">Audit gratuit · Sans engagement</span>
+        <h2 class="h2">On regarde votre commerce<br>sur Google, et on vous rappelle.</h2>
+        <p class="lead">Vous laissez votre prénom, le nom de votre commerce et votre numéro.
+          Nous regardons où vous en êtes, et nous vous disons franchement ce qu'il y a à
+          faire — même si ce n'est pas avec nous.</p>
+        <ul class="appel__points">
+          <li>Un interlocuteur à Sète, que vous pouvez rencontrer</li>
+          <li>Aucun engagement, aucune reconduction automatique</li>
+          <li>Nous accompagnons trois nouveaux commerces par mois</li>
+        </ul>
       </div>
+
+      <form class="appel__form reveal" method="post" action="/api/contact" data-form-court novalidate>
+        <input type="hidden" name="type" value="rappel">
+        <p class="appel__form-t">Laissez-nous votre numéro</p>
+        <div class="field">
+          <input id="r-nom" name="nom" type="text" autocomplete="given-name" placeholder=" " required maxlength="120">
+          <label for="r-nom">Votre prénom</label>
+        </div>
+        <div class="field">
+          <input id="r-societe" name="societe" type="text" autocomplete="organization" placeholder=" " maxlength="160">
+          <label for="r-societe">Le nom de votre commerce</label>
+        </div>
+        <div class="field">
+          <input id="r-tel" name="telephone" type="tel" autocomplete="tel" placeholder=" " required maxlength="40">
+          <label for="r-tel">Votre téléphone</label>
+        </div>
+        <!-- Piège à robots : un champ qu'aucun humain ne voit ni ne remplit. -->
+        <input type="text" name="site" tabindex="-1" autocomplete="off" aria-hidden="true" class="appat">
+        <button type="submit" class="btn btn--glow">Être rappelé <span class="arw arw--droite" aria-hidden="true"></span></button>
+        <p class="appel__promesse">Réponse sous 24&nbsp;h, promis. Ou appelez directement le
+          <a href="tel:+33611718368">06 11 71 83 68</a>.</p>
+        <p class="appel__etat" role="status" aria-live="polite"></p>
+      </form>
     </div>
   </section>
 
 </main>
+
+<!-- Le bouton qui suit le pouce, une fois le hero passé. -->
+<a href="/contact" class="cta-collant" data-cta-collant>
+  Demander mon audit gratuit <span class="arw arw--droite" aria-hidden="true"></span>
+</a>
 
 <!-- Le bouton qui suit le pouce, une fois l'ouverture passée. -->
 <a href="/contact" class="cta-collant" data-cta-collant>

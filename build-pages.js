@@ -844,7 +844,7 @@ function blocPrixAccueil() {
       <a href="/tarifs.html#abonnement" class="btn">Voir l'abonnement <span class="arw" aria-hidden="true"></span></a>
     </div>` : '';
 
-  return `  <section class="sur-sable pad-y arc" id="prix">
+  return `  <section class="sur-clair sur-clair--casse pad-y" id="prix">
     <div class="container">
     <div class="sec-head sec-head--centre reveal">
       <span class="eyebrow">Nos offres</span>
@@ -984,7 +984,7 @@ function blocLdAccueil() {
 
 function blocZoneAccueil() {
   const n1 = VILLES.filter(v => v.niveau === 1);
-  return `  <section class="sur-foret pad-y arc" id="zone">
+  return `  <section class="sur-clair pad-y" id="zone">
     <div class="container">
     <div class="split reveal">
       <div>
