@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<title>Site en location ou site acheté : ce qu'il faut savoir | MJ Agency</title>
+<meta name="description" content="Location, achat, abonnement avec transfert : les trois modèles comparés honnêtement. Les clauses à lire, les questions à poser, et comment calculer le coût réel.">
+<link rel="canonical" href="https://www.mjagency.eu/guides/site-en-location-ou-site-achete">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="MJ Agency">
+<meta property="og:title" content="Site en location ou site acheté : ce qu'il faut savoir | MJ Agency">
+<meta property="og:description" content="Location, achat, abonnement avec transfert : les trois modèles comparés honnêtement. Les clauses à lire, les questions à poser, et comment calculer le coût réel.">
+<meta property="og:url" content="https://www.mjagency.eu/guides/site-en-location-ou-site-achete">
+<meta property="og:image" content="https://www.mjagency.eu/assets/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FFFFFF">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23FFFFFF'/%3E%3Ctext x='50' y='68' font-family='Arial' font-weight='700' font-size='54' fill='%230D0D0F' text-anchor='middle'%3EMJ%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/css/style.css">
+
+<!-- AMORCE DU THÈME DE NOËL ===============================================
+     Décide, avant le premier pixel, si la saison est ouverte. Hors période
+     ce bloc ne fait rien et aucun fichier du thème n'est téléchargé : le
+     site est alors strictement identique à sa version normale.
+
+     ?theme=normal  force le site normal.   ?theme=noel  force le thème.
+     Les dates vivent dans assets/js/noel-config.js ; elles sont redites ici
+     parce que ce test doit tomber AVANT le chargement de la config.
+     ====================================================================== -->
+<script>
+(function(){
+  try{
+    var q = new URLSearchParams(location.search).get('theme');
+    if (q === 'normal') return;
+    var on = (q === 'noel');
+    if (!on) {
+      var p = new Intl.DateTimeFormat('fr-FR', { timeZone:'Europe/Paris',
+                month:'2-digit', day:'2-digit' })
+              .formatToParts(new Date())
+              .reduce(function(a,x){ a[x.type]=x.value; return a; }, {});
+      var m = +p.month, j = +p.day;
+      on = (m === 12 && j >= 1) || (m === 1 && j <= 6);   /* 1er déc. → 6 janv. */
+    }
+    if (!on) return;
+    var r = document.documentElement;
+    r.className = (r.className ? r.className + ' ' : '') + 'theme-noel';
+    var l = document.createElement('link');
+    l.rel = 'stylesheet'; l.href = '/assets/css/noel.css';
+    document.head.appendChild(l);
+    ['/assets/js/noel-config.js','/assets/js/noel.js'].forEach(function(s){
+      var e = document.createElement('script');
+      e.src = s; e.async = false; document.head.appendChild(e);
+    });
+    var f = document.querySelector('link[rel="icon"]');
+    if (f) f.href = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' fill='%23FFFFFF'/%3E%3Cg fill='none' stroke='%230071E3' stroke-width='1.9' stroke-linecap='round'%3E%3Cpath d='M12 2.6v18.8M3.9 7.3l16.2 9.4M20.1 7.3 3.9 16.7'/%3E%3Cpath d='M12 6.6 9.9 4.5M12 6.6l2.1-2.1M12 17.4l-2.1 2.1M12 17.4l2.1 2.1'/%3E%3C/g%3E%3C/svg%3E";
+    var t = document.querySelector('meta[name="theme-color"]');
+    if (t) t.content = '#0071E3';
+  } catch (e) { /* le site normal reste la valeur sûre */ }
+})();
+</script>
+<noscript><style>
+  .reveal,.rs>*{opacity:1!important;transform:none!important}
+  .masque>span,.hero__title .line>span{transform:none!important}
+</style></noscript>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Site en location ou site acheté : ce qu'il faut savoir avant de signer","description":"Location, achat, abonnement avec transfert : les trois modèles comparés honnêtement. Les clauses à lire, les questions à poser, et comment calculer le coût réel.","datePublished":"2026-11-30","dateModified":"2026-11-30","author":{"@type":"Organization","name":"MJ Agency","url":"https://www.mjagency.eu/"},"publisher":{"@type":"Organization","name":"MJ Agency","url":"https://www.mjagency.eu/"},"mainEntityOfPage":"https://www.mjagency.eu/guides/site-en-location-ou-site-achete","inLanguage":"fr-FR","image":"https://www.mjagency.eu/assets/img/og.png"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://www.mjagency.eu/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://www.mjagency.eu/guides/"},{"@type":"ListItem","position":3,"name":"Site en location ou site acheté : ce qu'il faut savoir avant de signer","item":"https://www.mjagency.eu/guides/site-en-location-ou-site-achete"}]}</script>
+</head>
+<body>
+<canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+<header class="nav">
+  <a href="/" class="nav__logo"><span class="dot"></span> MJ <em>Agency</em></a>
+  <nav class="nav__links" aria-label="Navigation principale">
+    <a href="/work">Réalisations</a>
+    <div class="nav__sous">
+      <button type="button" class="nav__sous-b" aria-expanded="false" aria-controls="menu-services">
+        Services <span class="nav__chev" aria-hidden="true"></span>
+      </button>
+      <ul class="nav__sous-l" id="menu-services">
+      <li><a href="/creation-site-vitrine">Site vitrine</a></li>
+      <li><a href="/creation-boutique-en-ligne">Boutique en ligne</a></li>
+      <li><a href="/refonte-site-internet">Refonte</a></li>
+      <li><a href="/referencement-local">Référencement local</a></li>
+      <li><a href="/fiche-google-business">Fiche Google</a></li>
+      <li><a href="/identite-de-marque">Identité de marque</a></li>
+        <li class="nav__sous-sep"><a href="/zone-intervention">Zone d’intervention</a></li>
+      </ul>
+    </div>
+    <a href="/tarifs">Tarifs</a>
+    <a href="/studio">Le studio</a>
+    <a href="/contact">Contact</a>
+  </nav>
+  <a href="/contact" class="nav__cta" data-magnetic="0.3">Parlons de votre projet <span aria-hidden="true">↗</span></a>
+  <button class="nav__burger" aria-label="Ouvrir le menu" aria-expanded="false"><span></span><span></span><span></span></button>
+</header>
+
+<nav class="mobile-menu" aria-label="Menu mobile">
+  <a href="/work"><small>01</small>Réalisations</a>
+  <a href="/tarifs"><small>02</small>Tarifs</a>
+  <div class="mobile-menu__groupe">
+    <span class="mobile-menu__t"><small>03</small>Services</span>
+    <a href="/creation-site-vitrine" class="mobile-menu__s">Site vitrine</a>
+    <a href="/creation-boutique-en-ligne" class="mobile-menu__s">Boutique en ligne</a>
+    <a href="/refonte-site-internet" class="mobile-menu__s">Refonte</a>
+    <a href="/referencement-local" class="mobile-menu__s">Référencement local</a>
+    <a href="/fiche-google-business" class="mobile-menu__s">Fiche Google</a>
+    <a href="/identite-de-marque" class="mobile-menu__s">Identité de marque</a>
+  </div>
+  <a href="/zone-intervention"><small>04</small>Zone d’intervention</a>
+  <a href="/studio"><small>05</small>Le studio</a>
+  <a href="/contact"><small>06</small>Contact</a>
+  <a href="/contact" class="btn btn--glow mobile-menu__cta">Parlons de votre projet <span class="arw" aria-hidden="true">↗</span></a>
+</nav>
+
+<main class="wrap">
+
+  <section class="container" style="padding-top:clamp(130px,18vh,200px);padding-bottom:clamp(28px,4vw,44px)">
+    <div class="legal-tete">
+      <span class="eyebrow reveal">Guide · 6 min de lecture</span>
+      <h1 class="h2 reveal">Site en location ou site acheté : ce qu'il faut savoir avant de signer</h1>
+      <p class="article__chapo reveal" style="margin-top:var(--s2)">Les deux modèles sont légitimes. Ce qui ne l'est pas, c'est de signer sans savoir lequel on signe. Voici les questions à poser avant, pas après.</p>
+    </div>
+  </section>
+
+  <section class="container pad-y sep">
+    <div class="article reveal">
+      <div class="article__bloc">
+        <h2>Deux modèles, pas un bon et un mauvais</h2>
+        <p>Disons-le d'emblée : louer un site n'a rien de malhonnête. C'est un modèle économique répandu, qui rend service à des commerçants qui ne veulent ou ne peuvent pas investir au départ, et qui préfèrent une mensualité prévisible incluant l'entretien.</p>
+        <p>Le problème n'est jamais le modèle. C'est de découvrir au bout de trois ans qu'on a payé l'équivalent d'un site sans en posséder un. Cette situation vient presque toujours d'un contrat lu trop vite.</p>
+      </div>
+      <div class="article__bloc">
+        <h2>Les quatre questions à poser avant de signer</h2>
+        <p>Première question : à qui appartient le nom de domaine ? Il doit être enregistré à votre nom et à votre adresse. C'est vérifiable en quelques secondes sur un service de recherche de domaine. Un domaine au nom du prestataire est le point de blocage le plus difficile à défaire plus tard.</p>
+        <p>Deuxième question : quelle est la durée d'engagement, et que se passe-t-il à son terme ? Reconduction tacite ? Pour combien de temps ? Avec quel préavis de résiliation, et sous quelle forme ?</p>
+        <p>Troisième question : si j'arrête, qu'est-ce que je récupère ? Les fichiers du site ? Les textes et les photos ? Les adresses e-mail ? Rien ? Faites écrire la réponse.</p>
+        <p>Quatrième question : combien coûte une modification de texte ? C'est la question qui révèle le plus de choses sur la relation à venir.</p>
+      </div>
+      <div class="article__bloc">
+        <h2>Faire le calcul sur trois ans</h2>
+        <p>C'est le seul calcul qui permet de comparer. Prenez la mensualité, multipliez par la durée d'engagement, ajoutez les frais de mise en service s'il y en a, et ajoutez une estimation des modifications que vous demanderez.</p>
+        <p>Comparez ce total au prix d'un site acheté, auquel vous ajoutez l'hébergement et l'entretien sur la même durée. Vous avez enfin deux chiffres de même nature.</p>
+        <p>Puis ajoutez la question de la propriété. Si au terme des trois ans l'un des deux scénarios vous laisse avec un site, un domaine et des contenus utilisables, et l'autre avec rien, ce n'est plus une question de prix.</p>
+      </div>
+      <div class="article__bloc">
+        <h2>Le cas du site modèle</h2>
+        <p>Beaucoup d'offres à faible mensualité reposent sur un modèle unique, décliné pour des centaines d'entreprises, dont on change les couleurs, le logo et les textes.</p>
+        <p>Ce n'est pas disqualifiant en soi : un modèle bien fait vaut mieux qu'un site sur mesure bâclé. Mais il faut savoir ce que cela implique. Votre structure de pages n'a pas été pensée pour votre métier, ce qui pèse en référencement local. Votre site ressemble à celui de confrères, parfois dans la même ville. Et vos possibilités d'évolution sont limitées par ce que le modèle prévoit.</p>
+        <p>La question à se poser est simple : est-ce que mon activité rentre vraiment dans ces cases, ou est-ce que je vais devoir la tordre pour qu'elle y rentre ?</p>
+      </div>
+      <div class="article__bloc">
+        <h2>La troisième voie : l'abonnement qui aboutit</h2>
+        <p>Entre les deux existe une formule moins répandue : un abonnement mensuel, sans frais de mise en service, à l'issue duquel le site vous appartient.</p>
+        <p>C'est celle que nous proposons, à partir de 99 € par mois : le site, l'hébergement, le domaine et l'entretien sont compris, les corrections et petites évolutions aussi, et au bout de vingt-quatre mois vous êtes propriétaire. Pas de reconduction imposée ensuite.</p>
+        <p>L'intérêt est d'avoir la trésorerie de la location et la propriété de l'achat. L'inconvénient est le coût total, mécaniquement supérieur à un achat comptant — c'est le prix de l'étalement, et nous le disons.</p>
+      </div>
+      <div class="article__bloc">
+        <h2>Ce qu'il faut emporter de cet article</h2>
+        <p>Lisez la clause de propriété et la clause de résiliation avant de signer. Ce sont les deux seules qui comptent vraiment, et ce sont celles qu'on lit le moins.</p>
+        <p>Vérifiez que le nom de domaine est à votre nom. Toujours.</p>
+        <p>Calculez sur trois ans, jamais sur un mois.</p>
+        <p>Et demandez ce qu'il reste à la fin. Si la réponse est gênante, elle est quand même la réponse.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="container pad-y sep">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Pour aller plus loin</span>
+      <h2 class="h2">La suite logique</h2>
+    </div>
+    <div class="secteurs reveal">
+      <a href="/tarifs" class="secteur">
+        <span class="secteur__n">Nos tarifs</span>
+        <span class="secteur__d">Les prix annoncés d’avance, offre par offre, avec ce qui est compris.</span>
+        <span class="guide__go">Voir les tarifs ↗</span>
+      </a>
+      <a href="/creation-site-vitrine" class="secteur">
+        <span class="secteur__n">Création de site vitrine</span>
+        <span class="secteur__d">Un site qui dit qui vous êtes, ce que vous faites et pourquoi on devrait vous choisir. Dessiné pour votre activité, pas décalqué d'un modèle.</span>
+        <span class="guide__go">En savoir plus ↗</span>
+      </a>
+      <a href="/guides" class="secteur">
+        <span class="secteur__n">Les autres guides</span>
+        <span class="secteur__d">Tout ce qu’on explique avant qu’on nous le demande.</span>
+        <span class="guide__go">Voir les guides ↗</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="container pad-y sep">
+    <div class="cta-band reveal">
+      <span class="eyebrow">Devis gratuit · Réponse sous 24 h</span>
+      <h2 class="h2">Un projet&nbsp;?<br>Parlons-en.</h2>
+      <div class="hero__actions">
+        <a href="/contact" class="btn btn--glow">Demander un devis <span class="arw" aria-hidden="true">↗</span></a>
+        <a href="tel:+33647571370" class="link-t">06 47 57 13 70</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer container">
+  <div class="footer__big reveal"><a href="/contact" data-cursor="Écrire">Parlons-en <span class="arw" aria-hidden="true">↗</span></a></div>
+
+  <div class="footer__cols">
+    <div class="footer__col">
+      <h4>MJ Agency</h4>
+      <p>Agence web et studio créatif à Sète. Sites internet sur mesure, identité de marque et design pour les commerçants et artisans de l’Hérault.</p>
+      <address class="nap">
+        <span class="nap__line">34200 Sète, Hérault</span>
+        <a href="tel:+33647571370">06 47 57 13 70</a>
+        <a href="mailto:contact@mjagency.eu">contact@mjagency.eu</a>
+        <span class="nap__line">Lun — Ven · 9 h à 18 h</span>
+      </address>
+    </div>
+    <div class="footer__col">
+      <h4>Services</h4>
+      <a href="/creation-site-vitrine">Site vitrine</a>
+      <a href="/creation-boutique-en-ligne">Boutique en ligne</a>
+      <a href="/refonte-site-internet">Refonte</a>
+      <a href="/referencement-local">Référencement local</a>
+      <a href="/fiche-google-business">Fiche Google</a>
+      <a href="/identite-de-marque">Identité de marque</a>
+    </div>
+    <div class="footer__col">
+      <h4>Secteurs</h4>
+      <a href="/agence-web-bassin-de-thau">Bassin de Thau</a>
+      <a href="/agence-web-montpellier-metropole">Montpellier Métropole</a>
+      <a href="/agence-web-biterrois">Biterrois</a>
+      <a href="/agence-web-agde-pezenas">Agde & Pézenas</a>
+      <a href="/agence-web-lunellois">Lunellois</a>
+      <a href="/agence-web-coeur-herault">Cœur d’Hérault</a>
+    </div>
+    <div class="footer__col">
+      <h4>Villes</h4>
+      <a href="/creation-site-internet-sete">Sète</a>
+      <a href="/creation-site-internet-frontignan-bassin-de-thau">Frontignan</a>
+      <a href="/creation-site-internet-balaruc-les-bains">Balaruc-les-Bains</a>
+      <a href="/creation-site-internet-meze">Mèze</a>
+      <a href="/creation-site-internet-marseillan">Marseillan</a>
+      <a href="/agence-web-montpellier">Montpellier</a>
+      <a href="/creation-site-internet-beziers">Béziers</a>
+      <a href="/agence-web-agde-cap-d-agde">Agde</a>
+      <a href="/creation-site-internet-pezenas">Pézenas</a>
+    </div>
+    <div class="footer__col">
+      <h4>Ressources</h4>
+      <a href="/guides">Guides</a>
+      <a href="/tarifs">Tarifs</a>
+      <a href="/outils-commercants">Outils commerçants</a>
+      <a href="/zone-intervention">Zone d’intervention</a>
+      <a href="https://mjform-zeta.vercel.app">Formations IA — MJ FORM</a>
+    </div>
+  </div>
+
+  <div class="footer__bottom">
+    <span>© 2026 MJ Agency — Sète, Hérault</span>
+    <span class="footer__legal">
+      <a href="/mentions-legales">Mentions légales</a>
+      <a href="/confidentialite">Confidentialité</a>
+    </span>
+  </div>
+</footer>
+
+<script src="/assets/js/bg.js" defer></script>
+<script src="/assets/js/main.js" defer></script>
+</body>
+</html>

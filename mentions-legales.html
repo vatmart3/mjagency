@@ -10,7 +10,7 @@
 <meta name="color-scheme" content="light">
 <meta name="robots" content="index, follow">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23FFFFFF'/%3E%3Ctext x='50' y='68' font-family='Arial' font-weight='700' font-size='54' fill='%230D0D0F' text-anchor='middle'%3EMJ%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="/assets/css/style.css">
 
 <!-- AMORCE DU THÈME DE NOËL ===============================================
      Décide, avant le premier pixel, si la saison est ouverte. Hors période
@@ -47,12 +47,12 @@
     r.className = (r.className ? r.className + ' ' : '') + 'theme-noel';
 
     var l = document.createElement('link');
-    l.rel = 'stylesheet'; l.href = 'assets/css/noel.css';
+    l.rel = 'stylesheet'; l.href = '/assets/css/noel.css';
     document.head.appendChild(l);
 
     /* async=false garde l'ordre d'exécution pour des scripts injectés :
        la config doit être lue avant le script qui s'en sert. */
-    ['assets/js/noel-config.js','assets/js/noel.js'].forEach(function(s){
+    ['/assets/js/noel-config.js','/assets/js/noel.js'].forEach(function(s){
       var e = document.createElement('script');
       e.src = s; e.async = false; document.head.appendChild(e);
     });
@@ -70,21 +70,47 @@
 <canvas id="bg-canvas" aria-hidden="true"></canvas>
 
 <header class="nav">
-  <a href="index.html" class="nav__logo"><span class="dot"></span> MJ <em>Agency</em></a>
+  <a href="/" class="nav__logo"><span class="dot"></span> MJ <em>Agency</em></a>
   <nav class="nav__links" aria-label="Navigation principale">
-    <a href="work.html">Réalisations</a>
-    <a href="studio.html">Le studio</a>
-    <a href="contact.html">Contact</a>
+    <a href="/work">Réalisations</a>
+    <div class="nav__sous">
+      <button type="button" class="nav__sous-b" aria-expanded="false" aria-controls="menu-services">
+        Services <span class="nav__chev" aria-hidden="true"></span>
+      </button>
+      <ul class="nav__sous-l" id="menu-services">
+      <li><a href="/creation-site-vitrine">Site vitrine</a></li>
+      <li><a href="/creation-boutique-en-ligne">Boutique en ligne</a></li>
+      <li><a href="/refonte-site-internet">Refonte</a></li>
+      <li><a href="/referencement-local">Référencement local</a></li>
+      <li><a href="/fiche-google-business">Fiche Google</a></li>
+      <li><a href="/identite-de-marque">Identité de marque</a></li>
+        <li class="nav__sous-sep"><a href="/zone-intervention">Zone d’intervention</a></li>
+      </ul>
+    </div>
+    <a href="/tarifs">Tarifs</a>
+    <a href="/studio">Le studio</a>
+    <a href="/contact">Contact</a>
   </nav>
-  <a href="contact.html" class="nav__cta" data-magnetic="0.3">Parlons de votre projet <span aria-hidden="true">↗</span></a>
+  <a href="/contact" class="nav__cta" data-magnetic="0.3">Parlons de votre projet <span aria-hidden="true">↗</span></a>
   <button class="nav__burger" aria-label="Ouvrir le menu" aria-expanded="false"><span></span><span></span><span></span></button>
 </header>
 
 <nav class="mobile-menu" aria-label="Menu mobile">
-  <a href="work.html"><small>01</small>Réalisations</a>
-  <a href="studio.html"><small>02</small>Le studio</a>
-  <a href="contact.html"><small>03</small>Contact</a>
-  <a href="contact.html" class="btn btn--glow mobile-menu__cta">Parlons de votre projet <span class="arw" aria-hidden="true">↗</span></a>
+  <a href="/work"><small>01</small>Réalisations</a>
+  <a href="/tarifs"><small>02</small>Tarifs</a>
+  <div class="mobile-menu__groupe">
+    <span class="mobile-menu__t"><small>03</small>Services</span>
+    <a href="/creation-site-vitrine" class="mobile-menu__s">Site vitrine</a>
+    <a href="/creation-boutique-en-ligne" class="mobile-menu__s">Boutique en ligne</a>
+    <a href="/refonte-site-internet" class="mobile-menu__s">Refonte</a>
+    <a href="/referencement-local" class="mobile-menu__s">Référencement local</a>
+    <a href="/fiche-google-business" class="mobile-menu__s">Fiche Google</a>
+    <a href="/identite-de-marque" class="mobile-menu__s">Identité de marque</a>
+  </div>
+  <a href="/zone-intervention"><small>04</small>Zone d’intervention</a>
+  <a href="/studio"><small>05</small>Le studio</a>
+  <a href="/contact"><small>06</small>Contact</a>
+  <a href="/contact" class="btn btn--glow mobile-menu__cta">Parlons de votre projet <span class="arw" aria-hidden="true">↗</span></a>
 </nav>
 
 <main class="wrap">
@@ -159,42 +185,69 @@
 </main>
 
 <footer class="footer container">
+  <div class="footer__big reveal"><a href="/contact" data-cursor="Écrire">Parlons-en <span class="arw" aria-hidden="true">↗</span></a></div>
+
   <div class="footer__cols">
     <div class="footer__col">
-      <a href="index.html" class="nav__logo" style="margin-bottom:16px"><span class="dot"></span> MJ Agency</a>
-      <p class="dim" style="max-width:34ch">Agence web et studio créatif à Sète. Sites internet, identité de marque et design pour les entreprises de l'Hérault.</p>
-    </div>
-    <div class="footer__col">
-      <h4>Navigation</h4>
-      <a href="work.html">Réalisations</a>
-      <a href="studio.html">Le studio</a>
-      <a href="contact.html">Contact</a>
-      <a href="index.html#zone">Zone d'intervention</a>
-    </div>
-    <div class="footer__col">
-      <h4>Nos zones</h4>
-      <a href="creation-site-internet-sete.html">Site internet à Sète</a>
-      <a href="agence-web-montpellier.html">Agence web Montpellier</a>
-      <a href="creation-site-internet-frontignan-bassin-de-thau.html">Frontignan &amp; bassin de Thau</a>
-      <a href="agence-web-agde-cap-d-agde.html">Agde &amp; Cap d'Agde</a>
-    </div>
-    <div class="footer__col">
-      <h4>Nous trouver</h4>
+      <h4>MJ Agency</h4>
+      <p>Agence web et studio créatif à Sète. Sites internet sur mesure, identité de marque et design pour les commerçants et artisans de l’Hérault.</p>
       <address class="nap">
         <span class="nap__line">34200 Sète, Hérault</span>
         <a href="tel:+33647571370">06 47 57 13 70</a>
         <a href="mailto:contact@mjagency.eu">contact@mjagency.eu</a>
+        <span class="nap__line">Lun — Ven · 9 h à 18 h</span>
       </address>
-      <p class="dim" style="font-size:13px">Lun — Ven · 9 h à 18 h</p>
+    </div>
+    <div class="footer__col">
+      <h4>Services</h4>
+      <a href="/creation-site-vitrine">Site vitrine</a>
+      <a href="/creation-boutique-en-ligne">Boutique en ligne</a>
+      <a href="/refonte-site-internet">Refonte</a>
+      <a href="/referencement-local">Référencement local</a>
+      <a href="/fiche-google-business">Fiche Google</a>
+      <a href="/identite-de-marque">Identité de marque</a>
+    </div>
+    <div class="footer__col">
+      <h4>Secteurs</h4>
+      <a href="/agence-web-bassin-de-thau">Bassin de Thau</a>
+      <a href="/agence-web-montpellier-metropole">Montpellier Métropole</a>
+      <a href="/agence-web-biterrois">Biterrois</a>
+      <a href="/agence-web-agde-pezenas">Agde & Pézenas</a>
+      <a href="/agence-web-lunellois">Lunellois</a>
+      <a href="/agence-web-coeur-herault">Cœur d’Hérault</a>
+    </div>
+    <div class="footer__col">
+      <h4>Villes</h4>
+      <a href="/creation-site-internet-sete">Sète</a>
+      <a href="/creation-site-internet-frontignan-bassin-de-thau">Frontignan</a>
+      <a href="/creation-site-internet-balaruc-les-bains">Balaruc-les-Bains</a>
+      <a href="/creation-site-internet-meze">Mèze</a>
+      <a href="/creation-site-internet-marseillan">Marseillan</a>
+      <a href="/agence-web-montpellier">Montpellier</a>
+      <a href="/creation-site-internet-beziers">Béziers</a>
+      <a href="/agence-web-agde-cap-d-agde">Agde</a>
+      <a href="/creation-site-internet-pezenas">Pézenas</a>
+    </div>
+    <div class="footer__col">
+      <h4>Ressources</h4>
+      <a href="/guides">Guides</a>
+      <a href="/tarifs">Tarifs</a>
+      <a href="/outils-commercants">Outils commerçants</a>
+      <a href="/zone-intervention">Zone d’intervention</a>
+      <a href="https://mjform-zeta.vercel.app">Formations IA — MJ FORM</a>
     </div>
   </div>
+
   <div class="footer__bottom">
     <span>© 2026 MJ Agency — Sète, Hérault</span>
-    <span class="footer__legal"><a href="mentions-legales.html">Mentions légales</a><a href="confidentialite.html">Confidentialité</a></span>
+    <span class="footer__legal">
+      <a href="/mentions-legales">Mentions légales</a>
+      <a href="/confidentialite">Confidentialité</a>
+    </span>
   </div>
 </footer>
 
-<script src="assets/js/bg.js" defer></script>
-<script src="assets/js/main.js" defer></script>
+<script src="/assets/js/bg.js" defer></script>
+<script src="/assets/js/main.js" defer></script>
 </body>
 </html>

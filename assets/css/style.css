@@ -1643,3 +1643,261 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
   gap:var(--s2) var(--s3);
 }
 .ruban__pied .ruban__mention{flex:1 1 32ch}
+
+/* =========================================================
+   SOUS-MENU « SERVICES »
+
+   Un vrai bouton avec aria-expanded, pas un survol seul : au clavier
+   et au doigt, le survol n'existe pas. Le survol vient en plus, et
+   seulement là où il y a un vrai curseur.
+   ========================================================= */
+.nav__sous{position:relative}
+.nav__sous-b{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:14px;color:var(--dark-gray);opacity:.85;
+  padding:0;line-height:inherit;
+  transition:opacity .2s;
+}
+.nav__sous-b:hover,.nav__sous-b[aria-expanded="true"]{opacity:1}
+.nav__chev{
+  width:7px;height:7px;border-right:1.4px solid currentColor;border-bottom:1.4px solid currentColor;
+  transform:rotate(45deg) translate(-1px,-1px);transition:transform .2s var(--ease);
+}
+.nav__sous-b[aria-expanded="true"] .nav__chev{transform:rotate(-135deg) translate(-2px,-2px)}
+
+.nav__sous-l{
+  position:absolute;top:calc(100% + 10px);left:50%;translate:-50% 0;
+  min-width:238px;list-style:none;
+  background:var(--white);border:1px solid var(--rule);border-radius:var(--radius-s);
+  /* L'ombre est réservée à ce qui flotte réellement au-dessus du contenu.
+     Un menu déroulant en fait partie ; les cartes du site, non. */
+  box-shadow:var(--shadow-m);
+  padding:8px;margin:0;
+  opacity:0;visibility:hidden;transform:translateY(-6px);
+  transition:opacity .2s var(--ease),transform .2s var(--ease),visibility .2s;
+  z-index:10;
+}
+.nav__sous-b[aria-expanded="true"] + .nav__sous-l{opacity:1;visibility:visible;transform:none}
+@media (hover:hover){
+  .nav__sous:hover .nav__sous-l{opacity:1;visibility:visible;transform:none}
+}
+.nav__sous-l a{
+  display:block;padding:9px 12px;border-radius:8px;
+  font-size:14px;color:var(--dark-gray);
+  transition:background .15s var(--ease);
+}
+.nav__sous-l a:hover{background:var(--off-white)}
+.nav__sous-sep{margin-top:6px;padding-top:6px;border-top:1px solid var(--rule)}
+
+/* Le menu mobile reçoit le groupe « Services » à plat : sur un écran
+   étroit, une liste demande un geste de moins qu'un déroulant. */
+.mobile-menu__groupe{border-bottom:1px solid var(--rule);padding:var(--s3) 0}
+.mobile-menu__t{
+  display:flex;align-items:baseline;gap:var(--s2);
+  font-size:clamp(28px,7vw,40px);font-weight:600;letter-spacing:-.022em;color:var(--black);
+}
+.mobile-menu__t small{font-size:14px;color:var(--gray);font-weight:400}
+.mobile-menu .mobile-menu__s{
+  font-size:19px;font-weight:400;color:var(--dark-gray);
+  padding:9px 0 0 calc(14px + var(--s2));border-bottom:0;display:block;
+}
+
+/* =========================================================
+   LES PRIX
+
+   Quatre cartes de même taille, sans badge « le plus populaire » et
+   sans carte agrandie au milieu. On guide par la clarté du contenu,
+   pas par un artifice visuel qui pousse vers une offre.
+   ========================================================= */
+.prix{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--gutter);align-items:stretch}
+@media (max-width:1080px){.prix{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:620px){.prix{grid-template-columns:1fr}}
+
+.offre{
+  background:var(--white);border:1px solid var(--rule);border-radius:var(--radius);
+  padding:var(--s4) var(--s3);display:flex;flex-direction:column;gap:var(--s2);
+}
+.offre__nom{font-size:20px;font-weight:600;letter-spacing:-.018em;color:var(--black)}
+.offre__prix{font-size:clamp(26px,2.6vw,32px);font-weight:700;letter-spacing:-.022em;color:var(--black);line-height:1.1;font-variant-numeric:tabular-nums}
+.offre__prix small{font-size:14px;font-weight:400;color:var(--gray);display:block;letter-spacing:0}
+.offre__pour{font-size:15px;color:var(--gray);line-height:1.5}
+.offre__resume{font-size:16px;color:var(--dark-gray);line-height:1.5}
+.offre__liste{list-style:none;display:flex;flex-direction:column;gap:9px;margin-top:var(--s1)}
+.offre__liste li{
+  position:relative;padding-left:16px;font-size:15px;line-height:1.5;color:var(--dark-gray);
+}
+/* Un point, pas une coche verte : la coche verte devant chaque ligne est
+   le réflexe le plus usé des pages de prix. */
+.offre__liste li::before{
+  content:"";position:absolute;left:0;top:.62em;width:4px;height:4px;border-radius:50%;
+  background:var(--rule-2);
+}
+.offre__delai{font-size:14px;color:var(--gray);margin-top:auto;padding-top:var(--s2)}
+.offre .btn{margin-top:var(--s1);width:100%}
+.offre--mensuel .offre__prix{color:var(--blue)}
+
+/* La bande de réassurance, sous les prix */
+.rassure{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gutter);
+  margin-top:var(--s6);padding-top:var(--s4);border-top:1px solid var(--rule);
+}
+@media (max-width:860px){.rassure{grid-template-columns:1fr;gap:var(--s3)}}
+.rassure__t{font-size:16px;font-weight:600;color:var(--black)}
+.rassure__d{font-size:15px;color:var(--gray);line-height:1.5;margin-top:5px}
+
+/* Le tableau « ce qui est compris » devient des cartes empilées sur
+   mobile : un tableau à cinq colonnes sur un téléphone déborde ou
+   devient illisible. */
+.compare{display:flex;flex-direction:column;gap:var(--s3);max-width:980px;margin-inline:auto}
+.compare__bloc{border:1px solid var(--rule);border-radius:var(--radius);overflow:hidden}
+.compare__tete{
+  background:var(--off-white);padding:14px var(--s3);
+  font-size:16px;font-weight:600;color:var(--black);
+}
+.compare__l{display:grid;grid-template-columns:1fr auto;gap:var(--s2);
+  padding:12px var(--s3);border-top:1px solid var(--rule);align-items:baseline}
+.compare__l span{font-size:15px;color:var(--dark-gray)}
+.compare__l b{font-size:15px;font-weight:600;color:var(--black);white-space:nowrap}
+.compare__l b.non{color:var(--gray);font-weight:400}
+
+/* =========================================================
+   LA CARTE DE L'HÉRAULT
+
+   Dessinée à la main en SVG, dans la charte. Pas de logo de
+   collectivité : nous n'avons aucun partenariat avec elles.
+   ========================================================= */
+.carte-h{position:relative;max-width:760px;margin-inline:auto}
+.carte-h svg{width:100%;height:auto;display:block;overflow:visible}
+.carte-h__fond{fill:#F2F2F4;stroke:var(--rule-2);stroke-width:1.2;stroke-linejoin:round}
+.carte-h__mer{fill:#E6EFFA}
+.carte-h__pt{
+  fill:var(--blue);stroke:#fff;stroke-width:2;cursor:pointer;
+  transition:transform .22s var(--ease),filter .22s var(--ease);
+  transform-box:fill-box;transform-origin:center;
+}
+.carte-h__pt--n1{stroke-width:2.4}
+.carte-h__g:hover .carte-h__pt,.carte-h__g:focus-visible .carte-h__pt{
+  transform:scale(1.55);
+  /* Le léger relief au survol : une ombre portée SVG, pas une lueur. */
+  filter:drop-shadow(0 3px 5px rgba(0,66,140,.34));
+}
+.carte-h__g{outline:none}
+.carte-h__g:focus-visible .carte-h__nom{opacity:1}
+.carte-h__nom{
+  font-size:11px;font-weight:600;fill:var(--black);
+  opacity:0;transition:opacity .2s var(--ease);pointer-events:none;
+  paint-order:stroke;stroke:#fff;stroke-width:3.5px;stroke-linejoin:round;
+}
+.carte-h__g:hover .carte-h__nom{opacity:1}
+.carte-h__etiq{font-size:12px;font-weight:600;fill:var(--gray);letter-spacing:.04em}
+@media (prefers-reduced-motion:reduce){
+  .carte-h__pt{transition:none}
+  .carte-h__g:hover .carte-h__pt{transform:none}
+}
+/* Sous la carte, la même information en texte : la carte est un confort,
+   la liste est la source. Un lecteur d'écran et un moteur lisent celle-ci. */
+.carte-h__liste{margin-top:var(--s6)}
+
+/* =========================================================
+   BADGE MAISON « STUDIO SÉTOIS »
+   Dessiné par nous, dans notre charte. Aucun logo officiel.
+   ========================================================= */
+.badge-sete{
+  display:inline-flex;align-items:center;gap:10px;
+  border:1px solid var(--rule-2);border-radius:980px;
+  padding:9px 18px 9px 12px;background:var(--white);
+  font-size:15px;color:var(--dark-gray);
+}
+.badge-sete svg{width:22px;height:22px;flex:none}
+.badge-sete b{font-weight:600;color:var(--blue)}
+
+/* =========================================================
+   SECTEURS, VILLES, GUIDES
+   ========================================================= */
+.secteurs{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gutter)}
+@media (max-width:980px){.secteurs{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:640px){.secteurs{grid-template-columns:1fr}}
+.secteur{
+  background:var(--white);border:1px solid var(--rule);border-radius:var(--radius);
+  padding:var(--s3);display:flex;flex-direction:column;gap:10px;
+  transition:border-color .2s var(--ease);
+}
+.secteur:hover{border-color:var(--rule-2)}
+.secteur__n{font-size:19px;font-weight:600;letter-spacing:-.018em;color:var(--black)}
+.secteur__d{font-size:15px;color:var(--gray);line-height:1.5}
+.secteur__v{font-size:14px;color:var(--dark-gray);line-height:1.6}
+
+.villes-liste{columns:3;column-gap:var(--s4);list-style:none}
+@media (max-width:860px){.villes-liste{columns:2}}
+@media (max-width:520px){.villes-liste{columns:1}}
+.villes-liste li{break-inside:avoid;padding:5px 0;font-size:15px}
+.villes-liste a{color:var(--dark-gray)}
+.villes-liste a:hover{color:var(--blue)}
+.villes-liste .n1 a{font-weight:600;color:var(--black)}
+
+.guides{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gutter)}
+@media (max-width:980px){.guides{grid-template-columns:1fr}}
+.guide{
+  background:var(--white);border:1px solid var(--rule);border-radius:var(--radius);
+  padding:var(--s4) var(--s3);display:flex;flex-direction:column;gap:12px;
+  transition:border-color .2s var(--ease);
+}
+.guide:hover{border-color:var(--rule-2)}
+.guide__meta{font-size:13px;color:var(--gray)}
+.guide__t{font-size:21px;font-weight:600;letter-spacing:-.018em;color:var(--black);line-height:1.25}
+.guide__r{font-size:15px;color:var(--gray);line-height:1.55}
+.guide__go{margin-top:auto;padding-top:var(--s1);font-size:15px;color:var(--blue)}
+
+/* Corps d'article : une seule colonne, mesure de lecture tenue. */
+.article{max-width:72ch;margin-inline:auto;display:flex;flex-direction:column;gap:var(--s6)}
+.article__bloc{display:flex;flex-direction:column;gap:14px}
+.article__bloc h2{
+  font-size:clamp(21px,2.3vw,27px);font-weight:600;letter-spacing:-.018em;
+  color:var(--black);line-height:1.25;
+}
+.article p{font-size:17px;line-height:1.65;color:var(--dark-gray)}
+.article__chapo{
+  font-size:19px;line-height:1.6;color:var(--dark-gray);
+  padding-left:var(--s3);border-left:2px solid var(--blue);
+}
+
+/* =========================================================
+   POURQUOI MJ AGENCY — trois arguments, sans icône de catalogue
+   ========================================================= */
+.pourquoi{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gutter)}
+@media (max-width:860px){.pourquoi{grid-template-columns:1fr}}
+.pq{display:flex;flex-direction:column;gap:10px;padding-top:var(--s2);border-top:2px solid var(--blue)}
+.pq__t{font-size:19px;font-weight:600;letter-spacing:-.018em;color:var(--black)}
+.pq__d{font-size:16px;color:var(--gray);line-height:1.55}
+
+/* Bloc MJ FORM, sobre, dans la charte */
+.mjform{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;
+  gap:var(--s3);padding:var(--s4);background:var(--white);
+  border:1px solid var(--rule);border-radius:var(--radius);
+}
+.mjform__t{font-size:21px;font-weight:600;letter-spacing:-.018em;color:var(--black)}
+.mjform__d{font-size:16px;color:var(--gray);margin-top:6px;max-width:52ch}
+
+/* Outils commerçants */
+.outil{display:grid;grid-template-columns:1fr 1fr;gap:var(--s6);align-items:center}
+@media (max-width:860px){.outil{grid-template-columns:1fr;gap:var(--s4)}}
+.outil__etapes{list-style:none;display:flex;flex-direction:column;gap:var(--s2);margin-top:var(--s3)}
+.outil__etapes li{display:grid;grid-template-columns:auto 1fr;gap:var(--s2);align-items:baseline}
+.outil__etapes b{
+  width:26px;height:26px;border-radius:50%;background:var(--off-white);
+  display:inline-grid;place-items:center;font-size:13px;font-weight:600;color:var(--blue);
+}
+
+/* Badge sur une réalisation : client réel ou démonstration. La distinction
+   est une exigence de loyauté, pas un détail de présentation. */
+.work-item__badge{
+  display:inline-block;margin-left:10px;vertical-align:middle;
+  font-size:12px;font-weight:600;letter-spacing:.01em;
+  padding:3px 10px;border-radius:980px;
+  background:rgba(0,113,227,.10);color:var(--blue);
+}
+.work-item__badge--demo{background:var(--light-gray);color:var(--gray)}
+/* Une démo sans lien reste une ligne de liste, pas un lien mort. */
+.work-item--muet{cursor:default}
+.work-item--muet:hover{background:transparent}

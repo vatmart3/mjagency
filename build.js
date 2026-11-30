@@ -34,10 +34,15 @@ const SITE = 'https://www.mjagency.eu';
 
 /* Les liens inter-pages deviennent des cibles du routeur */
 function toRouterLinks(html) {
-  return html.replace(
-    /href="(index|work|studio|contact)\.html"/g,
-    (_, name) => `href="#" data-go="${name === 'index' ? 'home' : name}"`
-  );
+  return html
+    /* Les quatre pages que l'aperçu embarque : elles passent par le routeur. */
+    .replace(/href="\/?(index|work|studio|contact)(\.html)?"/g,
+      (_, name) => `href="#" data-go="${name === 'index' ? 'home' : name}"`)
+    .replace(/href="\/"/g, 'href="#" data-go="home"')
+    /* Toutes les autres pages du site existent en ligne mais pas dans ce
+       fichier unique : on les pointe sur le site plutôt que nulle part. */
+    .replace(/href="\/([a-z0-9/-]+)(\.html)?(#[^"]*)?"/g,
+      (_, chemin, __, ancre) => `href="${SITE}/${chemin}${ancre || ''}" target="_blank" rel="noopener"`);
 }
 
 /* Le fichier unique n'emporte pas les dossiers voisins : un lien relatif

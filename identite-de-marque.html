@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<title>Création d'identité de marque et de logo dans l'Hérault | MJ Agency</title>
+<meta name="description" content="Création d'identité de marque : logo, palette, typographies et règles d'usage. À partir de 790 €. Studio sétois, travail sur mesure.">
+<link rel="canonical" href="https://www.mjagency.eu/identite-de-marque">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="MJ Agency">
+<meta property="og:title" content="Création d'identité de marque et de logo dans l'Hérault | MJ Agency">
+<meta property="og:description" content="Création d'identité de marque : logo, palette, typographies et règles d'usage. À partir de 790 €. Studio sétois, travail sur mesure.">
+<meta property="og:url" content="https://www.mjagency.eu/identite-de-marque">
+<meta property="og:image" content="https://www.mjagency.eu/assets/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FFFFFF">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23FFFFFF'/%3E%3Ctext x='50' y='68' font-family='Arial' font-weight='700' font-size='54' fill='%230D0D0F' text-anchor='middle'%3EMJ%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/css/style.css">
+
+<!-- AMORCE DU THÈME DE NOËL ===============================================
+     Décide, avant le premier pixel, si la saison est ouverte. Hors période
+     ce bloc ne fait rien et aucun fichier du thème n'est téléchargé : le
+     site est alors strictement identique à sa version normale.
+
+     ?theme=normal  force le site normal.   ?theme=noel  force le thème.
+     Les dates vivent dans assets/js/noel-config.js ; elles sont redites ici
+     parce que ce test doit tomber AVANT le chargement de la config.
+     ====================================================================== -->
+<script>
+(function(){
+  try{
+    var q = new URLSearchParams(location.search).get('theme');
+    if (q === 'normal') return;
+    var on = (q === 'noel');
+    if (!on) {
+      var p = new Intl.DateTimeFormat('fr-FR', { timeZone:'Europe/Paris',
+                month:'2-digit', day:'2-digit' })
+              .formatToParts(new Date())
+              .reduce(function(a,x){ a[x.type]=x.value; return a; }, {});
+      var m = +p.month, j = +p.day;
+      on = (m === 12 && j >= 1) || (m === 1 && j <= 6);   /* 1er déc. → 6 janv. */
+    }
+    if (!on) return;
+    var r = document.documentElement;
+    r.className = (r.className ? r.className + ' ' : '') + 'theme-noel';
+    var l = document.createElement('link');
+    l.rel = 'stylesheet'; l.href = '/assets/css/noel.css';
+    document.head.appendChild(l);
+    ['/assets/js/noel-config.js','/assets/js/noel.js'].forEach(function(s){
+      var e = document.createElement('script');
+      e.src = s; e.async = false; document.head.appendChild(e);
+    });
+    var f = document.querySelector('link[rel="icon"]');
+    if (f) f.href = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' fill='%23FFFFFF'/%3E%3Cg fill='none' stroke='%230071E3' stroke-width='1.9' stroke-linecap='round'%3E%3Cpath d='M12 2.6v18.8M3.9 7.3l16.2 9.4M20.1 7.3 3.9 16.7'/%3E%3Cpath d='M12 6.6 9.9 4.5M12 6.6l2.1-2.1M12 17.4l-2.1 2.1M12 17.4l2.1 2.1'/%3E%3C/g%3E%3C/svg%3E";
+    var t = document.querySelector('meta[name="theme-color"]');
+    if (t) t.content = '#0071E3';
+  } catch (e) { /* le site normal reste la valeur sûre */ }
+})();
+</script>
+<noscript><style>
+  .reveal,.rs>*{opacity:1!important;transform:none!important}
+  .masque>span,.hero__title .line>span{transform:none!important}
+</style></noscript>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","serviceType":"Identité de marque","name":"Identité de marque","description":"Un logo ne suffit pas. Ce qui fait qu'on vous reconnaît, c'est que tout se ressemble : l'enseigne, le site, la carte, le camion, la page Instagram.","provider":{"@type":"ProfessionalService","name":"MJ Agency","@id":"https://www.mjagency.eu/#agence"},"areaServed":{"@type":"AdministrativeArea","name":"Hérault"},"url":"https://www.mjagency.eu/identite-de-marque","offers":{"@type":"Offer","price":790,"priceCurrency":"EUR","priceSpecification":{"@type":"PriceSpecification","price":790,"priceCurrency":"EUR","valueAddedTaxIncluded":false}}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Puis-je prendre l'identité sans le site ?","acceptedAnswer":{"@type":"Answer","text":"Oui, les deux sont indépendants. Beaucoup de clients commencent par l'identité et font le site plus tard."}},{"@type":"Question","name":"Combien de propositions ?","acceptedAnswer":{"@type":"Answer","text":"Trois directions distinctes, puis des allers-retours sur celle que vous choisissez. On ne vous noie pas sous vingt variantes : trois directions bien différentes forcent une vraie décision."}},{"@type":"Question","name":"Les fichiers m'appartiennent-ils ?","acceptedAnswer":{"@type":"Answer","text":"Oui, entièrement, dans tous les formats, avec la cession des droits. Vous pouvez les confier à n'importe quel imprimeur ou prestataire."}},{"@type":"Question","name":"Combien de temps ?","acceptedAnswer":{"@type":"Answer","text":"Deux à trois semaines en général, selon le nombre d'allers-retours."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://www.mjagency.eu/"},{"@type":"ListItem","position":2,"name":"Services","item":"https://www.mjagency.eu/zone-intervention"},{"@type":"ListItem","position":3,"name":"Identité de marque","item":"https://www.mjagency.eu/identite-de-marque"}]}</script>
+</head>
+<body>
+<canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+<header class="nav">
+  <a href="/" class="nav__logo"><span class="dot"></span> MJ <em>Agency</em></a>
+  <nav class="nav__links" aria-label="Navigation principale">
+    <a href="/work">Réalisations</a>
+    <div class="nav__sous">
+      <button type="button" class="nav__sous-b" aria-expanded="false" aria-controls="menu-services">
+        Services <span class="nav__chev" aria-hidden="true"></span>
+      </button>
+      <ul class="nav__sous-l" id="menu-services">
+      <li><a href="/creation-site-vitrine">Site vitrine</a></li>
+      <li><a href="/creation-boutique-en-ligne">Boutique en ligne</a></li>
+      <li><a href="/refonte-site-internet">Refonte</a></li>
+      <li><a href="/referencement-local">Référencement local</a></li>
+      <li><a href="/fiche-google-business">Fiche Google</a></li>
+      <li><a href="/identite-de-marque">Identité de marque</a></li>
+        <li class="nav__sous-sep"><a href="/zone-intervention">Zone d’intervention</a></li>
+      </ul>
+    </div>
+    <a href="/tarifs">Tarifs</a>
+    <a href="/studio">Le studio</a>
+    <a href="/contact">Contact</a>
+  </nav>
+  <a href="/contact" class="nav__cta" data-magnetic="0.3">Parlons de votre projet <span aria-hidden="true">↗</span></a>
+  <button class="nav__burger" aria-label="Ouvrir le menu" aria-expanded="false"><span></span><span></span><span></span></button>
+</header>
+
+<nav class="mobile-menu" aria-label="Menu mobile">
+  <a href="/work"><small>01</small>Réalisations</a>
+  <a href="/tarifs"><small>02</small>Tarifs</a>
+  <div class="mobile-menu__groupe">
+    <span class="mobile-menu__t"><small>03</small>Services</span>
+    <a href="/creation-site-vitrine" class="mobile-menu__s">Site vitrine</a>
+    <a href="/creation-boutique-en-ligne" class="mobile-menu__s">Boutique en ligne</a>
+    <a href="/refonte-site-internet" class="mobile-menu__s">Refonte</a>
+    <a href="/referencement-local" class="mobile-menu__s">Référencement local</a>
+    <a href="/fiche-google-business" class="mobile-menu__s">Fiche Google</a>
+    <a href="/identite-de-marque" class="mobile-menu__s">Identité de marque</a>
+  </div>
+  <a href="/zone-intervention"><small>04</small>Zone d’intervention</a>
+  <a href="/studio"><small>05</small>Le studio</a>
+  <a href="/contact"><small>06</small>Contact</a>
+  <a href="/contact" class="btn btn--glow mobile-menu__cta">Parlons de votre projet <span class="arw" aria-hidden="true">↗</span></a>
+</nav>
+
+<main class="wrap">
+
+  <section class="container" style="padding-top:clamp(130px,18vh,200px);padding-bottom:clamp(36px,5vw,60px)">
+    <div class="stack">
+      <span class="eyebrow reveal">Service · Hérault</span>
+      <h1 class="display reveal">Identité<br>de marque</h1>
+      <p class="lead reveal">Un logo ne suffit pas. Ce qui fait qu'on vous reconnaît, c'est que tout se ressemble : l'enseigne, le site, la carte, le camion, la page Instagram.</p>
+      <p class="offre__prix reveal" style="margin-top:var(--s2)">à partir de 790 €</p>
+      <div class="hero__actions reveal">
+        <a href="/contact.html?offre=Identit%C3%A9%20de%20marque" class="btn btn--glow">Demander un devis <span class="arw" aria-hidden="true">↗</span></a>
+        <a href="/tarifs" class="link-t">Voir tous les tarifs <span class="arw" aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="container pad-y sep">
+    <div class="split">
+      <div class="reveal">
+        <span class="eyebrow">Pour qui</span>
+        <h2 class="h2 mt-m">C’est pour vous<br>si…</h2>
+      </div>
+      <div class="reveal">
+        <ul class="offre__liste">
+          <li>Vous créez votre activité et vous partez de zéro.</li>
+          <li>Votre logo a été fait il y a longtemps, vite, et il vous gêne.</li>
+          <li>Chaque support a sa version, ses couleurs, sa police, et rien ne va ensemble.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="container pad-y sep">
+    <div class="article reveal">
+      <div class="article__bloc">
+        <h2>Ce qu'on achète vraiment</h2>
+        <p>On ne commande pas un logo, on commande une cohérence. Un logo seul, livré en deux fichiers, se dégrade en six mois : quelqu'un le recolore pour un flyer, quelqu'un d'autre change la police sur un panneau, et la marque se dilue sans que personne ne l'ait décidé. Ce qui tient, c'est un ensemble de règles assez simples pour être suivies.</p>
+      </div>
+      <div class="article__bloc">
+        <h2>Comment nous travaillons</h2>
+        <p>On part de votre métier et de vos clients, pas d'une tendance. Une boucherie, un couvreur et un institut de beauté n'ont pas les mêmes codes, et les copier d'un secteur à l'autre se voit tout de suite. On propose des directions, vous choisissez, on affine.</p>
+      </div>
+      <div class="article__bloc">
+        <h2>Ce que vous recevez</h2>
+        <p>Le logo dans tous les formats utiles, y compris vectoriels, utilisables par un imprimeur comme par un enseigniste. La palette avec les références exactes. Les typographies et leurs règles. Et un document court qui dit comment s'en servir, pour que la personne qui fera votre prochain flyer n'ait pas à deviner.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="container pad-y sep">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Ce que vous recevez</span>
+      <h2 class="h2">Ce que vous recevez</h2>
+      <p class="lead">Logo, palette, typographies, et les règles pour que tout reste cohérent d'un support à l'autre.</p>
+    </div>
+  </section>
+
+  <section class="container pad-y sep">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Comment ça se passe</span>
+      <h2 class="h2">Quatre étapes,<br>zéro surprise.</h2>
+    </div>
+    <div class="steps reveal">
+      <div class="step"><div class="step__no">01</div><h3 class="step__name">Écoute</h3><p class="step__desc">Un rendez-vous, chez vous quand c'est possible. On regarde votre activité, vos clients, ce qui marche déjà et ce qui vous manque. À la fin, vous avez un prix ferme et écrit.</p></div>
+      <div class="step"><div class="step__no">02</div><h3 class="step__name">Conception</h3><p class="step__desc">On décide ensemble de la structure : quelles pages, dans quel ordre, avec quel message. C'est l'étape où l'on gagne ou perd le référencement, bien avant d'écrire une ligne de code.</p></div>
+      <div class="step"><div class="step__no">03</div><h3 class="step__name">Création</h3><p class="step__desc">On dessine et on construit. Vous voyez le site avancer sur une adresse privée, et vous dites ce qui ne va pas pendant qu'il est encore facile de le changer.</p></div>
+      <div class="step"><div class="step__no">04</div><h3 class="step__name">Mise en ligne</h3><p class="step__desc">Nom de domaine, hébergement, fiche Google, adresse e-mail. On s'occupe de tout, et on vous montre comment faire vos modifications.</p></div>
+    </div>
+  </section>
+
+  <section class="container pad-y sep">
+    <div class="split">
+      <div class="reveal">
+        <span class="eyebrow">Une réalisation</span>
+        <h2 class="h2 mt-m">Couvreur<br>Proximité 34</h2>
+        <p class="lead mt-m">Couvreur zingueur à Frontignan. Plus de trente pages, onze services, quatorze communes. En ligne depuis novembre 2026, et 5,0 sur 5 pour 15 avis clients.</p>
+        <a href="/realisation-couvreur-proximite-34" class="btn mt-m">Voir l’étude de cas <span class="arw" aria-hidden="true">↗</span></a>
+      </div>
+      <div class="figure reveal" style="aspect-ratio:16/10">
+        <picture>
+          <source srcset="/assets/img/couvreur-bureau.avif" type="image/avif">
+          <img src="/assets/img/couvreur-bureau.webp" width="1400" height="875" loading="lazy" decoding="async"
+               alt="Page d’accueil du site Couvreur Proximité 34, couvreur zingueur à Frontignan">
+        </picture>
+      </div>
+    </div>
+  </section>
+
+  <section class="container pad-y sep" id="questions">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Questions fréquentes</span>
+      <h2 class="h2">Ce qu’on nous demande<br>le plus souvent.</h2>
+    </div>
+    <div class="faq reveal">
+      <details class="faq__item">
+        <summary class="faq__q"><h3>Puis-je prendre l'identité sans le site&nbsp;?</h3></summary>
+        <p class="faq__a">Oui, les deux sont indépendants. Beaucoup de clients commencent par l'identité et font le site plus tard.</p>
+      </details>
+      <details class="faq__item">
+        <summary class="faq__q"><h3>Combien de propositions&nbsp;?</h3></summary>
+        <p class="faq__a">Trois directions distinctes, puis des allers-retours sur celle que vous choisissez. On ne vous noie pas sous vingt variantes : trois directions bien différentes forcent une vraie décision.</p>
+      </details>
+      <details class="faq__item">
+        <summary class="faq__q"><h3>Les fichiers m'appartiennent-ils&nbsp;?</h3></summary>
+        <p class="faq__a">Oui, entièrement, dans tous les formats, avec la cession des droits. Vous pouvez les confier à n'importe quel imprimeur ou prestataire.</p>
+      </details>
+      <details class="faq__item">
+        <summary class="faq__q"><h3>Combien de temps&nbsp;?</h3></summary>
+        <p class="faq__a">Deux à trois semaines en général, selon le nombre d'allers-retours.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="container pad-y sep">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Où</span>
+      <h2 class="h2">Cette prestation,<br>près de chez vous</h2>
+    </div>
+    <ul class="towns reveal" style="justify-content:center">
+      <li><a href="/creation-site-internet-pezenas">Pézenas</a></li>
+      <li><a href="/creation-site-internet-sete">Sète</a></li>
+      <li><a href="/agence-web-montpellier">Montpellier</a></li>
+      <li><a href="/zone-intervention">Toute la zone</a></li>
+    </ul>
+  </section>
+
+  <section class="container pad-y sep">
+    <div class="cta-band reveal">
+      <span class="eyebrow">Devis gratuit · Réponse sous 24 h</span>
+      <h2 class="h2">Un projet&nbsp;?<br>Parlons-en.</h2>
+      <div class="hero__actions">
+        <a href="/contact" class="btn btn--glow">Demander un devis <span class="arw" aria-hidden="true">↗</span></a>
+        <a href="tel:+33647571370" class="link-t">06 47 57 13 70</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer container">
+  <div class="footer__big reveal"><a href="/contact" data-cursor="Écrire">Parlons-en <span class="arw" aria-hidden="true">↗</span></a></div>
+
+  <div class="footer__cols">
+    <div class="footer__col">
+      <h4>MJ Agency</h4>
+      <p>Agence web et studio créatif à Sète. Sites internet sur mesure, identité de marque et design pour les commerçants et artisans de l’Hérault.</p>
+      <address class="nap">
+        <span class="nap__line">34200 Sète, Hérault</span>
+        <a href="tel:+33647571370">06 47 57 13 70</a>
+        <a href="mailto:contact@mjagency.eu">contact@mjagency.eu</a>
+        <span class="nap__line">Lun — Ven · 9 h à 18 h</span>
+      </address>
+    </div>
+    <div class="footer__col">
+      <h4>Services</h4>
+      <a href="/creation-site-vitrine">Site vitrine</a>
+      <a href="/creation-boutique-en-ligne">Boutique en ligne</a>
+      <a href="/refonte-site-internet">Refonte</a>
+      <a href="/referencement-local">Référencement local</a>
+      <a href="/fiche-google-business">Fiche Google</a>
+      <a href="/identite-de-marque">Identité de marque</a>
+    </div>
+    <div class="footer__col">
+      <h4>Secteurs</h4>
+      <a href="/agence-web-bassin-de-thau">Bassin de Thau</a>
+      <a href="/agence-web-montpellier-metropole">Montpellier Métropole</a>
+      <a href="/agence-web-biterrois">Biterrois</a>
+      <a href="/agence-web-agde-pezenas">Agde & Pézenas</a>
+      <a href="/agence-web-lunellois">Lunellois</a>
+      <a href="/agence-web-coeur-herault">Cœur d’Hérault</a>
+    </div>
+    <div class="footer__col">
+      <h4>Villes</h4>
+      <a href="/creation-site-internet-sete">Sète</a>
+      <a href="/creation-site-internet-frontignan-bassin-de-thau">Frontignan</a>
+      <a href="/creation-site-internet-balaruc-les-bains">Balaruc-les-Bains</a>
+      <a href="/creation-site-internet-meze">Mèze</a>
+      <a href="/creation-site-internet-marseillan">Marseillan</a>
+      <a href="/agence-web-montpellier">Montpellier</a>
+      <a href="/creation-site-internet-beziers">Béziers</a>
+      <a href="/agence-web-agde-cap-d-agde">Agde</a>
+      <a href="/creation-site-internet-pezenas">Pézenas</a>
+    </div>
+    <div class="footer__col">
+      <h4>Ressources</h4>
+      <a href="/guides">Guides</a>
+      <a href="/tarifs">Tarifs</a>
+      <a href="/outils-commercants">Outils commerçants</a>
+      <a href="/zone-intervention">Zone d’intervention</a>
+      <a href="https://mjform-zeta.vercel.app">Formations IA — MJ FORM</a>
+    </div>
+  </div>
+
+  <div class="footer__bottom">
+    <span>© 2026 MJ Agency — Sète, Hérault</span>
+    <span class="footer__legal">
+      <a href="/mentions-legales">Mentions légales</a>
+      <a href="/confidentialite">Confidentialité</a>
+    </span>
+  </div>
+</footer>
+
+<script src="/assets/js/bg.js" defer></script>
+<script src="/assets/js/main.js" defer></script>
+</body>
+</html>

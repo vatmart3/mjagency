@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<title>Création de site internet à Palavas-les-Flots | MJ Agency</title>
+<meta name="description" content="Agence web à Palavas-les-Flots : site sur mesure pour restaurants, hébergeurs et commerces de bord de mer. Prix clair, réservation en direct.">
+<link rel="canonical" href="https://www.mjagency.eu/creation-site-internet-palavas-les-flots">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="geo.region" content="FR-34">
+<meta name="geo.placename" content="Palavas-les-Flots">
+<meta name="geo.position" content="43.5281;3.9319">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="MJ Agency">
+<meta property="og:title" content="Création de site internet à Palavas-les-Flots | MJ Agency">
+<meta property="og:description" content="Agence web à Palavas-les-Flots : site sur mesure pour restaurants, hébergeurs et commerces de bord de mer. Prix clair, réservation en direct.">
+<meta property="og:url" content="https://www.mjagency.eu/creation-site-internet-palavas-les-flots">
+<meta property="og:image" content="https://www.mjagency.eu/assets/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FFFFFF">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23FFFFFF'/%3E%3Ctext x='50' y='68' font-family='Arial' font-weight='700' font-size='54' fill='%230D0D0F' text-anchor='middle'%3EMJ%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/css/style.css">
+
+<!-- AMORCE DU THÈME DE NOËL ===============================================
+     Décide, avant le premier pixel, si la saison est ouverte. Hors période
+     ce bloc ne fait rien et aucun fichier du thème n'est téléchargé : le
+     site est alors strictement identique à sa version normale.
+
+     ?theme=normal  force le site normal.   ?theme=noel  force le thème.
+     Les dates vivent dans assets/js/noel-config.js ; elles sont redites ici
+     parce que ce test doit tomber AVANT le chargement de la config.
+     ====================================================================== -->
+<script>
+(function(){
+  try{
+    var q = new URLSearchParams(location.search).get('theme');
+    if (q === 'normal') return;
+    var on = (q === 'noel');
+    if (!on) {
+      var p = new Intl.DateTimeFormat('fr-FR', { timeZone:'Europe/Paris',
+                month:'2-digit', day:'2-digit' })
+              .formatToParts(new Date())
+              .reduce(function(a,x){ a[x.type]=x.value; return a; }, {});
+      var m = +p.month, j = +p.day;
+      on = (m === 12 && j >= 1) || (m === 1 && j <= 6);   /* 1er déc. → 6 janv. */
+    }
+    if (!on) return;
+    var r = document.documentElement;
+    r.className = (r.className ? r.className + ' ' : '') + 'theme-noel';
+    var l = document.createElement('link');
+    l.rel = 'stylesheet'; l.href = '/assets/css/noel.css';
+    document.head.appendChild(l);
+    ['/assets/js/noel-config.js','/assets/js/noel.js'].forEach(function(s){
+      var e = document.createElement('script');
+      e.src = s; e.async = false; document.head.appendChild(e);
+    });
+    var f = document.querySelector('link[rel="icon"]');
+    if (f) f.href = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' fill='%23FFFFFF'/%3E%3Cg fill='none' stroke='%230071E3' stroke-width='1.9' stroke-linecap='round'%3E%3Cpath d='M12 2.6v18.8M3.9 7.3l16.2 9.4M20.1 7.3 3.9 16.7'/%3E%3Cpath d='M12 6.6 9.9 4.5M12 6.6l2.1-2.1M12 17.4l-2.1 2.1M12 17.4l2.1 2.1'/%3E%3C/g%3E%3C/svg%3E";
+    var t = document.querySelector('meta[name="theme-color"]');
+    if (t) t.content = '#0071E3';
+  } catch (e) { /* le site normal reste la valeur sûre */ }
+})();
+</script>
+<noscript><style>
+  .reveal,.rs>*{opacity:1!important;transform:none!important}
+  .masque>span,.hero__title .line>span{transform:none!important}
+</style></noscript>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","serviceType":"Création de site internet","provider":{"@type":"ProfessionalService","name":"MJ Agency","@id":"https://www.mjagency.eu/#agence"},"areaServed":{"@type":"City","name":"Palavas-les-Flots","address":{"@type":"PostalAddress","addressRegion":"Hérault","addressCountry":"FR"}},"url":"https://www.mjagency.eu/creation-site-internet-palavas-les-flots","offers":[{"@type":"Offer","name":"Essentiel","price":690,"priceCurrency":"EUR","priceSpecification":{"@type":"PriceSpecification","price":690,"priceCurrency":"EUR","valueAddedTaxIncluded":false},"description":"Vous démarrez, ou vous n'avez encore rien en ligne."},{"@type":"Offer","name":"Vitrine","price":1490,"priceCurrency":"EUR","priceSpecification":{"@type":"PriceSpecification","price":1490,"priceCurrency":"EUR","valueAddedTaxIncluded":false},"description":"Vous avez plusieurs prestations, ou plusieurs communes à couvrir."},{"@type":"Offer","name":"Boutique","price":2990,"priceCurrency":"EUR","priceSpecification":{"@type":"PriceSpecification","price":2990,"priceCurrency":"EUR","valueAddedTaxIncluded":false},"description":"Vous voulez vendre en ligne, livrer ou faire retirer sur place."},{"@type":"Offer","name":"Abonnement","price":99,"priceCurrency":"EUR","priceSpecification":{"@type":"PriceSpecification","price":99,"priceCurrency":"EUR","valueAddedTaxIncluded":false},"description":"Vous préférez étaler la dépense plutôt que de sortir la somme d'un coup."}],"availableChannel":{"@type":"ServiceChannel","serviceUrl":"https://www.mjagency.eu/contact","servicePhone":{"@type":"ContactPoint","telephone":"+33647571370","contactType":"sales"}}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Quand faut-il lancer le site ?","acceptedAnswer":{"@type":"Answer","text":"À l'automne ou en hiver. Les réservations de l'été se décident bien avant l'été, et le référencement a besoin de quelques mois pour s'installer."}},{"@type":"Question","name":"La réservation en direct en vaut-elle la peine ?","acceptedAnswer":{"@type":"Answer","text":"Faites le calcul sur une saison : la commission versée à une plateforme sur vos nuitées dépasse en général largement le prix du site."}},{"@type":"Question","name":"Vous venez à Palavas ?","acceptedAnswer":{"@type":"Answer","text":"Oui, sur rendez-vous. Quarante minutes depuis Sète."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://www.mjagency.eu/"},{"@type":"ListItem","position":2,"name":"Zone d'intervention","item":"https://www.mjagency.eu/zone-intervention"},{"@type":"ListItem","position":3,"name":"Montpellier Métropole","item":"https://www.mjagency.eu/agence-web-montpellier-metropole"},{"@type":"ListItem","position":4,"name":"Site internet à Palavas-les-Flots","item":"https://www.mjagency.eu/creation-site-internet-palavas-les-flots"}]}</script>
+</head>
+<body>
+<canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+<header class="nav">
+  <a href="/" class="nav__logo"><span class="dot"></span> MJ <em>Agency</em></a>
+  <nav class="nav__links" aria-label="Navigation principale">
+    <a href="/work">Réalisations</a>
+    <div class="nav__sous">
+      <button type="button" class="nav__sous-b" aria-expanded="false" aria-controls="menu-services">
+        Services <span class="nav__chev" aria-hidden="true"></span>
+      </button>
+      <ul class="nav__sous-l" id="menu-services">
+      <li><a href="/creation-site-vitrine">Site vitrine</a></li>
+      <li><a href="/creation-boutique-en-ligne">Boutique en ligne</a></li>
+      <li><a href="/refonte-site-internet">Refonte</a></li>
+      <li><a href="/referencement-local">Référencement local</a></li>
+      <li><a href="/fiche-google-business">Fiche Google</a></li>
+      <li><a href="/identite-de-marque">Identité de marque</a></li>
+        <li class="nav__sous-sep"><a href="/zone-intervention">Zone d’intervention</a></li>
+      </ul>
+    </div>
+    <a href="/tarifs">Tarifs</a>
+    <a href="/studio">Le studio</a>
+    <a href="/contact">Contact</a>
+  </nav>
+  <a href="/contact" class="nav__cta" data-magnetic="0.3">Parlons de votre projet <span aria-hidden="true">↗</span></a>
+  <button class="nav__burger" aria-label="Ouvrir le menu" aria-expanded="false"><span></span><span></span><span></span></button>
+</header>
+
+<nav class="mobile-menu" aria-label="Menu mobile">
+  <a href="/work"><small>01</small>Réalisations</a>
+  <a href="/tarifs"><small>02</small>Tarifs</a>
+  <div class="mobile-menu__groupe">
+    <span class="mobile-menu__t"><small>03</small>Services</span>
+    <a href="/creation-site-vitrine" class="mobile-menu__s">Site vitrine</a>
+    <a href="/creation-boutique-en-ligne" class="mobile-menu__s">Boutique en ligne</a>
+    <a href="/refonte-site-internet" class="mobile-menu__s">Refonte</a>
+    <a href="/referencement-local" class="mobile-menu__s">Référencement local</a>
+    <a href="/fiche-google-business" class="mobile-menu__s">Fiche Google</a>
+    <a href="/identite-de-marque" class="mobile-menu__s">Identité de marque</a>
+  </div>
+  <a href="/zone-intervention"><small>04</small>Zone d’intervention</a>
+  <a href="/studio"><small>05</small>Le studio</a>
+  <a href="/contact"><small>06</small>Contact</a>
+  <a href="/contact" class="btn btn--glow mobile-menu__cta">Parlons de votre projet <span class="arw" aria-hidden="true">↗</span></a>
+</nav>
+
+<main class="wrap">
+
+  <section class="container" style="padding-top:clamp(130px,18vh,200px);padding-bottom:clamp(36px,5vw,60px)">
+    <div class="stack">
+      <span class="eyebrow reveal">Agence web · Palavas-les-Flots, Hérault</span>
+      <h1 class="display reveal">Création de<br>site internet à<br>Palavas-les-Flots</h1>
+      <p class="lead reveal">Quarante minutes du studio. Une station balnéaire où tout se décide en hiver pour un été qui dure trois mois.</p>
+      <p class="zone__note reveal">40 minutes de Sète.</p>
+      <div class="hero__actions reveal">
+        <a href="/contact.html?ville=Palavas-les-Flots" class="btn btn--glow" data-magnetic="0.25">Demander un devis <span class="arw" aria-hidden="true">↗</span></a>
+        <a href="/tarifs" class="link-t">Voir les tarifs <span class="arw" aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="container pad-y sep">
+    <div class="split">
+      <div class="reveal">
+        <span class="eyebrow">Le contexte</span>
+        <h2 class="h2 mt-m">Travailler<br>à Palavas-les-Flots</h2>
+        <p class="zone__note mt-m"><a href="/agence-web-montpellier-metropole" class="link-t">Secteur&nbsp;: Montpellier Métropole <span class="arw" aria-hidden="true">↗</span></a></p>
+      </div>
+      <div class="reveal">
+        <p class="lead">Palavas est une station au sens strict : la population et l'activité changent d'échelle en saison, et une large part du chiffre se fait sur un trimestre. Ce qui veut dire qu'un site mis à jour en juin arrive après la bataille.</p>
+        <p class="lead mt-m dim">Les réservations, les locations et les choix de restaurant se préparent en ligne, souvent dès l'hiver, depuis l'extérieur du département. Le site travaille donc surtout hors saison, au moment où le commerce est calme.</p>
+        <p class="lead mt-m dim">La ville garde aussi une vie à l'année autour du port, de la pêche et des commerces de proximité. Une partie de la clientèle vient de la métropole pour la journée, et décide en route.</p>
+        <p class="lead mt-m dim">Un point concret : beaucoup d'établissements de bord de mer sont jugés sur leurs photos avant tout. Des photos honnêtes et récentes valent mieux qu'un long texte, et une photo trompeuse se paie en avis négatifs.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="container pad-y sep">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Ce dont on a besoin ici</span>
+      <h2 class="h2">À Palavas-les-Flots,<br>concrètement.</h2>
+    </div>
+    <div class="steps reveal">
+      <div class="step"><h3 class="step__name">Restaurants &amp; bars de plage</h3><p class="step__desc">Photos réelles, carte et horaires justes, réservation immédiate. La décision se prend en quelques secondes.</p></div>
+      <div class="step"><h3 class="step__name">Locations &amp; hébergement</h3><p class="step__desc">Réservation en direct plutôt qu'une commission sur chaque nuit, avec des disponibilités à jour.</p></div>
+      <div class="step"><h3 class="step__name">Commerces &amp; loisirs</h3><p class="step__desc">Être trouvable par un visiteur qui est déjà sur place et qui cherche quoi faire dans l'heure.</p></div>
+    </div>
+  </section>
+
+  <section class="container pad-y sep" id="offres">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Nos offres</span>
+      <h2 class="h2">Un prix annoncé<br>avant de commencer.</h2>
+      <p class="lead">Et qui ne bouge plus ensuite. Paiement en deux ou trois fois si vous préférez.</p>
+    </div>
+    <div class="prix reveal">
+      <div class="offre">
+        <div class="offre__nom">Essentiel</div>
+        <div class="offre__prix">690 €<small>à partir de</small></div>
+        <p class="offre__pour">Vous démarrez, ou vous n'avez encore rien en ligne.</p>
+        <a href="/tarifs#essentiel" class="link-t">Ce qui est compris <span class="arw" aria-hidden="true">↗</span></a>
+      </div>
+      <div class="offre">
+        <div class="offre__nom">Vitrine</div>
+        <div class="offre__prix">1 490 €<small>à partir de</small></div>
+        <p class="offre__pour">Vous avez plusieurs prestations, ou plusieurs communes à couvrir.</p>
+        <a href="/tarifs#vitrine" class="link-t">Ce qui est compris <span class="arw" aria-hidden="true">↗</span></a>
+      </div>
+      <div class="offre">
+        <div class="offre__nom">Boutique</div>
+        <div class="offre__prix">2 990 €<small>à partir de</small></div>
+        <p class="offre__pour">Vous voulez vendre en ligne, livrer ou faire retirer sur place.</p>
+        <a href="/tarifs#boutique" class="link-t">Ce qui est compris <span class="arw" aria-hidden="true">↗</span></a>
+      </div>
+      <div class="offre offre--mensuel">
+        <div class="offre__nom">Abonnement</div>
+        <div class="offre__prix">99 €<small>par mois, à partir de</small></div>
+        <p class="offre__pour">Vous préférez étaler la dépense plutôt que de sortir la somme d'un coup.</p>
+        <a href="/tarifs#abonnement" class="link-t">Ce qui est compris <span class="arw" aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+    <p class="zone__note reveal" style="text-align:center;margin-top:var(--s4)">
+      <a href="/tarifs" class="link-t">Voir tous les tarifs <span class="arw" aria-hidden="true">↗</span></a>
+    </p>
+  </section>
+
+  <section class="container pad-y sep">
+    <div class="split">
+      <div class="reveal">
+        <span class="eyebrow">Une réalisation</span>
+        <h2 class="h2 mt-m">Couvreur<br>Proximité 34</h2>
+        <p class="lead mt-m">Couvreur zingueur à Frontignan. Plus de trente pages, onze services, quatorze communes. En ligne depuis novembre 2026, et 5,0 sur 5 pour 15 avis clients.</p>
+        <a href="/realisation-couvreur-proximite-34" class="btn mt-m">Voir l’étude de cas <span class="arw" aria-hidden="true">↗</span></a>
+      </div>
+      <div class="figure reveal" style="aspect-ratio:16/10">
+        <picture>
+          <source srcset="/assets/img/couvreur-bureau.avif" type="image/avif">
+          <img src="/assets/img/couvreur-bureau.webp" width="1400" height="875" loading="lazy" decoding="async"
+               alt="Page d’accueil du site Couvreur Proximité 34, couvreur zingueur à Frontignan">
+        </picture>
+      </div>
+    </div>
+  </section>
+
+  <section class="container pad-y sep">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Ce qui sert le plus ici</span>
+      <h2 class="h2">Nos prestations<br>à Palavas-les-Flots</h2>
+    </div>
+    <div class="secteurs reveal">
+      <a href="/creation-site-vitrine" class="secteur">
+        <span class="secteur__n">Création de site vitrine</span>
+        <span class="secteur__d">Un site qui dit qui vous êtes, ce que vous faites et pourquoi on devrait vous choisir. Dessiné pour votre activité, pas décalqué d'un modèle.</span>
+        <span class="guide__go">En savoir plus ↗</span>
+      </a>
+      <a href="/referencement-local" class="secteur">
+        <span class="secteur__n">Référencement local</span>
+        <span class="secteur__d">Sortir quand quelqu'un tape votre métier suivi du nom de votre commune. C'est la recherche qui amène des clients, pas celle qui flatte.</span>
+        <span class="guide__go">En savoir plus ↗</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="container pad-y sep" id="questions">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Questions fréquentes · Palavas-les-Flots</span>
+      <h2 class="h2">Ce qu’on nous demande<br>à Palavas-les-Flots.</h2>
+    </div>
+    <div class="faq reveal">
+      <details class="faq__item">
+        <summary class="faq__q"><h3>Quand faut-il lancer le site&nbsp;?</h3></summary>
+        <p class="faq__a">À l'automne ou en hiver. Les réservations de l'été se décident bien avant l'été, et le référencement a besoin de quelques mois pour s'installer.</p>
+      </details>
+      <details class="faq__item">
+        <summary class="faq__q"><h3>La réservation en direct en vaut-elle la peine&nbsp;?</h3></summary>
+        <p class="faq__a">Faites le calcul sur une saison : la commission versée à une plateforme sur vos nuitées dépasse en général largement le prix du site.</p>
+      </details>
+      <details class="faq__item">
+        <summary class="faq__q"><h3>Vous venez à Palavas&nbsp;?</h3></summary>
+        <p class="faq__a">Oui, sur rendez-vous. Quarante minutes depuis Sète.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="container pad-y sep" id="autour">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Autour de Palavas-les-Flots</span>
+      <h2 class="h2">On intervient aussi<br>juste à côté.</h2>
+    </div>
+    <ul class="towns reveal" style="justify-content:center">
+      <li><a href="/creation-site-internet-lattes">Lattes</a></li>
+      <li><a href="/creation-site-internet-villeneuve-les-maguelone">Villeneuve-lès-Maguelone</a></li>
+      <li><a href="/creation-site-internet-perols">Pérols</a></li>
+      <li><a href="/agence-web-montpellier-metropole">Tout le secteur Montpellier Métropole</a></li>
+      <li><a href="/zone-intervention">Toute la zone</a></li>
+    </ul>
+  </section>
+
+  <section class="container pad-y sep">
+    <div class="cta-band reveal">
+      <span class="eyebrow">Devis gratuit · Réponse sous 24 h</span>
+      <h2 class="h2">Un site à Palavas-les-Flots&nbsp;?<br>Parlons-en.</h2>
+      <div class="hero__actions">
+        <a href="/contact" class="btn btn--glow">Demander un devis <span class="arw" aria-hidden="true">↗</span></a>
+        <a href="tel:+33647571370" class="link-t">06 47 57 13 70</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer container">
+  <div class="footer__big reveal"><a href="/contact" data-cursor="Écrire">Parlons-en <span class="arw" aria-hidden="true">↗</span></a></div>
+
+  <div class="footer__cols">
+    <div class="footer__col">
+      <h4>MJ Agency</h4>
+      <p>Agence web et studio créatif à Sète. Sites internet sur mesure, identité de marque et design pour les commerçants et artisans de l’Hérault.</p>
+      <address class="nap">
+        <span class="nap__line">34200 Sète, Hérault</span>
+        <a href="tel:+33647571370">06 47 57 13 70</a>
+        <a href="mailto:contact@mjagency.eu">contact@mjagency.eu</a>
+        <span class="nap__line">Lun — Ven · 9 h à 18 h</span>
+      </address>
+    </div>
+    <div class="footer__col">
+      <h4>Services</h4>
+      <a href="/creation-site-vitrine">Site vitrine</a>
+      <a href="/creation-boutique-en-ligne">Boutique en ligne</a>
+      <a href="/refonte-site-internet">Refonte</a>
+      <a href="/referencement-local">Référencement local</a>
+      <a href="/fiche-google-business">Fiche Google</a>
+      <a href="/identite-de-marque">Identité de marque</a>
+    </div>
+    <div class="footer__col">
+      <h4>Secteurs</h4>
+      <a href="/agence-web-bassin-de-thau">Bassin de Thau</a>
+      <a href="/agence-web-montpellier-metropole">Montpellier Métropole</a>
+      <a href="/agence-web-biterrois">Biterrois</a>
+      <a href="/agence-web-agde-pezenas">Agde & Pézenas</a>
+      <a href="/agence-web-lunellois">Lunellois</a>
+      <a href="/agence-web-coeur-herault">Cœur d’Hérault</a>
+    </div>
+    <div class="footer__col">
+      <h4>Villes</h4>
+      <a href="/creation-site-internet-sete">Sète</a>
+      <a href="/creation-site-internet-frontignan-bassin-de-thau">Frontignan</a>
+      <a href="/creation-site-internet-balaruc-les-bains">Balaruc-les-Bains</a>
+      <a href="/creation-site-internet-meze">Mèze</a>
+      <a href="/creation-site-internet-marseillan">Marseillan</a>
+      <a href="/agence-web-montpellier">Montpellier</a>
+      <a href="/creation-site-internet-beziers">Béziers</a>
+      <a href="/agence-web-agde-cap-d-agde">Agde</a>
+      <a href="/creation-site-internet-pezenas">Pézenas</a>
+    </div>
+    <div class="footer__col">
+      <h4>Ressources</h4>
+      <a href="/guides">Guides</a>
+      <a href="/tarifs">Tarifs</a>
+      <a href="/outils-commercants">Outils commerçants</a>
+      <a href="/zone-intervention">Zone d’intervention</a>
+      <a href="https://mjform-zeta.vercel.app">Formations IA — MJ FORM</a>
+    </div>
+  </div>
+
+  <div class="footer__bottom">
+    <span>© 2026 MJ Agency — Sète, Hérault</span>
+    <span class="footer__legal">
+      <a href="/mentions-legales">Mentions légales</a>
+      <a href="/confidentialite">Confidentialité</a>
+    </span>
+  </div>
+</footer>
+
+<script src="/assets/js/bg.js" defer></script>
+<script src="/assets/js/main.js" defer></script>
+</body>
+</html>

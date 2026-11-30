@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<title>Zone d'intervention — agence web dans tout l'Hérault | MJ Agency</title>
+<meta name="description" content="Création de site internet dans 32 communes de l'Hérault : bassin de Thau, Montpellier, Biterrois, Agde-Pézenas, Lunellois, Cœur d'Hérault. Déplacement gratuit.">
+<link rel="canonical" href="https://www.mjagency.eu/zone-intervention">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="MJ Agency">
+<meta property="og:title" content="Zone d'intervention — agence web dans tout l'Hérault | MJ Agency">
+<meta property="og:description" content="Création de site internet dans 32 communes de l'Hérault : bassin de Thau, Montpellier, Biterrois, Agde-Pézenas, Lunellois, Cœur d'Hérault. Déplacement gratuit.">
+<meta property="og:url" content="https://www.mjagency.eu/zone-intervention">
+<meta property="og:image" content="https://www.mjagency.eu/assets/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FFFFFF">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23FFFFFF'/%3E%3Ctext x='50' y='68' font-family='Arial' font-weight='700' font-size='54' fill='%230D0D0F' text-anchor='middle'%3EMJ%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/css/style.css">
+
+<!-- AMORCE DU THÈME DE NOËL ===============================================
+     Décide, avant le premier pixel, si la saison est ouverte. Hors période
+     ce bloc ne fait rien et aucun fichier du thème n'est téléchargé : le
+     site est alors strictement identique à sa version normale.
+
+     ?theme=normal  force le site normal.   ?theme=noel  force le thème.
+     Les dates vivent dans assets/js/noel-config.js ; elles sont redites ici
+     parce que ce test doit tomber AVANT le chargement de la config.
+     ====================================================================== -->
+<script>
+(function(){
+  try{
+    var q = new URLSearchParams(location.search).get('theme');
+    if (q === 'normal') return;
+    var on = (q === 'noel');
+    if (!on) {
+      var p = new Intl.DateTimeFormat('fr-FR', { timeZone:'Europe/Paris',
+                month:'2-digit', day:'2-digit' })
+              .formatToParts(new Date())
+              .reduce(function(a,x){ a[x.type]=x.value; return a; }, {});
+      var m = +p.month, j = +p.day;
+      on = (m === 12 && j >= 1) || (m === 1 && j <= 6);   /* 1er déc. → 6 janv. */
+    }
+    if (!on) return;
+    var r = document.documentElement;
+    r.className = (r.className ? r.className + ' ' : '') + 'theme-noel';
+    var l = document.createElement('link');
+    l.rel = 'stylesheet'; l.href = '/assets/css/noel.css';
+    document.head.appendChild(l);
+    ['/assets/js/noel-config.js','/assets/js/noel.js'].forEach(function(s){
+      var e = document.createElement('script');
+      e.src = s; e.async = false; document.head.appendChild(e);
+    });
+    var f = document.querySelector('link[rel="icon"]');
+    if (f) f.href = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' fill='%23FFFFFF'/%3E%3Cg fill='none' stroke='%230071E3' stroke-width='1.9' stroke-linecap='round'%3E%3Cpath d='M12 2.6v18.8M3.9 7.3l16.2 9.4M20.1 7.3 3.9 16.7'/%3E%3Cpath d='M12 6.6 9.9 4.5M12 6.6l2.1-2.1M12 17.4l-2.1 2.1M12 17.4l2.1 2.1'/%3E%3C/g%3E%3C/svg%3E";
+    var t = document.querySelector('meta[name="theme-color"]');
+    if (t) t.content = '#0071E3';
+  } catch (e) { /* le site normal reste la valeur sûre */ }
+})();
+</script>
+<noscript><style>
+  .reveal,.rs>*{opacity:1!important;transform:none!important}
+  .masque>span,.hero__title .line>span{transform:none!important}
+</style></noscript>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://www.mjagency.eu/"},{"@type":"ListItem","position":2,"name":"Zone d'intervention","item":"https://www.mjagency.eu/zone-intervention"}]}</script>
+</head>
+<body>
+<canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+<header class="nav">
+  <a href="/" class="nav__logo"><span class="dot"></span> MJ <em>Agency</em></a>
+  <nav class="nav__links" aria-label="Navigation principale">
+    <a href="/work">Réalisations</a>
+    <div class="nav__sous">
+      <button type="button" class="nav__sous-b" aria-expanded="false" aria-controls="menu-services">
+        Services <span class="nav__chev" aria-hidden="true"></span>
+      </button>
+      <ul class="nav__sous-l" id="menu-services">
+      <li><a href="/creation-site-vitrine">Site vitrine</a></li>
+      <li><a href="/creation-boutique-en-ligne">Boutique en ligne</a></li>
+      <li><a href="/refonte-site-internet">Refonte</a></li>
+      <li><a href="/referencement-local">Référencement local</a></li>
+      <li><a href="/fiche-google-business">Fiche Google</a></li>
+      <li><a href="/identite-de-marque">Identité de marque</a></li>
+        <li class="nav__sous-sep"><a href="/zone-intervention">Zone d’intervention</a></li>
+      </ul>
+    </div>
+    <a href="/tarifs">Tarifs</a>
+    <a href="/studio">Le studio</a>
+    <a href="/contact">Contact</a>
+  </nav>
+  <a href="/contact" class="nav__cta" data-magnetic="0.3">Parlons de votre projet <span aria-hidden="true">↗</span></a>
+  <button class="nav__burger" aria-label="Ouvrir le menu" aria-expanded="false"><span></span><span></span><span></span></button>
+</header>
+
+<nav class="mobile-menu" aria-label="Menu mobile">
+  <a href="/work"><small>01</small>Réalisations</a>
+  <a href="/tarifs"><small>02</small>Tarifs</a>
+  <div class="mobile-menu__groupe">
+    <span class="mobile-menu__t"><small>03</small>Services</span>
+    <a href="/creation-site-vitrine" class="mobile-menu__s">Site vitrine</a>
+    <a href="/creation-boutique-en-ligne" class="mobile-menu__s">Boutique en ligne</a>
+    <a href="/refonte-site-internet" class="mobile-menu__s">Refonte</a>
+    <a href="/referencement-local" class="mobile-menu__s">Référencement local</a>
+    <a href="/fiche-google-business" class="mobile-menu__s">Fiche Google</a>
+    <a href="/identite-de-marque" class="mobile-menu__s">Identité de marque</a>
+  </div>
+  <a href="/zone-intervention"><small>04</small>Zone d’intervention</a>
+  <a href="/studio"><small>05</small>Le studio</a>
+  <a href="/contact"><small>06</small>Contact</a>
+  <a href="/contact" class="btn btn--glow mobile-menu__cta">Parlons de votre projet <span class="arw" aria-hidden="true">↗</span></a>
+</nav>
+
+<main class="wrap">
+
+  <section class="container" style="padding-top:clamp(130px,18vh,200px);padding-bottom:clamp(28px,4vw,48px)">
+    <div class="stack">
+      <span class="eyebrow reveal">Où nous travaillons</span>
+      <h1 class="display reveal">Tout l’Hérault,<br>depuis Sète.</h1>
+      <p class="lead reveal">Le déplacement est gratuit partout dans le département. Au-delà, nous travaillons à distance, partout en France — c’est le même métier, avec de la visio en plus.</p>
+      <div class="reveal" style="margin-top:var(--s2)"><span class="badge-sete">
+  <svg viewBox="0 0 24 24" aria-hidden="true" fill="none">
+    <path d="M3 17.5h18" stroke="#0071E3" stroke-width="1.7" stroke-linecap="round"/>
+    <path d="M5 17.5V11l7-5.5 7 5.5v6.5" stroke="#0D0D0F" stroke-width="1.7" stroke-linejoin="round"/>
+    <path d="M9.5 17.5v-4h5v4" stroke="#0071E3" stroke-width="1.7" stroke-linejoin="round"/>
+  </svg>
+  <span><b>Studio sétois</b> · Hérault</span>
+</span></div>
+    </div>
+  </section>
+
+  <section class="container" style="padding-bottom:var(--sec)">
+    <div class="reveal">
+<div class="carte-h">
+  <svg viewBox="0 0 820 470" role="img" aria-labelledby="carte-t carte-d">
+    <title id="carte-t">Carte de l’Hérault</title>
+    <desc id="carte-d">Les 32 communes où MJ Agency crée des sites internet. La liste complète est juste en dessous.</desc>
+    <path class="carte-h__mer" d="M245.2 384.1 L286.4 407.4 L336.7 398.1 L382.5 384.1 L437.5 379.4 L474.1 356.1 L542.8 323.5 L588.6 286.3 L657.2 267.6 L725.9 263.0 L748.8 249.0 L820 263.0 L820 470 L176.5 470 Z"></path>
+    <path class="carte-h__fond" d="M245.2 384.1 L286.4 407.4 L336.7 398.1 L382.5 384.1 L437.5 379.4 L474.1 356.1 L542.8 323.5 L588.6 286.3 L657.2 267.6 L725.9 263.0 L748.8 249.0 L753.4 202.4 L721.3 155.8 L657.2 123.2 L579.4 76.6 L497.0 62.6 L396.3 48.6 L323.0 71.9 L263.5 118.5 L204.0 155.8 L107.8 188.4 L66.6 249.0 L84.9 272.3 L121.6 295.6 L167.3 318.9 L222.3 351.5 Z"></path>
+    <text class="carte-h__etiq" x="634.3" y="379.4">MÉDITERRANÉE</text>
+    <a class="carte-h__g" href="/creation-site-internet-sete" tabindex="0" aria-label="Création de site internet à Sète">
+      <circle class="carte-h__pt carte-h__pt--n1" cx="541.4" cy="316.4" r="7"></circle>
+      <text class="carte-h__nom" x="553.4" y="320.4" text-anchor="start">Sète</text>
+    </a>
+    <a class="carte-h__g" href="/creation-site-internet-frontignan-bassin-de-thau" tabindex="0" aria-label="Création de site internet à Frontignan">
+      <circle class="carte-h__pt carte-h__pt--n1" cx="568.2" cy="296.2" r="7"></circle>
+      <text class="carte-h__nom" x="580.2" y="300.2" text-anchor="start">Frontignan</text>
+    </a>
+    <a class="carte-h__g" href="/creation-site-internet-balaruc-les-bains" tabindex="0" aria-label="Création de site internet à Balaruc-les-Bains">
+      <circle class="carte-h__pt carte-h__pt--n1" cx="533.5" cy="298.7" r="7"></circle>
+      <text class="carte-h__nom" x="545.5" y="302.7" text-anchor="start">Balaruc-les-Bains</text>
+    </a>
+    <a class="carte-h__g" href="/creation-site-internet-meze" tabindex="0" aria-label="Création de site internet à Mèze">
+      <circle class="carte-h__pt carte-h__pt--n1" cx="499.9" cy="307.1" r="7"></circle>
+      <text class="carte-h__nom" x="511.9" y="311.1" text-anchor="start">Mèze</text>
+    </a>
+    <a class="carte-h__g" href="/creation-site-internet-marseillan" tabindex="0" aria-label="Création de site internet à Marseillan">
+      <circle class="carte-h__pt carte-h__pt--n1" cx="465.2" cy="339.0" r="7"></circle>
+      <text class="carte-h__nom" x="477.2" y="343.0" text-anchor="start">Marseillan</text>
+    </a>
+    <a class="carte-h__g" href="/creation-site-internet-bouzigues" tabindex="0" aria-label="Création de site internet à Bouzigues">
+      <circle class="carte-h__pt" cx="523.2" cy="295.8" r="4.6"></circle>
+      <text class="carte-h__nom" x="535.2" y="299.8" text-anchor="start">Bouzigues</text>
+    </a>
+    <a class="carte-h__g" href="/creation-site-internet-balaruc-le-vieux" tabindex="0" aria-label="Création de site internet à Balaruc-le-Vieux">
+      <circle class="carte-h__pt" cx="535.3" cy="290.1" r="4.6"></circle>
+      <text class="carte-h__nom" x="547.3" y="294.1" text-anchor="start">Balaruc-le-Vieux</text>
+    </a>
+    <a class="carte-h__g" href="/creation-site-internet-poussan" tabindex="0" aria-label="Création de site internet à Poussan">
+      <circle class="carte-h__pt" cx="528.0" cy="279.4" r="4.6"></circle>
+      <text class="carte-h__nom" x="540.0" y="283.4" text-anchor="start">Poussan</text>
+    </a>
+    <a class="carte-h__g" href="/creation-site-internet-gigean" tabindex="0" aria-label="Création de site internet à Gigean">
+      <circle class="carte-h__pt" cx="548.4" cy="274.1" r="4.6"></circle>
+      <text class="carte-h__nom" x="560.4" y="278.1" text-anchor="start">Gigean</text>
+    </a>
+    <a class="carte-h__g" href="/creation-site-internet-loupian" tabindex="0" aria-label="Création de site internet à Loupian">
+      <circle class="carte-h__pt" cx="506.5" cy="296.7" r="4.6"></circle>
+      <text class="carte-h__nom" x="518.5" y="300.7" text-anchor="start">Loupian</text>
+    </a>
+    <a class="carte-h__g" href="/creation-site-internet-vic-la-gardiole" tabindex="0" aria-label="Création de site internet à Vic-la-Gardiole">
+      <circle class="carte-h__pt" cx="584.8" cy="278.9" r="4.6"></circle>
+      <text class="carte-h__nom" x="596.8" y="282.9" text-anchor="start">Vic-la-Gardiole</text>
+    </a>
+    <a class="carte-h__g" href="/creation-site-internet-mireval" tabindex="0" aria-label="Création de site internet à Mireval">
+      <circle class="carte-h__pt" cx="587.8" cy="271.9" r="4.6"></circle>
+      <text class="carte-h__nom" x="599.8" y="275.9" text-anchor="start">Mireval</text>
+    </a>
+    <a class="carte-h__g" href="/creation-site-internet-montbazin" tabindex="0" aria-label="Création de site internet à Montbazin">
+      <circle class="carte-h__pt" cx="517.2" cy="275.5" r="4.6"></circle>
+      <text class="carte-h__nom" x="529.2" y="279.5" text-anchor="start">Montbazin</text>
+    </a>
+    <a class="carte-h__g" href="/agence-web-montpellier" tabindex="0" aria-label="Création de site internet à Montpellier">
+      <circle class="carte-h__pt carte-h__pt--n1" cx="623.7" cy="220.7" r="7"></circle>
+      <text class="carte-h__nom" x="635.7" y="224.7" text-anchor="start">Montpellier</text>
+    </a>
+    <a class="carte-h__g" href="/creation-site-internet-castelnau-le-lez" tabindex="0" aria-label="Création de site internet à Castelnau-le-Lez">
+      <circle class="carte-h__pt" cx="635.0" cy="208.6" r="4.6"></circle>
+      <text class="carte-h__nom" x="647.0" y="212.6" text-anchor="start">Castelnau-le-Lez</text>
+    </a>
+    <a class="carte-h__g" href="/creation-site-internet-lattes" tabindex="0" aria-label="Création de site internet à Lattes">
+      <circle class="carte-h__pt" cx="635.6" cy="239.5" r="4.6"></circle>
+      <text class="carte-h__nom" x="647.6" y="243.5" text-anchor="start">Lattes</text>
+    </a>
+    <a class="carte-h__g" href="/creation-site-internet-perols" tabindex="0" aria-label="Création de site internet à Pérols">
+      <circle class="carte-h__pt" cx="659.5" cy="240.5" r="4.6"></circle>
+      <text class="carte-h__nom" x="671.5" y="244.5" text-anchor="start">Pérols</text>
+    </a>
+    <a class="carte-h__g" href="/creation-site-internet-palavas-les-flots" tabindex="0" aria-label="Création de site internet à Palavas-les-Flots">
+      <circle class="carte-h__pt" cx="648.9" cy="259.2" r="4.6"></circle>
+      <text class="carte-h__nom" x="660.9" y="263.2" text-anchor="start">Palavas-les-Flots</text>
+    </a>
+    <a class="carte-h__g" href="/creation-site-internet-villeneuve-les-maguelone" tabindex="0" aria-label="Création de site internet à Villeneuve-lès-Maguelone">
+      <circle class="carte-h__pt" cx="616.2" cy="256.8" r="4.6"></circle>
+      <text class="carte-h__nom" x="628.2" y="260.8" text-anchor="start">Villeneuve-lès-Maguelone</text>
+    </a>
+    <a class="carte-h__g" href="/creation-site-internet-saint-jean-de-vedas" tabindex="0" aria-label="Création de site internet à Saint-Jean-de-Védas">
+      <circle class="carte-h__pt" cx="600.4" cy="237.5" r="4.6"></circle>
+      <text class="carte-h__nom" x="612.4" y="241.5" text-anchor="start">Saint-Jean-de-Védas</text>
+    </a>
+    <a class="carte-h__g" href="/creation-site-internet-juvignac" tabindex="0" aria-label="Création de site internet à Juvignac">
+      <circle class="carte-h__pt" cx="595.8" cy="218.6" r="4.6"></circle>
+      <text class="carte-h__nom" x="607.8" y="222.6" text-anchor="start">Juvignac</text>
+    </a>
+    <a class="carte-h__g" href="/creation-site-internet-beziers" tabindex="0" aria-label="Création de site internet à Béziers">
+      <circle class="carte-h__pt carte-h__pt--n1" cx="321.1" cy="344.9" r="7"></circle>
+      <text class="carte-h__nom" x="333.1" y="348.9" text-anchor="start">Béziers</text>
+    </a>
+    <a class="carte-h__g" href="/creation-site-internet-serignan" tabindex="0" aria-label="Création de site internet à Sérignan">
+      <circle class="carte-h__pt" cx="349.2" cy="375.8" r="4.6"></circle>
+      <text class="carte-h__nom" x="361.2" y="379.8" text-anchor="start">Sérignan</text>
+    </a>
+    <a class="carte-h__g" href="/creation-site-internet-valras-plage" tabindex="0" aria-label="Création de site internet à Valras-Plage">
+      <circle class="carte-h__pt" cx="356.3" cy="390.1" r="4.6"></circle>
+      <text class="carte-h__nom" x="368.3" y="394.1" text-anchor="start">Valras-Plage</text>
+    </a>
+    <a class="carte-h__g" href="/agence-web-agde-cap-d-agde" tabindex="0" aria-label="Création de site internet à Agde">
+      <circle class="carte-h__pt carte-h__pt--n1" cx="440.1" cy="360.4" r="7"></circle>
+      <text class="carte-h__nom" x="452.1" y="364.4" text-anchor="start">Agde</text>
+    </a>
+    <a class="carte-h__g" href="/creation-site-internet-pezenas" tabindex="0" aria-label="Création de site internet à Pézenas">
+      <circle class="carte-h__pt carte-h__pt--n1" cx="416.0" cy="290.8" r="7"></circle>
+      <text class="carte-h__nom" x="428.0" y="294.8" text-anchor="start">Pézenas</text>
+    </a>
+    <a class="carte-h__g" href="/creation-site-internet-florensac" tabindex="0" aria-label="Création de site internet à Florensac">
+      <circle class="carte-h__pt" cx="433.7" cy="325.3" r="4.6"></circle>
+      <text class="carte-h__nom" x="445.7" y="329.3" text-anchor="start">Florensac</text>
+    </a>
+    <a class="carte-h__g" href="/creation-site-internet-lunel" tabindex="0" aria-label="Création de site internet à Lunel">
+      <circle class="carte-h__pt" cx="742.3" cy="189.7" r="4.6"></circle>
+      <text class="carte-h__nom" x="730.3" y="193.7" text-anchor="end">Lunel</text>
+    </a>
+    <a class="carte-h__g" href="/creation-site-internet-mauguio" tabindex="0" aria-label="Création de site internet à Mauguio">
+      <circle class="carte-h__pt" cx="683.9" cy="217.8" r="4.6"></circle>
+      <text class="carte-h__nom" x="671.9" y="221.8" text-anchor="end">Mauguio</text>
+    </a>
+    <a class="carte-h__g" href="/creation-site-internet-clermont-l-herault" tabindex="0" aria-label="Création de site internet à Clermont-l'Hérault">
+      <circle class="carte-h__pt" cx="418.4" cy="212.9" r="4.6"></circle>
+      <text class="carte-h__nom" x="430.4" y="216.9" text-anchor="start">Clermont-l'Hérault</text>
+    </a>
+    <a class="carte-h__g" href="/creation-site-internet-lodeve" tabindex="0" aria-label="Création de site internet à Lodève">
+      <circle class="carte-h__pt" cx="367.8" cy="164.1" r="4.6"></circle>
+      <text class="carte-h__nom" x="379.8" y="168.1" text-anchor="start">Lodève</text>
+    </a>
+    <a class="carte-h__g" href="/creation-site-internet-bedarieux" tabindex="0" aria-label="Création de site internet à Bédarieux">
+      <circle class="carte-h__pt" cx="293.5" cy="218.2" r="4.6"></circle>
+      <text class="carte-h__nom" x="305.5" y="222.2" text-anchor="start">Bédarieux</text>
+    </a>
+  </svg>
+</div>
+    </div>
+    <p class="zone__note reveal" style="text-align:center;margin-top:var(--s3)">
+      Survolez un point pour voir la commune, cliquez pour ouvrir sa page. La liste complète est juste en dessous.
+    </p>
+  </section>
+
+  <section class="container pad-y sep">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Six secteurs</span>
+      <h2 class="h2">L’Hérault,<br>secteur par secteur.</h2>
+    </div>
+    <div class="secteurs reveal">
+      <a href="/agence-web-bassin-de-thau" class="secteur">
+        <span class="secteur__n">Bassin de Thau</span>
+        <span class="secteur__d">C'est chez nous. Le studio est à Sète, et la plupart de nos rendez-vous se font à moins de vingt minutes de route.</span>
+        <span class="secteur__v">Sète · Frontignan · Balaruc-les-Bains · Mèze · Marseillan · Bouzigues · Balaruc-le-Vieux · Poussan · Gigean · Loupian · Vic-la-Gardiole · Mireval · Montbazin</span>
+      </a>
+      <a href="/agence-web-montpellier-metropole" class="secteur">
+        <span class="secteur__n">Montpellier Métropole</span>
+        <span class="secteur__d">Trente minutes de Sète par l'autoroute. Nous nous déplaçons sur rendez-vous, et le reste du suivi se fait en visio et par téléphone.</span>
+        <span class="secteur__v">Montpellier · Castelnau-le-Lez · Lattes · Pérols · Palavas-les-Flots · Villeneuve-lès-Maguelone · Saint-Jean-de-Védas · Juvignac</span>
+      </a>
+      <a href="/agence-web-biterrois" class="secteur">
+        <span class="secteur__n">Biterrois</span>
+        <span class="secteur__d">Une heure de Sète. Nous y allons sur rendez-vous, et nous travaillons volontiers avec les domaines viticoles et les commerces du centre.</span>
+        <span class="secteur__v">Béziers · Sérignan · Valras-Plage</span>
+      </a>
+      <a href="/agence-web-agde-pezenas" class="secteur">
+        <span class="secteur__n">Agde et Pézenas</span>
+        <span class="secteur__d">Trente minutes de Sète. Deux économies qui ne se ressemblent pas : le tourisme de masse d'un côté, les métiers d'art de l'autre.</span>
+        <span class="secteur__v">Agde · Pézenas · Florensac</span>
+      </a>
+      <a href="/agence-web-lunellois" class="secteur">
+        <span class="secteur__n">Lunellois et Pays de l’Or</span>
+        <span class="secteur__d">L'est du département, entre Montpellier et le Gard. Quarante-cinq minutes de Sète, et un tissu de commerces et d'artisans encore peu équipés.</span>
+        <span class="secteur__v">Lunel · Mauguio</span>
+      </a>
+      <a href="/agence-web-coeur-herault" class="secteur">
+        <span class="secteur__n">Cœur d’Hérault</span>
+        <span class="secteur__d">L'arrière-pays, entre le Salagou et les contreforts du Larzac. Moins de monde, plus de distance, et des commerces qui comptent beaucoup sur le passage.</span>
+        <span class="secteur__v">Clermont-l'Hérault · Lodève · Bédarieux</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="container pad-y sep carte-h__liste">
+    <div class="sec-head reveal">
+      <span class="eyebrow">32 communes</span>
+      <h2 class="h2">Toutes les villes<br>où nous intervenons</h2>
+      <p class="lead">En gras, les 9 communes dont la page est la plus détaillée.</p>
+    </div>
+    <ul class="villes-liste reveal">
+      <li class="n1"><a href="/agence-web-agde-cap-d-agde">Agde</a></li>
+      <li><a href="/creation-site-internet-balaruc-le-vieux">Balaruc-le-Vieux</a></li>
+      <li class="n1"><a href="/creation-site-internet-balaruc-les-bains">Balaruc-les-Bains</a></li>
+      <li><a href="/creation-site-internet-bedarieux">Bédarieux</a></li>
+      <li class="n1"><a href="/creation-site-internet-beziers">Béziers</a></li>
+      <li><a href="/creation-site-internet-bouzigues">Bouzigues</a></li>
+      <li><a href="/creation-site-internet-castelnau-le-lez">Castelnau-le-Lez</a></li>
+      <li><a href="/creation-site-internet-clermont-l-herault">Clermont-l'Hérault</a></li>
+      <li><a href="/creation-site-internet-florensac">Florensac</a></li>
+      <li class="n1"><a href="/creation-site-internet-frontignan-bassin-de-thau">Frontignan</a></li>
+      <li><a href="/creation-site-internet-gigean">Gigean</a></li>
+      <li><a href="/creation-site-internet-juvignac">Juvignac</a></li>
+      <li><a href="/creation-site-internet-lattes">Lattes</a></li>
+      <li><a href="/creation-site-internet-lodeve">Lodève</a></li>
+      <li><a href="/creation-site-internet-loupian">Loupian</a></li>
+      <li><a href="/creation-site-internet-lunel">Lunel</a></li>
+      <li class="n1"><a href="/creation-site-internet-marseillan">Marseillan</a></li>
+      <li><a href="/creation-site-internet-mauguio">Mauguio</a></li>
+      <li class="n1"><a href="/creation-site-internet-meze">Mèze</a></li>
+      <li><a href="/creation-site-internet-mireval">Mireval</a></li>
+      <li><a href="/creation-site-internet-montbazin">Montbazin</a></li>
+      <li class="n1"><a href="/agence-web-montpellier">Montpellier</a></li>
+      <li><a href="/creation-site-internet-palavas-les-flots">Palavas-les-Flots</a></li>
+      <li><a href="/creation-site-internet-perols">Pérols</a></li>
+      <li class="n1"><a href="/creation-site-internet-pezenas">Pézenas</a></li>
+      <li><a href="/creation-site-internet-poussan">Poussan</a></li>
+      <li><a href="/creation-site-internet-saint-jean-de-vedas">Saint-Jean-de-Védas</a></li>
+      <li><a href="/creation-site-internet-serignan">Sérignan</a></li>
+      <li class="n1"><a href="/creation-site-internet-sete">Sète</a></li>
+      <li><a href="/creation-site-internet-valras-plage">Valras-Plage</a></li>
+      <li><a href="/creation-site-internet-vic-la-gardiole">Vic-la-Gardiole</a></li>
+      <li><a href="/creation-site-internet-villeneuve-les-maguelone">Villeneuve-lès-Maguelone</a></li>
+    </ul>
+  </section>
+
+  <section class="container pad-y sep">
+    <div class="split">
+      <div class="reveal">
+        <span class="eyebrow">Et ailleurs&nbsp;?</span>
+        <h2 class="h2 mt-m">Partout<br>en France</h2>
+      </div>
+      <div class="reveal">
+        <p class="lead">Hors de l’Hérault, nous travaillons à distance. Le premier échange se fait en visio, les allers-retours par mail et par téléphone, et vous suivez le site avancer sur une adresse privée.</p>
+        <p class="lead mt-m dim">C’est exactement la même méthode, le même prix et le même résultat. La seule chose qui change, c’est que nous ne venons pas voir votre local — et nous vous dirons franchement si cela nous manque pour bien faire.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="container pad-y sep" id="offres">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Nos offres</span>
+      <h2 class="h2">Un prix annoncé<br>avant de commencer.</h2>
+      <p class="lead">Et qui ne bouge plus ensuite. Paiement en deux ou trois fois si vous préférez.</p>
+    </div>
+    <div class="prix reveal">
+      <div class="offre">
+        <div class="offre__nom">Essentiel</div>
+        <div class="offre__prix">690 €<small>à partir de</small></div>
+        <p class="offre__pour">Vous démarrez, ou vous n'avez encore rien en ligne.</p>
+        <a href="/tarifs#essentiel" class="link-t">Ce qui est compris <span class="arw" aria-hidden="true">↗</span></a>
+      </div>
+      <div class="offre">
+        <div class="offre__nom">Vitrine</div>
+        <div class="offre__prix">1 490 €<small>à partir de</small></div>
+        <p class="offre__pour">Vous avez plusieurs prestations, ou plusieurs communes à couvrir.</p>
+        <a href="/tarifs#vitrine" class="link-t">Ce qui est compris <span class="arw" aria-hidden="true">↗</span></a>
+      </div>
+      <div class="offre">
+        <div class="offre__nom">Boutique</div>
+        <div class="offre__prix">2 990 €<small>à partir de</small></div>
+        <p class="offre__pour">Vous voulez vendre en ligne, livrer ou faire retirer sur place.</p>
+        <a href="/tarifs#boutique" class="link-t">Ce qui est compris <span class="arw" aria-hidden="true">↗</span></a>
+      </div>
+      <div class="offre offre--mensuel">
+        <div class="offre__nom">Abonnement</div>
+        <div class="offre__prix">99 €<small>par mois, à partir de</small></div>
+        <p class="offre__pour">Vous préférez étaler la dépense plutôt que de sortir la somme d'un coup.</p>
+        <a href="/tarifs#abonnement" class="link-t">Ce qui est compris <span class="arw" aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+    <p class="zone__note reveal" style="text-align:center;margin-top:var(--s4)">
+      <a href="/tarifs" class="link-t">Voir tous les tarifs <span class="arw" aria-hidden="true">↗</span></a>
+    </p>
+  </section>
+
+  <section class="container pad-y sep">
+    <div class="cta-band reveal">
+      <span class="eyebrow">Devis gratuit · Réponse sous 24 h</span>
+      <h2 class="h2">Un projet&nbsp;?<br>Parlons-en.</h2>
+      <div class="hero__actions">
+        <a href="/contact" class="btn btn--glow">Demander un devis <span class="arw" aria-hidden="true">↗</span></a>
+        <a href="tel:+33647571370" class="link-t">06 47 57 13 70</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer container">
+  <div class="footer__big reveal"><a href="/contact" data-cursor="Écrire">Parlons-en <span class="arw" aria-hidden="true">↗</span></a></div>
+
+  <div class="footer__cols">
+    <div class="footer__col">
+      <h4>MJ Agency</h4>
+      <p>Agence web et studio créatif à Sète. Sites internet sur mesure, identité de marque et design pour les commerçants et artisans de l’Hérault.</p>
+      <address class="nap">
+        <span class="nap__line">34200 Sète, Hérault</span>
+        <a href="tel:+33647571370">06 47 57 13 70</a>
+        <a href="mailto:contact@mjagency.eu">contact@mjagency.eu</a>
+        <span class="nap__line">Lun — Ven · 9 h à 18 h</span>
+      </address>
+    </div>
+    <div class="footer__col">
+      <h4>Services</h4>
+      <a href="/creation-site-vitrine">Site vitrine</a>
+      <a href="/creation-boutique-en-ligne">Boutique en ligne</a>
+      <a href="/refonte-site-internet">Refonte</a>
+      <a href="/referencement-local">Référencement local</a>
+      <a href="/fiche-google-business">Fiche Google</a>
+      <a href="/identite-de-marque">Identité de marque</a>
+    </div>
+    <div class="footer__col">
+      <h4>Secteurs</h4>
+      <a href="/agence-web-bassin-de-thau">Bassin de Thau</a>
+      <a href="/agence-web-montpellier-metropole">Montpellier Métropole</a>
+      <a href="/agence-web-biterrois">Biterrois</a>
+      <a href="/agence-web-agde-pezenas">Agde & Pézenas</a>
+      <a href="/agence-web-lunellois">Lunellois</a>
+      <a href="/agence-web-coeur-herault">Cœur d’Hérault</a>
+    </div>
+    <div class="footer__col">
+      <h4>Villes</h4>
+      <a href="/creation-site-internet-sete">Sète</a>
+      <a href="/creation-site-internet-frontignan-bassin-de-thau">Frontignan</a>
+      <a href="/creation-site-internet-balaruc-les-bains">Balaruc-les-Bains</a>
+      <a href="/creation-site-internet-meze">Mèze</a>
+      <a href="/creation-site-internet-marseillan">Marseillan</a>
+      <a href="/agence-web-montpellier">Montpellier</a>
+      <a href="/creation-site-internet-beziers">Béziers</a>
+      <a href="/agence-web-agde-cap-d-agde">Agde</a>
+      <a href="/creation-site-internet-pezenas">Pézenas</a>
+    </div>
+    <div class="footer__col">
+      <h4>Ressources</h4>
+      <a href="/guides">Guides</a>
+      <a href="/tarifs">Tarifs</a>
+      <a href="/outils-commercants">Outils commerçants</a>
+      <a href="/zone-intervention">Zone d’intervention</a>
+      <a href="https://mjform-zeta.vercel.app">Formations IA — MJ FORM</a>
+    </div>
+  </div>
+
+  <div class="footer__bottom">
+    <span>© 2026 MJ Agency — Sète, Hérault</span>
+    <span class="footer__legal">
+      <a href="/mentions-legales">Mentions légales</a>
+      <a href="/confidentialite">Confidentialité</a>
+    </span>
+  </div>
+</footer>
+
+<script src="/assets/js/bg.js" defer></script>
+<script src="/assets/js/main.js" defer></script>
+</body>
+</html>

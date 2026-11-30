@@ -1,0 +1,987 @@
+/* =========================================================
+   MJ AGENCY — Suite du générateur
+
+   Requis par build-locales.js, qui porte les données et les fragments
+   communs. Ce fichier écrit les pages et le plan du site, puis recolle
+   l'en-tête, le menu et le pied dans les pages écrites à la main.
+   ========================================================= */
+'use strict';
+
+const fs = require('fs');
+const path = require('path');
+const G = require('./build-locales.js');
+
+const {
+  VILLES, SECTEURS, SERVICES, GUIDES, OFFRES, OPTIONS, SUR_MESURE, REASSURANCE,
+  ETAPES_BASE, parSlug, serviceParSlug, offreParCle, optionParCle,
+  NAV, MENU, PIED, SITE, TEL_AFF, TEL_URI, MAIL,
+  tete, PIEDS_DE_PAGE, faqLd, crumbLd, blocFaq, bandeAppel, blocOffres, blocPreuve,
+  pageVille, pageSecteur, nom, brut, prixTexte, prixConnu, euros, legal
+} = G;
+
+const racine = __dirname;
+/* vercel.json active cleanUrls : /tarifs.html renvoie une redirection
+   vers /tarifs. Écrire les liens déjà sans extension évite un aller-retour
+   à chaque clic, et aligne les liens sur les adresses canoniques. */
+function liensPropres(html) {
+  return html
+    .replace(/href="\/guides\/index\.html"/g, 'href="/guides"')
+    .replace(/href="\/index\.html"/g, 'href="/"')
+    .replace(/href="(\/[^"]+)\.html(#[^"]*)?"/g, 'href="$1$2"');
+}
+
+const ecrire = (f, c) => {
+  const p = path.join(racine, f);
+  fs.mkdirSync(path.dirname(p), { recursive: true });
+  fs.writeFileSync(p, liensPropres(c));
+};
+
+/* =========================================================
+   LA CARTE DE L'HÉRAULT
+
+   Dessinée à partir des coordonnées réelles des communes : les points
+   tombent donc où ils doivent. Le contour est une silhouette simplifiée
+   du département, pas un relevé cadastral — c'est un repère visuel, et
+   la liste sous la carte reste la source lisible par tous.
+
+   Aucun logo de collectivité : nous n'avons aucun partenariat avec
+   elles, et en afficher un laisserait croire le contraire.
+   ========================================================= */
+const CARTE = (() => {
+  const L = 820, H = 470, M = 30;
+  const LON0 = 2.58, LON1 = 4.24, LAT0 = 43.14, LAT1 = 44.02;
+  const X = lon => M + (lon - LON0) / (LON1 - LON0) * (L - 2 * M);
+  const Y = lat => M + (LAT1 - lat) / (LAT1 - LAT0) * (H - 2 * M);
+
+  /* Le littoral, d'ouest en est : il sert deux fois, pour fermer les
+     terres et pour ouvrir la mer. Les deux tracés partagent donc
+     exactement les mêmes points, sinon l'un recouvre l'autre. */
+  const COTE = [
+    [3.05, 43.26], [3.14, 43.21], [3.25, 43.23], [3.35, 43.26], [3.47, 43.27],
+    [3.55, 43.32], [3.70, 43.39], [3.80, 43.47], [3.95, 43.51], [4.10, 43.52],
+    [4.15, 43.55]
+  ];
+  /* La frontière terrestre, du sud-est au sud-ouest en remontant par le
+     nord. Silhouette simplifiée : un repère, pas un relevé cadastral. */
+  const TERRE = [
+    [4.16, 43.65], [4.09, 43.75], [3.95, 43.82], [3.78, 43.92], [3.60, 43.95],
+    [3.38, 43.98], [3.22, 43.93], [3.09, 43.83], [2.96, 43.75], [2.75, 43.68],
+    [2.66, 43.55], [2.70, 43.50], [2.78, 43.45], [2.88, 43.40], [3.00, 43.33]
+  ];
+
+  const pt = ([lo, la]) => `${X(lo).toFixed(1)} ${Y(la).toFixed(1)}`;
+  const dTerre = 'M' + pt(COTE[0]) +
+    COTE.slice(1).map(c => ' L' + pt(c)).join('') +
+    TERRE.map(c => ' L' + pt(c)).join('') + ' Z';
+
+  /* La mer longe la côte puis redescend sous le cadre : elle ne mord
+     jamais sur les terres puisqu'elle part des mêmes points. */
+  /* Elle file jusqu'aux bords du cadre : une mer qui s'arrête net à
+     trente pixels du bord se lit comme un rectangle bleu posé là. */
+  const dMer = 'M' + pt(COTE[0]) +
+    COTE.slice(1).map(c => ' L' + pt(c)).join('') +
+    ` L${L} ${Y(43.52).toFixed(1)} L${L} ${H} L${X(2.90).toFixed(1)} ${H} Z`;
+
+  const points = VILLES.map(v => {
+    const x = X(v.geo[1]), y = Y(v.geo[0]);
+    const r = v.niveau === 1 ? 7 : 4.6;
+    const aGauche = x > L - 160;
+    return `    <a class="carte-h__g" href="/${v.slug}.html" tabindex="0" aria-label="Création de site internet à ${nom(v)}">
+      <circle class="carte-h__pt${v.niveau === 1 ? ' carte-h__pt--n1' : ''}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}"></circle>
+      <text class="carte-h__nom" x="${(x + (aGauche ? -12 : 12)).toFixed(1)}" y="${(y + 4).toFixed(1)}" text-anchor="${aGauche ? 'end' : 'start'}">${nom(v)}</text>
+    </a>`;
+  }).join('\n');
+
+  return `<div class="carte-h">
+  <svg viewBox="0 0 ${L} ${H}" role="img" aria-labelledby="carte-t carte-d">
+    <title id="carte-t">Carte de l’Hérault</title>
+    <desc id="carte-d">Les ${VILLES.length} communes où MJ Agency crée des sites internet. La liste complète est juste en dessous.</desc>
+    <path class="carte-h__mer" d="${dMer}"></path>
+    <path class="carte-h__fond" d="${dTerre}"></path>
+    <text class="carte-h__etiq" x="${X(3.90).toFixed(1)}" y="${Y(43.27).toFixed(1)}">MÉDITERRANÉE</text>
+${points}
+  </svg>
+</div>`;
+})();
+
+/* Badge maison, dessiné dans notre charte. */
+const BADGE_SETE = `<span class="badge-sete">
+  <svg viewBox="0 0 24 24" aria-hidden="true" fill="none">
+    <path d="M3 17.5h18" stroke="#0071E3" stroke-width="1.7" stroke-linecap="round"/>
+    <path d="M5 17.5V11l7-5.5 7 5.5v6.5" stroke="#0D0D0F" stroke-width="1.7" stroke-linejoin="round"/>
+    <path d="M9.5 17.5v-4h5v4" stroke="#0071E3" stroke-width="1.7" stroke-linejoin="round"/>
+  </svg>
+  <span><b>Studio sétois</b> · Hérault</span>
+</span>`;
+
+/* =========================================================
+   ZONE D'INTERVENTION
+   ========================================================= */
+function pageZone() {
+  const url = `${SITE}/zone-intervention`;
+  const n1 = VILLES.filter(v => v.niveau === 1);
+
+  return tete({
+    url,
+    titre: "Zone d'intervention — agence web dans tout l'Hérault | MJ Agency",
+    desc: `Création de site internet dans ${VILLES.length} communes de l'Hérault : bassin de Thau, Montpellier, Biterrois, Agde-Pézenas, Lunellois, Cœur d'Hérault. Déplacement gratuit.`,
+    ld: [crumbLd([['Accueil', `${SITE}/`], ["Zone d'intervention", url]])]
+  }) + `
+<main class="wrap">
+
+  <section class="container" style="padding-top:clamp(130px,18vh,200px);padding-bottom:clamp(28px,4vw,48px)">
+    <div class="stack">
+      <span class="eyebrow reveal">Où nous travaillons</span>
+      <h1 class="display reveal">Tout l’Hérault,<br>depuis Sète.</h1>
+      <p class="lead reveal">Le déplacement est gratuit partout dans le département. Au-delà, nous travaillons à distance, partout en France — c’est le même métier, avec de la visio en plus.</p>
+      <div class="reveal" style="margin-top:var(--s2)">${BADGE_SETE}</div>
+    </div>
+  </section>
+
+  <section class="container" style="padding-bottom:var(--sec)">
+    <div class="reveal">
+${CARTE}
+    </div>
+    <p class="zone__note reveal" style="text-align:center;margin-top:var(--s3)">
+      Survolez un point pour voir la commune, cliquez pour ouvrir sa page. La liste complète est juste en dessous.
+    </p>
+  </section>
+
+  <section class="container pad-y sep">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Six secteurs</span>
+      <h2 class="h2">L’Hérault,<br>secteur par secteur.</h2>
+    </div>
+    <div class="secteurs reveal">
+${SECTEURS.map(s => {
+    const villes = VILLES.filter(v => v.secteur === s.cle);
+    return `      <a href="/${s.slug}.html" class="secteur">
+        <span class="secteur__n">${s.nom}</span>
+        <span class="secteur__d">${s.intro}</span>
+        <span class="secteur__v">${villes.map(v => nom(v)).join(' · ')}</span>
+      </a>`;
+  }).join('\n')}
+    </div>
+  </section>
+
+  <section class="container pad-y sep carte-h__liste">
+    <div class="sec-head reveal">
+      <span class="eyebrow">${VILLES.length} communes</span>
+      <h2 class="h2">Toutes les villes<br>où nous intervenons</h2>
+      <p class="lead">En gras, les ${n1.length} communes dont la page est la plus détaillée.</p>
+    </div>
+    <ul class="villes-liste reveal">
+${VILLES.slice().sort((a, b) => nom(a).localeCompare(nom(b), 'fr'))
+    .map(v => `      <li${v.niveau === 1 ? ' class="n1"' : ''}><a href="/${v.slug}.html">${nom(v)}</a></li>`).join('\n')}
+    </ul>
+  </section>
+
+  <section class="container pad-y sep">
+    <div class="split">
+      <div class="reveal">
+        <span class="eyebrow">Et ailleurs&nbsp;?</span>
+        <h2 class="h2 mt-m">Partout<br>en France</h2>
+      </div>
+      <div class="reveal">
+        <p class="lead">Hors de l’Hérault, nous travaillons à distance. Le premier échange se fait en visio, les allers-retours par mail et par téléphone, et vous suivez le site avancer sur une adresse privée.</p>
+        <p class="lead mt-m dim">C’est exactement la même méthode, le même prix et le même résultat. La seule chose qui change, c’est que nous ne venons pas voir votre local — et nous vous dirons franchement si cela nous manque pour bien faire.</p>
+      </div>
+    </div>
+  </section>
+
+${blocOffres()}
+
+${bandeAppel()}
+
+</main>
+${PIEDS_DE_PAGE}`;
+}
+
+/* =========================================================
+   PAGES SERVICES
+   ========================================================= */
+function pageService(s) {
+  const url = `${SITE}/${s.slug}`;
+  const offre = s.offre ? offreParCle[s.offre] : null;
+  const option = s.optionCle ? optionParCle[s.optionCle] : null;
+  const prix = offre || option;
+  const villes = (s.villes || []).map(x => parSlug[x]).filter(Boolean);
+
+  const ld = {
+    '@context': 'https://schema.org', '@type': 'Service',
+    serviceType: s.nom,
+    name: s.nom,
+    description: brut(s.intro),
+    provider: { '@type': 'ProfessionalService', name: 'MJ Agency', '@id': `${SITE}/#agence` },
+    areaServed: { '@type': 'AdministrativeArea', name: 'Hérault' },
+    url
+  };
+  if (prix && prixConnu(prix)) {
+    ld.offers = {
+      '@type': 'Offer', price: prix.prix, priceCurrency: 'EUR',
+      priceSpecification: { '@type': 'PriceSpecification', price: prix.prix, priceCurrency: 'EUR', valueAddedTaxIncluded: false }
+    };
+  }
+
+  return tete({
+    url, titre: s.titre, desc: s.desc,
+    ld: [ld, faqLd(s.faq), crumbLd([
+      ['Accueil', `${SITE}/`], ['Services', `${SITE}/zone-intervention`], [s.nom, url]
+    ])]
+  }) + `
+<main class="wrap">
+
+  <section class="container" style="padding-top:clamp(130px,18vh,200px);padding-bottom:clamp(36px,5vw,60px)">
+    <div class="stack">
+      <span class="eyebrow reveal">Service · Hérault</span>
+      <h1 class="display reveal">${s.h1}</h1>
+      <p class="lead reveal">${s.intro}</p>
+      ${prix ? `<p class="offre__prix reveal" style="margin-top:var(--s2)">${prixTexte(prix)}</p>` : ''}
+      <div class="hero__actions reveal">
+        <a href="/contact.html?offre=${encodeURIComponent(s.nom)}" class="btn btn--glow">Demander un devis <span class="arw" aria-hidden="true">↗</span></a>
+        <a href="/tarifs.html" class="link-t">Voir tous les tarifs <span class="arw" aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="container pad-y sep">
+    <div class="split">
+      <div class="reveal">
+        <span class="eyebrow">Pour qui</span>
+        <h2 class="h2 mt-m">C’est pour vous<br>si…</h2>
+      </div>
+      <div class="reveal">
+        <ul class="offre__liste">
+${s.pourQui.map(p => `          <li>${p}</li>`).join('\n')}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="container pad-y sep">
+    <div class="article reveal">
+${s.corps.map(([t, p]) => `      <div class="article__bloc">
+        <h2>${t}</h2>
+        <p>${p}</p>
+      </div>`).join('\n')}
+    </div>
+  </section>
+
+${offre ? `  <section class="container pad-y sep">
+    <div class="sec-head reveal">
+      <span class="eyebrow">${s.inclusTitre}</span>
+      <h2 class="h2">Ce que comprend<br>la prestation</h2>
+    </div>
+    <div class="compare reveal">
+      <div class="compare__bloc">
+        <div class="compare__tete">${offre.nom} · ${prixTexte(offre)} · ${offre.delai}</div>
+${offre.inclus.map(i => `        <div class="compare__l"><span>${i}</span><b>compris</b></div>`).join('\n')}
+      </div>
+    </div>
+  </section>` : (option ? `  <section class="container pad-y sep">
+    <div class="sec-head reveal">
+      <span class="eyebrow">${s.inclusTitre}</span>
+      <h2 class="h2">Ce que vous recevez</h2>
+      <p class="lead">${option.desc}</p>
+    </div>
+  </section>` : '')}
+
+  <section class="container pad-y sep">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Comment ça se passe</span>
+      <h2 class="h2">Quatre étapes,<br>zéro surprise.</h2>
+    </div>
+    <div class="steps reveal">
+${ETAPES_BASE.map(([t, d], i) => `      <div class="step"><div class="step__no">0${i + 1}</div><h3 class="step__name">${t}</h3><p class="step__desc">${d}</p></div>`).join('\n')}
+    </div>
+  </section>
+
+${blocPreuve()}
+
+${blocFaq(s.faq, 'Questions fréquentes', `Ce qu’on nous demande<br>le plus souvent.`)}
+
+${villes.length ? `  <section class="container pad-y sep">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Où</span>
+      <h2 class="h2">Cette prestation,<br>près de chez vous</h2>
+    </div>
+    <ul class="towns reveal" style="justify-content:center">
+${villes.map(v => `      <li><a href="/${v.slug}.html">${nom(v)}</a></li>`).join('\n')}
+      <li><a href="/zone-intervention.html">Toute la zone</a></li>
+    </ul>
+  </section>` : ''}
+
+${bandeAppel()}
+
+</main>
+${PIEDS_DE_PAGE}`;
+}
+
+/* =========================================================
+   TARIFS
+   ========================================================= */
+const FAQ_PRIX = [
+  ["Pourquoi n’y a-t-il pas de frais cachés&nbsp;?",
+   "Parce que le devis liste tout avant de commencer : le site, le nom de domaine, l'hébergement de la première année, la fiche Google. Ce qui n'y figure pas ne vous sera pas facturé. Et le chiffre annoncé ne bouge plus une fois signé."],
+  ["Le site m’appartient-il vraiment&nbsp;?",
+   "Oui, entièrement, dans toutes les formules. Les fichiers, le nom de domaine et les accès sont à votre nom. Vous pouvez partir avec et confier la suite à qui vous voulez, sans nous demander la permission."],
+  ["Que se passe-t-il après 24 mois d’abonnement&nbsp;?",
+   "Le site devient votre propriété. Vous pouvez arrêter de payer et le garder, ou continuer avec l'entretien mensuel si vous voulez qu'on s'en occupe. Il n'y a pas de reconduction imposée, et rien ne se déclenche tout seul."],
+  ["Puis-je payer en plusieurs fois&nbsp;?",
+   "Oui, en deux ou trois versements. Une facture est émise à chaque fois. Il n'y a ni prélèvement automatique, ni mandat à signer, ni organisme de financement."],
+  ["Y a-t-il un engagement de durée&nbsp;?",
+   "Pas sur les formules achetées : vous payez, le site est à vous, fin. Sur l'abonnement, l'engagement est d'un an, puis résiliable avec un préavis d'un mois."],
+  ["L’entretien mensuel est-il obligatoire&nbsp;?",
+   "Non. Un site statique comme les nôtres fonctionne sans intervention. L'entretien sert à l'hébergement, aux sauvegardes, aux mises à jour de sécurité et à vos modifications de contenu — c'est un confort, pas une condition."],
+  ["Les textes et les photos sont-ils compris&nbsp;?",
+   "La rédaction des textes à partir d'un entretien avec vous est comprise à partir de l'offre Vitrine. Les photos, nous travaillons avec les vôtres : si elles manquent, nous vous disons honnêtement lesquelles prendre, et comment."],
+  ["Et si mon projet ne rentre dans aucune case&nbsp;?",
+   "C'est fréquent, et c'est le propre du sur mesure. On en parle, on comprend le besoin, et on chiffre après — jamais avant."]
+];
+
+function pageTarifs() {
+  const url = `${SITE}/tarifs`;
+
+  const offreLd = OFFRES.filter(prixConnu).map(o => ({
+    '@context': 'https://schema.org', '@type': 'Offer',
+    name: `${o.nom} — création de site internet`,
+    description: brut(o.resume),
+    price: o.prix, priceCurrency: 'EUR',
+    priceSpecification: {
+      '@type': 'PriceSpecification', price: o.prix, priceCurrency: 'EUR',
+      valueAddedTaxIncluded: false,
+      ...(o.unite ? { billingIncrement: 1, unitText: 'MONTH' } : {})
+    },
+    availability: 'https://schema.org/InStock',
+    url: `${url}#${o.cle}`,
+    seller: { '@type': 'ProfessionalService', name: 'MJAGENCY', '@id': `${SITE}/#agence` },
+    areaServed: VILLES.filter(v => v.niveau === 1).map(v => ({ '@type': 'City', name: nom(v) }))
+  }));
+
+  const carte = o => `      <div class="offre${o.unite ? ' offre--mensuel' : ''}" id="${o.cle}">
+        <div class="offre__nom">${o.nom}</div>
+        <div class="offre__prix">${prixConnu(o) ? `${euros(o.prix)} €<small>${o.unite ? 'par mois, à partir de' : 'à partir de'}</small>` : prixTexte(o)}</div>
+        <p class="offre__pour">${o.pour}</p>
+        <p class="offre__resume">${o.resume}</p>
+        <ul class="offre__liste">
+${o.inclus.map(i => `          <li>${i}</li>`).join('\n')}
+        </ul>
+        <p class="offre__delai">Délai&nbsp;: ${o.delai}</p>
+        <a href="/contact.html?offre=${encodeURIComponent(o.nom)}" class="btn btn--glow">Demander un devis</a>
+      </div>`;
+
+  return tete({
+    url,
+    titre: "Tarifs — création de site internet dans l'Hérault | MJ Agency",
+    desc: "Nos prix, annoncés d'avance : site one-page à partir de 690 €, vitrine 1 490 €, boutique 2 990 €, abonnement 99 €/mois. Paiement en 2 ou 3 fois, le site vous appartient.",
+    ld: [...offreLd, faqLd(FAQ_PRIX), crumbLd([['Accueil', `${SITE}/`], ['Tarifs', url]])]
+  }) + `
+<main class="wrap">
+
+  <section class="container" style="padding-top:clamp(130px,18vh,200px);padding-bottom:clamp(28px,4vw,48px)">
+    <div class="stack">
+      <span class="eyebrow reveal">Tarifs</span>
+      <h1 class="display reveal">Le prix est annoncé<br>avant de commencer.</h1>
+      <p class="lead reveal">Et il ne bouge plus. Pas de frais de dossier, pas de supplément découvert en route, pas d’engagement piège. Le site vous appartient.</p>
+    </div>
+  </section>
+
+  <section class="container" style="padding-bottom:var(--sec)">
+    <div class="prix reveal">
+${OFFRES.map(carte).join('\n')}
+    </div>
+
+    <div class="rassure reveal">
+${REASSURANCE.map(([t, d]) => `      <div><div class="rassure__t">${t}</div><p class="rassure__d">${d}</p></div>`).join('\n')}
+    </div>
+  </section>
+
+  <section class="container pad-y sep" id="options">
+    <div class="sec-head reveal">
+      <span class="eyebrow">En plus, si besoin</span>
+      <h2 class="h2">Les options</h2>
+      <p class="lead">Aucune n’est obligatoire. On vous dit franchement celles qui servent dans votre cas.</p>
+    </div>
+    <div class="compare reveal">
+${OPTIONS.map(o => `      <div class="compare__bloc">
+        <div class="compare__tete">${o.nom} — ${prixTexte(o)}</div>
+        <div class="compare__l"><span>${o.desc}</span></div>
+      </div>`).join('\n')}
+      <div class="compare__bloc">
+        <div class="compare__tete">${SUR_MESURE.nom} — ${SUR_MESURE.prixTexte}</div>
+        <div class="compare__l"><span>${SUR_MESURE.desc}</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="container pad-y sep" id="compris">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Le détail</span>
+      <h2 class="h2">Ce qui est compris,<br>offre par offre.</h2>
+      <p class="lead">Empilé plutôt qu’en tableau&nbsp;: un tableau à cinq colonnes sur un téléphone ne se lit pas.</p>
+    </div>
+    <div class="compare reveal">
+${OFFRES.map(o => `      <div class="compare__bloc">
+        <div class="compare__tete">${o.nom} · ${prixTexte(o)}</div>
+${o.inclus.map(i => `        <div class="compare__l"><span>${i}</span><b>compris</b></div>`).join('\n')}
+        <div class="compare__l"><span>Délai annoncé</span><b>${o.delai}</b></div>
+        <div class="compare__l"><span>Le site vous appartient</span><b>${o.aVous ? 'au bout de 24 mois' : 'dès la livraison'}</b></div>
+      </div>`).join('\n')}
+    </div>
+  </section>
+
+  <section class="container pad-y sep">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Les outils en plus</span>
+      <h2 class="h2">Carte d’avis,<br>carte de fidélité.</h2>
+      <p class="lead">Deux outils simples pour les commerces qui reçoivent du monde.</p>
+      <a href="/outils-commercants.html" class="btn">Les découvrir <span class="arw" aria-hidden="true">↗</span></a>
+    </div>
+  </section>
+
+${blocFaq(FAQ_PRIX, 'Questions sur les prix', `Ce qu’on nous demande<br>avant de signer.`)}
+
+${bandeAppel('Un devis gratuit,<br>sous 24 heures.')}
+
+</main>
+${PIEDS_DE_PAGE}`;
+}
+
+/* =========================================================
+   OUTILS COMMERÇANTS
+   ========================================================= */
+function pageOutils() {
+  const url = `${SITE}/outils-commercants`;
+  const nfc = optionParCle['nfc-avis'];
+  const fid = optionParCle['fidelite'];
+
+  const faq = [
+    ["Faut-il une application&nbsp;?",
+     "Non, ni pour vous ni pour vos clients. La carte d'avis ouvre une page web, et la carte de fidélité fonctionne par QR code ou par NFC, dans le navigateur du téléphone."],
+    ["Est-ce légal de demander des avis&nbsp;?",
+     "Demander un avis à un vrai client, oui, tout à fait. Ce qui est interdit, c'est d'en acheter, d'en rédiger soi-même ou de ne solliciter que les clients contents en écartant les autres. Nous ne faisons ni l'un ni l'autre."],
+    ["Que deviennent les données de fidélité&nbsp;?",
+     "Elles restent les vôtres. Vous pouvez les exporter et les effacer quand vous voulez. Nous appliquons le minimum nécessaire : pas de collecte qui ne serve pas directement au programme."]
+  ];
+
+  return tete({
+    url,
+    titre: "Carte NFC d'avis Google et carte de fidélité digitale | MJ Agency",
+    desc: "Deux outils simples pour les commerçants de l'Hérault : une carte NFC qui ouvre votre page d'avis Google, et une carte de fidélité digitale sans application.",
+    ld: [faqLd(faq), crumbLd([['Accueil', `${SITE}/`], ['Outils commerçants', url]])]
+  }) + `
+<main class="wrap">
+
+  <section class="container" style="padding-top:clamp(130px,18vh,200px);padding-bottom:clamp(28px,4vw,48px)">
+    <div class="stack">
+      <span class="eyebrow reveal">Outils commerçants</span>
+      <h1 class="display reveal">Deux objets posés<br>près de la caisse.</h1>
+      <p class="lead reveal">Ils ne remplacent pas un site. Ils font le travail que le site ne peut pas faire&nbsp;: capter le client au moment où il est content, et lui donner une raison de revenir.</p>
+    </div>
+  </section>
+
+  <section class="container pad-y sep" id="avis">
+    <div class="outil">
+      <div class="reveal">
+        <span class="eyebrow">01 · Carte NFC d’avis Google</span>
+        <h2 class="h2 mt-m">Le problème&nbsp;:<br>personne ne pense<br>à laisser un avis.</h2>
+        <p class="lead mt-m">Vos clients sont contents et ne le disent nulle part. Leur demander de chercher votre fiche sur Google, c’est trois manipulations&nbsp;: la plupart abandonnent avant la fin.</p>
+        <p class="offre__prix mt-m">${prixTexte(nfc)}</p>
+        <a href="/contact.html?offre=${encodeURIComponent("Carte NFC d'avis")}" class="btn btn--glow mt-m">En commander une <span class="arw" aria-hidden="true">↗</span></a>
+      </div>
+      <div class="reveal">
+        <h3 class="cap__name">Comment ça marche</h3>
+        <ol class="outil__etapes">
+          <li><b>1</b><span>Vous posez la carte près de la caisse, ou au comptoir.</span></li>
+          <li><b>2</b><span>Le client approche son téléphone. Votre page d’avis s’ouvre toute seule.</span></li>
+          <li><b>3</b><span>Il écrit, il valide. Aucune application à installer, aucune recherche à faire.</span></li>
+        </ol>
+        <p class="zone__note mt-m">${nfc.desc}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="container pad-y sep" id="fidelite">
+    <div class="outil">
+      <div class="reveal">
+        <span class="eyebrow">02 · Carte de fidélité digitale</span>
+        <h2 class="h2 mt-m">Le problème&nbsp;:<br>la carte en carton<br>reste au fond du sac.</h2>
+        <p class="lead mt-m">Elle se perd, elle se mouille, le client l’oublie. Et vous n’avez aucun moyen de savoir qui revient, ni à quelle fréquence.</p>
+        <p class="offre__prix mt-m">${prixTexte(fid)}</p>
+        <a href="/contact.html?offre=${encodeURIComponent('Carte de fidélité digitale')}" class="btn btn--glow mt-m">En parler <span class="arw" aria-hidden="true">↗</span></a>
+      </div>
+      <div class="reveal">
+        <h3 class="cap__name">Comment ça marche</h3>
+        <ol class="outil__etapes">
+          <li><b>1</b><span>Le client scanne un QR code ou approche son téléphone, une fois.</span></li>
+          <li><b>2</b><span>Sa carte vit dans son navigateur. Rien à installer.</span></li>
+          <li><b>3</b><span>À chaque passage, vous validez un point. Il voit où il en est.</span></li>
+        </ol>
+        <p class="zone__note mt-m">${fid.desc}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="container pad-y sep">
+    <div class="split">
+      <div class="reveal">
+        <span class="eyebrow">Déjà en service</span>
+        <h2 class="h2 mt-m">Chez un<br>boucher sétois</h2>
+      </div>
+      <div class="reveal">
+        <p class="lead">Le programme de fidélité en ligne de la Boucherie Vatuone fonctionne exactement sur ce principe&nbsp;: pas d’application, une carte qui vit dans le téléphone, et des points validés au comptoir.</p>
+        <a href="/work.html" class="link-t mt-m">Voir nos réalisations <span class="arw" aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </section>
+
+${blocFaq(faq, 'Questions fréquentes', 'Ce qu’on nous demande<br>sur ces deux outils.')}
+
+${bandeAppel()}
+
+</main>
+${PIEDS_DE_PAGE}`;
+}
+
+/* =========================================================
+   ÉTUDE DE CAS — COUVREUR PROXIMITÉ 34
+   ========================================================= */
+function pageCouvreur() {
+  const url = `${SITE}/realisation-couvreur-proximite-34`;
+
+  const ld = {
+    '@context': 'https://schema.org', '@type': 'CreativeWork',
+    name: 'Couvreur Proximité 34 — site internet',
+    headline: "Couvreur Proximité 34 : plus de trente pages pour être trouvé dans tout l'Hérault",
+    about: { '@type': 'LocalBusiness', name: 'Couvreur Proximité 34', url: 'https://couvreurproximite34.fr',
+             address: { '@type': 'PostalAddress', addressLocality: 'Frontignan', addressRegion: 'Hérault', addressCountry: 'FR' } },
+    creator: { '@type': 'ProfessionalService', name: 'MJ Agency', '@id': `${SITE}/#agence` },
+    datePublished: '2026-11',
+    url,
+    image: `${SITE}/assets/img/couvreur-bureau.webp`,
+    inLanguage: 'fr-FR'
+  };
+
+  return tete({
+    url,
+    titre: "Couvreur Proximité 34 — étude de cas | MJ Agency",
+    desc: "Comment nous avons construit le site de Couvreur Proximité 34, couvreur zingueur à Frontignan : plus de 30 pages, 11 services, 14 communes, domaine et fiche Google compris.",
+    ld: [ld, crumbLd([['Accueil', `${SITE}/`], ['Réalisations', `${SITE}/work`], ['Couvreur Proximité 34', url]])]
+  }) + `
+<main class="wrap">
+
+  <section class="container" style="padding-top:clamp(130px,18vh,200px);padding-bottom:clamp(28px,4vw,48px)">
+    <div class="stack">
+      <span class="eyebrow reveal">Étude de cas · Client</span>
+      <h1 class="display reveal">Couvreur<br>Proximité 34</h1>
+      <p class="lead reveal">Couvreur zingueur à Frontignan. Un site de plus de trente pages, construit pour être trouvé dans tout l’Hérault, jusqu’aux petits villages.</p>
+      <ul class="trust reveal" aria-label="Chiffres du projet">
+        <li><b>30+</b> pages</li>
+        <li><b>11</b> services</li>
+        <li><b>14</b> pages villes</li>
+        <li><b>5,0</b> sur 5 · 15 avis</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="container" style="padding-bottom:var(--sec)">
+    <div class="figure reveal" style="aspect-ratio:16/10">
+      <picture>
+        <source srcset="/assets/img/couvreur-bureau.avif" type="image/avif">
+        <img src="/assets/img/couvreur-bureau.webp" width="1400" height="875" loading="lazy" decoding="async"
+             alt="Page d’accueil du site Couvreur Proximité 34 : titre « Couvreur à Frontignan, votre toiture entre de bonnes mains »">
+      </picture>
+    </div>
+  </section>
+
+  <section class="container pad-y sep">
+    <div class="article reveal">
+      <div class="article__bloc">
+        <h2>Le besoin</h2>
+        <p>Un couvreur zingueur installé à Frontignan, qui intervient bien au-delà de sa commune : tout le bassin de Thau, la métropole, et une bonne partie du département jusqu’aux villages où personne ne va chercher un artisan en ligne.</p>
+        <p>Deux demandes, formulées dès le premier rendez-vous. Être trouvé partout où il se déplace réellement, village par village. Et ne pas avoir un site qui « fasse fait par une intelligence artificielle » — ses mots. Dans un métier où la confiance se joue avant l’appel, un site qui ressemble à tous les autres travaille contre vous.</p>
+      </div>
+      <div class="article__bloc">
+        <h2>Ce que nous avons livré</h2>
+        <p>Un site de plus de trente pages : onze pages de services, une par prestation réellement proposée ; quatorze pages villes, une par commune où il se déplace vraiment ; et sept pages secteurs pour les regroupements qui ont du sens.</p>
+        <p>Chaque page a un contenu qui lui est propre. C’est le travail le plus long et c’est le seul qui compte : une page ville dont on ne change que le nom de la commune est détectée par Google comme une page satellite, et déclassée. Nous avons écrit chacune à partir de ce que le couvreur sait de son terrain.</p>
+        <p>Au-delà du site, nous avons géré le nom de domaine, la fiche Google Business et l’adresse e-mail professionnelle. C’est souvent ce qui bloque un artisan : il veut bien un site, mais il ne veut pas devenir administrateur système.</p>
+      </div>
+      <div class="article__bloc">
+        <h2>L’architecture de référencement</h2>
+        <p>Le principe est simple à énoncer et long à exécuter : une page par intention de recherche. Quelqu’un qui tape « réparation de toiture Gigean » et quelqu’un qui tape « zingueur Balaruc » ne cherchent pas la même chose, et une page unique ne peut pas répondre correctement aux deux.</p>
+        <p>Chaque page de service renvoie vers les communes où il intervient ; chaque page ville renvoie vers son secteur et vers les communes voisines. Ce maillage fait que Google comprend le périmètre réel de l’entreprise, au lieu de le deviner.</p>
+        <p>S’y ajoutent les données structurées — service, zone desservie, questions fréquentes, fil d’Ariane — et les fondations qui ne se voient pas : un site statique qui s’affiche en moins de deux secondes sur un téléphone, parce qu’un artisan se cherche en déplacement, souvent avec une connexion moyenne.</p>
+      </div>
+      <div class="article__bloc">
+        <h2>Le résultat</h2>
+        <p>Le site est en ligne depuis novembre 2026. L’entreprise affiche 5,0 sur 5 pour 15 avis clients sur sa fiche Google.</p>
+        <p>Nous ne donnerons pas de chiffres de trafic ou de conversion : ils seraient trop récents pour être honnêtes. Ce que nous pouvons montrer, c’est le travail — et vous pouvez le vérifier vous-même, le site est en ligne.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="container pad-y sep">
+    <div class="split">
+      <div class="reveal">
+        <span class="eyebrow">Sur mobile</span>
+        <h2 class="h2 mt-m">Pensé pour<br>le téléphone</h2>
+        <p class="lead mt-m">C’est là que se cherche un artisan : en déplacement, souvent dans l’urgence, parfois sur un toit. Le numéro est visible en permanence, et la page s’affiche avant qu’on ait le temps de repartir.</p>
+        <a href="https://couvreurproximite34.fr" target="_blank" rel="noopener" class="btn btn--glow mt-m">Voir le site en ligne <span class="arw" aria-hidden="true">↗</span></a>
+      </div>
+      <div class="figure reveal" style="aspect-ratio:3/4;max-width:340px;margin-inline:auto">
+        <picture>
+          <source srcset="/assets/img/couvreur-mobile.avif" type="image/avif">
+          <img src="/assets/img/couvreur-mobile.webp" width="520" height="1125" loading="lazy" decoding="async"
+               alt="Le site Couvreur Proximité 34 affiché sur un téléphone">
+        </picture>
+      </div>
+    </div>
+  </section>
+
+${bandeAppel('Le même travail,<br>pour votre métier&nbsp;?')}
+
+</main>
+${PIEDS_DE_PAGE}`;
+}
+
+/* =========================================================
+   GUIDES
+   ========================================================= */
+function pageGuide(g) {
+  const url = `${SITE}/guides/${g.slug}`;
+  const svc = serviceParSlug[g.service];
+
+  const ld = {
+    '@context': 'https://schema.org', '@type': 'Article',
+    headline: g.titre,
+    description: g.desc,
+    datePublished: g.date, dateModified: g.date,
+    author: { '@type': 'Organization', name: 'MJ Agency', url: `${SITE}/` },
+    publisher: { '@type': 'Organization', name: 'MJ Agency', url: `${SITE}/` },
+    mainEntityOfPage: url, inLanguage: 'fr-FR',
+    image: `${SITE}/assets/img/og.png`
+  };
+
+  return tete({
+    url, titre: g.titreSeo, desc: g.desc,
+    ld: [ld, crumbLd([['Accueil', `${SITE}/`], ['Guides', `${SITE}/guides/`], [g.titre, url]])]
+  }) + `
+<main class="wrap">
+
+  <section class="container" style="padding-top:clamp(130px,18vh,200px);padding-bottom:clamp(28px,4vw,44px)">
+    <div class="legal-tete">
+      <span class="eyebrow reveal">Guide · ${g.lecture} de lecture</span>
+      <h1 class="h2 reveal">${g.titre}</h1>
+      <p class="article__chapo reveal" style="margin-top:var(--s2)">${g.resume}</p>
+    </div>
+  </section>
+
+  <section class="container pad-y sep">
+    <div class="article reveal">
+${g.corps.map(([t, ps]) => `      <div class="article__bloc">
+        <h2>${t}</h2>
+${ps.map(p => `        <p>${p}</p>`).join('\n')}
+      </div>`).join('\n')}
+    </div>
+  </section>
+
+  <section class="container pad-y sep">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Pour aller plus loin</span>
+      <h2 class="h2">La suite logique</h2>
+    </div>
+    <div class="secteurs reveal">
+      <a href="/tarifs.html" class="secteur">
+        <span class="secteur__n">Nos tarifs</span>
+        <span class="secteur__d">Les prix annoncés d’avance, offre par offre, avec ce qui est compris.</span>
+        <span class="guide__go">Voir les tarifs ↗</span>
+      </a>
+      ${svc ? `<a href="/${svc.slug}.html" class="secteur">
+        <span class="secteur__n">${svc.nom}</span>
+        <span class="secteur__d">${svc.intro}</span>
+        <span class="guide__go">En savoir plus ↗</span>
+      </a>` : ''}
+      <a href="/guides/index.html" class="secteur">
+        <span class="secteur__n">Les autres guides</span>
+        <span class="secteur__d">Tout ce qu’on explique avant qu’on nous le demande.</span>
+        <span class="guide__go">Voir les guides ↗</span>
+      </a>
+    </div>
+  </section>
+
+${bandeAppel()}
+
+</main>
+${PIEDS_DE_PAGE}`;
+}
+
+function pageGuidesIndex() {
+  const url = `${SITE}/guides/`;
+  return tete({
+    url,
+    titre: "Guides — prix, SEO local, bien choisir | MJ Agency",
+    desc: "Nos guides pour les commerçants et artisans de l'Hérault : combien coûte un site, comment sortir dans le pack local Google, location ou achat d'un site.",
+    ld: [crumbLd([['Accueil', `${SITE}/`], ['Guides', url]])]
+  }) + `
+<main class="wrap">
+
+  <section class="container" style="padding-top:clamp(130px,18vh,200px);padding-bottom:clamp(28px,4vw,48px)">
+    <div class="stack">
+      <span class="eyebrow reveal">Guides</span>
+      <h1 class="display reveal">Ce qu’on explique<br>avant qu’on nous<br>le demande.</h1>
+      <p class="lead reveal">Des réponses complètes aux questions qu’on nous pose en rendez-vous. Vous pouvez les lire sans nous appeler, c’est fait pour.</p>
+    </div>
+  </section>
+
+  <section class="container" style="padding-bottom:var(--sec)">
+    <div class="guides reveal">
+${GUIDES.map(g => `      <a href="/guides/${g.slug}.html" class="guide">
+        <span class="guide__meta">${g.lecture} de lecture</span>
+        <span class="guide__t">${g.titre}</span>
+        <span class="guide__r">${g.resume}</span>
+        <span class="guide__go">Lire le guide ↗</span>
+      </a>`).join('\n')}
+    </div>
+  </section>
+
+${bandeAppel()}
+
+</main>
+${PIEDS_DE_PAGE}`;
+}
+
+/* =========================================================
+   404
+   ========================================================= */
+function page404() {
+  return tete({
+    url: `${SITE}/404`,
+    titre: 'Page introuvable | MJ Agency',
+    desc: "Cette page n'existe pas ou plus. Voici par où continuer."
+  }).replace('<meta name="robots" content="index, follow, max-image-preview:large">',
+             '<meta name="robots" content="noindex, follow">') + `
+<main class="wrap">
+
+  <section class="container" style="padding-top:clamp(130px,18vh,200px);padding-bottom:var(--sec)">
+    <div class="stack">
+      <span class="eyebrow reveal">Erreur 404</span>
+      <h1 class="display reveal">Cette page<br>n’existe pas.</h1>
+      <p class="lead reveal">Un lien a vieilli, ou une adresse a été mal recopiée. Ce n’est pas grave&nbsp;: voici par où continuer.</p>
+      <div class="hero__actions reveal">
+        <a href="/index.html" class="btn btn--glow">Retour à l’accueil <span class="arw" aria-hidden="true">↗</span></a>
+        <a href="/tarifs.html" class="link-t">Voir les tarifs</a>
+        <a href="/contact.html" class="link-t">Nous écrire</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="container pad-y sep">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Les pages les plus consultées</span>
+      <h2 class="h2">Vous cherchiez<br>peut-être ça.</h2>
+    </div>
+    <div class="secteurs reveal">
+${SERVICES.slice(0, 3).map(s => `      <a href="/${s.slug}.html" class="secteur">
+        <span class="secteur__n">${s.nom}</span>
+        <span class="secteur__d">${s.intro}</span>
+        <span class="guide__go">Voir ↗</span>
+      </a>`).join('\n')}
+    </div>
+    <ul class="towns reveal" style="justify-content:center;margin-top:var(--s4)">
+${VILLES.filter(v => v.niveau === 1).map(v => `      <li><a href="/${v.slug}.html">${nom(v)}</a></li>`).join('\n')}
+      <li><a href="/zone-intervention.html">Toute la zone</a></li>
+    </ul>
+  </section>
+
+</main>
+${PIEDS_DE_PAGE}`;
+}
+
+/* =========================================================
+   RECOLLAGE DANS LES PAGES ÉCRITES À LA MAIN
+   ========================================================= */
+function tranche(html, debut, fin) {
+  const d = html.indexOf(debut);
+  if (d === -1) return null;
+  const f = html.indexOf(fin, d + debut.length);
+  if (f === -1) return null;
+  return [d, f + fin.length];
+}
+
+const A_LA_MAIN = ['index.html', 'work.html', 'studio.html', 'contact.html', 'offre-noel.html'];
+
+/* Deux sections de l'accueil sont générées plutôt qu'écrites à la main :
+   les prix, pour qu'ils ne puissent pas diverger de contenu/offres.js, et
+   la zone d'intervention, pour qu'elle suive la liste des communes. */
+function blocPrixAccueil() {
+  const carte = o => `      <div class="offre${o.unite ? ' offre--mensuel' : ''}">
+        <div class="offre__nom">${o.nom}</div>
+        <div class="offre__prix">${prixConnu(o) ? `${euros(o.prix)} €<small>${o.unite ? 'par mois, à partir de' : 'à partir de'}</small>` : prixTexte(o)}</div>
+        <p class="offre__pour">${o.pour}</p>
+        <ul class="offre__liste">
+${o.inclus.slice(0, 5).map(i => `          <li>${i}</li>`).join('\n')}
+        </ul>
+        <p class="offre__delai">Délai&nbsp;: ${o.delai}</p>
+        <a href="/contact.html?offre=${encodeURIComponent(o.nom)}" class="btn btn--glow">Demander un devis</a>
+      </div>`;
+
+  return `  <section class="container pad-y sep" id="prix">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Combien ça coûte&nbsp;?</span>
+      <h2 class="h2">Le prix est annoncé<br>avant de commencer.</h2>
+      <p class="lead">Et il ne bouge plus ensuite. Pas de frais de dossier, pas de supplément découvert en route.</p>
+    </div>
+    <div class="prix reveal">
+${OFFRES.map(carte).join('\n')}
+    </div>
+    <div class="rassure reveal">
+${REASSURANCE.map(([t, d]) => `      <div><div class="rassure__t">${t}</div><p class="rassure__d">${d}</p></div>`).join('\n')}
+    </div>
+    <p class="zone__note reveal" style="text-align:center;margin-top:var(--s4)">
+      <a href="/tarifs.html" class="link-t">Voir tous les tarifs <span class="arw" aria-hidden="true">↗</span></a>
+    </p>
+  </section>`;
+}
+
+function blocZoneAccueil() {
+  const n1 = VILLES.filter(v => v.niveau === 1);
+  return `  <section class="container pad-y sep" id="zone">
+    <div class="split reveal">
+      <div>
+        <span class="eyebrow">Zone d’intervention</span>
+        <h2 class="h2 mt-s">Installés à Sète,<br>au bord de l’étang.</h2>
+        <p class="lead mt-m">Nous nous déplaçons dans tout l’Hérault, sans frais. Voir votre local, vos produits et votre façon de travailler change tout au moment de concevoir le site.</p>
+        <div style="margin-top:var(--s3)">${BADGE_SETE}</div>
+        <p class="mt-m"><a href="/zone-intervention.html" class="link-t">Voir les ${VILLES.length} communes <span class="arw" aria-hidden="true">↗</span></a></p>
+      </div>
+      <div>
+        <ul class="towns">
+${n1.map(v => `          <li><a href="/${v.slug}.html">${nom(v)}</a></li>`).join('\n')}
+${SECTEURS.map(s => `          <li><a href="/${s.slug}.html">${s.lienPied}</a></li>`).join('\n')}
+        </ul>
+        <p class="zone__note">Ailleurs en France&nbsp;? Nous travaillons aussi entièrement à distance&nbsp;: même méthode, même prix.</p>
+      </div>
+    </div>
+  </section>`;
+}
+
+function recoller() {
+  let touchees = 0;
+  for (const f of A_LA_MAIN) {
+    const p = path.join(racine, f);
+    if (!fs.existsSync(p)) continue;
+    let h = fs.readFileSync(p, 'utf8');
+    const avant = h;
+
+    const blocs = [
+      ['<header class="nav"', '</header>', NAV],
+      ['<nav class="mobile-menu"', '</nav>', MENU],
+      ['<footer class="footer container">', '</footer>', PIED]
+    ];
+    for (const [d, fi, neuf] of blocs) {
+      const bornes = tranche(h, d, fi);
+      if (!bornes) { console.warn(`  ! ${f} : bloc ${d} introuvable`); continue; }
+      h = h.slice(0, bornes[0]) + neuf + h.slice(bornes[1]);
+    }
+
+    /* Deux sections de l'accueil sont remplies entre balises. */
+    if (f === 'index.html') {
+      for (const [balise, contenu] of [['PRIX', blocPrixAccueil()], ['ZONE', blocZoneAccueil()]]) {
+        const d = `  <!-- ${balise}`, fin = `  <!-- /${balise} -->`;
+        const i = h.indexOf(d), j = h.indexOf(fin);
+        if (i === -1 || j === -1) { console.warn(`  ! index.html : balise ${balise} introuvable`); continue; }
+        h = h.slice(0, i) +
+            `  <!-- ${balise} — bloc généré par build-pages.js, ne pas éditer à la main -->\n` +
+            contenu + `\n` + h.slice(j);
+      }
+    }
+
+    h = liensPropres(h);
+    if (h !== avant) { fs.writeFileSync(p, h); touchees++; }
+  }
+  return touchees;
+}
+
+/* =========================================================
+   ÉCRITURE
+   ========================================================= */
+console.log('  — pages légales');
+legal.PAGES_LEGALES.forEach(o => {
+  ecrire(`${o.slug}.html`, legal.pageLegale(o, NAV, MENU, PIED));
+});
+
+console.log(`  — ${VILLES.length} pages villes`);
+VILLES.forEach(v => ecrire(`${v.slug}.html`, pageVille(v)));
+
+console.log(`  — ${SECTEURS.length} pages secteurs`);
+SECTEURS.forEach(s => ecrire(`${s.slug}.html`, pageSecteur(s)));
+
+console.log('  — zone-intervention.html');
+ecrire('zone-intervention.html', pageZone());
+
+console.log(`  — ${SERVICES.length} pages services`);
+SERVICES.forEach(s => ecrire(`${s.slug}.html`, pageService(s)));
+
+console.log('  — tarifs.html, outils-commercants.html, 404.html');
+ecrire('tarifs.html', pageTarifs());
+ecrire('outils-commercants.html', pageOutils());
+ecrire('404.html', page404());
+
+console.log('  — realisation-couvreur-proximite-34.html');
+ecrire('realisation-couvreur-proximite-34.html', pageCouvreur());
+
+console.log(`  — guides (${GUIDES.length} + sommaire)`);
+ecrire('guides/index.html', pageGuidesIndex());
+GUIDES.forEach(g => ecrire(`guides/${g.slug}.html`, pageGuide(g)));
+
+/* ---------- Plan du site ---------- */
+const urls = [
+  ['/', 'weekly', '1.0'],
+  ['/work', 'monthly', '0.9'],
+  ['/tarifs', 'monthly', '0.9'],
+  ['/zone-intervention', 'monthly', '0.8'],
+  ['/studio', 'monthly', '0.7'],
+  ['/contact', 'monthly', '0.8'],
+  ['/realisation-couvreur-proximite-34', 'monthly', '0.8'],
+  ['/outils-commercants', 'monthly', '0.7'],
+  ['/guides/', 'monthly', '0.7'],
+  ...GUIDES.map(g => [`/guides/${g.slug}`, 'yearly', '0.6']),
+  ...SERVICES.map(s => [`/${s.slug}`, 'monthly', '0.8']),
+  ...SECTEURS.map(s => [`/${s.slug}`, 'monthly', '0.7']),
+  ...VILLES.map(v => [`/${v.slug}`, 'monthly', v.niveau === 1 ? '0.8' : '0.6']),
+  // THÈME DE NOËL — à retirer avec le thème (voir build-noel.js)
+  ['/offre-noel', 'weekly', '0.7'],
+  ['/mentions-legales', 'yearly', '0.3'],
+  ['/confidentialite', 'yearly', '0.3']
+];
+
+function dateFichier(u) {
+  const f = u === '/' ? 'index.html'
+    : u.endsWith('/') ? u.slice(1) + 'index.html'
+    : u.slice(1) + '.html';
+  const p = path.join(racine, f);
+  try { return fs.statSync(p).mtime.toISOString().slice(0, 10); }
+  catch { return new Date().toISOString().slice(0, 10); }
+}
+
+ecrire('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${urls.map(([u, f, p]) => `  <url>
+    <loc>${SITE}${u}</loc>
+    <lastmod>${dateFichier(u)}</lastmod>
+    <changefreq>${f}</changefreq>
+    <priority>${p}</priority>
+  </url>`).join('\n')}
+</urlset>
+`);
+
+ecrire('robots.txt', `User-agent: *
+Allow: /
+
+Sitemap: ${SITE}/sitemap.xml
+`);
+
+const n = recoller();
+console.log(`  — en-tête, menu et pied recollés dans ${n} pages écrites à la main`);
+console.log(`\n${urls.length} URL au plan du site · ${VILLES.length} villes · ${SECTEURS.length} secteurs · ${SERVICES.length} services · ${GUIDES.length} guides`);

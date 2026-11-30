@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<title>Couvreur Proximité 34 — étude de cas | MJ Agency</title>
+<meta name="description" content="Comment nous avons construit le site de Couvreur Proximité 34, couvreur zingueur à Frontignan : plus de 30 pages, 11 services, 14 communes, domaine et fiche Google compris.">
+<link rel="canonical" href="https://www.mjagency.eu/realisation-couvreur-proximite-34">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="MJ Agency">
+<meta property="og:title" content="Couvreur Proximité 34 — étude de cas | MJ Agency">
+<meta property="og:description" content="Comment nous avons construit le site de Couvreur Proximité 34, couvreur zingueur à Frontignan : plus de 30 pages, 11 services, 14 communes, domaine et fiche Google compris.">
+<meta property="og:url" content="https://www.mjagency.eu/realisation-couvreur-proximite-34">
+<meta property="og:image" content="https://www.mjagency.eu/assets/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FFFFFF">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23FFFFFF'/%3E%3Ctext x='50' y='68' font-family='Arial' font-weight='700' font-size='54' fill='%230D0D0F' text-anchor='middle'%3EMJ%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/css/style.css">
+
+<!-- AMORCE DU THÈME DE NOËL ===============================================
+     Décide, avant le premier pixel, si la saison est ouverte. Hors période
+     ce bloc ne fait rien et aucun fichier du thème n'est téléchargé : le
+     site est alors strictement identique à sa version normale.
+
+     ?theme=normal  force le site normal.   ?theme=noel  force le thème.
+     Les dates vivent dans assets/js/noel-config.js ; elles sont redites ici
+     parce que ce test doit tomber AVANT le chargement de la config.
+     ====================================================================== -->
+<script>
+(function(){
+  try{
+    var q = new URLSearchParams(location.search).get('theme');
+    if (q === 'normal') return;
+    var on = (q === 'noel');
+    if (!on) {
+      var p = new Intl.DateTimeFormat('fr-FR', { timeZone:'Europe/Paris',
+                month:'2-digit', day:'2-digit' })
+              .formatToParts(new Date())
+              .reduce(function(a,x){ a[x.type]=x.value; return a; }, {});
+      var m = +p.month, j = +p.day;
+      on = (m === 12 && j >= 1) || (m === 1 && j <= 6);   /* 1er déc. → 6 janv. */
+    }
+    if (!on) return;
+    var r = document.documentElement;
+    r.className = (r.className ? r.className + ' ' : '') + 'theme-noel';
+    var l = document.createElement('link');
+    l.rel = 'stylesheet'; l.href = '/assets/css/noel.css';
+    document.head.appendChild(l);
+    ['/assets/js/noel-config.js','/assets/js/noel.js'].forEach(function(s){
+      var e = document.createElement('script');
+      e.src = s; e.async = false; document.head.appendChild(e);
+    });
+    var f = document.querySelector('link[rel="icon"]');
+    if (f) f.href = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' fill='%23FFFFFF'/%3E%3Cg fill='none' stroke='%230071E3' stroke-width='1.9' stroke-linecap='round'%3E%3Cpath d='M12 2.6v18.8M3.9 7.3l16.2 9.4M20.1 7.3 3.9 16.7'/%3E%3Cpath d='M12 6.6 9.9 4.5M12 6.6l2.1-2.1M12 17.4l-2.1 2.1M12 17.4l2.1 2.1'/%3E%3C/g%3E%3C/svg%3E";
+    var t = document.querySelector('meta[name="theme-color"]');
+    if (t) t.content = '#0071E3';
+  } catch (e) { /* le site normal reste la valeur sûre */ }
+})();
+</script>
+<noscript><style>
+  .reveal,.rs>*{opacity:1!important;transform:none!important}
+  .masque>span,.hero__title .line>span{transform:none!important}
+</style></noscript>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"Couvreur Proximité 34 — site internet","headline":"Couvreur Proximité 34 : plus de trente pages pour être trouvé dans tout l'Hérault","about":{"@type":"LocalBusiness","name":"Couvreur Proximité 34","url":"https://couvreurproximite34.fr","address":{"@type":"PostalAddress","addressLocality":"Frontignan","addressRegion":"Hérault","addressCountry":"FR"}},"creator":{"@type":"ProfessionalService","name":"MJ Agency","@id":"https://www.mjagency.eu/#agence"},"datePublished":"2026-11","url":"https://www.mjagency.eu/realisation-couvreur-proximite-34","image":"https://www.mjagency.eu/assets/img/couvreur-bureau.webp","inLanguage":"fr-FR"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://www.mjagency.eu/"},{"@type":"ListItem","position":2,"name":"Réalisations","item":"https://www.mjagency.eu/work"},{"@type":"ListItem","position":3,"name":"Couvreur Proximité 34","item":"https://www.mjagency.eu/realisation-couvreur-proximite-34"}]}</script>
+</head>
+<body>
+<canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+<header class="nav">
+  <a href="/" class="nav__logo"><span class="dot"></span> MJ <em>Agency</em></a>
+  <nav class="nav__links" aria-label="Navigation principale">
+    <a href="/work">Réalisations</a>
+    <div class="nav__sous">
+      <button type="button" class="nav__sous-b" aria-expanded="false" aria-controls="menu-services">
+        Services <span class="nav__chev" aria-hidden="true"></span>
+      </button>
+      <ul class="nav__sous-l" id="menu-services">
+      <li><a href="/creation-site-vitrine">Site vitrine</a></li>
+      <li><a href="/creation-boutique-en-ligne">Boutique en ligne</a></li>
+      <li><a href="/refonte-site-internet">Refonte</a></li>
+      <li><a href="/referencement-local">Référencement local</a></li>
+      <li><a href="/fiche-google-business">Fiche Google</a></li>
+      <li><a href="/identite-de-marque">Identité de marque</a></li>
+        <li class="nav__sous-sep"><a href="/zone-intervention">Zone d’intervention</a></li>
+      </ul>
+    </div>
+    <a href="/tarifs">Tarifs</a>
+    <a href="/studio">Le studio</a>
+    <a href="/contact">Contact</a>
+  </nav>
+  <a href="/contact" class="nav__cta" data-magnetic="0.3">Parlons de votre projet <span aria-hidden="true">↗</span></a>
+  <button class="nav__burger" aria-label="Ouvrir le menu" aria-expanded="false"><span></span><span></span><span></span></button>
+</header>
+
+<nav class="mobile-menu" aria-label="Menu mobile">
+  <a href="/work"><small>01</small>Réalisations</a>
+  <a href="/tarifs"><small>02</small>Tarifs</a>
+  <div class="mobile-menu__groupe">
+    <span class="mobile-menu__t"><small>03</small>Services</span>
+    <a href="/creation-site-vitrine" class="mobile-menu__s">Site vitrine</a>
+    <a href="/creation-boutique-en-ligne" class="mobile-menu__s">Boutique en ligne</a>
+    <a href="/refonte-site-internet" class="mobile-menu__s">Refonte</a>
+    <a href="/referencement-local" class="mobile-menu__s">Référencement local</a>
+    <a href="/fiche-google-business" class="mobile-menu__s">Fiche Google</a>
+    <a href="/identite-de-marque" class="mobile-menu__s">Identité de marque</a>
+  </div>
+  <a href="/zone-intervention"><small>04</small>Zone d’intervention</a>
+  <a href="/studio"><small>05</small>Le studio</a>
+  <a href="/contact"><small>06</small>Contact</a>
+  <a href="/contact" class="btn btn--glow mobile-menu__cta">Parlons de votre projet <span class="arw" aria-hidden="true">↗</span></a>
+</nav>
+
+<main class="wrap">
+
+  <section class="container" style="padding-top:clamp(130px,18vh,200px);padding-bottom:clamp(28px,4vw,48px)">
+    <div class="stack">
+      <span class="eyebrow reveal">Étude de cas · Client</span>
+      <h1 class="display reveal">Couvreur<br>Proximité 34</h1>
+      <p class="lead reveal">Couvreur zingueur à Frontignan. Un site de plus de trente pages, construit pour être trouvé dans tout l’Hérault, jusqu’aux petits villages.</p>
+      <ul class="trust reveal" aria-label="Chiffres du projet">
+        <li><b>30+</b> pages</li>
+        <li><b>11</b> services</li>
+        <li><b>14</b> pages villes</li>
+        <li><b>5,0</b> sur 5 · 15 avis</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="container" style="padding-bottom:var(--sec)">
+    <div class="figure reveal" style="aspect-ratio:16/10">
+      <picture>
+        <source srcset="/assets/img/couvreur-bureau.avif" type="image/avif">
+        <img src="/assets/img/couvreur-bureau.webp" width="1400" height="875" loading="lazy" decoding="async"
+             alt="Page d’accueil du site Couvreur Proximité 34 : titre « Couvreur à Frontignan, votre toiture entre de bonnes mains »">
+      </picture>
+    </div>
+  </section>
+
+  <section class="container pad-y sep">
+    <div class="article reveal">
+      <div class="article__bloc">
+        <h2>Le besoin</h2>
+        <p>Un couvreur zingueur installé à Frontignan, qui intervient bien au-delà de sa commune : tout le bassin de Thau, la métropole, et une bonne partie du département jusqu’aux villages où personne ne va chercher un artisan en ligne.</p>
+        <p>Deux demandes, formulées dès le premier rendez-vous. Être trouvé partout où il se déplace réellement, village par village. Et ne pas avoir un site qui « fasse fait par une intelligence artificielle » — ses mots. Dans un métier où la confiance se joue avant l’appel, un site qui ressemble à tous les autres travaille contre vous.</p>
+      </div>
+      <div class="article__bloc">
+        <h2>Ce que nous avons livré</h2>
+        <p>Un site de plus de trente pages : onze pages de services, une par prestation réellement proposée ; quatorze pages villes, une par commune où il se déplace vraiment ; et sept pages secteurs pour les regroupements qui ont du sens.</p>
+        <p>Chaque page a un contenu qui lui est propre. C’est le travail le plus long et c’est le seul qui compte : une page ville dont on ne change que le nom de la commune est détectée par Google comme une page satellite, et déclassée. Nous avons écrit chacune à partir de ce que le couvreur sait de son terrain.</p>
+        <p>Au-delà du site, nous avons géré le nom de domaine, la fiche Google Business et l’adresse e-mail professionnelle. C’est souvent ce qui bloque un artisan : il veut bien un site, mais il ne veut pas devenir administrateur système.</p>
+      </div>
+      <div class="article__bloc">
+        <h2>L’architecture de référencement</h2>
+        <p>Le principe est simple à énoncer et long à exécuter : une page par intention de recherche. Quelqu’un qui tape « réparation de toiture Gigean » et quelqu’un qui tape « zingueur Balaruc » ne cherchent pas la même chose, et une page unique ne peut pas répondre correctement aux deux.</p>
+        <p>Chaque page de service renvoie vers les communes où il intervient ; chaque page ville renvoie vers son secteur et vers les communes voisines. Ce maillage fait que Google comprend le périmètre réel de l’entreprise, au lieu de le deviner.</p>
+        <p>S’y ajoutent les données structurées — service, zone desservie, questions fréquentes, fil d’Ariane — et les fondations qui ne se voient pas : un site statique qui s’affiche en moins de deux secondes sur un téléphone, parce qu’un artisan se cherche en déplacement, souvent avec une connexion moyenne.</p>
+      </div>
+      <div class="article__bloc">
+        <h2>Le résultat</h2>
+        <p>Le site est en ligne depuis novembre 2026. L’entreprise affiche 5,0 sur 5 pour 15 avis clients sur sa fiche Google.</p>
+        <p>Nous ne donnerons pas de chiffres de trafic ou de conversion : ils seraient trop récents pour être honnêtes. Ce que nous pouvons montrer, c’est le travail — et vous pouvez le vérifier vous-même, le site est en ligne.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="container pad-y sep">
+    <div class="split">
+      <div class="reveal">
+        <span class="eyebrow">Sur mobile</span>
+        <h2 class="h2 mt-m">Pensé pour<br>le téléphone</h2>
+        <p class="lead mt-m">C’est là que se cherche un artisan : en déplacement, souvent dans l’urgence, parfois sur un toit. Le numéro est visible en permanence, et la page s’affiche avant qu’on ait le temps de repartir.</p>
+        <a href="https://couvreurproximite34.fr" target="_blank" rel="noopener" class="btn btn--glow mt-m">Voir le site en ligne <span class="arw" aria-hidden="true">↗</span></a>
+      </div>
+      <div class="figure reveal" style="aspect-ratio:3/4;max-width:340px;margin-inline:auto">
+        <picture>
+          <source srcset="/assets/img/couvreur-mobile.avif" type="image/avif">
+          <img src="/assets/img/couvreur-mobile.webp" width="520" height="1125" loading="lazy" decoding="async"
+               alt="Le site Couvreur Proximité 34 affiché sur un téléphone">
+        </picture>
+      </div>
+    </div>
+  </section>
+
+  <section class="container pad-y sep">
+    <div class="cta-band reveal">
+      <span class="eyebrow">Devis gratuit · Réponse sous 24 h</span>
+      <h2 class="h2">Le même travail,<br>pour votre métier&nbsp;?</h2>
+      <div class="hero__actions">
+        <a href="/contact" class="btn btn--glow">Demander un devis <span class="arw" aria-hidden="true">↗</span></a>
+        <a href="tel:+33647571370" class="link-t">06 47 57 13 70</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer container">
+  <div class="footer__big reveal"><a href="/contact" data-cursor="Écrire">Parlons-en <span class="arw" aria-hidden="true">↗</span></a></div>
+
+  <div class="footer__cols">
+    <div class="footer__col">
+      <h4>MJ Agency</h4>
+      <p>Agence web et studio créatif à Sète. Sites internet sur mesure, identité de marque et design pour les commerçants et artisans de l’Hérault.</p>
+      <address class="nap">
+        <span class="nap__line">34200 Sète, Hérault</span>
+        <a href="tel:+33647571370">06 47 57 13 70</a>
+        <a href="mailto:contact@mjagency.eu">contact@mjagency.eu</a>
+        <span class="nap__line">Lun — Ven · 9 h à 18 h</span>
+      </address>
+    </div>
+    <div class="footer__col">
+      <h4>Services</h4>
+      <a href="/creation-site-vitrine">Site vitrine</a>
+      <a href="/creation-boutique-en-ligne">Boutique en ligne</a>
+      <a href="/refonte-site-internet">Refonte</a>
+      <a href="/referencement-local">Référencement local</a>
+      <a href="/fiche-google-business">Fiche Google</a>
+      <a href="/identite-de-marque">Identité de marque</a>
+    </div>
+    <div class="footer__col">
+      <h4>Secteurs</h4>
+      <a href="/agence-web-bassin-de-thau">Bassin de Thau</a>
+      <a href="/agence-web-montpellier-metropole">Montpellier Métropole</a>
+      <a href="/agence-web-biterrois">Biterrois</a>
+      <a href="/agence-web-agde-pezenas">Agde & Pézenas</a>
+      <a href="/agence-web-lunellois">Lunellois</a>
+      <a href="/agence-web-coeur-herault">Cœur d’Hérault</a>
+    </div>
+    <div class="footer__col">
+      <h4>Villes</h4>
+      <a href="/creation-site-internet-sete">Sète</a>
+      <a href="/creation-site-internet-frontignan-bassin-de-thau">Frontignan</a>
+      <a href="/creation-site-internet-balaruc-les-bains">Balaruc-les-Bains</a>
+      <a href="/creation-site-internet-meze">Mèze</a>
+      <a href="/creation-site-internet-marseillan">Marseillan</a>
+      <a href="/agence-web-montpellier">Montpellier</a>
+      <a href="/creation-site-internet-beziers">Béziers</a>
+      <a href="/agence-web-agde-cap-d-agde">Agde</a>
+      <a href="/creation-site-internet-pezenas">Pézenas</a>
+    </div>
+    <div class="footer__col">
+      <h4>Ressources</h4>
+      <a href="/guides">Guides</a>
+      <a href="/tarifs">Tarifs</a>
+      <a href="/outils-commercants">Outils commerçants</a>
+      <a href="/zone-intervention">Zone d’intervention</a>
+      <a href="https://mjform-zeta.vercel.app">Formations IA — MJ FORM</a>
+    </div>
+  </div>
+
+  <div class="footer__bottom">
+    <span>© 2026 MJ Agency — Sète, Hérault</span>
+    <span class="footer__legal">
+      <a href="/mentions-legales">Mentions légales</a>
+      <a href="/confidentialite">Confidentialité</a>
+    </span>
+  </div>
+</footer>
+
+<script src="/assets/js/bg.js" defer></script>
+<script src="/assets/js/main.js" defer></script>
+</body>
+</html>

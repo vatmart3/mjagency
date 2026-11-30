@@ -1,4 +1,3 @@
-# MJ Agency — https://www.mjagency.eu
 User-agent: *
 Allow: /
 

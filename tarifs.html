@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<title>Tarifs — création de site internet dans l'Hérault | MJ Agency</title>
+<meta name="description" content="Nos prix, annoncés d'avance : site one-page à partir de 690 €, vitrine 1 490 €, boutique 2 990 €, abonnement 99 €/mois. Paiement en 2 ou 3 fois, le site vous appartient.">
+<link rel="canonical" href="https://www.mjagency.eu/tarifs">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="MJ Agency">
+<meta property="og:title" content="Tarifs — création de site internet dans l'Hérault | MJ Agency">
+<meta property="og:description" content="Nos prix, annoncés d'avance : site one-page à partir de 690 €, vitrine 1 490 €, boutique 2 990 €, abonnement 99 €/mois. Paiement en 2 ou 3 fois, le site vous appartient.">
+<meta property="og:url" content="https://www.mjagency.eu/tarifs">
+<meta property="og:image" content="https://www.mjagency.eu/assets/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FFFFFF">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23FFFFFF'/%3E%3Ctext x='50' y='68' font-family='Arial' font-weight='700' font-size='54' fill='%230D0D0F' text-anchor='middle'%3EMJ%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/css/style.css">
+
+<!-- AMORCE DU THÈME DE NOËL ===============================================
+     Décide, avant le premier pixel, si la saison est ouverte. Hors période
+     ce bloc ne fait rien et aucun fichier du thème n'est téléchargé : le
+     site est alors strictement identique à sa version normale.
+
+     ?theme=normal  force le site normal.   ?theme=noel  force le thème.
+     Les dates vivent dans assets/js/noel-config.js ; elles sont redites ici
+     parce que ce test doit tomber AVANT le chargement de la config.
+     ====================================================================== -->
+<script>
+(function(){
+  try{
+    var q = new URLSearchParams(location.search).get('theme');
+    if (q === 'normal') return;
+    var on = (q === 'noel');
+    if (!on) {
+      var p = new Intl.DateTimeFormat('fr-FR', { timeZone:'Europe/Paris',
+                month:'2-digit', day:'2-digit' })
+              .formatToParts(new Date())
+              .reduce(function(a,x){ a[x.type]=x.value; return a; }, {});
+      var m = +p.month, j = +p.day;
+      on = (m === 12 && j >= 1) || (m === 1 && j <= 6);   /* 1er déc. → 6 janv. */
+    }
+    if (!on) return;
+    var r = document.documentElement;
+    r.className = (r.className ? r.className + ' ' : '') + 'theme-noel';
+    var l = document.createElement('link');
+    l.rel = 'stylesheet'; l.href = '/assets/css/noel.css';
+    document.head.appendChild(l);
+    ['/assets/js/noel-config.js','/assets/js/noel.js'].forEach(function(s){
+      var e = document.createElement('script');
+      e.src = s; e.async = false; document.head.appendChild(e);
+    });
+    var f = document.querySelector('link[rel="icon"]');
+    if (f) f.href = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' fill='%23FFFFFF'/%3E%3Cg fill='none' stroke='%230071E3' stroke-width='1.9' stroke-linecap='round'%3E%3Cpath d='M12 2.6v18.8M3.9 7.3l16.2 9.4M20.1 7.3 3.9 16.7'/%3E%3Cpath d='M12 6.6 9.9 4.5M12 6.6l2.1-2.1M12 17.4l-2.1 2.1M12 17.4l2.1 2.1'/%3E%3C/g%3E%3C/svg%3E";
+    var t = document.querySelector('meta[name="theme-color"]');
+    if (t) t.content = '#0071E3';
+  } catch (e) { /* le site normal reste la valeur sûre */ }
+})();
+</script>
+<noscript><style>
+  .reveal,.rs>*{opacity:1!important;transform:none!important}
+  .masque>span,.hero__title .line>span{transform:none!important}
+</style></noscript>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Offer","name":"Essentiel — création de site internet","description":"Une page, mais une vraie : tout ce qu'un client cherche avant d'appeler.","price":690,"priceCurrency":"EUR","priceSpecification":{"@type":"PriceSpecification","price":690,"priceCurrency":"EUR","valueAddedTaxIncluded":false},"availability":"https://schema.org/InStock","url":"https://www.mjagency.eu/tarifs#essentiel","seller":{"@type":"ProfessionalService","name":"MJAGENCY","@id":"https://www.mjagency.eu/#agence"},"areaServed":[{"@type":"City","name":"Sète"},{"@type":"City","name":"Frontignan"},{"@type":"City","name":"Balaruc-les-Bains"},{"@type":"City","name":"Mèze"},{"@type":"City","name":"Marseillan"},{"@type":"City","name":"Montpellier"},{"@type":"City","name":"Béziers"},{"@type":"City","name":"Agde"},{"@type":"City","name":"Pézenas"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Offer","name":"Vitrine — création de site internet","description":"Cinq à huit pages, une par chose que vous vendez. C'est ce qui vous fait sortir sur Google.","price":1490,"priceCurrency":"EUR","priceSpecification":{"@type":"PriceSpecification","price":1490,"priceCurrency":"EUR","valueAddedTaxIncluded":false},"availability":"https://schema.org/InStock","url":"https://www.mjagency.eu/tarifs#vitrine","seller":{"@type":"ProfessionalService","name":"MJAGENCY","@id":"https://www.mjagency.eu/#agence"},"areaServed":[{"@type":"City","name":"Sète"},{"@type":"City","name":"Frontignan"},{"@type":"City","name":"Balaruc-les-Bains"},{"@type":"City","name":"Mèze"},{"@type":"City","name":"Marseillan"},{"@type":"City","name":"Montpellier"},{"@type":"City","name":"Béziers"},{"@type":"City","name":"Agde"},{"@type":"City","name":"Pézenas"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Offer","name":"Boutique — création de site internet","description":"Une boutique qui vous appartient, sans commission sur vos ventes.","price":2990,"priceCurrency":"EUR","priceSpecification":{"@type":"PriceSpecification","price":2990,"priceCurrency":"EUR","valueAddedTaxIncluded":false},"availability":"https://schema.org/InStock","url":"https://www.mjagency.eu/tarifs#boutique","seller":{"@type":"ProfessionalService","name":"MJAGENCY","@id":"https://www.mjagency.eu/#agence"},"areaServed":[{"@type":"City","name":"Sète"},{"@type":"City","name":"Frontignan"},{"@type":"City","name":"Balaruc-les-Bains"},{"@type":"City","name":"Mèze"},{"@type":"City","name":"Marseillan"},{"@type":"City","name":"Montpellier"},{"@type":"City","name":"Béziers"},{"@type":"City","name":"Agde"},{"@type":"City","name":"Pézenas"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Offer","name":"Abonnement — création de site internet","description":"Aucun frais de mise en service. Au bout de 24 mois, le site est à vous.","price":99,"priceCurrency":"EUR","priceSpecification":{"@type":"PriceSpecification","price":99,"priceCurrency":"EUR","valueAddedTaxIncluded":false,"billingIncrement":1,"unitText":"MONTH"},"availability":"https://schema.org/InStock","url":"https://www.mjagency.eu/tarifs#abonnement","seller":{"@type":"ProfessionalService","name":"MJAGENCY","@id":"https://www.mjagency.eu/#agence"},"areaServed":[{"@type":"City","name":"Sète"},{"@type":"City","name":"Frontignan"},{"@type":"City","name":"Balaruc-les-Bains"},{"@type":"City","name":"Mèze"},{"@type":"City","name":"Marseillan"},{"@type":"City","name":"Montpellier"},{"@type":"City","name":"Béziers"},{"@type":"City","name":"Agde"},{"@type":"City","name":"Pézenas"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Pourquoi n’y a-t-il pas de frais cachés ?","acceptedAnswer":{"@type":"Answer","text":"Parce que le devis liste tout avant de commencer : le site, le nom de domaine, l'hébergement de la première année, la fiche Google. Ce qui n'y figure pas ne vous sera pas facturé. Et le chiffre annoncé ne bouge plus une fois signé."}},{"@type":"Question","name":"Le site m’appartient-il vraiment ?","acceptedAnswer":{"@type":"Answer","text":"Oui, entièrement, dans toutes les formules. Les fichiers, le nom de domaine et les accès sont à votre nom. Vous pouvez partir avec et confier la suite à qui vous voulez, sans nous demander la permission."}},{"@type":"Question","name":"Que se passe-t-il après 24 mois d’abonnement ?","acceptedAnswer":{"@type":"Answer","text":"Le site devient votre propriété. Vous pouvez arrêter de payer et le garder, ou continuer avec l'entretien mensuel si vous voulez qu'on s'en occupe. Il n'y a pas de reconduction imposée, et rien ne se déclenche tout seul."}},{"@type":"Question","name":"Puis-je payer en plusieurs fois ?","acceptedAnswer":{"@type":"Answer","text":"Oui, en deux ou trois versements. Une facture est émise à chaque fois. Il n'y a ni prélèvement automatique, ni mandat à signer, ni organisme de financement."}},{"@type":"Question","name":"Y a-t-il un engagement de durée ?","acceptedAnswer":{"@type":"Answer","text":"Pas sur les formules achetées : vous payez, le site est à vous, fin. Sur l'abonnement, l'engagement est d'un an, puis résiliable avec un préavis d'un mois."}},{"@type":"Question","name":"L’entretien mensuel est-il obligatoire ?","acceptedAnswer":{"@type":"Answer","text":"Non. Un site statique comme les nôtres fonctionne sans intervention. L'entretien sert à l'hébergement, aux sauvegardes, aux mises à jour de sécurité et à vos modifications de contenu — c'est un confort, pas une condition."}},{"@type":"Question","name":"Les textes et les photos sont-ils compris ?","acceptedAnswer":{"@type":"Answer","text":"La rédaction des textes à partir d'un entretien avec vous est comprise à partir de l'offre Vitrine. Les photos, nous travaillons avec les vôtres : si elles manquent, nous vous disons honnêtement lesquelles prendre, et comment."}},{"@type":"Question","name":"Et si mon projet ne rentre dans aucune case ?","acceptedAnswer":{"@type":"Answer","text":"C'est fréquent, et c'est le propre du sur mesure. On en parle, on comprend le besoin, et on chiffre après — jamais avant."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://www.mjagency.eu/"},{"@type":"ListItem","position":2,"name":"Tarifs","item":"https://www.mjagency.eu/tarifs"}]}</script>
+</head>
+<body>
+<canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+<header class="nav">
+  <a href="/" class="nav__logo"><span class="dot"></span> MJ <em>Agency</em></a>
+  <nav class="nav__links" aria-label="Navigation principale">
+    <a href="/work">Réalisations</a>
+    <div class="nav__sous">
+      <button type="button" class="nav__sous-b" aria-expanded="false" aria-controls="menu-services">
+        Services <span class="nav__chev" aria-hidden="true"></span>
+      </button>
+      <ul class="nav__sous-l" id="menu-services">
+      <li><a href="/creation-site-vitrine">Site vitrine</a></li>
+      <li><a href="/creation-boutique-en-ligne">Boutique en ligne</a></li>
+      <li><a href="/refonte-site-internet">Refonte</a></li>
+      <li><a href="/referencement-local">Référencement local</a></li>
+      <li><a href="/fiche-google-business">Fiche Google</a></li>
+      <li><a href="/identite-de-marque">Identité de marque</a></li>
+        <li class="nav__sous-sep"><a href="/zone-intervention">Zone d’intervention</a></li>
+      </ul>
+    </div>
+    <a href="/tarifs">Tarifs</a>
+    <a href="/studio">Le studio</a>
+    <a href="/contact">Contact</a>
+  </nav>
+  <a href="/contact" class="nav__cta" data-magnetic="0.3">Parlons de votre projet <span aria-hidden="true">↗</span></a>
+  <button class="nav__burger" aria-label="Ouvrir le menu" aria-expanded="false"><span></span><span></span><span></span></button>
+</header>
+
+<nav class="mobile-menu" aria-label="Menu mobile">
+  <a href="/work"><small>01</small>Réalisations</a>
+  <a href="/tarifs"><small>02</small>Tarifs</a>
+  <div class="mobile-menu__groupe">
+    <span class="mobile-menu__t"><small>03</small>Services</span>
+    <a href="/creation-site-vitrine" class="mobile-menu__s">Site vitrine</a>
+    <a href="/creation-boutique-en-ligne" class="mobile-menu__s">Boutique en ligne</a>
+    <a href="/refonte-site-internet" class="mobile-menu__s">Refonte</a>
+    <a href="/referencement-local" class="mobile-menu__s">Référencement local</a>
+    <a href="/fiche-google-business" class="mobile-menu__s">Fiche Google</a>
+    <a href="/identite-de-marque" class="mobile-menu__s">Identité de marque</a>
+  </div>
+  <a href="/zone-intervention"><small>04</small>Zone d’intervention</a>
+  <a href="/studio"><small>05</small>Le studio</a>
+  <a href="/contact"><small>06</small>Contact</a>
+  <a href="/contact" class="btn btn--glow mobile-menu__cta">Parlons de votre projet <span class="arw" aria-hidden="true">↗</span></a>
+</nav>
+
+<main class="wrap">
+
+  <section class="container" style="padding-top:clamp(130px,18vh,200px);padding-bottom:clamp(28px,4vw,48px)">
+    <div class="stack">
+      <span class="eyebrow reveal">Tarifs</span>
+      <h1 class="display reveal">Le prix est annoncé<br>avant de commencer.</h1>
+      <p class="lead reveal">Et il ne bouge plus. Pas de frais de dossier, pas de supplément découvert en route, pas d’engagement piège. Le site vous appartient.</p>
+    </div>
+  </section>
+
+  <section class="container" style="padding-bottom:var(--sec)">
+    <div class="prix reveal">
+      <div class="offre" id="essentiel">
+        <div class="offre__nom">Essentiel</div>
+        <div class="offre__prix">690 €<small>à partir de</small></div>
+        <p class="offre__pour">Vous démarrez, ou vous n'avez encore rien en ligne.</p>
+        <p class="offre__resume">Une page, mais une vraie : tout ce qu'un client cherche avant d'appeler.</p>
+        <ul class="offre__liste">
+          <li>Une page sur mesure, dessinée pour votre activité — pas un modèle recoloré</li>
+          <li>Votre nom de domaine réservé et configuré</li>
+          <li>Une adresse e-mail professionnelle à votre nom</li>
+          <li>Votre fiche Google Business créée ou reprise en main</li>
+          <li>Formulaire de contact qui arrive dans votre boîte</li>
+          <li>Hébergement de la première année compris</li>
+        </ul>
+        <p class="offre__delai">Délai&nbsp;: 2 à 3 semaines</p>
+        <a href="/contact.html?offre=Essentiel" class="btn btn--glow">Demander un devis</a>
+      </div>
+      <div class="offre" id="vitrine">
+        <div class="offre__nom">Vitrine</div>
+        <div class="offre__prix">1 490 €<small>à partir de</small></div>
+        <p class="offre__pour">Vous avez plusieurs prestations, ou plusieurs communes à couvrir.</p>
+        <p class="offre__resume">Cinq à huit pages, une par chose que vous vendez. C'est ce qui vous fait sortir sur Google.</p>
+        <ul class="offre__liste">
+          <li>5 à 8 pages sur mesure, structurées pour le référencement local</li>
+          <li>Une page par prestation et par commune importante</li>
+          <li>Tout ce que contient l'offre Essentiel</li>
+          <li>Rédaction des textes à partir d'un entretien avec vous</li>
+          <li>Photos de votre activité intégrées et optimisées</li>
+          <li>Suivi des demandes reçues depuis le site</li>
+        </ul>
+        <p class="offre__delai">Délai&nbsp;: 3 à 4 semaines</p>
+        <a href="/contact.html?offre=Vitrine" class="btn btn--glow">Demander un devis</a>
+      </div>
+      <div class="offre" id="boutique">
+        <div class="offre__nom">Boutique</div>
+        <div class="offre__prix">2 990 €<small>à partir de</small></div>
+        <p class="offre__pour">Vous voulez vendre en ligne, livrer ou faire retirer sur place.</p>
+        <p class="offre__resume">Une boutique qui vous appartient, sans commission sur vos ventes.</p>
+        <ul class="offre__liste">
+          <li>Boutique en ligne sur mesure, catalogue et fiches produits</li>
+          <li>Paiement en ligne sécurisé, sans commission prélevée par nous</li>
+          <li>Livraison, retrait en magasin, ou les deux</li>
+          <li>Tout ce que contient l'offre Vitrine</li>
+          <li>Formation à la prise en main, chez vous</li>
+          <li>Gestion des stocks et des commandes</li>
+        </ul>
+        <p class="offre__delai">Délai&nbsp;: 6 à 8 semaines</p>
+        <a href="/contact.html?offre=Boutique" class="btn btn--glow">Demander un devis</a>
+      </div>
+      <div class="offre offre--mensuel" id="abonnement">
+        <div class="offre__nom">Abonnement</div>
+        <div class="offre__prix">99 €<small>par mois, à partir de</small></div>
+        <p class="offre__pour">Vous préférez étaler la dépense plutôt que de sortir la somme d'un coup.</p>
+        <p class="offre__resume">Aucun frais de mise en service. Au bout de 24 mois, le site est à vous.</p>
+        <ul class="offre__liste">
+          <li>Aucun frais au démarrage</li>
+          <li>Le site, l'hébergement, le nom de domaine et l'entretien compris</li>
+          <li>Les corrections et les petites évolutions comprises</li>
+          <li>Au bout de 24 mois, le site vous appartient — vous pouvez partir avec</li>
+          <li>Pas de reconduction automatique imposée après ces 24 mois</li>
+          <li>Facture mensuelle, résiliable avec un préavis d'un mois après la première année</li>
+        </ul>
+        <p class="offre__delai">Délai&nbsp;: identique à la formule choisie</p>
+        <a href="/contact.html?offre=Abonnement" class="btn btn--glow">Demander un devis</a>
+      </div>
+    </div>
+
+    <div class="rassure reveal">
+      <div><div class="rassure__t">Devis gratuit · Réponse sous 24 h</div><p class="rassure__d">Un chiffre ferme et écrit après le premier échange. Il ne bouge plus ensuite.</p></div>
+      <div><div class="rassure__t">Paiement en 2 ou 3 fois</div><p class="rassure__d">Une facture à chaque versement. Aucun prélèvement automatique, aucun mandat à signer.</p></div>
+      <div><div class="rassure__t">Pas d'engagement piège</div><p class="rassure__d">Le site vous appartient. Vous partez avec les fichiers, le domaine et les accès, quand vous voulez.</p></div>
+    </div>
+  </section>
+
+  <section class="container pad-y sep" id="options">
+    <div class="sec-head reveal">
+      <span class="eyebrow">En plus, si besoin</span>
+      <h2 class="h2">Les options</h2>
+      <p class="lead">Aucune n’est obligatoire. On vous dit franchement celles qui servent dans votre cas.</p>
+    </div>
+    <div class="compare reveal">
+      <div class="compare__bloc">
+        <div class="compare__tete">Entretien mensuel — <mark class="aremplir" title="Prix à renseigner dans contenu/offres.js">prix à définir</mark></div>
+        <div class="compare__l"><span>Hébergement, sauvegardes, mises à jour de sécurité, et vos petites modifications de contenu.</span></div>
+      </div>
+      <div class="compare__bloc">
+        <div class="compare__tete">Carte NFC d'avis Google — <mark class="aremplir" title="Prix à renseigner dans contenu/offres.js">prix à définir</mark></div>
+        <div class="compare__l"><span>Posée près de la caisse. Le client approche son téléphone, l'avis s'ouvre. C'est ce qui transforme une bonne journée en avis écrit.</span></div>
+      </div>
+      <div class="compare__bloc">
+        <div class="compare__tete">Carte de fidélité digitale — <mark class="aremplir" title="Prix à renseigner dans contenu/offres.js">prix à définir</mark></div>
+        <div class="compare__l"><span>Sans application à installer. Le client scanne un QR code ou approche son téléphone, ses points sont comptés.</span></div>
+      </div>
+      <div class="compare__bloc">
+        <div class="compare__tete">Identité de marque — à partir de 790 €</div>
+        <div class="compare__l"><span>Logo, palette, typographies, et les règles pour que tout reste cohérent d'un support à l'autre.</span></div>
+      </div>
+      <div class="compare__bloc">
+        <div class="compare__tete">Page supplémentaire — à partir de 180 €</div>
+        <div class="compare__l"><span>Une prestation de plus, une commune de plus. Rédigée, pas dupliquée.</span></div>
+      </div>
+      <div class="compare__bloc">
+        <div class="compare__tete">Référencement local mensuel — à partir de 190 €/mois</div>
+        <div class="compare__l"><span>Fiche Google entretenue, contenus ajoutés, positions suivies, et un point tous les mois.</span></div>
+      </div>
+      <div class="compare__bloc">
+        <div class="compare__tete">Sur mesure premium — sur devis</div>
+        <div class="compare__l"><span>Plateforme, espace client, réservation en ligne, connexion à votre logiciel de caisse ou de gestion, site multilingue. Quand le besoin sort du cadre, on le chiffre après l'avoir compris — pas avant.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="container pad-y sep" id="compris">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Le détail</span>
+      <h2 class="h2">Ce qui est compris,<br>offre par offre.</h2>
+      <p class="lead">Empilé plutôt qu’en tableau&nbsp;: un tableau à cinq colonnes sur un téléphone ne se lit pas.</p>
+    </div>
+    <div class="compare reveal">
+      <div class="compare__bloc">
+        <div class="compare__tete">Essentiel · à partir de 690 €</div>
+        <div class="compare__l"><span>Une page sur mesure, dessinée pour votre activité — pas un modèle recoloré</span><b>compris</b></div>
+        <div class="compare__l"><span>Votre nom de domaine réservé et configuré</span><b>compris</b></div>
+        <div class="compare__l"><span>Une adresse e-mail professionnelle à votre nom</span><b>compris</b></div>
+        <div class="compare__l"><span>Votre fiche Google Business créée ou reprise en main</span><b>compris</b></div>
+        <div class="compare__l"><span>Formulaire de contact qui arrive dans votre boîte</span><b>compris</b></div>
+        <div class="compare__l"><span>Hébergement de la première année compris</span><b>compris</b></div>
+        <div class="compare__l"><span>Délai annoncé</span><b>2 à 3 semaines</b></div>
+        <div class="compare__l"><span>Le site vous appartient</span><b>dès la livraison</b></div>
+      </div>
+      <div class="compare__bloc">
+        <div class="compare__tete">Vitrine · à partir de 1 490 €</div>
+        <div class="compare__l"><span>5 à 8 pages sur mesure, structurées pour le référencement local</span><b>compris</b></div>
+        <div class="compare__l"><span>Une page par prestation et par commune importante</span><b>compris</b></div>
+        <div class="compare__l"><span>Tout ce que contient l'offre Essentiel</span><b>compris</b></div>
+        <div class="compare__l"><span>Rédaction des textes à partir d'un entretien avec vous</span><b>compris</b></div>
+        <div class="compare__l"><span>Photos de votre activité intégrées et optimisées</span><b>compris</b></div>
+        <div class="compare__l"><span>Suivi des demandes reçues depuis le site</span><b>compris</b></div>
+        <div class="compare__l"><span>Délai annoncé</span><b>3 à 4 semaines</b></div>
+        <div class="compare__l"><span>Le site vous appartient</span><b>dès la livraison</b></div>
+      </div>
+      <div class="compare__bloc">
+        <div class="compare__tete">Boutique · à partir de 2 990 €</div>
+        <div class="compare__l"><span>Boutique en ligne sur mesure, catalogue et fiches produits</span><b>compris</b></div>
+        <div class="compare__l"><span>Paiement en ligne sécurisé, sans commission prélevée par nous</span><b>compris</b></div>
+        <div class="compare__l"><span>Livraison, retrait en magasin, ou les deux</span><b>compris</b></div>
+        <div class="compare__l"><span>Tout ce que contient l'offre Vitrine</span><b>compris</b></div>
+        <div class="compare__l"><span>Formation à la prise en main, chez vous</span><b>compris</b></div>
+        <div class="compare__l"><span>Gestion des stocks et des commandes</span><b>compris</b></div>
+        <div class="compare__l"><span>Délai annoncé</span><b>6 à 8 semaines</b></div>
+        <div class="compare__l"><span>Le site vous appartient</span><b>dès la livraison</b></div>
+      </div>
+      <div class="compare__bloc">
+        <div class="compare__tete">Abonnement · à partir de 99 €/mois</div>
+        <div class="compare__l"><span>Aucun frais au démarrage</span><b>compris</b></div>
+        <div class="compare__l"><span>Le site, l'hébergement, le nom de domaine et l'entretien compris</span><b>compris</b></div>
+        <div class="compare__l"><span>Les corrections et les petites évolutions comprises</span><b>compris</b></div>
+        <div class="compare__l"><span>Au bout de 24 mois, le site vous appartient — vous pouvez partir avec</span><b>compris</b></div>
+        <div class="compare__l"><span>Pas de reconduction automatique imposée après ces 24 mois</span><b>compris</b></div>
+        <div class="compare__l"><span>Facture mensuelle, résiliable avec un préavis d'un mois après la première année</span><b>compris</b></div>
+        <div class="compare__l"><span>Délai annoncé</span><b>identique à la formule choisie</b></div>
+        <div class="compare__l"><span>Le site vous appartient</span><b>au bout de 24 mois</b></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="container pad-y sep">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Les outils en plus</span>
+      <h2 class="h2">Carte d’avis,<br>carte de fidélité.</h2>
+      <p class="lead">Deux outils simples pour les commerces qui reçoivent du monde.</p>
+      <a href="/outils-commercants" class="btn">Les découvrir <span class="arw" aria-hidden="true">↗</span></a>
+    </div>
+  </section>
+
+  <section class="container pad-y sep" id="questions">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Questions sur les prix</span>
+      <h2 class="h2">Ce qu’on nous demande<br>avant de signer.</h2>
+    </div>
+    <div class="faq reveal">
+      <details class="faq__item">
+        <summary class="faq__q"><h3>Pourquoi n’y a-t-il pas de frais cachés&nbsp;?</h3></summary>
+        <p class="faq__a">Parce que le devis liste tout avant de commencer : le site, le nom de domaine, l'hébergement de la première année, la fiche Google. Ce qui n'y figure pas ne vous sera pas facturé. Et le chiffre annoncé ne bouge plus une fois signé.</p>
+      </details>
+      <details class="faq__item">
+        <summary class="faq__q"><h3>Le site m’appartient-il vraiment&nbsp;?</h3></summary>
+        <p class="faq__a">Oui, entièrement, dans toutes les formules. Les fichiers, le nom de domaine et les accès sont à votre nom. Vous pouvez partir avec et confier la suite à qui vous voulez, sans nous demander la permission.</p>
+      </details>
+      <details class="faq__item">
+        <summary class="faq__q"><h3>Que se passe-t-il après 24 mois d’abonnement&nbsp;?</h3></summary>
+        <p class="faq__a">Le site devient votre propriété. Vous pouvez arrêter de payer et le garder, ou continuer avec l'entretien mensuel si vous voulez qu'on s'en occupe. Il n'y a pas de reconduction imposée, et rien ne se déclenche tout seul.</p>
+      </details>
+      <details class="faq__item">
+        <summary class="faq__q"><h3>Puis-je payer en plusieurs fois&nbsp;?</h3></summary>
+        <p class="faq__a">Oui, en deux ou trois versements. Une facture est émise à chaque fois. Il n'y a ni prélèvement automatique, ni mandat à signer, ni organisme de financement.</p>
+      </details>
+      <details class="faq__item">
+        <summary class="faq__q"><h3>Y a-t-il un engagement de durée&nbsp;?</h3></summary>
+        <p class="faq__a">Pas sur les formules achetées : vous payez, le site est à vous, fin. Sur l'abonnement, l'engagement est d'un an, puis résiliable avec un préavis d'un mois.</p>
+      </details>
+      <details class="faq__item">
+        <summary class="faq__q"><h3>L’entretien mensuel est-il obligatoire&nbsp;?</h3></summary>
+        <p class="faq__a">Non. Un site statique comme les nôtres fonctionne sans intervention. L'entretien sert à l'hébergement, aux sauvegardes, aux mises à jour de sécurité et à vos modifications de contenu — c'est un confort, pas une condition.</p>
+      </details>
+      <details class="faq__item">
+        <summary class="faq__q"><h3>Les textes et les photos sont-ils compris&nbsp;?</h3></summary>
+        <p class="faq__a">La rédaction des textes à partir d'un entretien avec vous est comprise à partir de l'offre Vitrine. Les photos, nous travaillons avec les vôtres : si elles manquent, nous vous disons honnêtement lesquelles prendre, et comment.</p>
+      </details>
+      <details class="faq__item">
+        <summary class="faq__q"><h3>Et si mon projet ne rentre dans aucune case&nbsp;?</h3></summary>
+        <p class="faq__a">C'est fréquent, et c'est le propre du sur mesure. On en parle, on comprend le besoin, et on chiffre après — jamais avant.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="container pad-y sep">
+    <div class="cta-band reveal">
+      <span class="eyebrow">Devis gratuit · Réponse sous 24 h</span>
+      <h2 class="h2">Un devis gratuit,<br>sous 24 heures.</h2>
+      <div class="hero__actions">
+        <a href="/contact" class="btn btn--glow">Demander un devis <span class="arw" aria-hidden="true">↗</span></a>
+        <a href="tel:+33647571370" class="link-t">06 47 57 13 70</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer container">
+  <div class="footer__big reveal"><a href="/contact" data-cursor="Écrire">Parlons-en <span class="arw" aria-hidden="true">↗</span></a></div>
+
+  <div class="footer__cols">
+    <div class="footer__col">
+      <h4>MJ Agency</h4>
+      <p>Agence web et studio créatif à Sète. Sites internet sur mesure, identité de marque et design pour les commerçants et artisans de l’Hérault.</p>
+      <address class="nap">
+        <span class="nap__line">34200 Sète, Hérault</span>
+        <a href="tel:+33647571370">06 47 57 13 70</a>
+        <a href="mailto:contact@mjagency.eu">contact@mjagency.eu</a>
+        <span class="nap__line">Lun — Ven · 9 h à 18 h</span>
+      </address>
+    </div>
+    <div class="footer__col">
+      <h4>Services</h4>
+      <a href="/creation-site-vitrine">Site vitrine</a>
+      <a href="/creation-boutique-en-ligne">Boutique en ligne</a>
+      <a href="/refonte-site-internet">Refonte</a>
+      <a href="/referencement-local">Référencement local</a>
+      <a href="/fiche-google-business">Fiche Google</a>
+      <a href="/identite-de-marque">Identité de marque</a>
+    </div>
+    <div class="footer__col">
+      <h4>Secteurs</h4>
+      <a href="/agence-web-bassin-de-thau">Bassin de Thau</a>
+      <a href="/agence-web-montpellier-metropole">Montpellier Métropole</a>
+      <a href="/agence-web-biterrois">Biterrois</a>
+      <a href="/agence-web-agde-pezenas">Agde & Pézenas</a>
+      <a href="/agence-web-lunellois">Lunellois</a>
+      <a href="/agence-web-coeur-herault">Cœur d’Hérault</a>
+    </div>
+    <div class="footer__col">
+      <h4>Villes</h4>
+      <a href="/creation-site-internet-sete">Sète</a>
+      <a href="/creation-site-internet-frontignan-bassin-de-thau">Frontignan</a>
+      <a href="/creation-site-internet-balaruc-les-bains">Balaruc-les-Bains</a>
+      <a href="/creation-site-internet-meze">Mèze</a>
+      <a href="/creation-site-internet-marseillan">Marseillan</a>
+      <a href="/agence-web-montpellier">Montpellier</a>
+      <a href="/creation-site-internet-beziers">Béziers</a>
+      <a href="/agence-web-agde-cap-d-agde">Agde</a>
+      <a href="/creation-site-internet-pezenas">Pézenas</a>
+    </div>
+    <div class="footer__col">
+      <h4>Ressources</h4>
+      <a href="/guides">Guides</a>
+      <a href="/tarifs">Tarifs</a>
+      <a href="/outils-commercants">Outils commerçants</a>
+      <a href="/zone-intervention">Zone d’intervention</a>
+      <a href="https://mjform-zeta.vercel.app">Formations IA — MJ FORM</a>
+    </div>
+  </div>
+
+  <div class="footer__bottom">
+    <span>© 2026 MJ Agency — Sète, Hérault</span>
+    <span class="footer__legal">
+      <a href="/mentions-legales">Mentions légales</a>
+      <a href="/confidentialite">Confidentialité</a>
+    </span>
+  </div>
+</footer>
+
+<script src="/assets/js/bg.js" defer></script>
+<script src="/assets/js/main.js" defer></script>
+</body>
+</html>
