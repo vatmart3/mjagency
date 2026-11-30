@@ -178,6 +178,24 @@
   const DESTINATAIRE   = 'contact@mjagency.eu';   // boîte qui reçoit, et repli mailto
 
   document.querySelectorAll('form[data-demo]').forEach(form => {
+
+    /* Les pages services, villes et tarifs arrivent ici avec ?offre= ou
+       ?ville= : le visiteur a déjà dit ce qui l'intéresse, lui redemander
+       serait lui faire répéter. On ne sélectionne que si la valeur existe
+       vraiment dans la liste, sinon le champ reste vide. */
+    (function preremplir() {
+      let q;
+      try { q = new URLSearchParams(location.search); } catch (e) { return; }
+      [['offre', 'offre'], ['ville', 'ville']].forEach(([param, champ]) => {
+        const v = q.get(param);
+        if (!v) return;
+        const sel = form.querySelector(`select[name="${champ}"]`);
+        if (!sel) return;
+        const trouve = [...sel.options].find(o => o.value === v || o.textContent.trim() === v);
+        if (trouve) sel.value = trouve.value || trouve.textContent.trim();
+      });
+    })();
+
     const msg = form.querySelector('.form-msg');
     const btn = form.querySelector('button[type="submit"]');
     const btnTexte = btn ? btn.innerHTML : '';
@@ -195,7 +213,8 @@
       const time = document.querySelector('[data-sum-time]');
       return {
         nom: val('name'), email: val('email'), societe: val('company'),
-        budget: val('budget'), message: val('message'),
+        telephone: val('telephone'), offre: val('offre'), ville: val('ville'),
+        delai: val('delai'), budget: val('budget'), message: val('message'),
         date: date ? date.textContent : '', heure: time ? time.textContent : ''
       };
     }
@@ -204,8 +223,12 @@
       return [
         `Nom : ${c.nom}`,
         `Email : ${c.email}`,
+        c.telephone ? `Téléphone : ${c.telephone}` : null,
         c.societe ? `Société : ${c.societe}` : null,
+        c.offre ? `Offre : ${c.offre}` : null,
+        c.ville ? `Commune : ${c.ville}` : null,
         c.budget ? `Budget : ${c.budget}` : null,
+        c.delai ? `Délai souhaité : ${c.delai}` : null,
         `Rendez-vous souhaité : ${c.date} à ${c.heure}`,
         '',
         'Projet :',
@@ -237,6 +260,7 @@
           headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
           body: JSON.stringify({
             nom: c.nom, email: c.email, societe: c.societe,
+            telephone: c.telephone, offre: c.offre, ville: c.ville, delai: c.delai,
             budget: c.budget, message: c.message,
             date: c.date, heure: c.heure,
             site: (piege && piege.value) || ''   // le piège est vérifié aussi côté serveur

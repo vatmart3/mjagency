@@ -3020,15 +3020,39 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
     <div class="stack">
       <span class="eyebrow reveal">Portfolio · 2026</span>
       <h1 class="display reveal">Nos réalisations.</h1>
-      <p class="lead reveal">Nous sommes un jeune studio&nbsp;: nous n’affichons que ce qui est réellement en ligne, pas des maquettes. Un site livré pour un client, une vitrine que nous avons construite pour montrer ce qu’on sait faire — les deux consultables, et le vôtre peut être le prochain.</p>
+      <p class="lead reveal">Nous sommes un jeune studio&nbsp;: nous n’affichons que ce qui est réellement en ligne, jamais des maquettes. Deux sites livrés à des clients, deux vitrines que nous avons construites pour montrer ce qu’on sait faire. Chacune porte son étiquette, et le vôtre peut être le prochain.</p>
     </div>
   </section>
 
   <section class="container sep" style="padding-top:var(--sec);padding-bottom:var(--sec)">
     <div class="grid-cards reveal">
 
-      <!-- Trois projets : une rangée de trois sur grand écran, deux puis
-           une sous 1080 px, empilées sous 860 px. -->
+      <!-- Le projet client le plus complet ouvre la page, en pleine
+           largeur. Les trois autres suivent en rangée. -->
+      <a href="https://www.mjagency.eu/realisation-couvreur-proximite-34" target="_blank" rel="noopener"
+         class="card col-12 card--large" data-cat="web" data-cursor="Étude de cas">
+        <div class="thumb">
+          <picture>
+            <source srcset="/assets/img/couvreur-bureau.avif" type="image/avif">
+            <img src="/assets/img/couvreur-bureau.webp" width="1400" height="875"
+                 loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;object-position:top"
+                 alt="Page d’accueil du site Couvreur Proximité 34, couvreur zingueur à Frontignan">
+          </picture>
+        </div>
+        <div class="card__body">
+          <div>
+            <div class="card__meta">Couvreur zingueur à Frontignan · 30+ pages — 2026 · en ligne</div>
+            <h3 class="card__title">Couvreur Proximité 34
+              <span class="work-item__badge">Client</span></h3>
+          </div>
+          <span class="card__go">↗</span>
+        </div>
+      </a>
+
+      <!-- Les deux sites de démonstration ne sont plus cliquables : leur
+           adresse publique est en vercel.app, ce qui dessert une page de
+           réalisations. Ils redeviendront des liens le jour où ils auront
+           un sous-domaine propre. -->
       <a href="https://boucherievatuonefidelite.fr" target="_blank" rel="noopener"
          class="card col-4" data-cat="web product" data-cursor="Voir le site">
         <div class="thumb">
@@ -3048,7 +3072,8 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
         <div class="card__body">
           <div>
             <div class="card__meta">Boucherie · Programme de fidélité — 2026 · en ligne</div>
-            <h3 class="card__title">Boucherie Vatuone — fidélité</h3>
+            <h3 class="card__title">Boucherie Vatuone — fidélité
+              <span class="work-item__badge">Client</span></h3>
           </div>
           <span class="card__go">↗</span>
         </div>
@@ -3058,8 +3083,7 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
            montrer ce qu'on sait faire. La marque est inventée, le site est
            réellement en ligne — le libellé le dit, il n'y a pas de client
            derrière et on ne va pas laisser croire le contraire. -->
-      <a href="https://barbier-5cs3.vercel.app/" target="_blank" rel="noopener"
-         class="card col-4" data-cat="web brand" data-cursor="Voir le site">
+      <div class="card col-4" data-cat="web brand">
         <div class="thumb">
           <div class="ph ph-barbier"></div>
           <div class="barb" aria-hidden="true">
@@ -3080,16 +3104,16 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
         <div class="card__body">
           <div>
             <div class="card__meta">Barbier · Site de démonstration — 2026 · en ligne</div>
-            <h3 class="card__title">Dégradé — barbier à Sète</h3>
+            <h3 class="card__title">Dégradé — barbier à Sète
+              <span class="work-item__badge work-item__badge--demo">Démo</span></h3>
           </div>
-          <span class="card__go">↗</span>
+          
         </div>
-      </a>
+      </div>
 
       <!-- Brume : même statut que Dégradé — marque inventée, site bien en
            ligne et de notre main. Le libellé le dit. -->
-      <a href="https://beaut-chi.vercel.app/" target="_blank" rel="noopener"
-         class="card col-4" data-cat="web brand" data-cursor="Voir le site">
+      <div class="card col-4" data-cat="web brand">
         <div class="thumb">
           <div class="ph ph-brume"></div>
           <div class="brm" aria-hidden="true">
@@ -3110,9 +3134,9 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
             <div class="card__meta">Institut de soins · Site de démonstration — 2026 · en ligne</div>
             <h3 class="card__title">Brume — institut à Balaruc</h3>
           </div>
-          <span class="card__go">↗</span>
+          
         </div>
-      </a>
+      </div>
 
     </div>
   </section>
@@ -3235,6 +3259,20 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
       <div class="cap"><h3 class="cap__name">Développement</h3><span class="cap__desc">Intégration front-end soignée, performante, animée et accessible. Du pixel au déploiement.</span></div>
     </div>
   </section>
+  <!-- MJ FORM — notre branche formation -->
+  <section class="container pad-y sep">
+    <div class="split">
+      <div class="reveal">
+        <span class="eyebrow">L’autre moitié du studio</span>
+        <h2 class="h2 mt-m">MJ FORM,<br>nos formations</h2>
+      </div>
+      <div class="reveal">
+        <p class="lead">À côté des sites, nous animons des ateliers à l’intelligence artificielle pour les commerçants et les entrepreneurs&nbsp;: en présentiel à Sète, et en ligne.</p>
+        <p class="lead mt-m dim">Ce sont les mêmes personnes, la même façon de travailler&nbsp;: on part de ce que vous faites, pas d’un programme tout prêt.</p>
+        <a href="https://mjform-zeta.vercel.app" target="_blank" rel="noopener" class="btn mt-m">Découvrir MJ FORM <span class="arw" aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </section>
 
 
 
@@ -3277,19 +3315,92 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
           <div><div class="lab">Heure</div><div data-sum-time>—</div></div>
         </div>
 
+        <!-- CHAMPS — bloc généré par build-pages.js, ne pas éditer à la main -->
+        <div class="field">
+          <select id="offre" name="offre" aria-label="Ce qui vous intéresse">
+            <option value="">Ce qui vous intéresse</option>
+            <option>Essentiel</option>
+            <option>Vitrine</option>
+            <option>Boutique</option>
+            <option>Abonnement</option>
+            <option>Création de site vitrine</option>
+            <option>Création de boutique en ligne</option>
+            <option>Refonte de site internet</option>
+            <option>Référencement local</option>
+            <option>Fiche Google Business</option>
+            <option>Identité de marque</option>
+            <option>Carte NFC d'avis</option>
+            <option>Carte de fidélité digitale</option>
+            <option>Carte cadeau</option>
+            <option>Autre / je ne sais pas encore</option>
+          </select>
+        </div>
         <div class="field"><input type="text" id="name" name="name" placeholder=" " required><label for="name">Nom complet</label></div>
         <div class="field"><input type="email" id="email" name="email" placeholder=" " required><label for="email">Email</label></div>
+        <div class="field"><input type="tel" id="tel" name="telephone" placeholder=" " autocomplete="tel"><label for="tel">Téléphone (optionnel)</label></div>
         <div class="field"><input type="text" id="company" name="company" placeholder=" "><label for="company">Société (optionnel)</label></div>
+        <div class="field">
+          <select id="ville" name="ville" aria-label="Votre commune">
+            <option value="">Votre commune</option>
+            <option>Agde</option>
+            <option>Balaruc-le-Vieux</option>
+            <option>Balaruc-les-Bains</option>
+            <option>Bédarieux</option>
+            <option>Béziers</option>
+            <option>Bouzigues</option>
+            <option>Castelnau-le-Lez</option>
+            <option>Clermont-l'Hérault</option>
+            <option>Florensac</option>
+            <option>Frontignan</option>
+            <option>Gigean</option>
+            <option>Juvignac</option>
+            <option>Lattes</option>
+            <option>Lodève</option>
+            <option>Loupian</option>
+            <option>Lunel</option>
+            <option>Marseillan</option>
+            <option>Mauguio</option>
+            <option>Mèze</option>
+            <option>Mireval</option>
+            <option>Montbazin</option>
+            <option>Montpellier</option>
+            <option>Palavas-les-Flots</option>
+            <option>Pérols</option>
+            <option>Pézenas</option>
+            <option>Poussan</option>
+            <option>Saint-Jean-de-Védas</option>
+            <option>Sérignan</option>
+            <option>Sète</option>
+            <option>Valras-Plage</option>
+            <option>Vic-la-Gardiole</option>
+            <option>Villeneuve-lès-Maguelone</option>
+            <option>Ailleurs dans l’Hérault</option>
+            <option>Ailleurs en France</option>
+          </select>
+        </div>
         <div class="field">
           <select id="budget" name="budget" aria-label="Budget indicatif">
             <option value="">Budget indicatif</option>
-            <option>Moins de 5 000 €</option>
-            <option>5 000 – 15 000 €</option>
-            <option>15 000 – 40 000 €</option>
-            <option>40 000 € et plus</option>
+            <option>Moins de 1 000 €</option>
+            <option>1 000 – 2 000 €</option>
+            <option>2 000 – 4 000 €</option>
+            <option>Plus de 4 000 €</option>
+            <option>Je préfère l’abonnement mensuel</option>
+            <option>Je ne sais pas encore</option>
+          </select>
+        </div>
+        <div class="field">
+          <select id="delai" name="delai" aria-label="Délai souhaité">
+            <option value="">Délai souhaité</option>
+            <option>Dès que possible</option>
+            <option>Dans le mois</option>
+            <option>Dans les trois mois</option>
+            <option>Pas de date arrêtée</option>
           </select>
         </div>
         <div class="field"><textarea id="msg" name="message" placeholder=" "></textarea><label for="msg">Votre projet en quelques mots</label></div>
+
+  <!-- /CHAMPS -->
 
         <input type="hidden" name="date">
         <input type="hidden" name="time">
@@ -3383,7 +3494,7 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
       <a href="https://www.mjagency.eu/tarifs" target="_blank" rel="noopener">Tarifs</a>
       <a href="https://www.mjagency.eu/outils-commercants" target="_blank" rel="noopener">Outils commerçants</a>
       <a href="https://www.mjagency.eu/zone-intervention" target="_blank" rel="noopener">Zone d’intervention</a>
-      <a href="https://mjform-zeta.vercel.app">Formations IA — MJ FORM</a>
+      <a href="https://mjform-zeta.vercel.app" target="_blank" rel="noopener">Formations IA — MJ FORM</a>
     </div>
   </div>
 
@@ -3850,6 +3961,24 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
   const DESTINATAIRE   = 'contact@mjagency.eu';   // boîte qui reçoit, et repli mailto
 
   document.querySelectorAll('form[data-demo]').forEach(form => {
+
+    /* Les pages services, villes et tarifs arrivent ici avec ?offre= ou
+       ?ville= : le visiteur a déjà dit ce qui l'intéresse, lui redemander
+       serait lui faire répéter. On ne sélectionne que si la valeur existe
+       vraiment dans la liste, sinon le champ reste vide. */
+    (function preremplir() {
+      let q;
+      try { q = new URLSearchParams(location.search); } catch (e) { return; }
+      [['offre', 'offre'], ['ville', 'ville']].forEach(([param, champ]) => {
+        const v = q.get(param);
+        if (!v) return;
+        const sel = form.querySelector(`select[name="${champ}"]`);
+        if (!sel) return;
+        const trouve = [...sel.options].find(o => o.value === v || o.textContent.trim() === v);
+        if (trouve) sel.value = trouve.value || trouve.textContent.trim();
+      });
+    })();
+
     const msg = form.querySelector('.form-msg');
     const btn = form.querySelector('button[type="submit"]');
     const btnTexte = btn ? btn.innerHTML : '';
@@ -3867,7 +3996,8 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
       const time = document.querySelector('[data-sum-time]');
       return {
         nom: val('name'), email: val('email'), societe: val('company'),
-        budget: val('budget'), message: val('message'),
+        telephone: val('telephone'), offre: val('offre'), ville: val('ville'),
+        delai: val('delai'), budget: val('budget'), message: val('message'),
         date: date ? date.textContent : '', heure: time ? time.textContent : ''
       };
     }
@@ -3876,8 +4006,12 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
       return [
         `Nom : ${c.nom}`,
         `Email : ${c.email}`,
+        c.telephone ? `Téléphone : ${c.telephone}` : null,
         c.societe ? `Société : ${c.societe}` : null,
+        c.offre ? `Offre : ${c.offre}` : null,
+        c.ville ? `Commune : ${c.ville}` : null,
         c.budget ? `Budget : ${c.budget}` : null,
+        c.delai ? `Délai souhaité : ${c.delai}` : null,
         `Rendez-vous souhaité : ${c.date} à ${c.heure}`,
         '',
         'Projet :',
@@ -3909,6 +4043,7 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
           headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
           body: JSON.stringify({
             nom: c.nom, email: c.email, societe: c.societe,
+            telephone: c.telephone, offre: c.offre, ville: c.ville, delai: c.delai,
             budget: c.budget, message: c.message,
             date: c.date, heure: c.heure,
             site: (piege && piege.value) || ''   // le piège est vérifié aussi côté serveur

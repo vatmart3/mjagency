@@ -21,7 +21,8 @@ const EXPEDITEUR_PAR_DEFAUT   = 'MJ Agency <onboarding@resend.dev>';
 
 /* Bornes volontairement larges : elles n'existent que pour empêcher
    qu'un automate ne pousse mégaoctet sur mégaoctet dans la boîte. */
-const MAX = { nom: 120, email: 160, societe: 160, budget: 60, message: 4000, lien: 300 };
+const MAX = { nom: 120, email: 160, societe: 160, budget: 60, message: 4000, lien: 300,
+              telephone: 40, offre: 80, ville: 80, delai: 60 };
 
 const coupe = (v, n) => String(v == null ? '' : v).trim().slice(0, n);
 const estEmail = v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
@@ -67,7 +68,11 @@ async function alerter(c) {
     c.date ? `Créneau : ${c.date} ${c.heure}` : null,
     complet ? `Email : ${c.email}` : null,
     complet && c.societe ? `Société : ${c.societe}` : null,
+    complet && c.telephone ? `Téléphone : ${c.telephone}` : null,
+    complet && c.offre ? `Offre : ${c.offre}` : null,
+    complet && c.ville ? `Commune : ${c.ville}` : null,
     complet && c.budget ? `Budget : ${c.budget}` : null,
+    complet && c.delai ? `Délai souhaité : ${c.delai}` : null,
     complet && c.message ? `\n${c.message.slice(0, 500)}` : null,
     complet ? null : 'Détails dans votre boîte mail.'
   ].filter(Boolean).join('\n');
@@ -199,6 +204,10 @@ module.exports = async (req, res) => {
     nom:     coupe(b.nom, MAX.nom),
     email:   coupe(b.email, MAX.email),
     societe: coupe(b.societe, MAX.societe),
+    telephone: coupe(b.telephone, MAX.telephone),
+    offre:   coupe(b.offre, MAX.offre),
+    ville:   coupe(b.ville, MAX.ville),
+    delai:   coupe(b.delai, MAX.delai),
     budget:  coupe(b.budget, MAX.budget),
     message: coupe(b.message, MAX.message),
     date:    coupe(b.date, 40),

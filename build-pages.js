@@ -10,6 +10,7 @@
 const fs = require('fs');
 const path = require('path');
 const G = require('./build-locales.js');
+const { MJFORM } = require('./contenu/chrome');
 
 const {
   VILLES, SECTEURS, SERVICES, GUIDES, OFFRES, OPTIONS, SUR_MESURE, REASSURANCE,
@@ -844,6 +845,118 @@ ${REASSURANCE.map(([t, d]) => `      <div><div class="rassure__t">${t}</div><p c
   </section>`;
 }
 
+/* Les champs du formulaire : l'offre et la ville viennent des données,
+   donc la liste des communes ne peut pas se désynchroniser du site.
+   Les tranches de budget suivent les vrais prix — elles annonçaient
+   « 40 000 € et plus » sur un studio dont l'offre d'entrée est à 690 €. */
+function blocChamps() {
+  const villes = VILLES.slice().sort((a, b) => nom(a).localeCompare(nom(b), 'fr'));
+  const offres = [
+    ...OFFRES.map(o => o.nom),
+    ...SERVICES.map(x => x.nom),
+    "Carte NFC d'avis", 'Carte de fidélité digitale', 'Carte cadeau', 'Autre / je ne sais pas encore'
+  ];
+  return `        <div class="field">
+          <select id="offre" name="offre" aria-label="Ce qui vous intéresse">
+            <option value="">Ce qui vous intéresse</option>
+${offres.map(o => `            <option>${o}</option>`).join('\n')}
+          </select>
+        </div>
+        <div class="field"><input type="text" id="name" name="name" placeholder=" " required><label for="name">Nom complet</label></div>
+        <div class="field"><input type="email" id="email" name="email" placeholder=" " required><label for="email">Email</label></div>
+        <div class="field"><input type="tel" id="tel" name="telephone" placeholder=" " autocomplete="tel"><label for="tel">Téléphone (optionnel)</label></div>
+        <div class="field"><input type="text" id="company" name="company" placeholder=" "><label for="company">Société (optionnel)</label></div>
+        <div class="field">
+          <select id="ville" name="ville" aria-label="Votre commune">
+            <option value="">Votre commune</option>
+${villes.map(v => `            <option>${nom(v)}</option>`).join('\n')}
+            <option>Ailleurs dans l’Hérault</option>
+            <option>Ailleurs en France</option>
+          </select>
+        </div>
+        <div class="field">
+          <select id="budget" name="budget" aria-label="Budget indicatif">
+            <option value="">Budget indicatif</option>
+            <option>Moins de 1 000 €</option>
+            <option>1 000 – 2 000 €</option>
+            <option>2 000 – 4 000 €</option>
+            <option>Plus de 4 000 €</option>
+            <option>Je préfère l’abonnement mensuel</option>
+            <option>Je ne sais pas encore</option>
+          </select>
+        </div>
+        <div class="field">
+          <select id="delai" name="delai" aria-label="Délai souhaité">
+            <option value="">Délai souhaité</option>
+            <option>Dès que possible</option>
+            <option>Dans le mois</option>
+            <option>Dans les trois mois</option>
+            <option>Pas de date arrêtée</option>
+          </select>
+        </div>
+        <div class="field"><textarea id="msg" name="message" placeholder=" "></textarea><label for="msg">Votre projet en quelques mots</label></div>
+`;
+}
+
+/* La fiche d'entreprise de l'accueil. Générée pour que areaServed suive
+   la liste réelle des communes — à la main, elle resterait à dix villes.
+
+   aggregateRating est volontairement absent, malgré les 3 avis affichés.
+   Google ne reconnaît pas les avis qu'une entreprise collecte et publie
+   sur son propre site (« self-serving reviews ») : les baliser n'apporte
+   aucune étoile dans les résultats et expose à une action manuelle sur
+   les données structurées. Le jour où les avis seront tirés d'une source
+   tierce, la ligne se rajoute en trois secondes. */
+function blocLdAccueil() {
+  const ld = {
+    '@context': 'https://schema.org',
+    '@type': 'ProfessionalService',
+    '@id': `${SITE}/#agence`,
+    name: 'MJ Agency',
+    description: "Agence web et studio créatif à Sète : création de sites internet sur mesure, identité de marque, design d'interface et motion design. Prix annoncé d'avance, le site appartient au client.",
+    url: `${SITE}/`,
+    image: `${SITE}/assets/img/og.png`,
+    email: MAIL,
+    telephone: TEL_URI,
+    priceRange: '€€',
+    currenciesAccepted: 'EUR',
+    paymentAccepted: 'Virement, carte bancaire',
+    address: {
+      '@type': 'PostalAddress', streetAddress: '',
+      addressLocality: 'Sète', postalCode: '34200',
+      addressRegion: 'Occitanie', addressCountry: 'FR'
+    },
+    geo: { '@type': 'GeoCoordinates', latitude: 43.4053, longitude: 3.6969 },
+    openingHoursSpecification: [{
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+      opens: '09:00', closes: '18:00'
+    }],
+    knowsLanguage: ['fr-FR'],
+    areaServed: [
+      ...VILLES.map(v => ({ '@type': 'City', name: nom(v) })),
+      { '@type': 'AdministrativeArea', name: 'Hérault' },
+      { '@type': 'AdministrativeArea', name: 'Occitanie' }
+    ],
+    makesOffer: OFFRES.filter(prixConnu).map(o => ({
+      '@type': 'Offer',
+      itemOffered: { '@type': 'Service', name: `${o.nom} — création de site internet` },
+      price: o.prix, priceCurrency: 'EUR',
+      url: `${SITE}/tarifs#${o.cle}`
+    })),
+    /* MJ FORM est notre branche formation, tenue par les mêmes personnes. */
+    subOrganization: {
+      '@type': 'Organization', name: 'MJ FORM',
+      description: "Ateliers et formations à l'intelligence artificielle pour commerçants et entrepreneurs, en présentiel à Sète et en ligne.",
+      url: MJFORM
+    },
+    sameAs: [MJFORM]
+    /* TODO : ajouter ici les adresses de nos réseaux (Instagram, LinkedIn,
+       fiche Google) quand elles seront fournies. */
+  };
+  return `<script type="application/ld+json">${JSON.stringify(ld)}</script>`;
+}
+
 function blocZoneAccueil() {
   const n1 = VILLES.filter(v => v.niveau === 1);
   return `  <section class="container pad-y sep" id="zone">
@@ -886,13 +999,20 @@ function recoller() {
     }
 
     /* Deux sections de l'accueil sont remplies entre balises. */
-    if (f === 'index.html') {
-      for (const [balise, contenu] of [['PRIX', blocPrixAccueil()], ['ZONE', blocZoneAccueil()]]) {
-        const d = `  <!-- ${balise}`, fin = `  <!-- /${balise} -->`;
-        const i = h.indexOf(d), j = h.indexOf(fin);
-        if (i === -1 || j === -1) { console.warn(`  ! index.html : balise ${balise} introuvable`); continue; }
-        h = h.slice(0, i) +
-            `  <!-- ${balise} — bloc généré par build-pages.js, ne pas éditer à la main -->\n` +
+    const balises = f === 'index.html'
+      ? [['PRIX', blocPrixAccueil()], ['ZONE', blocZoneAccueil()], ['LD', blocLdAccueil()]]
+      : f === 'contact.html' ? [['CHAMPS', blocChamps()]] : [];
+    if (balises.length) {
+      for (const [balise, contenu] of balises) {
+        /* On cherche la balise sans présumer de son indentation : le bloc
+           des données structurées est en marge zéro, les autres non. */
+        const i = h.indexOf(`<!-- ${balise}`), jb = h.indexOf(`<!-- /${balise} -->`);
+        const j = jb === -1 ? -1 : h.lastIndexOf('\n', jb) + 1;
+        if (i === -1 || jb === -1) { console.warn(`  ! ${f} : balise ${balise} introuvable`); continue; }
+        const creux = balise === 'CHAMPS' ? '        ' : balise === 'LD' ? '' : '  ';
+        const i0 = h.lastIndexOf('\n', i) + 1;
+        h = h.slice(0, i0) +
+            `${creux}<!-- ${balise} — bloc généré par build-pages.js, ne pas éditer à la main -->\n` +
             contenu + `\n` + h.slice(j);
       }
     }

@@ -176,19 +176,92 @@
           <div><div class="lab">Heure</div><div data-sum-time>—</div></div>
         </div>
 
+        <!-- CHAMPS — bloc généré par build-pages.js, ne pas éditer à la main -->
+        <div class="field">
+          <select id="offre" name="offre" aria-label="Ce qui vous intéresse">
+            <option value="">Ce qui vous intéresse</option>
+            <option>Essentiel</option>
+            <option>Vitrine</option>
+            <option>Boutique</option>
+            <option>Abonnement</option>
+            <option>Création de site vitrine</option>
+            <option>Création de boutique en ligne</option>
+            <option>Refonte de site internet</option>
+            <option>Référencement local</option>
+            <option>Fiche Google Business</option>
+            <option>Identité de marque</option>
+            <option>Carte NFC d'avis</option>
+            <option>Carte de fidélité digitale</option>
+            <option>Carte cadeau</option>
+            <option>Autre / je ne sais pas encore</option>
+          </select>
+        </div>
         <div class="field"><input type="text" id="name" name="name" placeholder=" " required><label for="name">Nom complet</label></div>
         <div class="field"><input type="email" id="email" name="email" placeholder=" " required><label for="email">Email</label></div>
+        <div class="field"><input type="tel" id="tel" name="telephone" placeholder=" " autocomplete="tel"><label for="tel">Téléphone (optionnel)</label></div>
         <div class="field"><input type="text" id="company" name="company" placeholder=" "><label for="company">Société (optionnel)</label></div>
+        <div class="field">
+          <select id="ville" name="ville" aria-label="Votre commune">
+            <option value="">Votre commune</option>
+            <option>Agde</option>
+            <option>Balaruc-le-Vieux</option>
+            <option>Balaruc-les-Bains</option>
+            <option>Bédarieux</option>
+            <option>Béziers</option>
+            <option>Bouzigues</option>
+            <option>Castelnau-le-Lez</option>
+            <option>Clermont-l'Hérault</option>
+            <option>Florensac</option>
+            <option>Frontignan</option>
+            <option>Gigean</option>
+            <option>Juvignac</option>
+            <option>Lattes</option>
+            <option>Lodève</option>
+            <option>Loupian</option>
+            <option>Lunel</option>
+            <option>Marseillan</option>
+            <option>Mauguio</option>
+            <option>Mèze</option>
+            <option>Mireval</option>
+            <option>Montbazin</option>
+            <option>Montpellier</option>
+            <option>Palavas-les-Flots</option>
+            <option>Pérols</option>
+            <option>Pézenas</option>
+            <option>Poussan</option>
+            <option>Saint-Jean-de-Védas</option>
+            <option>Sérignan</option>
+            <option>Sète</option>
+            <option>Valras-Plage</option>
+            <option>Vic-la-Gardiole</option>
+            <option>Villeneuve-lès-Maguelone</option>
+            <option>Ailleurs dans l’Hérault</option>
+            <option>Ailleurs en France</option>
+          </select>
+        </div>
         <div class="field">
           <select id="budget" name="budget" aria-label="Budget indicatif">
             <option value="">Budget indicatif</option>
-            <option>Moins de 5 000 €</option>
-            <option>5 000 – 15 000 €</option>
-            <option>15 000 – 40 000 €</option>
-            <option>40 000 € et plus</option>
+            <option>Moins de 1 000 €</option>
+            <option>1 000 – 2 000 €</option>
+            <option>2 000 – 4 000 €</option>
+            <option>Plus de 4 000 €</option>
+            <option>Je préfère l’abonnement mensuel</option>
+            <option>Je ne sais pas encore</option>
+          </select>
+        </div>
+        <div class="field">
+          <select id="delai" name="delai" aria-label="Délai souhaité">
+            <option value="">Délai souhaité</option>
+            <option>Dès que possible</option>
+            <option>Dans le mois</option>
+            <option>Dans les trois mois</option>
+            <option>Pas de date arrêtée</option>
           </select>
         </div>
         <div class="field"><textarea id="msg" name="message" placeholder=" "></textarea><label for="msg">Votre projet en quelques mots</label></div>
+
+  <!-- /CHAMPS -->
 
         <input type="hidden" name="date">
         <input type="hidden" name="time">
@@ -279,7 +352,7 @@
       <a href="/tarifs">Tarifs</a>
       <a href="/outils-commercants">Outils commerçants</a>
       <a href="/zone-intervention">Zone d’intervention</a>
-      <a href="https://mjform-zeta.vercel.app">Formations IA — MJ FORM</a>
+      <a href="https://mjform-zeta.vercel.app" target="_blank" rel="noopener">Formations IA — MJ FORM</a>
     </div>
   </div>
 

@@ -87,7 +87,9 @@ function pied(villes) {
   const col = (titre, liens) =>
     `    <div class="footer__col">
       <h4>${titre}</h4>
-${liens.map(([h, t]) => `      <a href="${h}">${t}</a>`).join('\n')}
+${liens.map(([h, t]) => h.startsWith('http')
+      ? `      <a href="${h}" target="_blank" rel="noopener">${t}</a>`
+      : `      <a href="${h}">${t}</a>`).join('\n')}
     </div>`;
 
   return `<footer class="footer container">

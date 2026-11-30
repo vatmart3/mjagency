@@ -205,7 +205,7 @@ const VILLES_OUEST_EST = [
       "Florensac est un village de vigne, structuré autour de sa cave coopérative et de ses producteurs. L'activité est tournée vers la production et la vente, pas vers le passage touristique.",
       "Pour un producteur, la question n'est donc pas d'attirer des promeneurs mais de vendre à distance et de fidéliser. Le client qui a goûté une fois et qui voudrait recommander un carton doit pouvoir le faire en deux minutes, depuis son téléphone, sans vous appeler.",
       "C'est exactement ce qu'une boutique simple permet, et exactement ce qu'un site vitrine sans moyen de commander ne permet pas. La différence se mesure en commandes qui n'arrivent jamais.",
-      "La concurrence en ligne, ici, est pratiquement nulle à l'échelle de la commune. Une page correcte prend la première place sur son nom sans effort particulier."
+      "La concurrence en ligne, ici, est pratiquement nulle à l'échelle de la commune. Une page correcte prend la première place sur son nom sans qu'on ait à se battre."
     ],
     besoins: [
       ['Caves &amp; producteurs', "Une boutique qui encaisse et expédie sans commission, et une fiche produit par cuvée."],
