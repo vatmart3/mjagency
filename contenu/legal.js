@@ -47,11 +47,11 @@ const IDENTITE = {
   mail:         MAIL,
   telAff:       TEL_AFF,
   telUri:       TEL_URI,
-  // Nom certain, adresse à recopier depuis vercel.com : je ne l'ai pas
-  // vérifiée moi-même et une adresse fausse dans des mentions légales est
-  // pire que pas d'adresse du tout.
+  // Adresse relevée le 30/11/2026 sur les conditions d'utilisation de
+  // Vercel elles-mêmes (vercel.com/legal/terms, clause d'arbitrage), pas
+  // de mémoire. À revérifier si Vercel déménage.
   hebergeur:    'Vercel Inc.',
-  hebergeurAdr: null,
+  hebergeurAdr: '440 N Barranca Ave #4133, Covina, CA 91723, États-Unis',
 };
 
 const aRemplir = (v, quoi) =>

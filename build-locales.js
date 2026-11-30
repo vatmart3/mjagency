@@ -59,11 +59,16 @@ const PIED = chrome.pied(VILLES);
 const nom = v => v.villeCourt || v.ville;
 const brut = t => String(t).replace(/&nbsp;/g, ' ').replace(/<[^>]+>/g, '').replace(/&amp;/g, '&');
 
-/* Un prix absent devient un TODO visible plutôt qu'un chiffre inventé. */
+/* Un prix absent s'affiche « sur devis » — c'est vrai, et c'est tout ce
+   qu'on peut dire honnêtement tant que le tarif n'est pas arrêté. On
+   n'invente pas un chiffre, et on n'affiche pas non plus un avertissement
+   jaune au visiteur sur une page dont l'argument est justement la clarté
+   des prix. Le rappel reste dans le source, en commentaire HTML, et dans
+   contenu/offres.js. */
 function prixTexte(o) {
   if (o.prixTexte) return o.prixTexte;
   if (o.prix == null) {
-    return `<mark class="aremplir" title="Prix à renseigner dans contenu/offres.js">prix à définir</mark>`;
+    return `sur devis<!-- TODO : prix à renseigner dans contenu/offres.js -->`;
   }
   return `à partir de ${euros(o.prix)} €${o.unite || ''}`;
 }
