@@ -158,7 +158,11 @@ ${carte('/index.html#carte-cadeau', 'cadeau', 'Carte cadeau', 'Offrir un audit, 
   </nav>
 
   <div class="nav__droite">
-    <a href="tel:${TEL_URI}" class="nav__tel">
+    <!-- aria-label obligatoire : sous 1180 px le numéro est masqué en
+         CSS et il ne reste que le pictogramme, qui est aria-hidden. Le
+         lien n'avait alors plus aucun nom — Lighthouse le relevait, et
+         un lecteur d'écran annonçait « lien » sans rien d'autre. -->
+    <a href="tel:${TEL_URI}" class="nav__tel" aria-label="Nous appeler au ${TEL_AFF}">
       <span class="nav__tel-i">${ICONES.tel}</span>
       <span class="nav__tel-n">${TEL_AFF}</span>
     </a>

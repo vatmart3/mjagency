@@ -2599,7 +2599,11 @@ main > section:first-of-type .rs > *{
   color:#E8DCC4;
 }
 .footer__big{font-family:var(--titre);color:#FFFFFF}
-.footer__big .arw{color:var(--violet-vif)}
+/* Le violet vif sur le vert forêt ne donne que 2,82:1 — mesuré, et je
+   l'avais écrit plus haut dans ce fichier avant de l'utiliser quand
+   même ici. À 31 px la flèche est du gros texte, il lui faut 3:1. Elle
+   passe au sable : 8,78:1, et elle reste l'accent du bloc. */
+.footer__big .arw{color:var(--sable)}
 .footer__cols{grid-template-columns:1.5fr 1fr 1fr 1fr 1fr}
 .footer__col h2{font-family:var(--titre);color:#FFFFFF}
 .footer__col a{color:#E8DCC4;transition:color .2s var(--ease)}
@@ -3056,7 +3060,9 @@ main > section:first-of-type .rs > *{
 .pack__vous > b{height:auto;background:none}
 .pack__l em{grid-column:1/-1;font-style:normal;font-size:11px;color:var(--gris-muet);height:7px;border-radius:3px;background:var(--rule)}
 .pack__vous em{height:auto;background:none;color:var(--violet-fonce);font-weight:500}
-.pack__eto{grid-column:2;grid-row:1;font-size:11px;color:#9A6A0A;letter-spacing:.06em}
+/* Sur le remplissage violet pâle du résultat mis en avant, le bronze
+   des étoiles ne tenait que 4,16:1. Un cran plus foncé : 5,02:1. */
+.pack__eto{grid-column:2;grid-row:1;font-size:11px;color:#8A5E08;letter-spacing:.06em}
 .pack__eto--pale{color:var(--gris-muet)}
 
 /* ---------- La rangée de pastilles ---------- */
@@ -3126,8 +3132,11 @@ main > section:first-of-type .rs > *{
 }
 
 /* La carte de fidélité, en miniature */
+/* color sur le conteneur, pas seulement sur l'intitulé : sans lui, tout
+   texte ajouté ici plus tard hériterait de l'encre de la carte blanche
+   et deviendrait illisible sur le vert — 1,19:1, mesuré. */
 .fid-mini{
-  width:78%;background:var(--foret);border-radius:10px;padding:12px;
+  width:78%;background:var(--foret);color:var(--sable);border-radius:10px;padding:12px;
   display:flex;flex-direction:column;gap:9px;
 }
 .fid-mini__t{font-size:11px;font-weight:600;color:var(--sable)}
@@ -3177,3 +3186,14 @@ main > section:first-of-type .rs > *{
   .footer{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 }
 @media (prefers-reduced-motion:reduce){ .barre-m{transition:none} }
+
+/* Le calendrier de réservation dépassait de 3 px à 375 px. Un élément
+   de grille a min-width:auto par défaut : il refuse de descendre sous
+   la largeur de son contenu, ici sept colonnes de jours. Le min-width:0
+   l'autorise à rétrécir, et le rembourrage se resserre pour que les
+   chiffres gardent leur place. Mesuré après : carte dans le gabarit. */
+@media (max-width:420px){
+  .booking{min-width:0}
+  .cal{min-width:0;padding:16px 12px}
+  .cal__day{min-width:0}
+}
