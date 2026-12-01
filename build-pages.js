@@ -12,6 +12,7 @@ const path = require('path');
 const G = require('./build-locales.js');
 const { MJFORM } = require('./contenu/chrome');
 const { ICONES } = require('./contenu/icones');
+const { METIERS } = require('./contenu/metiers');
 
 /* Les quatre étapes partagent les pictos de l'accueil. Ce n'est pas
    décoratif : le trait qui relie les étapes est calé sur le centre des
@@ -1166,6 +1167,74 @@ ${pt('cle', 'Vos accès et vos fichiers', 'Le nom de domaine, les identifiants, 
 ${PIEDS_DE_PAGE}`;
 }
 
+/* =========================================================
+   LES PAGES MÉTIER
+
+   Une par métier réellement servi. Elles rendent le menu « Solutions »
+   possible : sans elles il pointerait dans le vide.
+
+   Le contenu vient des onglets métier de l'ancienne page d'accueil —
+   déjà écrit, déjà relu — qui disparaissaient avec elle. Les photos
+   sont celles qui les illustraient déjà, donc aucun octet de plus.
+   ========================================================= */
+function pageMetier(m) {
+  const url = `${SITE}/${m.slug}`;
+  const offre = offreParCle[m.offre];
+
+  const point = ([t, d]) => `        <li>
+          <span class="met__i" aria-hidden="true">${ICONES.cle}</span>
+          <span><b>${t}</b>${d}</span>
+        </li>`;
+
+  return tete({
+    url, titre: m.titre, desc: m.desc,
+    ld: [crumbLd([['Accueil', '/'], ['Solutions', '/zone-intervention'], [m.nom, `/${m.slug}`]])]
+  }) + `
+<main class="wrap">
+
+  <section class="sur-nuit fond-motif met-hero">
+    <div class="container">
+${filAriane([['Accueil', '/'], ['Solutions', '/zone-intervention'], [m.nom, null]])}
+      <div class="met-hero__in">
+        <div>
+          <span class="eyebrow reveal">Solutions · ${m.nom}</span>
+          <h1 class="display reveal">${m.h1}</h1>
+          <p class="lead reveal">${m.intro}</p>
+          <div class="hero__actions reveal">
+            <a href="/contact.html?offre=${encodeURIComponent(offre ? offre.nom : '')}" class="btn btn--glow">Demander un devis <span class="arw" aria-hidden="true">&#8599;</span></a>
+            <a href="/tarifs.html" class="btn">Voir les tarifs</a>
+          </div>
+        </div>
+        <figure class="met-hero__img reveal">
+          <img src="/assets/img/metiers/${m.photo}.webp"
+               srcset="/assets/img/metiers/${m.photo}.webp 1x, /assets/img/metiers/${m.photo}@2x.webp 2x"
+               width="760" height="507" loading="eager" fetchpriority="high" decoding="async"
+               alt="${m.alt}">
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="container pad-y">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Concrètement</span>
+      <h2 class="h2">Ce qui change<br>pour vous.</h2>
+    </div>
+    <ul class="met-l reveal">
+${m.points.map(point).join('\n')}
+    </ul>
+  </section>
+
+${blocOffres(m.offre)}
+
+${blocPreuve()}
+
+${bandeAppel(`Un site pour votre activité&nbsp;?<br>Parlons-en.`)}
+
+</main>
+${PIEDS_DE_PAGE}`;
+}
+
 function page404() {
   return tete({
     url: `${SITE}/404`,
@@ -1214,11 +1283,17 @@ ${PIEDS_DE_PAGE}`;
    RECOLLAGE DANS LES PAGES ÉCRITES À LA MAIN
    ========================================================= */
 function tranche(html, debut, fin) {
-  const d = html.indexOf(debut);
-  if (d === -1) return null;
-  const f = html.indexOf(fin, d + debut.length);
+  const i = html.indexOf(debut);
+  if (i === -1) return null;
+  const f = html.indexOf(fin, i + debut.length);
   if (f === -1) return null;
-  return [d, f + fin.length];
+  /* On remonte au « < » qui ouvre la balise. Sans cela, un marqueur qui
+     vise un attribut plutôt qu'un début de balise — id="annonce" —
+     laisserait le début du <div> derrière lui. Pour les marqueurs qui
+     commencent déjà par « < », lastIndexOf tombe sur eux-mêmes et rien
+     ne change. */
+  const d = html.lastIndexOf('<', i);
+  return [d === -1 ? i : d, f + fin.length];
 }
 
 const A_LA_MAIN = ['index.html', 'work.html', 'studio.html', 'contact.html'];
@@ -1423,7 +1498,7 @@ function recoller() {
       h = h.replace('</body>', BARRE_M + '\n</body>');
     }
 
-    if (h.indexOf('<div class="annonce"') === -1) {
+    if (h.indexOf('id="annonce"') === -1) {
       /* <body> porte parfois une classe de page (p-home) : on insère
          après la balise ouvrante, quelle que soit sa forme. */
       h = h.replace(/<body([^>]*)>\n/, (m, attrs) =>
@@ -1431,7 +1506,11 @@ function recoller() {
     }
 
     const blocs = [
-      ['<div class="annonce"', '<!-- /annonce -->', ANNONCE],
+      /* L'id, pas la classe. La classe du bandeau est passée de
+         .annonce à .promo et le marqueur a cessé de reconnaître quatre
+         pages d'un coup. Un id est une ancre, une classe est un
+         habillage : on s'accroche à ce qui ne bouge pas. */
+      ['id="annonce"', '<!-- /annonce -->', ANNONCE],
       ['<header class="nav"', '</header>', NAV],
       ['<nav class="mobile-menu"', '</nav>', MENU],
       /* Début de balise seulement : la liste des classes du pied a
@@ -1512,6 +1591,9 @@ ecrire('mj-form.html', pageMjForm());
    dans les résultats de recherche, et elle porte déjà noindex. */
 ecrire('espace-client.html', pageEspaceClient());
 
+console.log(`  — ${METIERS.length} pages métier`);
+METIERS.forEach(m => ecrire(`${m.slug}.html`, pageMetier(m)));
+
 console.log('  — realisation-couvreur-proximite-34.html');
 ecrire('realisation-couvreur-proximite-34.html', pageCouvreur());
 
@@ -1533,6 +1615,7 @@ const urls = [
   ['/guides/', 'monthly', '0.7'],
   ...GUIDES.map(g => [`/guides/${g.slug}`, 'yearly', '0.6']),
   ...SERVICES.map(s => [`/${s.slug}`, 'monthly', '0.8']),
+  ...METIERS.map(m => [`/${m.slug}`, 'monthly', '0.8']),
   ...SECTEURS.map(s => [`/${s.slug}`, 'monthly', '0.7']),
   ...VILLES.map(v => [`/${v.slug}`, 'monthly', v.niveau === 1 ? '0.8' : '0.6']),
   ['/mentions-legales', 'yearly', '0.3'],

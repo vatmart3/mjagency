@@ -4684,3 +4684,57 @@ main > section:first-of-type .rs > *{
   .promo__long{display:none}
   .promo__in{font-size:13px}
 }
+
+/* ---------- Les pages métier ----------
+   Même grammaire que les pages services : un hero sombre en deux
+   colonnes, le texte à gauche, la photo du métier à droite. La photo
+   n'est pas en lazy : c'est la plus grande image du premier écran, donc
+   celle que Google chronomètre. */
+.met-hero{
+  padding-top:calc(104px + var(--bandeau-h));
+  padding-bottom:clamp(48px,6vw,88px);
+}
+.met-hero__in{
+  display:grid;grid-template-columns:1.02fr .98fr;
+  gap:clamp(32px,5vw,72px);align-items:center;margin-top:var(--s3);
+}
+.met-hero__in .display{font-size:clamp(32px,4.1vw,50px);line-height:1.06;color:#FFFFFF;margin-top:10px}
+.met-hero__in .lead{margin-top:var(--s3);max-width:44ch}
+.met-hero__img{
+  margin:0;border-radius:var(--r-card);overflow:hidden;
+  box-shadow:var(--shadow-m);
+}
+.met-hero__img img{
+  display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;
+  transition:transform .8s var(--ease);
+}
+.met-hero__img:hover img{transform:scale(1.03)}
+
+/* La liste des points : une ligne forte, une ligne d'explication. Le
+   picto est une clé — ce que la page promet, c'est de donner les moyens,
+   pas de faire à la place. */
+.met-l{list-style:none;display:grid;gap:18px;margin:0;padding:0;max-width:860px}
+.met-l li{
+  display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:start;
+  padding:20px 22px;border-radius:var(--r-card);
+  background:var(--sable-clair);border:1px solid var(--rule);
+}
+.met-l .met__i{
+  width:38px;height:38px;border-radius:11px;flex:none;
+  display:grid;place-items:center;
+  background:var(--violet-pale);color:var(--violet);
+}
+.met-l .met__i svg{width:20px;height:20px}
+.met-l b{
+  display:block;font-family:var(--titre);font-size:var(--t-h3);
+  font-weight:700;letter-spacing:-.018em;color:var(--black);margin-bottom:5px;
+}
+.met-l li > span:last-child{font-size:var(--t-corps);line-height:1.55;color:var(--gray)}
+
+@media (max-width:900px){
+  .met-hero__in{grid-template-columns:1fr}
+  .met-hero__in .lead{max-width:none}
+}
+@media (max-width:560px){
+  .met-l li{grid-template-columns:1fr;gap:12px;padding:18px}
+}

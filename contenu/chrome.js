@@ -13,6 +13,7 @@
 'use strict';
 
 const { SERVICES } = require('./services');
+const { METIERS } = require('./metiers');
 const { SECTEURS } = require('./secteurs');
 const { GUIDES } = require('./guides');
 const { ICONES } = require('./icones');
@@ -165,6 +166,23 @@ ${cartesServices}
         <div class="mega__pied">
 ${carte('/outils-commercants.html#nfc', 'nfc', 'Carte NFC d’avis Google', 'Le client approche son téléphone, l’avis s’ouvre.')}
 ${carte('/outils-commercants.html#fidelite', 'fidelite', 'Carte de fidélité digitale', 'Dix tampons, sans carton qui se perd.', true)}
+        </div>
+      </div>
+    </div>
+
+    <!-- SOLUTIONS — un menu par métier.
+         Il n'a été ajouté qu'une fois les quatre pages métier écrites :
+         un menu qui pointe dans le vide est pire qu'un menu absent.
+         Quatre entrées et pas six — le brief proposait aussi Santé et
+         Immobilier, mais rien dans le projet ne concerne ces secteurs,
+         et il aurait fallu inventer ce qu'on y fait. -->
+    <div class="nav__sous nav__sous--mega">
+      <button type="button" class="nav__sous-b" aria-expanded="false" aria-controls="mega-solutions">
+        Solutions <span class="nav__chev" aria-hidden="true"></span>
+      </button>
+      <div class="mega mega--court" id="mega-solutions">
+        <div class="mega__g mega__g--2">
+${METIERS.map(m => carte(`/${m.slug}.html`, m.ico, m.lienNav, m.ligneNav)).join('\n')}
         </div>
       </div>
     </div>

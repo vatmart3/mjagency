@@ -115,6 +115,30 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://www.mjagency.eu/solutions-commercants</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.mjagency.eu/solutions-artisans</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.mjagency.eu/solutions-restaurants</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.mjagency.eu/solutions-independants</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://www.mjagency.eu/agence-web-bassin-de-thau</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
