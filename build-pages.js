@@ -1302,43 +1302,90 @@ const A_LA_MAIN = ['index.html', 'work.html', 'studio.html', 'contact.html'];
    les prix, pour qu'ils ne puissent pas diverger de contenu/offres.js, et
    la zone d'intervention, pour qu'elle suive la liste des communes. */
 function blocPrixAccueil() {
-  /* L'accueil annonce l'ordre de grandeur, la page des tarifs explique.
-     Les quatre cartes détaillées faisaient ici un écran et demi sur
-     téléphone et on les lisait en diagonale : quelqu'un qui arrive sur
-     l'accueil veut savoir « dans quelle tranche je suis », pas comparer
-     ligne par ligne. Il compare quand il va exprès sur /tarifs.
+  /* =========================================================
+     S5 · LES OFFRES SUR L'ACCUEIL
 
-     Donc quatre lignes cliquables, un prix par ligne, et chacune ouvre
-     sa fiche à l'ancre correspondante. Les chiffres restent les vrais —
-     ce sont ceux de contenu/offres.js, une seule source. */
-  const ligne = o => {
-    const prix = o.prix.toLocaleString('fr-FR').replace(/ | /g, '&nbsp;');
-    const unite = o.unite ? `<span class="tz__unite">${o.unite}</span>` : '';
-    return `        <li>
-          <a href="/tarifs.html#${o.cle}">
-            <span class="tz__nom">${o.nom}</span>
-            <span class="tz__pour">${o.pour.replace(/\.$/, '')}</span>
-            <span class="tz__prix"><span class="tz__des">dès</span> ${prix}&nbsp;<span class="tz__dev">€</span>${unite}</span>
-            <span class="arw" aria-hidden="true">&#8594;</span>
-          </a>
-        </li>`;
+     L'accueil ne portait qu'un rappel de prix en quatre lignes, et
+     renvoyait vers /tarifs. La charte Hostinger met les formules en
+     entier ici, avec un sélecteur de mode de paiement : c'est ce qui
+     est appliqué.
+
+     CE QUI N'EST PAS AFFICHÉ, ET POURQUOI
+     -------------------------------------
+     La charte demande un prix barré au-dessus de chaque gros prix.
+     L'offre réelle est « JUSQU'À −30 % » : appliquer 30 % aux trois
+     formules ferait du « jusqu'à » un mensonge, et afficher un prix
+     remisé que personne n'a arrêté reviendrait à l'inventer. Donc le
+     gros prix reste le vrai prix de contenu/offres.js, la remise est
+     annoncée par son étiquette, et une ligne dit où elle s'applique.
+     TODO: dès que les trois prix remisés sont arrêtés, ils prennent
+     la place du gros prix et le prix actuel passe barré au-dessus.
+
+     Le second onglet ne contient qu'une carte, et c'est exact :
+     l'abonnement n'est pas une quatrième formule, c'est une façon de
+     payer les trois autres. Le dire vaut mieux que d'inventer trois
+     mensualités.
+     ========================================================= */
+  const paiement = OFFRES.filter(o => o.cle !== 'abonnement');
+  const abo = OFFRES.find(o => o.cle === 'abonnement');
+
+  const carte = (o, phare) => {
+    const prix = o.prix.toLocaleString('fr-FR').replace(/ | /g, '&nbsp;');
+    const unite = o.unite ? `<span class="c7__u">${o.unite}</span>` : '';
+    return `        <article class="c7${phare ? ' c7--phare' : ''}">
+          <span class="c7__b" data-remise>Jusqu’à &#8722;30&nbsp;%</span>
+          <h3 class="c7__nom">${o.nom}</h3>
+          <p class="c7__pour">${o.pour}</p>
+          <p class="c7__prix"><span class="c7__des">à partir de</span><b>${prix}</b><span class="c7__dev">&nbsp;€</span>${unite}</p>
+          <p class="c7__rem" data-remise>Remise de fin d’année déduite de votre devis.</p>
+          <a href="/contact?offre=${encodeURIComponent(o.nom)}" class="btn${phare ? ' btn--glow' : ''} c7__cta">Demander un devis</a>
+          <p class="c7__it">Ce qui est compris&nbsp;:</p>
+          <ul class="c7__l">
+${o.inclus.map(i => `            <li>${i}</li>`).join('\n')}
+          </ul>
+          <p class="c7__d">Mise en ligne en ${o.delai}.</p>
+          <a href="/tarifs.html#${o.cle}" class="c7__plus">Voir le détail <span class="arw" aria-hidden="true">&#8594;</span></a>
+        </article>`;
   };
 
-  /* Pas de filet en haut : cette section suit le mouvement sable
-     (études de cas, méthode). C'est le changement de couleur qui la
-     sépare ; un filet d'un pixel posé pile sur la jointure fait sale. */
-  return `  <section class="container pad-y" id="prix">
-    <div class="tz reveal">
-      <div class="tz__txt">
-        <span class="eyebrow">Combien ça coûte&nbsp;?</span>
-        <h2 class="h2">Les prix sont écrits,<br>pas sur demande.</h2>
-        <p class="lead">Quatre formules, un ordre de grandeur annoncé avant le premier rendez-vous. Ce que contient chacune est détaillé sur la page des tarifs.</p>
-        <a href="/tarifs.html" class="btn btn--glow" data-magnetic="0.3">Voir les tarifs en détail <span class="arw" aria-hidden="true">&#8594;</span></a>
-        <p class="tz__n">Devis gratuit, réponse sous 24&nbsp;h. Paiement en 2 ou 3 fois.</p>
+  const onglet = (cle, libelle, actif) =>
+    `      <button type="button" class="ong5__b${actif ? ' est-actif' : ''}" role="tab"
+              id="ong5-${cle}" aria-controls="pan5-${cle}" aria-selected="${actif}"${actif ? '' : ' tabindex="-1"'}>${libelle}</button>`;
+
+  return `  <section class="sur-nuit mouv prix5" id="prix" aria-labelledby="prix5-t">
+    <div class="container pad-y">
+      <div class="sec-head sec-head--centre reveal">
+        <span class="eyebrow">Nos formules</span>
+        <h2 class="h2" id="prix5-t">Un prix écrit,<br>avant de commencer.</h2>
       </div>
-      <ul class="tz__l">
-${OFFRES.map(ligne).join('\n')}
+
+      <div class="ong5 reveal" role="tablist" aria-label="Mode de paiement">
+${onglet('u', 'Paiement unique', true)}
+${onglet('a', 'Abonnement mensuel', false)}
+      </div>
+
+      <ul class="rass5 reveal">
+${REASSURANCE.map(([t, d], i) => `        <li><span class="rass5__i" aria-hidden="true">${ICONES[['tarif', 'eclair', 'bouclier'][i]]}</span><b>${t}</b><span>${d}</span></li>`).join('\n')}
       </ul>
+
+      <div class="prix5__p" id="pan5-u" role="tabpanel" aria-labelledby="ong5-u">
+        <div class="c7l">
+${paiement.map((o, i) => carte(o, i === 1)).join('\n')}
+        </div>
+      </div>
+
+      <div class="prix5__p" id="pan5-a" role="tabpanel" aria-labelledby="ong5-a" hidden>
+        <div class="c7l c7l--seule">
+${carte(abo, true)}
+        </div>
+        <p class="prix5__n">L’abonnement n’est pas une quatrième formule&nbsp;: c’est une façon
+        de payer les trois autres. Le montant exact dépend de celle que vous choisissez — il
+        est chiffré dans le devis, et il ne bouge plus ensuite.</p>
+      </div>
+
+      <p class="prix5__l">
+        <a href="/tarifs.html" class="link-t">Comparer les formules ligne par ligne <span class="arw" aria-hidden="true">&#8594;</span></a>
+      </p>
     </div>
   </section>`;
 }

@@ -5100,3 +5100,148 @@ main > section:first-of-type .rs > *{
   .port img{aspect-ratio:4/3}
   .port::after{inset:34% 0 0}
 }
+
+/* =========================================================
+   S5 · LES OFFRES SUR L'ACCUEIL
+
+   Trois cartes sur fond nuit, celle du milieu détachée. C'est l'effet
+   leurre de la charte : une seule carte est « évidente », les deux
+   autres servent d'ancrage. Elle est détachée par le fond, l'ombre et
+   l'élévation — jamais par une étiquette « la plus populaire », qui
+   serait une affirmation invérifiable.
+   ========================================================= */
+.prix5{padding-block:0}
+
+/* Le sélecteur de mode de paiement. Deux pilules dans une gouttière,
+   la pastille active glisse. role="tablist" et flèches gauche/droite :
+   c'est un sélecteur, pas deux boutons côte à côte. */
+.ong5{
+  display:inline-flex;gap:4px;padding:4px;margin:var(--s4) auto 0;
+  border-radius:var(--pilule);
+  background:rgba(255,255,255,.07);
+  border:1px solid rgba(255,255,255,.14);
+}
+.prix5 .ong5{display:flex;width:max-content;max-width:100%}
+.ong5__b{
+  appearance:none;border:0;cursor:pointer;background:none;
+  padding:11px 22px;border-radius:var(--pilule);
+  font-family:var(--titre);font-size:14.5px;font-weight:600;
+  color:rgba(248,246,241,.72);white-space:nowrap;
+  transition:background .24s var(--ease),color .24s var(--ease);
+}
+.ong5__b:hover{color:#FFFFFF}
+.ong5__b.est-actif{background:var(--violet-clair);color:#15301F}
+
+.rass5{
+  list-style:none;margin:var(--s6) 0;padding:0;
+  display:grid;gap:var(--s3) var(--s6);
+  grid-template-columns:repeat(3,minmax(0,1fr));
+}
+.rass5 li{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;align-items:start}
+.rass5__i{grid-row:1 / 3;color:var(--violet-clair)}
+.rass5__i svg{width:22px;height:22px;display:block}
+.rass5 b{font-family:var(--titre);font-size:15.5px;font-weight:600;color:var(--paper)}
+.rass5 span:not(.rass5__i){font-size:14px;line-height:1.45;color:rgba(248,246,241,.66)}
+
+/* stretch et non start : à start, chaque carte prend la hauteur de son
+   contenu et les trois bas de carte se retrouvent à trois hauteurs
+   différentes — la grille a l'air cassée. Étirées, elles finissent à
+   la même ligne, et « Voir le détail » est poussé en bas par le
+   margin-top:auto de .c7__plus. */
+.c7l{display:grid;gap:var(--s3);grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}
+.c7l--seule{grid-template-columns:minmax(0,420px);justify-content:center}
+
+/* ATTENTION — le piège des jetons contextuels.
+   Cette section est dans .sur-nuit, qui redéfinit --encre en #DCD3BE
+   (du sable, fait pour écrire SUR le vert nuit). Une carte claire qui
+   demande var(--encre) hérite donc d'un texte sable sur fond crème :
+   1,2:1, illisible. Mesuré, pas supposé — et invisible dans le code,
+   puisque la déclaration est correcte.
+   Les deux couleurs des cartes sont donc écrites en clair ici. */
+.c7{
+  position:relative;display:flex;flex-direction:column;
+  padding:28px 26px 26px;border-radius:var(--r-card,24px);
+  background:#F8F6F1;color:#16201A;
+  border:1px solid rgba(22,32,26,.10);
+}
+/* La carte du milieu. Elle sort du rang par le fond sombre, une ombre
+   portée et six pixels d'élévation. Sur téléphone l'élévation est
+   retirée : empilées, les cartes n'ont plus de rang d'où sortir. */
+.c7--phare{
+  background:var(--card-dark,#13241A);color:var(--paper);
+  border-color:rgba(255,255,255,.14);
+  transform:translateY(-6px);
+  box-shadow:0 34px 70px -34px rgba(0,0,0,.8);
+}
+.c7__b{
+  position:absolute;top:-11px;right:20px;
+  padding:5px 11px;border-radius:var(--r-badge,8px);
+  background:var(--violet-btn);color:#FFFFFF;
+  font-family:var(--titre);font-size:11.5px;font-weight:700;
+  letter-spacing:.02em;white-space:nowrap;
+}
+.c7__nom{font-family:var(--titre);font-size:21px;font-weight:700;margin:0;letter-spacing:-.01em}
+.c7__pour{margin:6px 0 0;font-size:14.5px;line-height:1.45;opacity:.76}
+.c7__prix{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 6px;margin:18px 0 0}
+.c7__des{flex:1 0 100%;font-size:13px;opacity:.68}
+.c7__prix b{font-family:var(--titre);font-size:44px;font-weight:700;line-height:1.05;letter-spacing:-.03em}
+.c7__dev,.c7__u{font-family:var(--titre);font-size:19px;font-weight:600}
+.c7__rem{margin:8px 0 0;font-size:12.5px;line-height:1.4;color:var(--violet-btn);font-weight:600}
+.c7--phare .c7__rem{color:var(--violet-clair)}
+.c7__cta{margin-top:18px;width:100%;justify-content:center}
+.c7__it{
+  margin:22px 0 10px;padding-top:18px;
+  border-top:1px solid rgba(22,32,26,.12);
+  font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;opacity:.6;
+}
+.c7--phare .c7__it{border-top-color:rgba(255,255,255,.14)}
+/* Les coches. La couleur ne porte aucune information à elle seule :
+   la coche est une forme, lisible même quand on ne distingue pas le
+   vert du gris. */
+.c7__l{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.c7__l li{
+  position:relative;padding-left:26px;
+  font-size:14.2px;line-height:1.45;
+}
+.c7__l li::before{
+  content:"";position:absolute;left:0;top:.42em;
+  width:13px;height:8px;border-left:2px solid var(--check,#3DDC84);
+  border-bottom:2px solid var(--check,#3DDC84);
+  transform:rotate(-45deg);
+}
+.c7__d{margin:16px 0 0;font-size:13px;opacity:.66}
+.c7__plus{
+  margin-top:auto;padding-top:14px;
+  font-size:14px;font-weight:600;color:inherit;
+  text-decoration:underline;text-underline-offset:4px;
+  text-decoration-color:rgba(124,58,237,.5);
+}
+.c7--phare .c7__plus{text-decoration-color:rgba(255,255,255,.45)}
+.c7__plus:hover{text-decoration-color:currentColor}
+
+.prix5__n{
+  max-width:60ch;margin:var(--s4) auto 0;text-align:center;
+  font-size:14.5px;line-height:1.55;color:rgba(248,246,241,.7);
+}
+.prix5__l{margin:var(--s6) 0 0;text-align:center}
+
+@media (max-width:980px){
+  .rass5{grid-template-columns:1fr;gap:var(--s3)}
+  .c7l{grid-template-columns:1fr;max-width:460px;margin-inline:auto}
+  /* Empilées, les cartes n'ont plus de rang d'où sortir : la carte
+     phare remonte en tête et perd son élévation. La charte le demande
+     aussi — sur mobile, la formule du milieu passe en premier. */
+  .c7--phare{transform:none;order:-1}
+}
+
+/* Le bouton des deux cartes claires. .sur-nuit habille .btn pour un
+   fond sombre — contour clair, texte clair. Posé sur une carte crème,
+   il disparaissait. Écrit en clair ici, pour la même raison que les
+   couleurs de la carte. */
+.c7:not(.c7--phare) .c7__cta{
+  background:none;color:#16201A;border:1px solid rgba(22,32,26,.26);
+}
+.c7:not(.c7--phare) .c7__cta:hover{
+  background:#16201A;color:#F8F6F1;border-color:#16201A;
+}
+.c7:not(.c7--phare) .c7__plus{text-decoration-color:rgba(124,58,237,.55)}

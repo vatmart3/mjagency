@@ -1352,6 +1352,52 @@
     }
   })();
 
+  /* =========================================================
+     S5 · LE SÉLECTEUR DE MODE DE PAIEMENT
+
+     Un vrai sélecteur d'onglets, pas deux boutons côte à côte :
+     role="tablist", flèches gauche/droite, Début et Fin, et un seul
+     onglet dans l'ordre de tabulation à la fois. C'est ce que les
+     lecteurs d'écran attendent d'un groupe marqué tablist — sans ça,
+     le balisage annonce un comportement que la page n'a pas.
+
+     Écrit pour fonctionner avec n'importe quel nombre d'onglets : la
+     page des tarifs en aura d'autres.
+     ========================================================= */
+  (function onglets() {
+    document.querySelectorAll('[role="tablist"]').forEach(liste => {
+      const bs = [...liste.querySelectorAll('[role="tab"]')];
+      if (bs.length < 2) return;
+
+      function montre(b) {
+        bs.forEach(x => {
+          const choisi = x === b;
+          x.classList.toggle('est-actif', choisi);
+          x.setAttribute('aria-selected', choisi ? 'true' : 'false');
+          if (choisi) x.removeAttribute('tabindex'); else x.setAttribute('tabindex', '-1');
+          const pan = document.getElementById(x.getAttribute('aria-controls'));
+          if (pan) pan.hidden = !choisi;
+        });
+      }
+
+      bs.forEach(b => b.addEventListener('click', () => montre(b)));
+
+      liste.addEventListener('keydown', ev => {
+        const i = bs.indexOf(document.activeElement);
+        if (i === -1) return;
+        let j = -1;
+        if (ev.key === 'ArrowRight' || ev.key === 'ArrowDown') j = (i + 1) % bs.length;
+        else if (ev.key === 'ArrowLeft' || ev.key === 'ArrowUp') j = (i - 1 + bs.length) % bs.length;
+        else if (ev.key === 'Home') j = 0;
+        else if (ev.key === 'End') j = bs.length - 1;
+        if (j === -1) return;
+        ev.preventDefault();
+        montre(bs[j]);
+        bs[j].focus();
+      });
+    });
+  })();
+
   if (document.readyState === 'complete') boot();
   else addEventListener('load', boot);
 })();
