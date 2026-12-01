@@ -3884,7 +3884,11 @@ main > section:first-of-type .rs > *{
    écran encore en circulation — deux colonnes de pied ne laissent que
    132 px par colonne. « Montpellier Métropole » et « Formations IA —
    MJ FORM » y débordaient. Une seule colonne en dessous de 400 px. */
-@media (max-width:400px){
+/* Seul le 320 px débordait ; à 375 et 390, deux colonnes passent très
+   bien. Le seuil était à 400 px, ce qui mettait tous les téléphones
+   courants en une seule colonne et donnait un pied de 2 260 px —
+   presque trois écrans rien que pour le plan du site. */
+@media (max-width:360px){
   .footer__cols{grid-template-columns:1fr;gap:var(--s4)}
 }
 
@@ -3894,3 +3898,82 @@ main > section:first-of-type .rs > *{
    les sort de l'ordre de tabulation ; inert ferait pareil mais n'est
    pas encore partout. */
 .ruban-o__p[aria-hidden="true"] a{pointer-events:none}
+
+/* =========================================================
+   CORRECTIONS TÉLÉPHONE — ÉCRIT EN DERNIER, EXPRÈS
+
+   Les règles ajoutées au fil de la refonte ont été écrites à la fin du
+   fichier. À spécificité égale, la dernière gagne — y compris sur une
+   @media écrite plus haut. Mes grilles de bureau ont donc écrasé les
+   repliages mobiles d'origine sans que rien ne le signale : sur un
+   téléphone de 390 px, les blocs alternés restaient en DEUX colonnes
+   de 153 px. C'est ce qui rendait la page illisible.
+
+   Ce bloc est le dernier du fichier. Tout ce qui doit se replier sur
+   un petit écran se replie ici, après tout le reste.
+   ========================================================= */
+@media (max-width:860px){
+  /* Les blocs alternés : une colonne, l'image au-dessus du texte.
+     --rev n'a plus de sens en colonne : en pile, c'est l'ordre du
+     document qui compte, et l'image doit toujours venir en premier. */
+  .feature{
+    grid-template-columns:1fr;
+    gap:var(--s4);padding:0;
+  }
+  .feature__viz{order:-1;aspect-ratio:16/10}
+  .feature__viz--local{aspect-ratio:1/.92}
+  .feature--rev .feature__txt{order:0}
+  .feature + .feature{padding-top:var(--s6)}
+  .features{gap:var(--s6)}
+  .feature__t{font-size:clamp(23px,6.2vw,30px)}
+  .feature__d{max-width:none}
+  .feature .btn{width:100%;justify-content:center}
+}
+
+/* ---------- Le rythme vertical ----------
+   L'accueil faisait nnn écrans de haut sur téléphone, parce que chaque
+   section gardait l'air d'un écran large. Sur un petit écran, l'air se
+   paie en défilement : on resserre. */
+@media (max-width:700px){
+  :root{ --sec: 56px; --s8: 60px; --s6: 44px; }
+  .pad-y{padding-block:var(--sec)}
+  .sec-head{margin-bottom:var(--s4)}
+  .sec-head .lead{max-width:none}
+  .confiance,.appel{margin-block:var(--s6);padding-block:var(--s6)}
+  .hero-bloc{margin-bottom:var(--s4)}
+  .bande-sec{padding-block:var(--s3) var(--s4)}
+}
+
+/* ---------- Les boutons, pleine largeur ----------
+   Deux boutons côte à côte dans 358 px donnent deux cibles de 170 px
+   qu'on rate une fois sur trois. Empilés, ils font la largeur du pouce. */
+@media (max-width:560px){
+  .hero__actions{flex-direction:column;align-items:stretch;width:100%}
+  .hero__actions .btn{width:100%;justify-content:center}
+  .hero__actions .link-t{justify-content:center;padding-block:10px}
+  .sec-head--rang .btn{width:100%;justify-content:center}
+}
+
+/* Le pictogramme générique de cadre photo se lisait comme une image
+   cassée — exactement ce qu'il ne faut pas sur une carte qui dit
+   « voici nos autres projets ». Il devient quatre miniatures et un
+   « plus » : on comprend qu'il y en a d'autres, pas qu'il en manque. */
+.cas__viz--plus{position:relative;display:grid;place-items:center;background:var(--sable-clair)}
+.plus-m{
+  display:grid;grid-template-columns:1fr 1fr;gap:8px;
+  width:62%;
+}
+.plus-m i{
+  display:block;aspect-ratio:1.4;border-radius:7px;
+  background:var(--white);box-shadow:var(--shadow-s);
+}
+.plus-m i:nth-child(1){background:var(--foret)}
+.plus-m i:nth-child(4){background:var(--violet-pale)}
+.plus-n{
+  position:absolute;right:14%;bottom:12%;
+  width:38px;height:38px;border-radius:50%;
+  display:grid;place-items:center;
+  background:var(--foret);color:#FFFFFF;
+  font-family:var(--titre);font-size:21px;font-weight:700;line-height:1;
+  box-shadow:var(--shadow-m);
+}

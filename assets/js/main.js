@@ -1059,6 +1059,23 @@
       });
     }
 
+    /* Les photos des panneaux masqués portent loading="lazy" ET sont
+       dans un élément [hidden] : le navigateur ne les demande donc
+       jamais tant qu'on n'a pas changé d'onglet. Au premier clic, on
+       voyait un cadre vide le temps du téléchargement.
+
+       Dès que la page est calme, on les passe en chargement immédiat.
+       Elles arrivent pendant qu'on lit le premier panneau, et le
+       changement d'onglet est instantané. requestIdleCallback plutôt
+       qu'un setTimeout : on attend que le navigateur n'ait plus rien
+       d'urgent, pas un délai deviné. */
+    const precharger = () => {
+      document.querySelectorAll('.onglets__p[hidden] img[loading="lazy"]')
+        .forEach(img => { img.loading = 'eager'; });
+    };
+    if ('requestIdleCallback' in window) requestIdleCallback(precharger, { timeout: 2500 });
+    else setTimeout(precharger, 1200);
+
     bs.forEach((b, i) => {
       b.addEventListener('click', () => montrer(b));
       b.addEventListener('keydown', ev => {
