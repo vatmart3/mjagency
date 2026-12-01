@@ -11,6 +11,7 @@ const fs = require('fs');
 const path = require('path');
 const G = require('./build-locales.js');
 const { MJFORM } = require('./contenu/chrome');
+const { ICONES } = require('./contenu/icones');
 
 const {
   ANNONCE, VILLES, SECTEURS, SERVICES, GUIDES, OFFRES, OPTIONS, SUR_MESURE, REASSURANCE,
@@ -992,7 +993,7 @@ function recoller() {
     }
 
     const blocs = [
-      ['<div class="annonce"', '</div>\n</div>', ANNONCE],
+      ['<div class="annonce"', '<!-- /annonce -->', ANNONCE],
       ['<header class="nav"', '</header>', NAV],
       ['<nav class="mobile-menu"', '</nav>', MENU],
       ['<footer class="footer container">', '</footer>', PIED]
@@ -1021,6 +1022,17 @@ function recoller() {
             contenu + `\n` + h.slice(j);
       }
     }
+
+    /* Les pages écrites à la main appellent un picto par son nom —
+       ICONE_MAISON — plutôt que d'en recopier le SVG. Une seule source
+       (contenu/icones.js), et un nom inconnu est signalé plutôt que
+       laissé tel quel dans la page. */
+    h = h.replace(/ICONE_([A-Z_]+)/g, (m, nom) => {
+      const cle = nom.toLowerCase().replace(/_/g, '-');
+      const ico = ICONES[cle];
+      if (!ico) { console.warn(`  ! ${f} : picto inconnu « ${cle} »`); return ''; }
+      return ico;
+    });
 
     h = liensPropres(h);
     if (h !== avant) { fs.writeFileSync(p, h); touchees++; }

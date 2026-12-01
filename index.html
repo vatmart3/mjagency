@@ -71,13 +71,14 @@
 <body class="p-home">
 <div class="annonce" id="annonce" hidden>
   <div class="annonce__in">
-    <span class="annonce__t">Audit gratuit de votre présence en ligne — réponse sous 48&nbsp;h</span>
-    <button type="button" class="annonce__go" data-audit>Je le demande <span class="arw" aria-hidden="true">&#8594;</span></button>
+    <span class="annonce__t">Audit gratuit<span class="annonce__long"> de votre présence en ligne</span> — réponse sous 48&nbsp;h</span>
+    <button type="button" class="annonce__go" data-audit>Je le demande<span class="arw" aria-hidden="true">&#8594;</span></button>
   </div>
   <button type="button" class="annonce__x" aria-label="Fermer l’annonce">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
   </button>
 </div>
+<!-- /annonce -->
 
 
 <header class="nav">
@@ -247,22 +248,74 @@
 
   <!-- HERO -->
   <section class="hero container">
-    <h1 class="hero__title display">
-      <span class="eyebrow hero__eyebrow">Agence web · Bassin de Thau &amp; partout en France</span>
-      <span class="line"><span>Le site qui donne envie de vous choisir.</span></span>
-    </h1>
-    <div class="hero__meta">
-      <p class="lead">Nous sommes deux créatifs basés à Sète. Nous concevons des sites web modernes, rapides et pensés pour transformer vos visiteurs en clients — partout en France.</p>
+    <div class="hero__txt">
+      <h1 class="hero__title display">
+        <span class="eyebrow hero__eyebrow">Agence web · Sète &amp; Bassin de Thau</span>
+        <span class="line"><span>Votre commerce mérite</span></span>
+        <span class="line"><span>un site qui fait venir</span></span>
+        <span class="line"><span>des clients.</span></span>
+      </h1>
+      <p class="lead hero__lead">Nous sommes deux, installés à Sète. Nous construisons des sites
+      pour les commerçants et les artisans de Frontignan, Montpellier et de tout l’Hérault —
+      avec un prix annoncé avant de commencer.</p>
+
       <div class="hero__actions">
-        <a href="contact.html" class="btn btn--glow">Parlons de votre projet</a>
-        <a href="work.html" class="link-t">Découvrir nos réalisations <span class="arw" aria-hidden="true">↗</span></a>
+        <button type="button" class="btn btn--glow" data-audit>Demander mon audit gratuit</button>
+        <a href="work.html" class="link-t">Voir nos réalisations <span class="arw" aria-hidden="true">↗</span></a>
+      </div>
+
+      <ul class="gages" aria-label="Nos engagements">
+        <li><span class="gages__i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.6 10.4 12 3.6l8.4 6.8"/><path d="M5.6 9v10.2a1.2 1.2 0 0 0 1.2 1.2h10.4a1.2 1.2 0 0 0 1.2-1.2V9"/><path d="M9.8 20.4v-5.6h4.4v5.6"/></svg></span>Agence basée à Sète</li>
+        <li><span class="gages__i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.5 11.6a7.6 7.6 0 0 1-8.2 7.6 8.6 8.6 0 0 1-2.4-.4l-5.4 1.5 1.5-4.6a7.4 7.4 0 0 1-1.1-4.1 7.6 7.6 0 0 1 8.2-7.6 7.7 7.7 0 0 1 7.4 7.6Z"/></svg></span>Un seul interlocuteur</li>
+        <li><span class="gages__i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11.1 3.2H19a1.8 1.8 0 0 1 1.8 1.8v7.9a1.8 1.8 0 0 1-.5 1.3l-6.9 6.9a1.8 1.8 0 0 1-2.6 0l-7-7a1.8 1.8 0 0 1 0-2.6l6.9-6.9a1.8 1.8 0 0 1 1.3-.5Z"/><circle cx="16.1" cy="7.9" r="1.3"/></svg></span>Prix affichés, sans surprise</li>
+      </ul>
+
+      <!-- NOTE GOOGLE — en attente du chiffre réel.
+           La charte demande « [NOTE] ★ sur [NB] avis ». Ni la note ni le
+           nombre ne figurent dans le projet, et ils ne s'inventent pas :
+           une note affichée est une allégation commerciale, vérifiable
+           d'un clic sur la fiche Google. Dès que vous me donnez les deux,
+           la ligne ci-dessous remplace ce commentaire — et le champ
+           aggregateRating des données structurées reste, lui,
+           délibérément absent : Google interdit à un site de publier sa
+           propre note en données structurées.
+           TODO: <p class="hero__note">[NOTE] ★ sur [NB] avis Google</p> -->
+      <p class="hero__note">
+        <a href="work.html" class="hero__note-l">Trois avis clients, reproduits mot pour mot <span class="arw" aria-hidden="true">↗</span></a>
+      </p>
+    </div>
+
+    <div class="hero__viz" aria-hidden="true">
+      <div class="pile">
+        <div class="pile__ecran pile__ecran--arriere">
+          <div class="pile__barre"><i></i><i></i><i></i><span>un-site-client.fr</span></div>
+          <div class="pile__page">
+            <div class="pile__bloc pile__bloc--h"></div>
+            <div class="pile__l"></div><div class="pile__l pile__l--court"></div>
+            <div class="pile__grille"><i></i><i></i><i></i></div>
+          </div>
+        </div>
+        <div class="pile__ecran pile__ecran--avant">
+          <div class="pile__barre"><i></i><i></i><i></i><span>votre-commerce.fr</span></div>
+          <div class="pile__page">
+            <div class="pile__hero">
+              <span class="pile__t1"></span><span class="pile__t2"></span>
+              <span class="pile__btn"></span>
+            </div>
+            <div class="pile__grille"><i></i><i></i><i></i></div>
+            <div class="pile__l"></div><div class="pile__l pile__l--court"></div>
+          </div>
+        </div>
+        <div class="pile__tel">
+          <div class="pile__tel-encoche"></div>
+          <div class="pile__tel-page">
+            <span class="pile__t1"></span>
+            <span class="pile__l"></span><span class="pile__l pile__l--court"></span>
+            <span class="pile__btn"></span>
+          </div>
+        </div>
       </div>
     </div>
-    <ul class="trust" aria-label="Chiffres clés">
-      <li><b><span>11</span></b> sites livrés</li>
-      <li><b><span>2</span></b> ans d’activité</li>
-      <li><b><span>30</span><span class="u"> j</span></b> de délai moyen</li>
-    </ul>
   </section>
 
   <!-- CE QUE NOUS FAISONS -->
