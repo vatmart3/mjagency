@@ -3522,106 +3522,79 @@ main > section:first-of-type .rs > *{
   margin-bottom:var(--s6);
 }
 /* =========================================================
-   LE PREMIER ÉCRAN : UNE PHOTO, PLEINE HAUTEUR
+   LE PREMIER ÉCRAN : VERT NUIT ET HALO VIOLET
 
-   Le hero était un aplat vert avec une maquette dessinée à droite.
-   Il tient maintenant tout l'écran et porte une photographie : un
-   marché de village du Midi, c'est-à-dire exactement les gens pour qui
-   ce site est fait.
+   La photographie a quitté le premier écran — le client a tranché.
+   Reste un aplat de vert nuit, un halo violet qui monte du bas, et
+   rien d'autre derrière le texte.
+
+   Le halo est une ellipse large et basse, pas un cercle centré. Un
+   cercle au milieu de l'écran donne cette lueur de projecteur qu'on
+   voit sur un site sur deux ; une ellipse posée sous la ligne de
+   texte se lit comme une lumière qui vient du sol, et laisse le haut
+   de l'écran tranquille pour l'en-tête.
+
+   Il ne va pas jusqu'au bord du bloc : il atteint la transparence
+   avant, sinon le bord du dégradé se voit comme une couture — déjà
+   payé une fois sur la version photographique.
 
    100svh et non 100vh : sur un téléphone, vh compte la hauteur AVANT
-   que la barre d'adresse ne se rétracte, et le bas du hero passait
-   derrière elle. svh est la petite hauteur, celle qui reste visible en
-   permanence.
-
-   Bords droits : le bloc n'a plus de coins arrondis. L'arrondi venait
-   de la mise en page de référence, où le premier écran s'arrêtait en
-   courbe ; sur une image pleine largeur il coupait le ciel et la mer en
-   deux virages, et la photo avait l'air posée dans une boîte.
-
-   overflow:hidden reste utile : il borne l'image au bloc, quelle que
-   soit la hauteur que prend object-fit.
+   que la barre d'adresse ne se rétracte, et le bas du premier écran
+   passait derrière elle. svh est la petite hauteur, celle qui reste
+   visible en permanence.
    ========================================================= */
-.hero-plein{
+.hero-nuit{
   position:relative;isolation:isolate;overflow:hidden;
   min-height:100svh;display:flex;align-items:center;
-  margin-bottom:var(--s6);
+  margin-bottom:0;
 }
-.hero-fond{position:absolute;inset:0;z-index:0;pointer-events:none}
-.hero-fond img{
-  display:block;width:100%;height:100%;
-  object-fit:cover;
-  /* Comparé sur trois cadrages. Au centre, le quai se retrouvait coincé
-     contre le bord droit ; trop à droite, il était coupé. À 66 % la
-     ville tient sa place et sa lueur se diffuse derrière le texte —
-     c'est ce qui rend le premier écran chaleureux plutôt que sombre. */
-  object-position:66% 45%;
-}
-
-/* LE VOILE — juste ce qu'il faut pour lire, pas un mur
-
-   Première version : trois couches de vert nuit, dont un aplat
-   uniforme. Le texte était parfaitement lisible et la photo avait
-   disparu — on ne distinguait qu'un fantôme derrière un mur vert. Une
-   image qu'on ne voit pas ne sert à rien.
-
-   Celle-ci n'a plus de vert du tout. Deux dégradés d'un gris très
-   sombre et presque neutre :
-
-   — une diagonale dense à gauche, là où se trouve le texte, qui
-     s'efface complètement à droite où la photo reste intacte ;
-   — un liseré haut et bas, pour que l'en-tête et le bas du bloc ne
-     flottent pas sur une zone claire.
-
-   Le centre et la droite ne reçoivent presque rien : les pierres, les
-   figues et la lumière du marché gardent leurs couleurs. C'est ce qui
-   rend le premier écran accueillant plutôt qu'austère.
-
-   Les valeurs ne sont pas choisies à l'œil : les contrastes du titre,
-   du chapô et des gages ont été mesurés sur le rendu réel, sur la
-   photo, et non sur une couleur supposée.
-   ========================================================= */
-.hero-fond::after{
-  content:"";position:absolute;inset:0;
+.hero-halo{
+  position:absolute;z-index:0;pointer-events:none;
+  left:50%;bottom:-34%;transform:translateX(-50%);
+  width:min(1500px,135vw);height:min(1050px,105vh);
   background:
-    linear-gradient(94deg, rgba(14,20,16,.62) 0%, rgba(14,20,16,.44) 34%,
-                           rgba(14,20,16,.20) 66%, rgba(14,20,16,.08) 100%),
-    linear-gradient(180deg, rgba(14,20,16,.56) 0%, rgba(14,20,16,0) 24%,
-                            rgba(14,20,16,0) 74%, rgba(14,20,16,.50) 100%);
+    radial-gradient(46% 50% at 50% 50%,
+      rgba(124,58,237,.50) 0%, rgba(124,58,237,.26) 42%,
+      rgba(124,58,237,.07) 72%, rgba(124,58,237,0) 100%),
+    radial-gradient(70% 46% at 50% 64%,
+      rgba(31,61,43,.80) 0%, rgba(31,61,43,.34) 55%,
+      rgba(31,61,43,0) 100%);
 }
-
-/* L'OMBRE QUI SUIT LE TEXTE
-
-   Mesuré sur les pixels réels, pas sur une couleur supposée : avec le
-   seul dégradé ci-dessus, le chapô tombait à 2,77:1 sur un grand écran
-   et à 1,14:1 sur un téléphone. Le mur en pierre est au soleil, et un
-   dégradé qui va de gauche à droite ne protège rien quand le texte
-   occupe toute la largeur, ce qui est le cas sur téléphone.
-
-   Assombrir davantage toute l'image réglait le contraste et tuait la
-   photo — c'est la version qu'on vient justement d'abandonner. Donc
-   l'ombre est attachée au BLOC DE TEXTE : elle le déborde largement,
-   s'efface en ellipse, et le reste de la photo n'est pas touché. Elle
-   suit le texte quelle que soit la largeur de l'écran, sans qu'il faille
-   réécrire un dégradé par point de rupture. */
-.hero__txt{position:relative;isolation:isolate}
-.hero__txt::before{
-  content:"";position:absolute;z-index:-1;pointer-events:none;
-  /* La boîte déborde très largement le texte, et l'ellipse est petite
-     DEVANT elle. C'est la seule façon d'être sûr que le dégradé a
-     atteint la transparence avant le bord : au-delà de sa dernière
-     étape, un dégradé garde sa dernière couleur, mais s'il n'a pas fini
-     de s'éteindre au bord de la boîte, le bord se voit. La première
-     version laissait une couture verticale nette en plein milieu de la
-     photo — visible à l'œil sur la capture, pas dans les mesures. */
-  inset:-70% -130% -70% -70%;
-  background:radial-gradient(42% 46% at 29% 50%,
-    rgba(9,13,10,.93) 0%, rgba(9,13,10,.90) 46%,
-    rgba(9,13,10,.62) 74%, rgba(9,13,10,0) 100%);
+/* Le grain. Une turbulence SVG de 120 px répétée, à 4 % : sans lui, un
+   dégradé de cette taille se découpe en bandes visibles sur les écrans
+   qui n'affichent que 8 bits par couleur — c'est-à-dire la plupart. Le
+   bruit casse les bandes. Il pèse 220 octets et ne demande aucun
+   fichier. */
+.hero-nuit::after{
+  content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  opacity:.045;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 /* Le contenu repasse devant les deux couches. */
-.hero-plein .hero{position:relative;z-index:1}
+.hero-nuit .hero{position:relative;z-index:1}
 
+/* Le premier écran est centré, comme la mise en page de référence. La
+   colonne de texte est bornée à 20 mots par ligne au plus : au-delà,
+   un titre centré devient pénible à suivre, l'œil ne retrouve plus le
+   début de la ligne suivante. */
+.hero-nuit .hero{
+  justify-items:center;text-align:center;
+  padding-top:calc(132px + var(--bandeau-h));
+  padding-bottom:var(--s6);
+}
+.hero-nuit .hero__txt{max-width:58rem;margin-inline:auto}
+.hero-nuit .hero__lead{margin-inline:auto;max-width:52ch}
+.hero-nuit .hero__actions{justify-content:center}
+
+/* Le titre monte à 84 px et non aux 96 px de la charte. Mesuré : à
+   96 px, la troisième ligne plus la pastille dépassaient de l'écran
+   sur un portable de 900 px de haut. Un titre qu'on ne lit pas en
+   entier n'est pas un grand titre. Le lettrage se resserre quand la
+   taille monte, sinon les grandes capitales flottent. */
+.hero-nuit .hero__title{
+  font-size:clamp(38px,6.1vw,84px);line-height:1.02;
+  letter-spacing:-.034em;font-weight:700;
+}
 .hero-bloc .hero{padding-bottom:var(--s4)}
 .hero-bloc .hero__title{color:#FFFFFF}
 .hero-bloc .hero__lead{color:#DCD3BE}
@@ -4616,8 +4589,8 @@ main > section:first-of-type .rs > *{
    ne sert à rien — c'est la leçon de la version verte. */
 @media (max-width:560px){
   .hero{padding-top:calc(78px + var(--bandeau-h));padding-bottom:var(--s4)}
-  .hero-plein .hero__lead{font-size:16px;line-height:1.5;margin-top:var(--s2)}
-  .hero-plein .hero__actions{margin-top:var(--s3)}
+  .hero-nuit .hero__lead{font-size:16px;line-height:1.5;margin-top:var(--s2)}
+  .hero-nuit .hero__actions{margin-top:var(--s3)}
   /* L'ombre s'arrête plus haut : le ciel de l'image est déjà sombre,
      c'est le quai éclairé du bas qu'il faut laisser voir. Avec
      l'ellipse précédente, le téléphone n'affichait plus qu'un filet
@@ -4853,3 +4826,277 @@ main > section:first-of-type .rs > *{
 .nav__co,
 .nav__ia,
 .nav__tel{white-space:nowrap}
+
+/* =========================================================
+   S2 · LA BARRE D'AUDIT
+
+   Une pilule de verre sombre posée sous le premier écran. Elle
+   n'interroge aucun index : elle recopie ce qu'on y écrit dans la
+   fenêtre d'audit. D'où le bouton « Audit gratuit » et non
+   « Rechercher » — le libellé dit ce qui va réellement se passer.
+
+   Le champ est à 16 px et pas moins : en dessous, Safari sur iPhone
+   zoome la page à la mise au point et on ne revient jamais au cadrage
+   d'origine.
+   ========================================================= */
+
+/* Un libellé lu par les lecteurs d'écran et par eux seuls. Le champ a
+   bien un <label>, mais l'afficher dédoublerait l'invite qui se tape
+   déjà dans le champ. On ne le remplace pas par un placeholder seul :
+   un placeholder disparaît à la première lettre. */
+.vh{
+  position:absolute;width:1px;height:1px;margin:-1px;padding:0;
+  overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0;
+}
+
+.abar{padding-block:clamp(26px,3.4vw,44px)}
+
+.abar__in{
+  display:flex;align-items:center;gap:clamp(18px,2.6vw,34px);
+}
+
+.rech{
+  flex:1 1 auto;min-width:0;
+  display:flex;align-items:center;gap:10px;
+  height:60px;padding:0 6px 0 20px;
+  border-radius:var(--pilule);
+  background:rgba(255,255,255,.07);
+  border:1px solid rgba(255,255,255,.17);
+  transition:border-color .22s var(--ease),background .22s var(--ease);
+}
+/* Le contour se renforce quand le champ a le focus, et le halo reste
+   visible : c'est l'anneau de mise au point, on ne le supprime pas. */
+.rech:focus-within{background:rgba(255,255,255,.11);border-color:rgba(255,255,255,.42)}
+.rech__i{flex:none;display:inline-flex;color:rgba(248,246,241,.6)}
+.rech__i svg{width:20px;height:20px}
+.rech__q{
+  flex:1 1 auto;min-width:0;
+  background:none;border:0;outline:0;padding:0;
+  font-family:var(--font);font-size:16px;color:var(--paper);
+}
+.rech__q::placeholder{color:rgba(248,246,241,.52)}
+.rech__b{
+  flex:none;height:48px;padding:0 26px;border:0;cursor:pointer;
+  border-radius:var(--pilule);
+  background:var(--violet-clair);color:#15301F;
+  font-family:var(--titre);font-size:15px;font-weight:700;
+  white-space:nowrap;
+  transition:background .2s var(--ease),transform .2s var(--ease);
+}
+.rech__b:hover{background:#DCD3FE}
+.rech__b:active{transform:scale(.97)}
+
+.abar__n{
+  flex:none;max-width:30ch;margin:0;
+  font-size:14px;line-height:1.5;color:rgba(248,246,241,.7);
+}
+.abar__n b{color:var(--paper);font-weight:600}
+
+/* Le curseur qui clignote au bout de l'invite qui se tape. Il ne vit
+   que pendant la frappe : une fois l'invite posée, il s'efface, sinon
+   il attire l'œil en permanence sur un champ vide. */
+.rech--tape .rech__q::placeholder{color:rgba(248,246,241,.72)}
+
+@media (max-width:1060px){
+  .abar__in{flex-direction:column;align-items:stretch}
+  .abar__n{max-width:none;text-align:center}
+  .abar__n br{display:none}
+}
+/* Au téléphone la pilule se déplie en carte : le champ sur une ligne,
+   le bouton sur la suivante. Un bouton de 26 px de côtés dans une
+   pilule de 60 px ne laisse plus de place au texte sous 560 px — et un
+   champ de saisie trop court fait taper à l'aveugle. Un filet sépare
+   les deux : sans lui, la carte ressemble à une boîte dans une boîte. */
+@media (max-width:560px){
+  .rech{
+    height:auto;flex-wrap:wrap;border-radius:20px;
+    padding:0 6px 6px;row-gap:0;column-gap:10px;
+  }
+  .rech__i{margin-left:10px}
+  .rech__q{flex:1 1 60%;padding:17px 8px 17px 0}
+  .rech__b{
+    width:100%;height:52px;margin:0;border-radius:15px;
+    box-shadow:0 -1px 0 rgba(255,255,255,.14);
+  }
+}
+
+/* =========================================================
+   S3 · LA PASTILLE DE L'OFFRE
+
+   Un rectangle violet légèrement de travers, posé sous le titre, avec
+   une étoile blanche agrafée dans son coin haut gauche.
+
+   La rotation est de −2° et non des −1,5° de la charte : à −1,5° sur
+   un bloc de cette taille, l'œil ne sait pas si c'est voulu ou si
+   quelque chose a glissé. Deux degrés se lisent comme une intention.
+
+   Le chiffre ne monte pas au-dessus de 66 px. Au-delà, il passe devant
+   le titre — or le titre est ce que le visiteur doit lire en premier,
+   et la remise ce qui le décide ensuite. L'ordre compte.
+   ========================================================= */
+.tampon{
+  display:inline-flex;align-items:center;gap:clamp(14px,1.6vw,22px);
+  position:relative;margin:var(--s4) 0 0;
+  padding:clamp(12px,1.5vw,18px) clamp(20px,2.4vw,30px);
+  border-radius:var(--r-btn,12px);
+  background:var(--violet-btn);color:#FFFFFF;text-align:left;
+  transform:rotate(-2deg);
+  box-shadow:0 24px 54px -24px rgba(9,13,10,.8);
+}
+.tampon__n{
+  font-family:var(--titre);font-weight:700;
+  font-size:clamp(34px,4.3vw,66px);line-height:1;letter-spacing:-.035em;
+  white-space:nowrap;
+}
+.tampon__q{
+  font-size:clamp(13px,1.05vw,15.5px);line-height:1.38;
+  color:rgba(255,255,255,.93);
+}
+
+/* L'étoile : seize pointes, agrafée sur le coin haut gauche. Le mot est
+   écrit DANS le HTML et superposé, pas dessiné dans le SVG — un texte
+   en SVG ne suit pas la taille de police choisie par le visiteur. */
+.tampon__et{
+  position:absolute;left:-30px;top:-28px;
+  width:clamp(58px,5vw,74px);height:clamp(58px,5vw,74px);
+  display:grid;place-items:center;
+  transform:rotate(-12deg);
+}
+.tampon__et svg{position:absolute;inset:0;width:100%;height:100%;fill:#FFFFFF}
+.tampon__et b{
+  position:relative;font-family:var(--titre);
+  font-size:clamp(10px,.85vw,12px);font-weight:800;letter-spacing:.02em;
+  color:var(--violet-btn);
+}
+
+/* L'entrée : elle arrive après le titre, en tournant un peu plus que
+   sa position finale — le geste d'un tampon qu'on pose. Transform et
+   opacity seulement, rien qui fasse recalculer la mise en page. */
+@media (prefers-reduced-motion:no-preference){
+  .tampon{animation:tampon-pose .6s var(--ease) .42s both}
+  @keyframes tampon-pose{
+    from{opacity:0;transform:rotate(-9deg) scale(1.13)}
+    to  {opacity:1;transform:rotate(-2deg) scale(1)}
+  }
+}
+
+/* Sous 620 px, le chiffre et sa ligne ne tiennent plus côte à côte :
+   la pastille s'empile et se recentre. L'étoile revient à l'intérieur
+   du cadre, sinon elle sort de l'écran. */
+@media (max-width:620px){
+  .tampon{
+    display:flex;flex-direction:column;align-items:flex-start;gap:4px;
+    margin-top:var(--s3);padding:16px 20px 18px;
+  }
+  .tampon__et{left:auto;right:-16px;top:-24px}
+}
+
+/* =========================================================
+   S4 · LE BANDEAU DE CONFIANCE
+
+   Une bande sombre juste sous le premier écran, qui recueille les
+   trois gages et le lien vers les avis. Ils étaient dans le hero :
+   ils l'allongeaient sans rien ajouter à la promesse.
+
+   Filet en haut seulement. Deux filets auraient enfermé la bande
+   dans un cadre, et un cadre sur une bande pleine largeur se voit
+   comme une erreur.
+   ========================================================= */
+.conf{padding-block:clamp(18px,2vw,26px);border-top:1px solid rgba(255,255,255,.10)}
+.conf__in{
+  display:flex;flex-wrap:wrap;align-items:center;
+  justify-content:space-between;gap:14px clamp(20px,3vw,44px);
+}
+/* .gages pose un filet et une marge haute pour son usage d'origine,
+   dans la colonne du hero. Ici la bande fait déjà le travail. */
+.conf__g{border-top:0;margin:0;padding:0}
+.conf__a{margin:0}
+.conf__l{
+  font-size:14.5px;color:#FFFFFF;
+  text-decoration:underline;text-underline-offset:4px;
+  text-decoration-color:rgba(255,255,255,.42);
+  transition:text-decoration-color .2s var(--ease);
+}
+.conf__l:hover{text-decoration-color:#FFFFFF}
+@media (max-width:860px){
+  .conf__in{justify-content:center;text-align:center}
+}
+
+/* ---------- Le premier écran sur un écran BAS ----------
+   Mesuré : les deux boutons sortaient du cadre de 104 px sur un
+   portable de 1 280 × 720 et de 200 px sur un téléphone de 360 × 640.
+   La largeur n'y est pour rien — c'est la hauteur qui manque, et une
+   règle en max-width ne l'aurait jamais vu.
+
+   Sur les écrans vraiment bas, le premier écran renonce à faire
+   exactement 100 svh. Un bouton d'appel coupé coûte plus cher qu'un
+   premier écran qui dépasse de deux centimètres. */
+@media (max-height:820px){
+  .hero-nuit .hero{
+    padding-top:calc(102px + var(--bandeau-h));
+    padding-bottom:var(--s4);
+  }
+  .hero-nuit .hero__title{font-size:clamp(32px,4.9vw,58px)}
+  .hero-nuit .hero__lead{margin-top:var(--s2)}
+  .tampon{margin-top:var(--s3)}
+  .tampon__n{font-size:clamp(30px,3.4vw,48px)}
+}
+/* Sous 690 px de haut — un vieux téléphone de 640, un portable 13 pouces
+   en fenêtre réduite — le premier écran renonce à faire exactement un
+   écran. Mesuré à 360 × 640 : il faudrait retirer 147 px pour que les
+   deux boutons tiennent. On en récupère la plus grande part en
+   resserrant, et on laisse le reste défiler : rien n'est coupé, le
+   second bouton demande un petit geste. Le titre, la remise et le
+   bouton principal, eux, restent visibles sans toucher à l'écran. */
+@media (max-height:690px){
+  .hero-nuit{min-height:auto}
+  .hero-nuit .hero{padding-top:calc(88px + var(--bandeau-h));padding-bottom:var(--s3)}
+  .hero-nuit .hero__title{font-size:clamp(26px,4.2vw,40px);line-height:1.06}
+  .hero-nuit .hero__lead{font-size:14.5px;line-height:1.46;margin-top:12px}
+  .tampon{margin-top:14px;padding:12px 18px 13px}
+  .tampon__n{font-size:clamp(26px,2.8vw,38px)}
+  .tampon__q{font-size:12.5px}
+  .hero-nuit .hero__actions{margin-top:16px;gap:10px}
+}
+
+/* =========================================================
+   LA BANDE DU LITTORAL
+
+   L'illustration du port, descendue du premier écran. Une bande
+   large, un peu basse, avec une phrase posée dessus en bas à gauche.
+
+   Le ratio est forcé à 21/9 sur grand écran : l'image fait 16/9, et
+   la laisser à sa hauteur naturelle donnait un pavé de 700 px qui
+   coupait la page en deux. Recadrée, elle devient une respiration.
+   ========================================================= */
+.port{
+  position:relative;overflow:hidden;
+  border-radius:var(--radius-xl);
+  margin-inline:clamp(12px,2.4vw,28px);
+  margin-block:var(--sec);
+}
+.port picture{display:block}
+.port img{
+  display:block;width:100%;height:100%;
+  aspect-ratio:21/9;object-fit:cover;object-position:66% 52%;
+}
+/* Le voile ne couvre que le bas : la phrase y est posée, et le haut de
+   l'image reste à sa luminosité d'origine. Un voile uniforme aurait
+   éteint tout le couchant pour protéger deux lignes de texte. */
+.port::after{
+  content:"";position:absolute;inset:40% 0 0;pointer-events:none;
+  background:linear-gradient(180deg,
+    rgba(9,13,10,0) 0%, rgba(9,13,10,.34) 48%, rgba(9,13,10,.78) 100%);
+}
+.port__l{
+  position:absolute;z-index:1;left:clamp(20px,3.4vw,52px);
+  right:clamp(20px,3.4vw,52px);bottom:clamp(18px,2.6vw,38px);
+  max-width:34ch;margin:0;
+  font-family:var(--titre);font-weight:500;
+  font-size:clamp(16px,1.5vw,22px);line-height:1.36;
+  color:#FFFFFF;text-shadow:0 1px 14px rgba(9,13,10,.55);
+}
+@media (max-width:760px){
+  .port img{aspect-ratio:4/3}
+  .port::after{inset:34% 0 0}
+}

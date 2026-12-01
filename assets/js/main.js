@@ -1116,6 +1116,84 @@
       const ouvrir = audit(true);
       if (ouvrir) ouvrir();
     });
+
+    /* La barre d'audit du premier écran ouvre la même fenêtre, mais en
+       y recopiant ce qui vient d'être tapé : sans ça on demanderait
+       deux fois la même adresse, à dix secondes d'intervalle. Le focus
+       part alors sur l'email, le seul champ qui reste à remplir. */
+    document.addEventListener('submit', ev => {
+      const f = ev.target.closest('form[data-audit-bar]');
+      if (!f) return;
+      ev.preventDefault();
+      const saisie = (f.querySelector('.rech__q') || {}).value || '';
+      const ouvrir = audit(true);
+      if (!ouvrir) return;
+      ouvrir();
+      const lien = document.getElementById('pop-lien');
+      if (lien && saisie.trim()) {
+        lien.value = saisie.trim();
+        const email = document.getElementById('pop-email');
+        if (email) email.focus({ preventScroll: true });
+      }
+    });
+  })();
+
+  /* =========================================================
+     L'INVITE QUI SE TAPE TOUTE SEULE
+
+     Trois formulations se succèdent dans le champ vide de la barre
+     d'audit. Elle sert à montrer qu'on accepte aussi bien une adresse
+     qu'un nom de commerce — ou rien.
+
+     Elle s'arrête définitivement dès que le visiteur touche le champ :
+     une invite qui bouge pendant qu'on écrit est une gêne, pas un
+     ornement. Et sous `prefers-reduced-motion`, elle ne démarre jamais :
+     le premier texte reste posé, qui est déjà écrit dans le HTML.
+     ========================================================= */
+  (function inviteTapee() {
+    const champ = document.querySelector('.rech__q[data-tape]');
+    if (!champ) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const textes = champ.dataset.tape.split('|').filter(Boolean);
+    if (textes.length < 2) return;
+
+    const barre = champ.closest('.rech');
+    let i = 0, j = 0, efface = false, mort = false, minuteur = 0;
+
+    function stop() {
+      if (mort) return;
+      mort = true;
+      clearTimeout(minuteur);
+      champ.placeholder = textes[0];
+      if (barre) barre.classList.remove('rech--tape');
+    }
+    champ.addEventListener('focus', stop, { once: true });
+    champ.addEventListener('input', stop, { once: true });
+
+    function pas() {
+      if (mort) return;
+      const t = textes[i];
+      j += efface ? -1 : 1;
+      champ.placeholder = t.slice(0, j) + (j < t.length ? '|' : '');
+      let attente = efface ? 26 : 52;
+      if (!efface && j === t.length) { attente = 1900; efface = true; }
+      else if (efface && j === 0)    { efface = false; i = (i + 1) % textes.length; attente = 320; }
+      minuteur = setTimeout(pas, attente);
+    }
+
+    /* Elle ne commence qu'une fois la barre à l'écran : animer un champ
+       que personne ne regarde coûte du calcul pour rien. */
+    const oeil = new IntersectionObserver(es => {
+      es.forEach(e => {
+        if (!e.isIntersecting || mort) return;
+        oeil.disconnect();
+        if (barre) barre.classList.add('rech--tape');
+        champ.placeholder = '';
+        j = 0; minuteur = setTimeout(pas, 420);
+      });
+    }, { threshold: .6 });
+    oeil.observe(champ);
   })();
 
   /* =========================================================

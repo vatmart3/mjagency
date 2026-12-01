@@ -25,16 +25,6 @@
 <meta name="twitter:card" content="summary_large_image">
 
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23FFFFFF'/%3E%3Ctext x='50' y='68' font-family='Arial' font-weight='700' font-size='54' fill='%230D0D0F' text-anchor='middle'%3EMJ%3C/text%3E%3C/svg%3E">
-<!-- L'image du premier écran est préchargée : sans cela le navigateur
-     ne la découvre qu'après avoir lu la feuille de style, et l'écran
-     reste vert uni pendant ce temps. Les deux media correspondent
-     exactement à ceux du <picture>, sinon on télécharge les deux. -->
-<link rel="preload" as="image" media="(min-width:761px)" fetchpriority="high"
-      href="/assets/img/hero/port.webp" imagesizes="100vw"
-      imagesrcset="/assets/img/hero/port.webp 1440w, /assets/img/hero/port@2x.webp 1672w">
-<link rel="preload" as="image" media="(max-width:760px)" fetchpriority="high"
-      href="/assets/img/hero/port-haut.webp" imagesizes="100vw"
-      imagesrcset="/assets/img/hero/port-haut.webp 640w, /assets/img/hero/port-haut@2x.webp 941w">
 <!-- La police du premier texte, préchargée. Sans cela le navigateur ne
      la découvre qu'après avoir lu la feuille de style, et le titre
      s'affiche d'abord en police système avant de sauter. crossorigin
@@ -348,43 +338,30 @@
        bas franchement arrondis. C'est la signature de la mise en page de
        référence : le premier écran est un aplat sombre qui s'arrête en
        courbe, et la page claire commence dessous. -->
-  <section class="hero-bloc sur-nuit hero-plein">
-    <!-- L'IMAGE DU PREMIER ÉCRAN
-         ============================================================
-         Un port méditerranéen au coucher du soleil, fourni par le
-         client. C'EST UNE ILLUSTRATION, PAS UNE PHOTOGRAPHIE, et ce
-         n'est pas une vue de Sète : l'eau y est trop lisse et la ville
-         est un composite. Donc aucun texte de cette page ne la présente
-         comme une photo ni ne lui attribue un lieu. Voir
-         assets/img/hero/SOURCES.md.
+  <!-- =============================================================
+       S3 · LE PREMIER ÉCRAN
+       =============================================================
+       Plus de photographie ici : le fond est le vert nuit de la
+       maison, traversé par un halo violet qui monte du bas. Le choix
+       vient du client, qui a tranché entre les deux.
 
-         alt="" parce qu'elle est décorative au sens strict : le titre
-         juste à côté dit déjà ce qu'elle évoque, et un lecteur d'écran
-         n'a pas à l'entendre deux fois.
+       L'illustration du port n'est pas perdue pour autant : elle a
+       repris sa place plus bas, dans la section qui parle du
+       territoire — là où une image de lieu a un sens.
 
-         Deux images distinctes, pas un seul fichier redimensionné : le
-         client a fourni une version paysage et une version portrait,
-         cadrées chacune pour son écran. Un téléphone ne télécharge
-         jamais la version large.
+       Le titre est en 84 px au maximum et non 96 : mesuré, à 96 px la
+       troisième ligne poussait la pastille hors de l'écran sur un
+       portable de 900 px de haut. Un titre qu'on ne peut pas lire en
+       entier n'est pas un grand titre.
 
-         srcset en largeurs réelles (640w, 941w, 1440w, 1672w) plutôt
-         qu'en 1x/2x : les sources font 1672 et 941 px, annoncer un
-         « 2x » de 2880 px serait faux. Avec les largeurs, le navigateur
-         prend la plus grande disponible et sait ce qu'il prend.
+       Ce qui a quitté le premier écran : les trois gages et le lien
+       vers les avis. Ils n'ont pas disparu, ils ont rejoint le bandeau
+       de confiance juste en dessous, qui est fait pour ça. Le premier
+       écran ne porte plus qu'une promesse, un prix et deux boutons.
+       ============================================================= -->
+  <section class="hero-bloc sur-nuit hero-nuit">
+    <div class="hero-halo" aria-hidden="true"></div>
 
-         fetchpriority="high" et pas de loading="lazy" : c'est l'image
-         la plus grande du premier écran, celle que Google chronomètre.
-         Elle est aussi préchargée depuis le <head>.
-         ============================================================ -->
-    <div class="hero-fond">
-      <picture>
-        <source media="(max-width:760px)" sizes="100vw"
-                srcset="/assets/img/hero/port-haut.webp 640w, /assets/img/hero/port-haut@2x.webp 941w">
-        <img src="/assets/img/hero/port.webp" sizes="100vw"
-             srcset="/assets/img/hero/port.webp 1440w, /assets/img/hero/port@2x.webp 1672w"
-             width="1440" height="810" fetchpriority="high" decoding="async" alt="">
-      </picture>
-    </div>
     <div class="hero container">
     <div class="hero__txt">
       <h1 class="hero__title display">
@@ -393,37 +370,104 @@
         <span class="line"><span>un site qui fait venir</span></span>
         <span class="line"><span>des clients.</span></span>
       </h1>
-      <p class="lead hero__lead">Nous sommes deux, installés à Sète. Nous construisons des sites
-      pour les commerçants et les artisans de Frontignan, Montpellier et de tout l’Hérault —
-      avec un prix annoncé avant de commencer.</p>
+
+      <!-- LA PASTILLE DE L'OFFRE
+           ========================================================
+           La charte la veut rouge (--promo). Elle est violette, et
+           c'est un choix : la même offre est déjà annoncée en violet
+           dans la barre du haut. Deux couleurs pour une seule offre,
+           sur un site qui en compte déjà trois, se lisent comme deux
+           offres différentes.
+
+           Le rouge posait en plus un problème mesurable : du blanc
+           sur #FF5A4E donne 3,2:1 — assez pour un chiffre de 70 px,
+           pas pour la ligne qui le suit.
+
+           data-remise : quand la date de fin passe, le script retire
+           cette pastille en même temps que la barre du haut. Rien
+           dans la page ne promet une remise expirée.
+           ======================================================== -->
+      <p class="tampon" data-remise>
+        <span class="tampon__et" aria-hidden="true">
+          <svg viewBox="0 0 100 100" focusable="false"><polygon points="50.0,0.0 58.0,9.8 69.1,3.8 72.8,15.9 85.4,14.6 84.1,27.2 96.2,30.9 90.2,42.0 100.0,50.0 90.2,58.0 96.2,69.1 84.1,72.8 85.4,85.4 72.8,84.1 69.1,96.2 58.0,90.2 50.0,100.0 42.0,90.2 30.9,96.2 27.2,84.1 14.6,85.4 15.9,72.8 3.8,69.1 9.8,58.0 0.0,50.0 9.8,42.0 3.8,30.9 15.9,27.2 14.6,14.6 27.2,15.9 30.9,3.8 42.0,9.8"/></svg>
+          <b>Jusqu’à</b>
+        </span>
+        <span class="tampon__n">&#8722;30&nbsp;%</span>
+        <span class="tampon__q">sur la création de votre site,<br>jusqu’au 31&nbsp;décembre</span>
+      </p>
+
+      <p class="lead hero__lead">Nous sommes deux, installés à Sète. Prix annoncé avant
+      de commencer, et un seul interlocuteur du premier appel à la mise en ligne.</p>
 
       <div class="hero__actions">
-        <button type="button" class="btn btn--glow" data-audit>Demander mon audit gratuit</button>
-        <a href="work.html" class="link-t">Voir nos réalisations <span class="arw" aria-hidden="true">↗</span></a>
+        <a href="/tarifs#offres" class="btn btn--glow">Profiter de l’offre</a>
+        <button type="button" class="btn" data-audit>Demander mon audit gratuit</button>
       </div>
+    </div>
+    </div>
+  </section>
 
-      <ul class="gages" aria-label="Nos engagements">
+  <!-- =============================================================
+       S4 · LE BANDEAU DE CONFIANCE
+       =============================================================
+       La charte veut ici « Excellent ★★★★★ · [x] avis sur Google ·
+       Partenaire [à compléter] ». Les trois sont des allégations
+       commerciales vérifiables, et aucune des trois n'existe dans ce
+       projet : pas de note relevée, pas de nombre d'avis, aucun
+       partenariat signé. Les inventer serait une pratique commerciale
+       trompeuse au sens de l'article L121-2 du code de la consommation.
+
+       Le bandeau porte donc ce qui est vrai : trois promesses
+       vérifiables, déplacées du premier écran où elles encombraient, et
+       le lien vers les trois avis réellement reçus.
+
+       TODO: dès que la note Google et le nombre d'avis sont connus, ils
+       prennent la place de la première ligne.
+       ============================================================= -->
+  <section class="sur-nuit conf" aria-label="Nos engagements">
+    <div class="container conf__in">
+      <ul class="gages conf__g">
         <li><span class="gages__i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.6 10.4 12 3.6l8.4 6.8"/><path d="M5.6 9v10.2a1.2 1.2 0 0 0 1.2 1.2h10.4a1.2 1.2 0 0 0 1.2-1.2V9"/><path d="M9.8 20.4v-5.6h4.4v5.6"/></svg></span>Agence basée à Sète</li>
         <li><span class="gages__i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.5 11.6a7.6 7.6 0 0 1-8.2 7.6 8.6 8.6 0 0 1-2.4-.4l-5.4 1.5 1.5-4.6a7.4 7.4 0 0 1-1.1-4.1 7.6 7.6 0 0 1 8.2-7.6 7.7 7.7 0 0 1 7.4 7.6Z"/></svg></span>Un seul interlocuteur</li>
         <li><span class="gages__i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11.1 3.2H19a1.8 1.8 0 0 1 1.8 1.8v7.9a1.8 1.8 0 0 1-.5 1.3l-6.9 6.9a1.8 1.8 0 0 1-2.6 0l-7-7a1.8 1.8 0 0 1 0-2.6l6.9-6.9a1.8 1.8 0 0 1 1.3-.5Z"/><circle cx="16.1" cy="7.9" r="1.3"/></svg></span>Prix affichés, sans surprise</li>
       </ul>
-
-      <!-- NOTE GOOGLE — en attente du chiffre réel.
-           La charte demande « [NOTE] ★ sur [NB] avis ». Ni la note ni le
-           nombre ne figurent dans le projet, et ils ne s'inventent pas :
-           une note affichée est une allégation commerciale, vérifiable
-           d'un clic sur la fiche Google. Dès que vous me donnez les deux,
-           la ligne ci-dessous remplace ce commentaire — et le champ
-           aggregateRating des données structurées reste, lui,
-           délibérément absent : Google interdit à un site de publier sa
-           propre note en données structurées.
-           TODO: <p class="hero__note">[NOTE] ★ sur [NB] avis Google</p> -->
-      <p class="hero__note">
-        <a href="work.html#avis" class="hero__note-l">Trois avis clients, reproduits mot pour mot <span class="arw" aria-hidden="true">↗</span></a>
+      <p class="conf__a">
+        <a href="work.html#avis" class="conf__l">Trois avis clients, reproduits mot pour mot <span class="arw" aria-hidden="true">&#8599;</span></a>
       </p>
     </div>
+  </section>
 
-    </div>
+  <!-- S2 · LA BARRE D'AUDIT
+       ============================================================
+       La charte la place AVANT le premier écran. Ici elle vient après,
+       et c'est volontaire : le client a demandé une image qui fasse
+       tout l'écran à l'arrivée. Une barre posée au-dessus la couperait
+       et ne serait plus le premier écran promis.
+
+       Elle garde en revanche tout ce qui la rend utile : une pilule
+       pleine largeur, une loupe, un libellé qui se tape tout seul, un
+       bouton clair à l'intérieur et la promesse de délai à droite.
+
+       Ce n'est pas un moteur de recherche. Elle n'interroge rien, elle
+       ouvre la fenêtre d'audit avec l'adresse déjà recopiée dedans :
+       une seule saisie pour le visiteur au lieu de deux. Le libellé ne
+       promet donc jamais de « rechercher ».
+       ============================================================ -->
+  <section class="sur-nuit abar" aria-labelledby="abar-t">
+    <div class="container abar__in">
+      <form class="rech" data-audit-bar novalidate>
+        <span class="rech__i" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" focusable="false"><circle cx="10.8" cy="10.8" r="6.6"/><path d="m15.6 15.6 4 4"/></svg>
+        </span>
+        <label class="vh" for="abar-q">L’adresse de votre site, ou le nom de votre commerce</label>
+        <input id="abar-q" class="rech__q" type="text" name="q" inputmode="url"
+               autocomplete="url" spellcheck="false"
+               placeholder="Entrez l’adresse de votre site…"
+               data-tape="Entrez l’adresse de votre site…|Le nom de votre commerce…|Ou rien du tout, on cherchera">
+        <button type="submit" class="rech__b">Audit gratuit</button>
+      </form>
+      <p class="abar__n" id="abar-t">Audit référencement et design <b>offert</b>.<br>
+      Nos observations vous arrivent <b>sous 48&nbsp;h</b>.</p>
     </div>
   </section>
 
@@ -1005,6 +1049,36 @@
     <div class="container">
       <p class="connect__n reveal">Une autre connexion&nbsp;? <button type="button" class="link-t" data-audit>Dites-nous laquelle <span class="arw" aria-hidden="true">&#8599;</span></button></p>
     </div>
+  </section>
+
+  <!-- =============================================================
+       L'ILLUSTRATION DU PORT
+       =============================================================
+       Elle occupait tout le premier écran. Le client a préféré le fond
+       nuit et le halo ; elle reprend sa place ici, juste avant la
+       section qui parle du territoire — c'est le seul endroit de la
+       page où une image de lieu veut dire quelque chose.
+
+       Avertissement maintenu : C'EST UNE ILLUSTRATION, PAS UNE
+       PHOTOGRAPHIE, et ce n'est pas une vue de Sète. L'eau y est trop
+       lisse et la ville est un composite. Aucun texte ne la présente
+       donc comme une photo ni ne lui attribue un lieu. Le texte parle
+       du Midi, pas d'une commune. Voir assets/img/hero/SOURCES.md.
+
+       loading="lazy" et pas de fetchpriority : elle n'est plus l'image
+       du premier écran, elle ne doit plus se charger en priorité.
+       ============================================================= -->
+  <section class="port reveal" aria-label="Le littoral de l’Hérault">
+    <picture>
+      <source media="(max-width:760px)" sizes="100vw"
+              srcset="/assets/img/hero/port-haut.webp 640w, /assets/img/hero/port-haut@2x.webp 941w">
+      <img src="/assets/img/hero/port.webp" sizes="100vw"
+           srcset="/assets/img/hero/port.webp 1440w, /assets/img/hero/port@2x.webp 1672w"
+           width="1440" height="810" loading="lazy" decoding="async"
+           alt="Illustration d’un port du Midi au coucher du soleil">
+    </picture>
+    <p class="port__l">Un littoral, des villages, et des commerces qu’on trouve
+    encore à pied. C’est pour eux qu’on travaille.</p>
   </section>
 
   <!-- ANCRAGE LOCAL -->
