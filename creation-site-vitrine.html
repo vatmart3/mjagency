@@ -69,6 +69,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://www.mjagency.eu/"},{"@type":"ListItem","position":2,"name":"Services","item":"https://www.mjagency.eu/zone-intervention"},{"@type":"ListItem","position":3,"name":"Création de site vitrine","item":"https://www.mjagency.eu/creation-site-vitrine"}]}</script>
 </head>
 <body>
+<canvas id="bg-canvas" aria-hidden="true"></canvas>
 
 <header class="nav">
   <a href="/" class="nav__logo"><span class="dot"></span> MJ <em>Agency</em></a>
@@ -92,7 +93,7 @@
     <a href="/studio">Le studio</a>
     <a href="/contact">Contact</a>
   </nav>
-  <a href="/contact" class="nav__cta" data-magnetic="0.3">Audit gratuit <span class="arw arw--droite" aria-hidden="true"></span></a>
+  <a href="/contact" class="nav__cta" data-magnetic="0.3">Parlons de votre projet <span aria-hidden="true">↗</span></a>
   <button class="nav__burger" aria-label="Ouvrir le menu" aria-expanded="false"><span></span><span></span><span></span></button>
 </header>
 
@@ -111,7 +112,7 @@
   <a href="/zone-intervention"><small>04</small>Zone d’intervention</a>
   <a href="/studio"><small>05</small>Le studio</a>
   <a href="/contact"><small>06</small>Contact</a>
-  <a href="/contact" class="btn btn--glow mobile-menu__cta">Parlons de votre projet <span class="arw" aria-hidden="true"></span></a>
+  <a href="/contact" class="btn btn--glow mobile-menu__cta">Parlons de votre projet <span class="arw" aria-hidden="true">↗</span></a>
 </nav>
 
 <main class="wrap">
@@ -128,8 +129,8 @@
       <p class="lead reveal">Un site qui dit qui vous êtes, ce que vous faites et pourquoi on devrait vous choisir. Dessiné pour votre activité, pas décalqué d'un modèle.</p>
       <p class="prix-ligne reveal" style="margin-top:var(--s2)">à partir de 1 490 €</p>
       <div class="hero__actions reveal">
-        <a href="/contact.html?offre=Cr%C3%A9ation%20de%20site%20vitrine" class="btn btn--glow">Demander un devis <span class="arw" aria-hidden="true"></span></a>
-        <a href="/tarifs" class="link-t">Voir tous les tarifs <span class="arw" aria-hidden="true"></span></a>
+        <a href="/contact.html?offre=Cr%C3%A9ation%20de%20site%20vitrine" class="btn btn--glow">Demander un devis <span class="arw" aria-hidden="true">↗</span></a>
+        <a href="/tarifs" class="link-t">Voir tous les tarifs <span class="arw" aria-hidden="true">↗</span></a>
       </div>
     </div>
   </section>
@@ -204,7 +205,7 @@
         <span class="eyebrow">Une réalisation</span>
         <h2 class="h2 mt-m">Couvreur<br>Proximité 34</h2>
         <p class="lead mt-m">Couvreur zingueur à Frontignan. Plus de trente pages, onze services, quatorze communes. En ligne depuis novembre 2026, et 5,0 sur 5 pour 15 avis clients.</p>
-        <a href="/realisation-couvreur-proximite-34" class="btn mt-m">Voir l’étude de cas <span class="arw" aria-hidden="true"></span></a>
+        <a href="/realisation-couvreur-proximite-34" class="btn mt-m">Voir l’étude de cas <span class="arw" aria-hidden="true">↗</span></a>
       </div>
       <div class="figure reveal" style="aspect-ratio:16/10">
         <picture>
@@ -263,7 +264,7 @@
       <span class="eyebrow">Devis gratuit · Réponse sous 24 h</span>
       <h2 class="h2">Un projet&nbsp;?<br>Parlons-en.</h2>
       <div class="hero__actions">
-        <a href="/contact" class="btn btn--glow">Demander un devis <span class="arw" aria-hidden="true"></span></a>
+        <a href="/contact" class="btn btn--glow">Demander un devis <span class="arw" aria-hidden="true">↗</span></a>
         <a href="tel:+33611718368" class="link-t">06 11 71 83 68</a>
       </div>
     </div>
@@ -272,7 +273,7 @@
 </main>
 
 <footer class="footer container">
-  <div class="footer__big reveal"><a href="/contact" data-cursor="Écrire">Parlons-en <span class="arw" aria-hidden="true"></span></a></div>
+  <div class="footer__big reveal"><a href="/contact" data-cursor="Écrire">Parlons-en <span class="arw" aria-hidden="true">↗</span></a></div>
 
   <div class="footer__cols">
     <div class="footer__col">
@@ -334,6 +335,7 @@
   </div>
 </footer>
 
+<script src="/assets/js/bg.js" defer></script>
 <script src="/assets/js/main.js" defer></script>
 </body>
 </html>

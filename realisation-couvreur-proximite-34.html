@@ -68,6 +68,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://www.mjagency.eu/"},{"@type":"ListItem","position":2,"name":"Réalisations","item":"https://www.mjagency.eu/work"},{"@type":"ListItem","position":3,"name":"Couvreur Proximité 34","item":"https://www.mjagency.eu/realisation-couvreur-proximite-34"}]}</script>
 </head>
 <body>
+<canvas id="bg-canvas" aria-hidden="true"></canvas>
 
 <header class="nav">
   <a href="/" class="nav__logo"><span class="dot"></span> MJ <em>Agency</em></a>
@@ -91,7 +92,7 @@
     <a href="/studio">Le studio</a>
     <a href="/contact">Contact</a>
   </nav>
-  <a href="/contact" class="nav__cta" data-magnetic="0.3">Audit gratuit <span class="arw arw--droite" aria-hidden="true"></span></a>
+  <a href="/contact" class="nav__cta" data-magnetic="0.3">Parlons de votre projet <span aria-hidden="true">↗</span></a>
   <button class="nav__burger" aria-label="Ouvrir le menu" aria-expanded="false"><span></span><span></span><span></span></button>
 </header>
 
@@ -110,7 +111,7 @@
   <a href="/zone-intervention"><small>04</small>Zone d’intervention</a>
   <a href="/studio"><small>05</small>Le studio</a>
   <a href="/contact"><small>06</small>Contact</a>
-  <a href="/contact" class="btn btn--glow mobile-menu__cta">Parlons de votre projet <span class="arw" aria-hidden="true"></span></a>
+  <a href="/contact" class="btn btn--glow mobile-menu__cta">Parlons de votre projet <span class="arw" aria-hidden="true">↗</span></a>
 </nav>
 
 <main class="wrap">
@@ -176,7 +177,7 @@
         <span class="eyebrow">Sur mobile</span>
         <h2 class="h2 mt-m">Pensé pour<br>le téléphone</h2>
         <p class="lead mt-m">C’est là que se cherche un artisan : en déplacement, souvent dans l’urgence, parfois sur un toit. Le numéro est visible en permanence, et la page s’affiche avant qu’on ait le temps de repartir.</p>
-        <a href="https://couvreurproximite34.fr" target="_blank" rel="noopener" class="btn btn--glow mt-m">Voir le site en ligne <span class="arw" aria-hidden="true"></span></a>
+        <a href="https://couvreurproximite34.fr" target="_blank" rel="noopener" class="btn btn--glow mt-m">Voir le site en ligne <span class="arw" aria-hidden="true">↗</span></a>
       </div>
       <!-- La capture fait 520×1125. On la recadre par le haut plutôt que
            de la déformer dans un cadre qui n'a pas ses proportions. -->
@@ -196,7 +197,7 @@
       <span class="eyebrow">Devis gratuit · Réponse sous 24 h</span>
       <h2 class="h2">Le même travail,<br>pour votre métier&nbsp;?</h2>
       <div class="hero__actions">
-        <a href="/contact" class="btn btn--glow">Demander un devis <span class="arw" aria-hidden="true"></span></a>
+        <a href="/contact" class="btn btn--glow">Demander un devis <span class="arw" aria-hidden="true">↗</span></a>
         <a href="tel:+33611718368" class="link-t">06 11 71 83 68</a>
       </div>
     </div>
@@ -205,7 +206,7 @@
 </main>
 
 <footer class="footer container">
-  <div class="footer__big reveal"><a href="/contact" data-cursor="Écrire">Parlons-en <span class="arw" aria-hidden="true"></span></a></div>
+  <div class="footer__big reveal"><a href="/contact" data-cursor="Écrire">Parlons-en <span class="arw" aria-hidden="true">↗</span></a></div>
 
   <div class="footer__cols">
     <div class="footer__col">
@@ -267,6 +268,7 @@
   </div>
 </footer>
 
+<script src="/assets/js/bg.js" defer></script>
 <script src="/assets/js/main.js" defer></script>
 </body>
 </html>

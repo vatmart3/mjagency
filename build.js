@@ -94,6 +94,7 @@ ${read('assets/css/noel.min.css')}
   .loader{display:none}
 </style></noscript>
 
+<canvas id="bg-canvas"></canvas>
 
 ${nav}
 
@@ -108,6 +109,7 @@ ${bodies}
 ${footer}
 
 <script>
+${read('assets/js/bg.js')}
 </script>
 <script>
 ${read('assets/js/main.js')}

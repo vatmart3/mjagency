@@ -766,7 +766,7 @@
             <input type="text" name="site" tabindex="-1" autocomplete="off" aria-hidden="true"
                    style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
             <div class="form-msg" role="status"></div>
-            <button type="submit" class="btn btn--glow">Recevoir mon audit <span class="arw" aria-hidden="true"></span></button>
+            <button type="submit" class="btn btn--glow">Recevoir mon audit <span class="arw" aria-hidden="true">↗</span></button>
             <p class="pop__note">Votre email et l'adresse de votre site ne servent qu'à
             réaliser et vous envoyer cet audit. Aucune inscription à une liste de diffusion.
             <a href="confidentialite.html">Politique de confidentialité</a></p>

@@ -547,28 +547,3 @@
   .avent__case--ouverte .avent__volet--g,
   .avent__case--ouverte .avent__volet--d{transform:none;opacity:0}
 }
-
-/* =========================================================
-   LES DEUX ENCRES DU THÈME D'HIVER, MESURÉES
-
-   L'or --or-fonce #C9933F était annoncé lisible sur blanc. Mesuré, il
-   y donne 2,72:1, bien en deçà du seuil : le sur-titre saisonnier
-   était donc illisible partout où il se posait sur une section claire.
-
-     #7E5A1D sur blanc     6,24:1
-     #F5C77E sur bleu nuit — la déclinaison claire, pour les sections
-                             sombres, où l'or foncé disparaîtrait.
-   ========================================================= */
-.noel-eyebrow{color:#7E5A1D !important}
-.sur-nuit .noel-eyebrow,.sur-nuit--profond .noel-eyebrow,
-main.wrap > section:not([class*="sur-"]):nth-of-type(odd) .noel-eyebrow{color:#F5C77E !important}
-
-/* Le numéro du compteur de dons héritait d'un jeton pensé pour un fond
-   sombre et se retrouvait sur un crème : 1,32:1. */
-.noel-don__n{color:var(--nuit) !important}
-
-/* Sur petit écran, les réglages d'hiver partageaient le coin bas droit
-   avec le bouton d'appel collant. Ils passent au-dessus. */
-@media (max-width:900px){
-  .noel-reglages{bottom:calc(max(16px, env(safe-area-inset-bottom, 0px)) + 72px)}
-}

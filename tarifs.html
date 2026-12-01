@@ -72,6 +72,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://www.mjagency.eu/"},{"@type":"ListItem","position":2,"name":"Tarifs","item":"https://www.mjagency.eu/tarifs"}]}</script>
 </head>
 <body>
+<canvas id="bg-canvas" aria-hidden="true"></canvas>
 
 <header class="nav">
   <a href="/" class="nav__logo"><span class="dot"></span> MJ <em>Agency</em></a>
@@ -95,7 +96,7 @@
     <a href="/studio">Le studio</a>
     <a href="/contact">Contact</a>
   </nav>
-  <a href="/contact" class="nav__cta" data-magnetic="0.3">Audit gratuit <span class="arw arw--droite" aria-hidden="true"></span></a>
+  <a href="/contact" class="nav__cta" data-magnetic="0.3">Parlons de votre projet <span aria-hidden="true">↗</span></a>
   <button class="nav__burger" aria-label="Ouvrir le menu" aria-expanded="false"><span></span><span></span><span></span></button>
 </header>
 
@@ -114,7 +115,7 @@
   <a href="/zone-intervention"><small>04</small>Zone d’intervention</a>
   <a href="/studio"><small>05</small>Le studio</a>
   <a href="/contact"><small>06</small>Contact</a>
-  <a href="/contact" class="btn btn--glow mobile-menu__cta">Parlons de votre projet <span class="arw" aria-hidden="true"></span></a>
+  <a href="/contact" class="btn btn--glow mobile-menu__cta">Parlons de votre projet <span class="arw" aria-hidden="true">↗</span></a>
 </nav>
 
 <main class="wrap">
@@ -138,24 +139,23 @@
     </svg></span>
           <span class="offre__nom">Essentiel</span>
         </div>
-        <p class="offre__pour">Vous démarrez, ou vous n'avez encore rien en ligne.</p>
         <div class="offre__tarif">
         <span class="offre__amorce">à partir de</span>
         <p class="offre__prix"><span class="offre__chiffre">690</span><span class="offre__devise">€</span></p>
-        <span class="offre__cadence">ou en 2 ou 3 fois, sans frais</span>
+        <span class="offre__cadence">paiement en 2 ou 3 fois</span>
         </div>
-        <p class="offre__resultat">Exister sur Google quand on cherche votre métier près de chez vous, et recevoir les appels.</p>
+        <p class="offre__pour">Vous démarrez, ou vous n'avez encore rien en ligne.</p>
+        <p class="offre__resume">Une page, mais une vraie : tout ce qu'un client cherche avant d'appeler.</p>
         <ul class="offre__liste">
-          <li><svg class="coche" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.4 6.2 11.6 13 4.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Une page sur mesure, dessinée pour votre activité — pas un modèle recoloré</span></li>
-          <li><svg class="coche" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.4 6.2 11.6 13 4.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Votre nom de domaine réservé et configuré</span></li>
-          <li><svg class="coche" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.4 6.2 11.6 13 4.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Une adresse e-mail professionnelle à votre nom</span></li>
-          <li><svg class="coche" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.4 6.2 11.6 13 4.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Votre fiche Google Business créée ou reprise en main</span></li>
-          <li><svg class="coche" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.4 6.2 11.6 13 4.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Formulaire de contact qui arrive dans votre boîte</span></li>
-          <li><svg class="coche" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.4 6.2 11.6 13 4.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Hébergement de la première année compris</span></li>
+          <li>Une page sur mesure, dessinée pour votre activité — pas un modèle recoloré</li>
+          <li>Votre nom de domaine réservé et configuré</li>
+          <li>Une adresse e-mail professionnelle à votre nom</li>
+          <li>Votre fiche Google Business créée ou reprise en main</li>
+          <li>Formulaire de contact qui arrive dans votre boîte</li>
+          <li>Hébergement de la première année compris</li>
         </ul>
-        <p class="offre__delai">En ligne en 2 à 3 semaines</p>
-        <a href="/contact.html?offre=Essentiel" class="btn ">Obtenir mon devis</a>
-        <p class="offre__rassure">Sans engagement · Réponse sous 24&nbsp;h</p>
+        <p class="offre__delai"><span>Délai</span> 2 à 3 semaines</p>
+        <a href="/contact.html?offre=Essentiel" class="btn btn--glow">Demander un devis</a>
       </div>
       <div class="offre" id="vitrine">
         <div class="offre__tete">
@@ -168,24 +168,23 @@
     </svg></span>
           <span class="offre__nom">Vitrine</span>
         </div>
-        <p class="offre__pour">Vous avez plusieurs prestations, ou plusieurs communes à couvrir.</p>
         <div class="offre__tarif">
         <span class="offre__amorce">à partir de</span>
         <p class="offre__prix"><span class="offre__chiffre">1 490</span><span class="offre__devise">€</span></p>
-        <span class="offre__cadence">ou en 2 ou 3 fois, sans frais</span>
+        <span class="offre__cadence">paiement en 2 ou 3 fois</span>
         </div>
-        <p class="offre__resultat">Sortir dans les premiers résultats sur chacune de vos prestations et chacune de vos communes.</p>
+        <p class="offre__pour">Vous avez plusieurs prestations, ou plusieurs communes à couvrir.</p>
+        <p class="offre__resume">Cinq à huit pages, une par chose que vous vendez. C'est ce qui vous fait sortir sur Google.</p>
         <ul class="offre__liste">
-          <li><svg class="coche" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.4 6.2 11.6 13 4.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>5 à 8 pages sur mesure, structurées pour le référencement local</span></li>
-          <li><svg class="coche" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.4 6.2 11.6 13 4.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Une page par prestation et par commune importante</span></li>
-          <li><svg class="coche" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.4 6.2 11.6 13 4.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Tout ce que contient l'offre Essentiel</span></li>
-          <li><svg class="coche" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.4 6.2 11.6 13 4.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Rédaction des textes à partir d'un entretien avec vous</span></li>
-          <li><svg class="coche" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.4 6.2 11.6 13 4.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Photos de votre activité intégrées et optimisées</span></li>
-          <li><svg class="coche" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.4 6.2 11.6 13 4.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Suivi des demandes reçues depuis le site</span></li>
+          <li>5 à 8 pages sur mesure, structurées pour le référencement local</li>
+          <li>Une page par prestation et par commune importante</li>
+          <li>Tout ce que contient l'offre Essentiel</li>
+          <li>Rédaction des textes à partir d'un entretien avec vous</li>
+          <li>Photos de votre activité intégrées et optimisées</li>
+          <li>Suivi des demandes reçues depuis le site</li>
         </ul>
-        <p class="offre__delai">En ligne en 3 à 4 semaines</p>
-        <a href="/contact.html?offre=Vitrine" class="btn ">Obtenir mon devis</a>
-        <p class="offre__rassure">Sans engagement · Réponse sous 24&nbsp;h</p>
+        <p class="offre__delai"><span>Délai</span> 3 à 4 semaines</p>
+        <a href="/contact.html?offre=Vitrine" class="btn btn--glow">Demander un devis</a>
       </div>
       <div class="offre" id="boutique">
         <div class="offre__tete">
@@ -197,24 +196,23 @@
     </svg></span>
           <span class="offre__nom">Boutique</span>
         </div>
-        <p class="offre__pour">Vous voulez vendre en ligne, livrer ou faire retirer sur place.</p>
         <div class="offre__tarif">
         <span class="offre__amorce">à partir de</span>
         <p class="offre__prix"><span class="offre__chiffre">2 990</span><span class="offre__devise">€</span></p>
-        <span class="offre__cadence">ou en 2 ou 3 fois, sans frais</span>
+        <span class="offre__cadence">paiement en 2 ou 3 fois</span>
         </div>
-        <p class="offre__resultat">Vendre en ligne sans qu'une plateforme prélève sa commission sur chacune de vos ventes.</p>
+        <p class="offre__pour">Vous voulez vendre en ligne, livrer ou faire retirer sur place.</p>
+        <p class="offre__resume">Une boutique qui vous appartient, sans commission sur vos ventes.</p>
         <ul class="offre__liste">
-          <li><svg class="coche" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.4 6.2 11.6 13 4.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Boutique en ligne sur mesure, catalogue et fiches produits</span></li>
-          <li><svg class="coche" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.4 6.2 11.6 13 4.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Paiement en ligne sécurisé, sans commission prélevée par nous</span></li>
-          <li><svg class="coche" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.4 6.2 11.6 13 4.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Livraison, retrait en magasin, ou les deux</span></li>
-          <li><svg class="coche" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.4 6.2 11.6 13 4.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Tout ce que contient l'offre Vitrine</span></li>
-          <li><svg class="coche" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.4 6.2 11.6 13 4.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Formation à la prise en main, chez vous</span></li>
-          <li><svg class="coche" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.4 6.2 11.6 13 4.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Gestion des stocks et des commandes</span></li>
+          <li>Boutique en ligne sur mesure, catalogue et fiches produits</li>
+          <li>Paiement en ligne sécurisé, sans commission prélevée par nous</li>
+          <li>Livraison, retrait en magasin, ou les deux</li>
+          <li>Tout ce que contient l'offre Vitrine</li>
+          <li>Formation à la prise en main, chez vous</li>
+          <li>Gestion des stocks et des commandes</li>
         </ul>
-        <p class="offre__delai">En ligne en 6 à 8 semaines</p>
-        <a href="/contact.html?offre=Boutique" class="btn ">Obtenir mon devis</a>
-        <p class="offre__rassure">Sans engagement · Réponse sous 24&nbsp;h</p>
+        <p class="offre__delai"><span>Délai</span> 6 à 8 semaines</p>
+        <a href="/contact.html?offre=Boutique" class="btn btn--glow">Demander un devis</a>
       </div>
       <div class="offre offre--mensuel" id="abonnement">
         <div class="offre__tete">
@@ -225,24 +223,24 @@
     </svg></span>
           <span class="offre__nom">Abonnement</span>
         </div>
-        <p class="offre__pour">Vous préférez étaler la dépense plutôt que de sortir la somme d'un coup.</p>
         <div class="offre__tarif">
         <span class="offre__amorce">à partir de</span>
         <p class="offre__prix"><span class="offre__chiffre">99</span><span class="offre__devise">€</span></p>
         <span class="offre__cadence">par mois, sans frais de démarrage</span>
         </div>
-        <p class="offre__resultat">Démarrer sans sortir la somme d'un coup, et devenir propriétaire du site au bout de 24 mois.</p>
+        <p class="offre__pour">Vous préférez étaler la dépense plutôt que de sortir la somme d'un coup.</p>
+        <p class="offre__resume">Aucun frais de mise en service. Au bout de 24 mois, le site est à vous.</p>
         <ul class="offre__liste">
-          <li><svg class="coche" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.4 6.2 11.6 13 4.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Aucun frais au démarrage</span></li>
-          <li><svg class="coche" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.4 6.2 11.6 13 4.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Le site, l'hébergement, le nom de domaine et l'entretien compris</span></li>
-          <li><svg class="coche" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.4 6.2 11.6 13 4.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Les corrections et les petites évolutions comprises</span></li>
-          <li><svg class="coche" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.4 6.2 11.6 13 4.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Au bout de 24 mois, le site vous appartient — vous pouvez partir avec</span></li>
-          <li><svg class="coche" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.4 6.2 11.6 13 4.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Pas de reconduction automatique imposée après ces 24 mois</span></li>
-          <li><svg class="coche" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.4 6.2 11.6 13 4.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Facture mensuelle, résiliable avec un préavis d'un mois après la première année</span></li>
+          <li>Aucun frais au démarrage</li>
+          <li>Le site, l'hébergement, le nom de domaine et l'entretien compris</li>
+          <li>Les corrections et les petites évolutions comprises</li>
+          <li>Au bout de 24 mois, le site vous appartient — vous pouvez partir avec</li>
+          <li>Pas de reconduction automatique imposée après ces 24 mois</li>
+          <li>Facture mensuelle, résiliable avec un préavis d'un mois après la première année</li>
         </ul>
-        <p class="offre__delai">Délai de la formule choisie</p>
-        <a href="/contact.html?offre=Abonnement" class="btn ">Obtenir mon devis</a>
-        <p class="offre__rassure">Sans engagement · Réponse sous 24&nbsp;h</p>
+        <span class="offre__promesse">Au bout de 24 mois, il est à vous.</span>
+        <p class="offre__delai"><span>Délai</span> identique à la formule choisie</p>
+        <a href="/contact.html?offre=Abonnement" class="btn btn--glow">Demander un devis</a>
       </div>
     </div>
 
@@ -350,7 +348,7 @@
       <span class="eyebrow">Les outils en plus</span>
       <h2 class="h2">Carte d’avis,<br>carte de fidélité.</h2>
       <p class="lead">Deux outils simples pour les commerces qui reçoivent du monde.</p>
-      <a href="/outils-commercants" class="btn">Les découvrir <span class="arw" aria-hidden="true"></span></a>
+      <a href="/outils-commercants" class="btn">Les découvrir <span class="arw" aria-hidden="true">↗</span></a>
     </div>
   </section>
 
@@ -400,7 +398,7 @@
       <span class="eyebrow">Devis gratuit · Réponse sous 24 h</span>
       <h2 class="h2">Un devis gratuit,<br>sous 24 heures.</h2>
       <div class="hero__actions">
-        <a href="/contact" class="btn btn--glow">Demander un devis <span class="arw" aria-hidden="true"></span></a>
+        <a href="/contact" class="btn btn--glow">Demander un devis <span class="arw" aria-hidden="true">↗</span></a>
         <a href="tel:+33611718368" class="link-t">06 11 71 83 68</a>
       </div>
     </div>
@@ -409,7 +407,7 @@
 </main>
 
 <footer class="footer container">
-  <div class="footer__big reveal"><a href="/contact" data-cursor="Écrire">Parlons-en <span class="arw" aria-hidden="true"></span></a></div>
+  <div class="footer__big reveal"><a href="/contact" data-cursor="Écrire">Parlons-en <span class="arw" aria-hidden="true">↗</span></a></div>
 
   <div class="footer__cols">
     <div class="footer__col">
@@ -471,6 +469,7 @@
   </div>
 </footer>
 
+<script src="/assets/js/bg.js" defer></script>
 <script src="/assets/js/main.js" defer></script>
 </body>
 </html>

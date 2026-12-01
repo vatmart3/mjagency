@@ -215,23 +215,7 @@ module.exports = async (req, res) => {
     lien:    coupe(b.lien, MAX.lien)
   };
 
-  /* Un troisième formulaire arrive ici depuis l'accueil : prénom,
-     commerce, téléphone. Un commerçant qui laisse son numéro attend
-     qu'on le rappelle, pas qu'on lui écrive, et lui réclamer une adresse
-     e-mail pour pouvoir le rappeler n'a aucun sens.
-
-     La règle devient donc : une adresse e-mail OU un téléphone, et
-     l'adresse doit être valide quand elle est donnée. La demande de
-     rendez-vous et la demande d'audit, elles, portent toujours une
-     adresse et se comportent exactement comme avant. */
-  const telOk = c.telephone.replace(/\D/g, '').length >= 10;
-  if (c.email) {
-    if (!estEmail(c.email)) {
-      return res.status(400).json({ ok: false, error: 'Email invalide', code: 'EMAIL' });
-    }
-  } else if (!telOk) {
-    return res.status(400).json({ ok: false, error: 'Email ou téléphone manquant', code: 'CONTACT' });
-  }
+  if (!estEmail(c.email)) return res.status(400).json({ ok: false, error: 'Email invalide', code: 'EMAIL' });
 
   if (audit) {
     // Un lien cliquable dans l'email ne doit pas pouvoir être autre chose
@@ -260,9 +244,8 @@ module.exports = async (req, res) => {
 
   const lignes = audit
     ? [['Email', c.email], ['Site à auditer', c.lien]]
-    : [['Nom', c.nom], ['Email', c.email], ['Téléphone', c.telephone],
-       ['Société', c.societe], ['Budget', c.budget],
-       ['Rendez-vous', c.date ? `${c.date} à ${c.heure}` : '']
+    : [['Nom', c.nom], ['Email', c.email], ['Société', c.societe],
+       ['Budget', c.budget], ['Rendez-vous', c.date ? `${c.date} à ${c.heure}` : '']
       ].filter(([, v]) => v);
 
   const titre = audit ? 'Demande d\'audit offert' : 'Nouvelle demande depuis le site';

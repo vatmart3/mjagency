@@ -127,6 +127,7 @@ function pageLegale({ slug, titre, desc, h1, chapo, corps }, NAV, MENU, PIED) {
 <noscript><style>.reveal,.rs>*{opacity:1!important;transform:none!important}.masque>span,.hero__title .line>span{transform:none!important}</style></noscript>
 </head>
 <body>
+<canvas id="bg-canvas" aria-hidden="true"></canvas>
 
 ${NAV}
 
@@ -150,6 +151,7 @@ ${corps}
 
 ${PIED}
 
+<script src="/assets/js/bg.js" defer></script>
 <script src="/assets/js/main.js" defer></script>
 </body>
 </html>

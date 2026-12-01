@@ -14,8 +14,6 @@
 const OFFRES = [
   {
     cle: 'essentiel',
-    resultat: "Exister sur Google quand on cherche votre métier près de chez vous, et recevoir les appels.",
-    delaiCourt: 'En ligne en 2 à 3 semaines',
     nom: 'Essentiel',
     prix: 690,
     prixTexte: 'à partir de 690 €',
@@ -34,8 +32,6 @@ const OFFRES = [
   },
   {
     cle: 'vitrine',
-    resultat: "Sortir dans les premiers résultats sur chacune de vos prestations et chacune de vos communes.",
-    delaiCourt: 'En ligne en 3 à 4 semaines',
     nom: 'Vitrine',
     prix: 1490,
     prixTexte: 'à partir de 1 490 €',
@@ -54,8 +50,6 @@ const OFFRES = [
   },
   {
     cle: 'boutique',
-    resultat: "Vendre en ligne sans qu'une plateforme prélève sa commission sur chacune de vos ventes.",
-    delaiCourt: 'En ligne en 6 à 8 semaines',
     nom: 'Boutique',
     prix: 2990,
     prixTexte: 'à partir de 2 990 €',
@@ -74,8 +68,6 @@ const OFFRES = [
   },
   {
     cle: 'abonnement',
-    resultat: "Démarrer sans sortir la somme d'un coup, et devenir propriétaire du site au bout de 24 mois.",
-    delaiCourt: 'Délai de la formule choisie',
     nom: 'Abonnement',
     prix: 99,
     unite: '/mois',
