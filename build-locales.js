@@ -234,6 +234,15 @@ function tete({ url, titre, desc, geo, placename, ld = [] }) {
 <meta name="theme-color" content="#FFFFFF">
 <meta name="color-scheme" content="light">
 <link rel="icon" href="${FAVICON}">
+<!-- La police du premier texte, préchargée. Sans cela le navigateur ne
+     la découvre qu'après avoir lu la feuille de style, et le titre
+     s'affiche d'abord en police système avant de sauter. crossorigin
+     est obligatoire même en même origine : une police est toujours
+     récupérée en mode anonyme, et sans lui le fichier est téléchargé
+     deux fois. Seul le latin est préchargé — le latin étendu ne sert
+     qu'à de rares caractères. -->
+<link rel="preload" as="font" type="font/woff2" crossorigin
+      href="/assets/fonts/dmsans-latin.woff2">
 <link rel="stylesheet" href="/assets/css/style.css">
 ${SANS_SCRIPT}
 ${ld.map(o => `<script type="application/ld+json">${JSON.stringify(o)}</script>`).join('\n')}

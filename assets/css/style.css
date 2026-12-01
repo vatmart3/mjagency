@@ -19,22 +19,33 @@
    chargement d'Outfit, puis échange. Le titre est donc lisible dès la
    première image, ce qui compte plus que de le voir arriver parfait.
    ========================================================= */
+/* DM Sans, en variable et auto-hébergée. Deux fichiers seulement, par
+   plage de caractères : un téléphone français ne télécharge que le
+   latin (36 Ko) et ne va chercher le latin étendu (18 Ko) que si la
+   page contient un caractère qui s'y trouve.
+
+   Auto-hébergée et non appelée chez Google : une requête à
+   fonts.gstatic.com transmet l'adresse IP du visiteur à un tiers, ce
+   que la page de confidentialité ne déclare pas. Et c'est une connexion
+   de moins à ouvrir avant d'afficher le premier texte.
+
+   Licence SIL Open Font, usage commercial libre. */
 @font-face{
-  font-family:'Outfit';
+  font-family:'DM Sans';
   font-style:normal;
-  font-weight:400 800;
+  font-weight:100 1000;
   font-display:swap;
-  src:url('../fonts/outfit-latin.woff2') format('woff2');
+  src:url('../fonts/dmsans-latin.woff2') format('woff2');
   unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,
     U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,
     U+2212,U+2215,U+FEFF,U+FFFD;
 }
 @font-face{
-  font-family:'Outfit';
+  font-family:'DM Sans';
   font-style:normal;
-  font-weight:400 800;
+  font-weight:100 1000;
   font-display:swap;
-  src:url('../fonts/outfit-latin-ext.woff2') format('woff2');
+  src:url('../fonts/dmsans-latin-ext.woff2') format('woff2');
   unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,
     U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,
     U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;
@@ -43,7 +54,7 @@
 :root{
   --sf: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text",
         "Segoe UI", Roboto, "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --titre: 'Outfit', var(--sf);
+  --titre: 'DM Sans', var(--sf);
 }
 
 /* =========================================================
@@ -139,7 +150,12 @@
   --t-corps: 17px;
   --t-petit: 14px;
 
-  --font: var(--sf);
+  /* Une seule famille sur tout le site. Le corps était en police
+     système pour éviter un téléchargement ; DM Sans étant déjà chargée
+     pour les titres, la garder pour le texte ne coûte plus rien et
+     supprime la rupture entre un titre dessiné et un paragraphe qui
+     change d'allure d'un appareil à l'autre. */
+  --font: 'DM Sans', var(--sf);
 
   /* ---------- 04 · Espacement, unité de 8 px ---------- */
   --s1: 8px;  --s2: 16px; --s3: 24px; --s4: 32px;
@@ -172,6 +188,69 @@
   --pilule:    980px;
 
   --ease: cubic-bezier(.28,.11,.32,1);
+}
+
+/* =========================================================
+   LES JETONS DE LA REFONTE
+
+   Ajoutés, pas substitués. Les soixante autres pages du site tournent
+   sur les noms du dessus ; les renommer les casserait toutes d'un coup.
+   La nouvelle page d'accueil emploie ceux-ci, et la propagation se fera
+   page par page, une fois l'accueil validé.
+
+   Un piège évité : le brief appelle --violet le #8B5CF6 et --violet-btn
+   le #7C3AED, alors que ce site appelle --violet le #7C3AED depuis le
+   début. Redéfinir --violet aurait éclairci d'un coup tous les boutons
+   des soixante autres pages, et fait tomber plusieurs contrastes sous
+   le seuil. Les deux teintes existent déjà sous d'autres noms : on
+   ajoute seulement les alias qui manquent.
+   ========================================================= */
+:root{
+  /* 60 % — le vert, qui remplace le noir des sections sombres.
+     --night est plus sombre que --nuit : c'est voulu, les grands aplats
+     de la refonte portent des cartes qui doivent s'en détacher. */
+  --night:      #0E1A13;
+  --forest:     #1F3D2B;
+  --card-dark:  #13241A;
+  --card-dark-2:#1A2E21;
+
+  /* 30 % — le sable, qui remplace le blanc des sections claires. */
+  --sand:       #E8DCC4;
+  --sand-light: #F5EFE3;
+  --sand-card:  #EDE4D2;
+
+  /* 10 % — le violet, réservé à ce qui doit capter l'œil.
+     --violet-btn reprend --violet (#7C3AED) : c'est lui qui passe le
+     4,5:1 avec du blanc, pas le #8B5CF6, qui ne donne que 3,4:1 et ne
+     sert donc qu'aux halos, bordures et dégradés. */
+  --violet-btn: #7C3AED;
+  --violet-soft:#A78BFA;
+
+  /* Texte */
+  --ink:        #16201A;
+  --paper:      #F8F6F1;
+  --muted-dark: rgba(248,246,241,.68);
+  --muted-light:#5B635D;
+  --check:      #3DDC84;
+
+  /* Formes de la refonte. Le rayon des boutons descend de la pilule à
+     12 px : c'est le changement de silhouette le plus visible entre
+     l'ancienne page et la nouvelle. La pilule reste, mais réservée à la
+     recherche, aux onglets et à l'assistant. */
+  --r-btn:   12px;
+  --r-card:  24px;
+  --r-badge: 8px;
+  --r-pill:  999px;
+  --h-btn:   48px;
+
+  /* Grille : 1280 de conteneur, gouttières 80 / 20, et 120 / 72 entre
+     deux sections. Les valeurs du brief, au pixel. */
+  --maxw-2:  1280px;
+  --gut:     80px;
+  --sec-2:   120px;
+}
+@media (max-width:860px){
+  :root{ --gut:20px; --sec-2:72px; }
 }
 
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
