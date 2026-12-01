@@ -820,7 +820,12 @@ const A_LA_MAIN = ['index.html', 'work.html', 'studio.html', 'contact.html'];
    les prix, pour qu'ils ne puissent pas diverger de contenu/offres.js, et
    la zone d'intervention, pour qu'elle suive la liste des communes. */
 function blocPrixAccueil() {
-  const carte = o => carteOffre(o, { inclus: 5 });
+  /* Trois lignes incluses, et non cinq. Sur l'accueil, la grille de
+     prix n'a pas à tout dire : elle doit donner l'ordre de grandeur et
+     renvoyer. À cinq lignes, les quatre cartes faisaient un écran et
+     demi et on les lisait en diagonale. Le détail complet est sur la
+     page des tarifs, où quelqu'un vient exprès pour le lire. */
+  const carte = o => carteOffre(o, { inclus: 3, court: true });
 
   return `  <section class="container pad-y sep" id="prix">
     <div class="sec-head reveal">

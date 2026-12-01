@@ -166,15 +166,22 @@ function carteOffre(o, opt = {}) {
      des pages villes, elle rallongeait l'abonnement de deux lignes, donc
      les quatre cartes de la rangée, pour un détail dont la place est sur
      la page des tarifs. */
-  const promesse = o.aVous && opt.inclus
+  const promesse = o.aVous && opt.inclus && !opt.court
     ? `\n        <span class="offre__promesse">Au bout de 24 mois, il est à vous.</span>`
     : '';
-  const delai = opt.inclus
+  const delai = opt.inclus && !opt.court
     ? `\n        <p class="offre__delai"><span>Délai</span> ${o.delai}</p>`
     : '';
-  const action = opt.inclus
-    ? `<a href="/contact.html?offre=${encodeURIComponent(o.nom)}" class="btn btn--glow">Demander un devis</a>`
-    : `<a href="/tarifs.html#${o.cle}" class="link-t">Ce qui est compris <span class="arw" aria-hidden="true">↗</span></a>`;
+  /* Sur la carte courte de l'accueil, l'action principale n'est pas
+     « demander un devis » — on ne demande pas un devis en ayant lu
+     trois lignes. C'est « voir tout », qui mène là où le détail est
+     écrit. Le devis se demande depuis la page des tarifs, ou depuis
+     l'un des appels que la page porte déjà. */
+  const action = opt.court
+    ? `<a href="/tarifs.html#${o.cle}" class="offre__tout">Tout voir <span class="arw" aria-hidden="true">→</span></a>`
+    : opt.inclus
+      ? `<a href="/contact.html?offre=${encodeURIComponent(o.nom)}" class="btn btn--glow">Demander un devis</a>`
+      : `<a href="/tarifs.html#${o.cle}" class="link-t">Ce qui est compris <span class="arw" aria-hidden="true">↗</span></a>`;
 
   return `      <div class="${classes.join(' ')}"${id}>
         <div class="offre__tete">

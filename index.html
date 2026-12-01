@@ -843,7 +843,7 @@
       <h2 class="h2">Quatre étapes,<br>zéro surprise.</h2>
       <p class="lead">Un devis clair, un calendrier annoncé, une équipe disponible. Vous savez où va votre projet à chaque étape.</p>
     </div>
-    <div class="steps">
+    <div class="steps reveal">
       <div class="step"><span class="step__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9 9 0 0 1-4.2-1L3 20l1.2-4.6a8.4 8.4 0 0 1-1-4A8.4 8.4 0 0 1 11.5 3h.6a8.4 8.4 0 0 1 8 8z"/><path d="M8.5 11h7M8.5 14h4"/></svg></span><div class="step__no">01</div><div class="step__name">Écoute</div><p class="step__desc">Un premier échange en visio, par téléphone ou sur place. On découvre votre activité, vos clients et ce qui vous distingue.</p></div>
       <div class="step"><span class="step__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 9v11"/><path d="M12 13h5M12 16h3"/></svg></span><div class="step__no">02</div><div class="step__name">Conception</div><p class="step__desc">Nous imaginons une maquette et une direction claire pour votre projet. Vous validez avant que la création commence.</p></div>
       <div class="step"><span class="step__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m8 17-5-5 5-5"/><path d="m16 7 5 5-5 5"/><path d="m13.5 4-3 16"/></svg></span><div class="step__no">03</div><div class="step__name">Création</div><p class="step__desc">Nous construisons votre site et vous suivez son avancée sur un espace privé, mis à jour régulièrement.</p></div>
@@ -878,11 +878,8 @@
           <li>Une page sur mesure, dessinée pour votre activité — pas un modèle recoloré</li>
           <li>Votre nom de domaine réservé et configuré</li>
           <li>Une adresse e-mail professionnelle à votre nom</li>
-          <li>Votre fiche Google Business créée ou reprise en main</li>
-          <li>Formulaire de contact qui arrive dans votre boîte</li>
         </ul>
-        <p class="offre__delai"><span>Délai</span> 2 à 3 semaines</p>
-        <a href="/contact.html?offre=Essentiel" class="btn btn--glow">Demander un devis</a>
+        <a href="/tarifs#essentiel" class="offre__tout">Tout voir <span class="arw" aria-hidden="true">→</span></a>
       </div>
       <div class="offre">
         <div class="offre__tete">
@@ -905,11 +902,8 @@
           <li>5 à 8 pages sur mesure, structurées pour le référencement local</li>
           <li>Une page par prestation et par commune importante</li>
           <li>Tout ce que contient l'offre Essentiel</li>
-          <li>Rédaction des textes à partir d'un entretien avec vous</li>
-          <li>Photos de votre activité intégrées et optimisées</li>
         </ul>
-        <p class="offre__delai"><span>Délai</span> 3 à 4 semaines</p>
-        <a href="/contact.html?offre=Vitrine" class="btn btn--glow">Demander un devis</a>
+        <a href="/tarifs#vitrine" class="offre__tout">Tout voir <span class="arw" aria-hidden="true">→</span></a>
       </div>
       <div class="offre">
         <div class="offre__tete">
@@ -931,11 +925,8 @@
           <li>Boutique en ligne sur mesure, catalogue et fiches produits</li>
           <li>Paiement en ligne sécurisé, sans commission prélevée par nous</li>
           <li>Livraison, retrait en magasin, ou les deux</li>
-          <li>Tout ce que contient l'offre Vitrine</li>
-          <li>Formation à la prise en main, chez vous</li>
         </ul>
-        <p class="offre__delai"><span>Délai</span> 6 à 8 semaines</p>
-        <a href="/contact.html?offre=Boutique" class="btn btn--glow">Demander un devis</a>
+        <a href="/tarifs#boutique" class="offre__tout">Tout voir <span class="arw" aria-hidden="true">→</span></a>
       </div>
       <div class="offre offre--mensuel">
         <div class="offre__tete">
@@ -956,12 +947,8 @@
           <li>Aucun frais au démarrage</li>
           <li>Le site, l'hébergement, le nom de domaine et l'entretien compris</li>
           <li>Les corrections et les petites évolutions comprises</li>
-          <li>Au bout de 24 mois, le site vous appartient — vous pouvez partir avec</li>
-          <li>Pas de reconduction automatique imposée après ces 24 mois</li>
         </ul>
-        <span class="offre__promesse">Au bout de 24 mois, il est à vous.</span>
-        <p class="offre__delai"><span>Délai</span> identique à la formule choisie</p>
-        <a href="/contact.html?offre=Abonnement" class="btn btn--glow">Demander un devis</a>
+        <a href="/tarifs#abonnement" class="offre__tout">Tout voir <span class="arw" aria-hidden="true">→</span></a>
       </div>
     </div>
     <div class="rassure reveal">
@@ -1118,16 +1105,37 @@
     </div>
   </section>
 
-  <!-- APPEL FINAL -->
-  <section class="sur-foret bloc-rond appel" aria-labelledby="appel-t">
+  <!-- APPEL FINAL
+       Deux colonnes plutôt qu'un bloc centré : à gauche la demande, à
+       droite les trois raisons de ne pas hésiter. Un appel centré ne
+       laisse rien à lire pendant qu'on décide ; celui-ci répond aux
+       objections au moment précis où elles arrivent. -->
+  <section class="sur-nuit bloc-rond appel" aria-labelledby="appel-t">
     <div class="container appel__in reveal">
-      <span class="eyebrow">Gratuit et sans engagement</span>
-      <h2 class="h2" id="appel-t">Prêt à faire décoller<br>votre commerce&nbsp;?</h2>
-      <p class="lead">Trente minutes au téléphone. On cadre votre besoin, puis vous recevez une proposition claire et un prix ferme — réponse sous 24&nbsp;h.</p>
-      <div class="hero__actions appel__btns">
-        <button type="button" class="btn btn--glow" data-audit>Demander mon audit gratuit</button>
-        <a href="tel:+33611718368" class="btn">Nous appeler — 06 11 71 83 68</a>
+      <div class="appel__txt">
+        <span class="eyebrow">Gratuit et sans engagement</span>
+        <h2 class="h2" id="appel-t">Prêt à faire décoller<br>votre commerce&nbsp;?</h2>
+        <p class="lead">Trente minutes au téléphone. On cadre votre besoin, puis vous recevez une proposition claire et un prix ferme.</p>
+        <div class="hero__actions appel__btns">
+          <button type="button" class="btn btn--glow" data-audit>Demander mon audit gratuit</button>
+          <a href="tel:+33611718368" class="btn">06 11 71 83 68</a>
+        </div>
       </div>
+
+      <ul class="appel__l">
+        <li>
+          <span class="appel__i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.5 11.6a7.6 7.6 0 0 1-8.2 7.6 8.6 8.6 0 0 1-2.4-.4l-5.4 1.5 1.5-4.6a7.4 7.4 0 0 1-1.1-4.1 7.6 7.6 0 0 1 8.2-7.6 7.7 7.7 0 0 1 7.4 7.6Z"/></svg></span>
+          <span><b>Réponse sous 24 h</b>Un vrai échange, pas un formulaire qui tombe dans le vide.</span>
+        </li>
+        <li>
+          <span class="appel__i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11.1 3.2H19a1.8 1.8 0 0 1 1.8 1.8v7.9a1.8 1.8 0 0 1-.5 1.3l-6.9 6.9a1.8 1.8 0 0 1-2.6 0l-7-7a1.8 1.8 0 0 1 0-2.6l6.9-6.9a1.8 1.8 0 0 1 1.3-.5Z"/><circle cx="16.1" cy="7.9" r="1.3"/></svg></span>
+          <span><b>Un prix ferme, écrit</b>Annoncé avant de commencer, et il ne bouge plus ensuite.</span>
+        </li>
+        <li>
+          <span class="appel__i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="8" cy="15.8" r="4"/><path d="m10.9 13 8.3-8.3"/><path d="m16.4 7.5 2 2M14.2 9.7l2 2"/></svg></span>
+          <span><b>Aucun engagement</b>Si ça ne vous va pas, on s'arrête là. Sans frais.</span>
+        </li>
+      </ul>
     </div>
   </section>
 
