@@ -3549,15 +3549,73 @@ main > section:first-of-type .rs > *{
 .prix .offre{padding:clamp(22px,2.4vw,30px)}
 .prix .offre__liste{margin-block:var(--s2)}
 .prix .offre__liste li{font-size:15px;padding-block:5px}
-.offre__tout{
-  margin-top:auto;padding-top:var(--s2);
-  display:inline-flex;align-items:center;gap:7px;
-  font-family:var(--titre);font-weight:600;font-size:15px;
-  color:var(--violet);
+/* =========================================================
+   LE RENVOI VERS LES TARIFS — SUR L'ACCUEIL
+
+   Quatre cartes détaillées tenaient ici un écran et demi sur
+   téléphone, et personne ne compare quatre listes de trois lignes en
+   passant. L'accueil répond donc à une seule question — « dans quelle
+   tranche je suis ? » — et le reste est sur /tarifs, où l'on va exprès.
+
+   Chaque ligne est un lien entier, pas un titre suivi d'une flèche
+   cliquable : la zone de frappe fait toute la largeur de la ligne et
+   bien plus que les 44 px demandés sur un écran tactile.
+   ========================================================= */
+.tz{
+  display:grid;grid-template-columns:1fr 1.05fr;
+  gap:clamp(32px,4vw,64px);align-items:center;
 }
-.offre__tout .arw{transition:transform .25s var(--ease)}
-.offre__tout:hover .arw{transform:translateX(4px)}
-.offre__tout:hover{text-decoration:underline;text-underline-offset:4px}
+.tz__txt .h2{margin-top:10px}
+.tz__txt .lead{margin-top:var(--s2);max-width:42ch}
+.tz__txt .btn{margin-top:var(--s3)}
+.tz__n{
+  margin-top:14px;font-size:var(--t-petit);color:var(--gray);
+}
+
+.tz__l{
+  list-style:none;margin:0;padding:6px;
+  background:var(--sable-clair);border-radius:var(--radius-l);
+  border:1px solid var(--rule);
+}
+.tz__l a{
+  display:grid;
+  grid-template-columns:1fr auto auto;
+  grid-template-areas:'nom prix arw' 'pour prix arw';
+  align-items:center;column-gap:var(--s3);
+  padding:18px clamp(16px,1.6vw,22px);
+  border-radius:calc(var(--radius-l) - 8px);
+  transition:background .25s var(--ease);
+}
+/* Le filet porté par le <li>, pas par le <a>. Sur le lien, qui est
+   arrondi pour le survol, l'ombre interne épousait le rayon : le trait
+   se relevait aux deux bouts et chaque ligne avait l'air d'une carte mal
+   découpée. Le <li> n'a pas de rayon, le trait est droit. */
+.tz__l li + li{border-top:1px solid var(--rule)}
+.tz__l a:hover,.tz__l a:focus-visible{background:var(--creme)}
+
+.tz__nom{
+  grid-area:nom;
+  font-family:var(--titre);font-weight:650;font-size:var(--t-h3);
+  letter-spacing:-.01em;color:var(--black);
+}
+.tz__pour{
+  grid-area:pour;margin-top:3px;
+  font-size:var(--t-petit);color:var(--gray);
+}
+.tz__prix{
+  grid-area:prix;justify-self:end;
+  display:flex;align-items:baseline;gap:3px;
+  font-family:var(--titre);font-weight:700;font-size:26px;
+  letter-spacing:-.02em;color:var(--black);white-space:nowrap;
+}
+.tz__des{font-size:13px;font-weight:600;color:var(--gray);margin-right:3px}
+.tz__dev{font-size:.7em;font-weight:600}
+.tz__unite{font-size:13px;font-weight:600;color:var(--gray)}
+.tz__l .arw{
+  grid-area:arw;color:var(--violet);font-size:17px;
+  transition:transform .25s var(--ease);
+}
+.tz__l a:hover .arw{transform:translateX(4px)}
 
 /* =========================================================
    REFONTE 4 — L'APPEL FINAL EN DEUX COLONNES
@@ -3976,4 +4034,29 @@ main > section:first-of-type .rs > *{
   background:var(--foret);color:#FFFFFF;
   font-family:var(--titre);font-size:21px;font-weight:700;line-height:1;
   box-shadow:var(--shadow-m);
+}
+
+/* ---------- Le renvoi vers les tarifs sur petit écran ----------
+   Écrit ici, à la fin, pour la même raison que tout ce bloc : une
+   grille de bureau écrite plus bas dans le fichier écrase une @media
+   écrite plus haut, à spécificité égale.
+
+   À une colonne, le prix ne tient plus à droite du nom sur 320 px —
+   « Abonnement » et « dès 99 €/mois » se chevauchaient. Le prix passe
+   donc sous le libellé, la flèche garde sa colonne. */
+@media (max-width:860px){
+  .tz{grid-template-columns:1fr;gap:var(--s4)}
+  .tz__txt .lead{max-width:none}
+}
+@media (max-width:520px){
+  .tz__l a{
+    grid-template-columns:1fr auto;
+    grid-template-areas:'nom nom' 'pour pour' 'prix arw';
+    row-gap:2px;padding-block:16px;
+  }
+  /* La flèche rejoint le prix au lieu de flotter au milieu de la hauteur
+     de la ligne : les deux forment le bas de la ligne, le regard sait
+     où elle finit. */
+  .tz__prix{justify-self:start;margin-top:10px;font-size:23px}
+  .tz__l .arw{align-self:end;padding-bottom:3px}
 }

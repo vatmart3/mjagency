@@ -298,7 +298,7 @@
            propre note en données structurées.
            TODO: <p class="hero__note">[NOTE] ★ sur [NB] avis Google</p> -->
       <p class="hero__note">
-        <a href="work.html" class="hero__note-l">Trois avis clients, reproduits mot pour mot <span class="arw" aria-hidden="true">↗</span></a>
+        <a href="work.html#avis" class="hero__note-l">Trois avis clients, reproduits mot pour mot <span class="arw" aria-hidden="true">↗</span></a>
       </p>
     </div>
 
@@ -775,70 +775,6 @@
     </div>
   </section>
 
-  <!-- AVIS GOOGLE — bandeau défilant
-       ============================================================
-       Les avis sont reproduits MOT POUR MOT, fautes comprises. On ne les
-       corrige pas : un avis Google est public et vérifiable d'un clic, un
-       texte retouché se repère tout de suite — et l'article L111-7-2 du
-       Code de la consommation interdit d'en modifier le contenu.
-
-       Pour en ajouter un : copier un <li class="ruban__avis"> et coller le
-       texte tel qu'il apparaît sur la fiche. Le bandeau se remesure tout
-       seul, rien d'autre à toucher. Penser à mettre le compte à jour dans
-       .ruban__note juste au-dessus.
-       ============================================================ -->
-  <section class="pad-y sep" id="avis" aria-labelledby="avis-t">
-    <div class="container">
-      <div class="sec-head reveal">
-        <span class="eyebrow">Avis clients</span>
-        <h2 class="h2" id="avis-t">Ce qu’ils en disent.</h2>
-        <!-- Le compte annoncé suit le nombre d'avis réellement affichés
-             ci-dessous. Il disait « 4 » pour trois avis montrés : un
-             visiteur qui ouvre la fiche Google le remarque, et c'est
-             précisément la crédibilité que cette section doit servir.
-             Quand le quatrième avis sera fourni, ajouter son <li> ET
-             remonter ce chiffre — les deux vont ensemble. -->
-        <div class="ruban__note">
-          <span class="ruban__eto" aria-hidden="true">★★★★★</span>
-          <span class="ruban__chiffre"><b>5,0</b> sur 5 · 3 avis Google</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="ruban" data-ruban>
-      <div class="ruban__defile">
-        <ul class="ruban__piste">
-          <li class="ruban__avis">
-            <span class="ruban__eto" aria-label="5 sur 5">★★★★★</span>
-            <p class="ruban__txt">«&nbsp;Je leurs est demandé de crée mon identité visuel pour ma marque de vêtement. J’en suis très content.&nbsp;»</p>
-            <div class="ruban__qui">powerebook <span>· Google</span></div>
-          </li>
-          <li class="ruban__avis">
-            <span class="ruban__eto" aria-label="5 sur 5">★★★★★</span>
-            <p class="ruban__txt">«&nbsp;J’ai fait appel à la MJ AGENCY, pour un événement. Tout s’est très bien passé, je recommande fortement. Équipe professionnelle et à l’écoute.&nbsp;»</p>
-            <div class="ruban__qui">valentin <span>· Google</span></div>
-          </li>
-          <li class="ruban__avis">
-            <span class="ruban__eto" aria-label="5 sur 5">★★★★★</span>
-            <p class="ruban__txt">«&nbsp;J’ai choisi de leurs faire confiance, et cela n’a pas loupé. Ont va pas ce mentir ce qui m’a attiré ces leurs prix très variable. Merci encore&nbsp;»</p>
-            <div class="ruban__qui">jerom <span>· Google</span></div>
-          </li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="container">
-      <div class="ruban__pied">
-        <p class="ruban__mention">Avis publiés sur notre fiche Google et reproduits ici
-        mot pour mot, sans correction. Nous n’en modifions ni le contenu ni l’ordre.</p>
-        <!-- TODO : LIEN_AVIS_GOOGLE — coller ici le lien « laisser un avis »
-             de la fiche Google (Google Business → Demander des avis). Tant
-             qu'il manque, le bouton reste absent plutôt que de pointer dans
-             le vide. -->
-      </div>
-    </div>
-  </section>
-
   <!-- MÉTHODE -->
   <section class="container pad-y sep">
     <div class="sec-head reveal">
@@ -856,112 +792,49 @@
 
   <!-- PRIX — bloc généré par build-pages.js, ne pas éditer à la main -->
   <section class="container pad-y sep" id="prix">
-    <div class="sec-head reveal">
-      <span class="eyebrow">Combien ça coûte&nbsp;?</span>
-      <h2 class="h2">Le prix est annoncé<br>avant de commencer.</h2>
-      <p class="lead">Et il ne bouge plus ensuite. Pas de frais de dossier, pas de supplément découvert en route.</p>
+    <div class="tz reveal">
+      <div class="tz__txt">
+        <span class="eyebrow">Combien ça coûte&nbsp;?</span>
+        <h2 class="h2">Les prix sont écrits,<br>pas sur demande.</h2>
+        <p class="lead">Quatre formules, un ordre de grandeur annoncé avant le premier rendez-vous. Ce que contient chacune est détaillé sur la page des tarifs.</p>
+        <a href="/tarifs" class="btn btn--glow" data-magnetic="0.3">Voir les tarifs en détail <span class="arw" aria-hidden="true">&#8594;</span></a>
+        <p class="tz__n">Devis gratuit, réponse sous 24&nbsp;h. Paiement en 2 ou 3 fois.</p>
+      </div>
+      <ul class="tz__l">
+        <li>
+          <a href="/tarifs#essentiel">
+            <span class="tz__nom">Essentiel</span>
+            <span class="tz__pour">Vous démarrez, ou vous n'avez encore rien en ligne</span>
+            <span class="tz__prix"><span class="tz__des">dès</span> 690&nbsp;<span class="tz__dev">€</span></span>
+            <span class="arw" aria-hidden="true">&#8594;</span>
+          </a>
+        </li>
+        <li>
+          <a href="/tarifs#vitrine">
+            <span class="tz__nom">Vitrine</span>
+            <span class="tz__pour">Vous avez plusieurs prestations, ou plusieurs communes à couvrir</span>
+            <span class="tz__prix"><span class="tz__des">dès</span> 1&nbsp;490&nbsp;<span class="tz__dev">€</span></span>
+            <span class="arw" aria-hidden="true">&#8594;</span>
+          </a>
+        </li>
+        <li>
+          <a href="/tarifs#boutique">
+            <span class="tz__nom">Boutique</span>
+            <span class="tz__pour">Vous voulez vendre en ligne, livrer ou faire retirer sur place</span>
+            <span class="tz__prix"><span class="tz__des">dès</span> 2&nbsp;990&nbsp;<span class="tz__dev">€</span></span>
+            <span class="arw" aria-hidden="true">&#8594;</span>
+          </a>
+        </li>
+        <li>
+          <a href="/tarifs#abonnement">
+            <span class="tz__nom">Abonnement</span>
+            <span class="tz__pour">Vous préférez étaler la dépense plutôt que de sortir la somme d'un coup</span>
+            <span class="tz__prix"><span class="tz__des">dès</span> 99&nbsp;<span class="tz__dev">€</span><span class="tz__unite">/mois</span></span>
+            <span class="arw" aria-hidden="true">&#8594;</span>
+          </a>
+        </li>
+      </ul>
     </div>
-    <div class="prix reveal">
-      <div class="offre">
-        <div class="offre__tete">
-          <span class="offre__sceau" aria-hidden="true"><svg class="offre__m" viewBox="0 0 32 32" aria-hidden="true" fill="none">
-      <rect x="7.5" y="3.5" width="17" height="25" rx="2.5" stroke="currentColor" stroke-width="1.5"/>
-      <rect x="10.5" y="7" width="11" height="4.5" rx="1" fill="var(--blue)"/>
-      <path d="M10.5 16h11M10.5 20.5h7" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" opacity=".45"/>
-    </svg></span>
-          <span class="offre__nom">Essentiel</span>
-        </div>
-        <div class="offre__tarif">
-        <span class="offre__amorce">à partir de</span>
-        <p class="offre__prix"><span class="offre__chiffre">690</span><span class="offre__devise">€</span></p>
-        <span class="offre__cadence">paiement en 2 ou 3 fois</span>
-        </div>
-        <p class="offre__pour">Vous démarrez, ou vous n'avez encore rien en ligne.</p>
-        <ul class="offre__liste">
-          <li>Une page sur mesure, dessinée pour votre activité — pas un modèle recoloré</li>
-          <li>Votre nom de domaine réservé et configuré</li>
-          <li>Une adresse e-mail professionnelle à votre nom</li>
-        </ul>
-        <a href="/tarifs#essentiel" class="offre__tout">Tout voir <span class="arw" aria-hidden="true">→</span></a>
-      </div>
-      <div class="offre">
-        <div class="offre__tete">
-          <span class="offre__sceau" aria-hidden="true"><svg class="offre__m" viewBox="0 0 32 32" aria-hidden="true" fill="none">
-      <rect x="12.5" y="2.5" width="16" height="22" rx="2.5" stroke="currentColor" stroke-width="1.3" opacity=".3"/>
-      <rect x="9.5" y="5" width="16" height="22" rx="2.5" stroke="currentColor" stroke-width="1.3" opacity=".55"/>
-      <rect x="3.5" y="7.5" width="17" height="21" rx="2.5" stroke="currentColor" stroke-width="1.5" fill="var(--white)"/>
-      <rect x="6.5" y="10.5" width="11" height="4" rx="1" fill="var(--blue)"/>
-      <path d="M6.5 18h11M6.5 21.5h7" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" opacity=".45"/>
-    </svg></span>
-          <span class="offre__nom">Vitrine</span>
-        </div>
-        <div class="offre__tarif">
-        <span class="offre__amorce">à partir de</span>
-        <p class="offre__prix"><span class="offre__chiffre">1 490</span><span class="offre__devise">€</span></p>
-        <span class="offre__cadence">paiement en 2 ou 3 fois</span>
-        </div>
-        <p class="offre__pour">Vous avez plusieurs prestations, ou plusieurs communes à couvrir.</p>
-        <ul class="offre__liste">
-          <li>5 à 8 pages sur mesure, structurées pour le référencement local</li>
-          <li>Une page par prestation et par commune importante</li>
-          <li>Tout ce que contient l'offre Essentiel</li>
-        </ul>
-        <a href="/tarifs#vitrine" class="offre__tout">Tout voir <span class="arw" aria-hidden="true">→</span></a>
-      </div>
-      <div class="offre">
-        <div class="offre__tete">
-          <span class="offre__sceau" aria-hidden="true"><svg class="offre__m" viewBox="0 0 32 32" aria-hidden="true" fill="none">
-      <rect x="3.5" y="6.5" width="11" height="9" rx="1.5" stroke="currentColor" stroke-width="1.5"/>
-      <rect x="17.5" y="6.5" width="11" height="9" rx="1.5" fill="var(--blue)"/>
-      <rect x="3.5" y="18.5" width="11" height="9" rx="1.5" stroke="currentColor" stroke-width="1.5"/>
-      <rect x="17.5" y="18.5" width="11" height="9" rx="1.5" stroke="currentColor" stroke-width="1.5"/>
-    </svg></span>
-          <span class="offre__nom">Boutique</span>
-        </div>
-        <div class="offre__tarif">
-        <span class="offre__amorce">à partir de</span>
-        <p class="offre__prix"><span class="offre__chiffre">2 990</span><span class="offre__devise">€</span></p>
-        <span class="offre__cadence">paiement en 2 ou 3 fois</span>
-        </div>
-        <p class="offre__pour">Vous voulez vendre en ligne, livrer ou faire retirer sur place.</p>
-        <ul class="offre__liste">
-          <li>Boutique en ligne sur mesure, catalogue et fiches produits</li>
-          <li>Paiement en ligne sécurisé, sans commission prélevée par nous</li>
-          <li>Livraison, retrait en magasin, ou les deux</li>
-        </ul>
-        <a href="/tarifs#boutique" class="offre__tout">Tout voir <span class="arw" aria-hidden="true">→</span></a>
-      </div>
-      <div class="offre offre--mensuel">
-        <div class="offre__tete">
-          <span class="offre__sceau" aria-hidden="true"><svg class="offre__m" viewBox="0 0 32 32" aria-hidden="true" fill="none">
-      <path d="M4 25.5v-7M9.2 25.5v-10M14.4 25.5v-7M19.6 25.5v-10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity=".4"/>
-      <path d="M26 25.5V6.5" stroke="var(--blue)" stroke-width="2.4" stroke-linecap="round"/>
-      <circle cx="26" cy="3.6" r="2.1" fill="var(--blue)"/>
-    </svg></span>
-          <span class="offre__nom">Abonnement</span>
-        </div>
-        <div class="offre__tarif">
-        <span class="offre__amorce">à partir de</span>
-        <p class="offre__prix"><span class="offre__chiffre">99</span><span class="offre__devise">€</span></p>
-        <span class="offre__cadence">par mois, sans frais de démarrage</span>
-        </div>
-        <p class="offre__pour">Vous préférez étaler la dépense plutôt que de sortir la somme d'un coup.</p>
-        <ul class="offre__liste">
-          <li>Aucun frais au démarrage</li>
-          <li>Le site, l'hébergement, le nom de domaine et l'entretien compris</li>
-          <li>Les corrections et les petites évolutions comprises</li>
-        </ul>
-        <a href="/tarifs#abonnement" class="offre__tout">Tout voir <span class="arw" aria-hidden="true">→</span></a>
-      </div>
-    </div>
-    <div class="rassure reveal">
-      <div><div class="rassure__t">Devis gratuit · Réponse sous 24 h</div><p class="rassure__d">Un chiffre ferme et écrit après le premier échange. Il ne bouge plus ensuite.</p></div>
-      <div><div class="rassure__t">Paiement en 2 ou 3 fois</div><p class="rassure__d">Une facture à chaque versement. Aucun prélèvement automatique, aucun mandat à signer.</p></div>
-      <div><div class="rassure__t">Pas d'engagement piège</div><p class="rassure__d">Le site vous appartient. Vous partez avec les fichiers, le domaine et les accès, quand vous voulez.</p></div>
-    </div>
-    <p class="zone__note reveal" style="text-align:center;margin-top:var(--s4)">
-      <a href="/tarifs" class="link-t">Voir tous les tarifs <span class="arw" aria-hidden="true">↗</span></a>
-    </p>
   </section>
   <!-- /PRIX -->
 

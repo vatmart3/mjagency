@@ -162,26 +162,19 @@ function carteOffre(o, opt = {}) {
   const inclus = opt.inclus
     ? `\n        <ul class="offre__liste">\n${o.inclus.slice(0, opt.inclus).map(i => `          <li>${i}</li>`).join('\n')}\n        </ul>`
     : '';
-  /* La pastille seulement sur les cartes complètes. Sur la carte courte
-     des pages villes, elle rallongeait l'abonnement de deux lignes, donc
-     les quatre cartes de la rangée, pour un détail dont la place est sur
+  /* La pastille et le délai seulement sur les cartes complètes : sur une
+     carte sans liste de contenu, ils rallongeaient l'abonnement de deux
+     lignes, donc toute la rangée, pour un détail dont la place est sur
      la page des tarifs. */
-  const promesse = o.aVous && opt.inclus && !opt.court
+  const promesse = o.aVous && opt.inclus
     ? `\n        <span class="offre__promesse">Au bout de 24 mois, il est à vous.</span>`
     : '';
-  const delai = opt.inclus && !opt.court
+  const delai = opt.inclus
     ? `\n        <p class="offre__delai"><span>Délai</span> ${o.delai}</p>`
     : '';
-  /* Sur la carte courte de l'accueil, l'action principale n'est pas
-     « demander un devis » — on ne demande pas un devis en ayant lu
-     trois lignes. C'est « voir tout », qui mène là où le détail est
-     écrit. Le devis se demande depuis la page des tarifs, ou depuis
-     l'un des appels que la page porte déjà. */
-  const action = opt.court
-    ? `<a href="/tarifs.html#${o.cle}" class="offre__tout">Tout voir <span class="arw" aria-hidden="true">→</span></a>`
-    : opt.inclus
-      ? `<a href="/contact.html?offre=${encodeURIComponent(o.nom)}" class="btn btn--glow">Demander un devis</a>`
-      : `<a href="/tarifs.html#${o.cle}" class="link-t">Ce qui est compris <span class="arw" aria-hidden="true">↗</span></a>`;
+  const action = opt.inclus
+    ? `<a href="/contact.html?offre=${encodeURIComponent(o.nom)}" class="btn btn--glow">Demander un devis</a>`
+    : `<a href="/tarifs.html#${o.cle}" class="link-t">Ce qui est compris <span class="arw" aria-hidden="true">↗</span></a>`;
 
   return `      <div class="${classes.join(' ')}"${id}>
         <div class="offre__tete">

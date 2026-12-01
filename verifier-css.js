@@ -47,7 +47,14 @@ const PROPS = ['display', 'position', 'width', 'height', 'paddingTop', 'paddingB
           await p.route('**/assets/css/*.min.css', r =>
             r.continue({ url: r.request().url().replace('.min.css', '.css') }));
         }
-        await p.goto(BASE + page);
+        /* Deux pages 404 sont rigoureusement identiques : sans ce
+           contrôle, un serveur local qui ne sait pas servir les URL
+           propres faisait passer la vérification sans rien vérifier. */
+        const rep = await p.goto(BASE + page);
+        if (!rep || rep.status() !== 200) {
+          throw new Error(`${page} répond ${rep ? rep.status() : 'rien'} — `
+            + `le serveur local doit servir les URL propres (/tarifs → tarifs.html).`);
+        }
         await p.waitForTimeout(1600);
         const r = await p.evaluate((PROPS) => {
           const out = {};

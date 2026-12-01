@@ -1028,28 +1028,41 @@ const A_LA_MAIN = ['index.html', 'work.html', 'studio.html', 'contact.html'];
    les prix, pour qu'ils ne puissent pas diverger de contenu/offres.js, et
    la zone d'intervention, pour qu'elle suive la liste des communes. */
 function blocPrixAccueil() {
-  /* Trois lignes incluses, et non cinq. Sur l'accueil, la grille de
-     prix n'a pas à tout dire : elle doit donner l'ordre de grandeur et
-     renvoyer. À cinq lignes, les quatre cartes faisaient un écran et
-     demi et on les lisait en diagonale. Le détail complet est sur la
-     page des tarifs, où quelqu'un vient exprès pour le lire. */
-  const carte = o => carteOffre(o, { inclus: 3, court: true });
+  /* L'accueil annonce l'ordre de grandeur, la page des tarifs explique.
+     Les quatre cartes détaillées faisaient ici un écran et demi sur
+     téléphone et on les lisait en diagonale : quelqu'un qui arrive sur
+     l'accueil veut savoir « dans quelle tranche je suis », pas comparer
+     ligne par ligne. Il compare quand il va exprès sur /tarifs.
+
+     Donc quatre lignes cliquables, un prix par ligne, et chacune ouvre
+     sa fiche à l'ancre correspondante. Les chiffres restent les vrais —
+     ce sont ceux de contenu/offres.js, une seule source. */
+  const ligne = o => {
+    const prix = o.prix.toLocaleString('fr-FR').replace(/ | /g, '&nbsp;');
+    const unite = o.unite ? `<span class="tz__unite">${o.unite}</span>` : '';
+    return `        <li>
+          <a href="/tarifs.html#${o.cle}">
+            <span class="tz__nom">${o.nom}</span>
+            <span class="tz__pour">${o.pour.replace(/\.$/, '')}</span>
+            <span class="tz__prix"><span class="tz__des">dès</span> ${prix}&nbsp;<span class="tz__dev">€</span>${unite}</span>
+            <span class="arw" aria-hidden="true">&#8594;</span>
+          </a>
+        </li>`;
+  };
 
   return `  <section class="container pad-y sep" id="prix">
-    <div class="sec-head reveal">
-      <span class="eyebrow">Combien ça coûte&nbsp;?</span>
-      <h2 class="h2">Le prix est annoncé<br>avant de commencer.</h2>
-      <p class="lead">Et il ne bouge plus ensuite. Pas de frais de dossier, pas de supplément découvert en route.</p>
+    <div class="tz reveal">
+      <div class="tz__txt">
+        <span class="eyebrow">Combien ça coûte&nbsp;?</span>
+        <h2 class="h2">Les prix sont écrits,<br>pas sur demande.</h2>
+        <p class="lead">Quatre formules, un ordre de grandeur annoncé avant le premier rendez-vous. Ce que contient chacune est détaillé sur la page des tarifs.</p>
+        <a href="/tarifs.html" class="btn btn--glow" data-magnetic="0.3">Voir les tarifs en détail <span class="arw" aria-hidden="true">&#8594;</span></a>
+        <p class="tz__n">Devis gratuit, réponse sous 24&nbsp;h. Paiement en 2 ou 3 fois.</p>
+      </div>
+      <ul class="tz__l">
+${OFFRES.map(ligne).join('\n')}
+      </ul>
     </div>
-    <div class="prix reveal">
-${OFFRES.map(carte).join('\n')}
-    </div>
-    <div class="rassure reveal">
-${REASSURANCE.map(([t, d]) => `      <div><div class="rassure__t">${t}</div><p class="rassure__d">${d}</p></div>`).join('\n')}
-    </div>
-    <p class="zone__note reveal" style="text-align:center;margin-top:var(--s4)">
-      <a href="/tarifs.html" class="link-t">Voir tous les tarifs <span class="arw" aria-hidden="true">↗</span></a>
-    </p>
   </section>`;
 }
 
