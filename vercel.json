@@ -6,8 +6,7 @@
     {
       "source": "/offre-noel",
       "destination": "/tarifs",
-      "permanent": true,
-      "comment": "La page de l'offre de fin d'année a été retirée avec le thème. Elle était au plan du site, donc indexée, et des liens peuvent subsister ailleurs : une 301 vaut mieux qu'un 404. Les tarifs sont la page la plus proche de ce que venait y chercher un visiteur."
+      "permanent": true
     }
   ],
   "headers": [

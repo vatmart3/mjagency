@@ -144,6 +144,23 @@ build-locales.js       → pages locales + sitemap
 vercel.json            → URL sans extension, en-têtes de sécurité
 ```
 
+## Redirections
+
+JSON n'accepte pas de commentaire, et Vercel refuse toute propriété
+inconnue dans `vercel.json` : les redirections sont donc expliquées ici.
+
+| De | Vers | Pourquoi |
+|---|---|---|
+| `/offre-noel` | `/tarifs` | Page retirée avec le thème de fin d'année. Elle était au plan du site, donc indexée, et des liens peuvent subsister ailleurs. Les tarifs sont la page la plus proche de ce qu'y cherchait un visiteur. |
+
+`node verifier-vercel.js` vérifie que `vercel.json` ne contient que des
+clés que Vercel accepte. Il tourne à la fin de `node build-locales.js`.
+
+Il existe parce qu'une clé `"comment"` glissée dans une redirection a
+fait échouer les déploiements pendant huit commits, sans rien signaler :
+le fichier restait du JSON valide, le site fonctionnait en local, et la
+version en ligne restait figée sur le dernier déploiement accepté.
+
 ## Reste à faire
 
 - Pages légales (mentions, confidentialité) — en attente du statut juridique,

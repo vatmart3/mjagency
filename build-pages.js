@@ -1127,3 +1127,13 @@ Sitemap: ${SITE}/sitemap.xml
 const n = recoller();
 console.log(`  — en-tête, menu et pied recollés dans ${n} pages écrites à la main`);
 console.log(`\n${urls.length} URL au plan du site · ${VILLES.length} villes · ${SECTEURS.length} secteurs · ${SERVICES.length} services · ${GUIDES.length} guides`);
+
+/* =========================================================
+   Dernière étape du build : vercel.json.
+
+   Il n'est pas généré ici, mais c'est le seul fichier du dépôt dont une
+   erreur ne se voit ni en local ni dans les vérificateurs de pages —
+   elle ne se manifeste qu'au déploiement, par un refus silencieux.
+   ========================================================= */
+require('child_process').execFileSync(
+  process.execPath, [path.join(racine, 'verifier-vercel.js')], { stdio: 'inherit' });
