@@ -331,77 +331,17 @@
      seulement si les éléments attendus sont là : aucune autre page ne doit
      bouger, et un hero absent ne doit pas faire tomber le script.
      ========================================================= */
-  (function hero() {
-    var h = document.querySelector('.hero');
-    if (!h || !document.body.classList.contains('p-home')) return;
+  /* La saison ne prend plus le hero.
 
-    var titre = h.querySelector('.hero__title');
-    var chapeau = h.querySelector('.eyebrow');
-    var accroche = h.querySelector('.lead');
-    var actions = h.querySelector('.hero__actions');
+     Elle y remplaçait le titre, le chapô, les deux boutons, et y ajoutait
+     un compte à rebours à quatre cases plus un compteur de places. Mis
+     bout à bout, le premier écran ne parlait plus du métier mais d'une
+     échéance : on y lisait une promotion, pas un studio.
 
-    if (chapeau) {
-      chapeau.textContent = 'Offre de fin d’année · Bassin de Thau';
-      chapeau.classList.add('noel-hero__eyebrow');
-    }
-    if (titre) {
-      titre.innerHTML = '<span class="line"><span>2027 commence avec</span></span>' +
-                        '<span class="line"><span>un site qui vend.</span></span>';
-      titre.classList.add('vu');
-    }
-    if (accroche) {
-      accroche.textContent = 'Réservez avant le 31 décembre, on livre en janvier — ' +
-        'pendant que vos concurrents dorment encore.';
-    }
-    if (actions) {
-      actions.innerHTML =
-        '<a href="' + C.lienDevis + '" class="btn btn--glow">Réserver mon créneau de janvier ' +
-        '<span class="arw" aria-hidden="true">↗</span></a>' +
-        '<a href="' + C.lienCalendrier + '" class="link-t">Ouvrir la case du jour ' +
-        '<span class="arw" aria-hidden="true">↗</span></a>';
-    }
-
-    /* Compte à rebours et places, insérés après les boutons */
-    var apres = actions || accroche;
-    if (!apres) return;
-
-    var compte = noeud('div', 'noel-compte');
-    compte.setAttribute('role', 'timer');
-    compte.setAttribute('aria-live', 'off');
-    apres.insertAdjacentElement('afterend', compte);
-
-    var places = noeud('div', 'noel-places',
-      '<span class="noel-places__point" aria-hidden="true"></span>' +
-      '<span>Places restantes pour janvier : <b>' + C.places + '</b></span>');
-    compte.insertAdjacentElement('afterend', places);
-
-    var ETIQ = [['j', 'jours'], ['h', 'heures'], ['m', 'minutes'], ['s', 'secondes']];
-    function peindre() {
-      var r = restant();
-      if (!r) {
-        compte.className = 'noel-compte noel-compte--fini';
-        compte.textContent = 'L’offre de fin d’année est terminée — parlons quand même de janvier.';
-        return false;
-      }
-      compte.innerHTML = ETIQ.map(function (e) {
-        return '<div class="noel-compte__bloc"><span class="noel-compte__n">' +
-          String(r[e[0]]).padStart(2, '0') + '</span><span class="noel-compte__l">' + e[1] + '</span></div>';
-      }).join('');
-      return true;
-    }
-    /* Un onglet en arrière-plan n'a personne pour lire le compte à
-       rebours : on arrête le battement plutôt que de réveiller la page
-       toutes les secondes pour rien. */
-    if (peindre()) {
-      var tic = null;
-      function battre() { if (tic === null) tic = setInterval(function () { if (!peindre()) taire(); }, 1000); }
-      function taire() { if (tic !== null) { clearInterval(tic); tic = null; } }
-      battre();
-      document.addEventListener('visibilitychange', function () {
-        if (document.hidden) taire(); else { peindre(); battre(); }
-      });
-    }
-  })();
+     L'offre de fin d'année n'a pas disparu pour autant. Elle est portée
+     par le bandeau en tête de page, et par la fenêtre qui s'ouvre quand
+     on clique dessus — c'est-à-dire là où quelqu'un l'a demandée, pas
+     par-dessus la première phrase du site. */
 
   /* Les blocs écrits en dur mais réservés à la saison (page /offre-noel)
      sont masqués dans le HTML : hors période le script n'est pas chargé,
@@ -426,40 +366,8 @@
     if (!apres) return;
 
     var html =
-    /* ---- L'offre ---- */
-    '<section class="container pad-y sep noel-sec" id="offre-noel">' +
-      '<div class="sec-head reveal">' +
-        '<span class="eyebrow noel-eyebrow">Offre de fin d’année</span>' +
-        '<h2 class="h2">Signez avant le 31 décembre,<br>on vous offre&nbsp;:</h2>' +
-      '</div>' +
-      '<div class="noel-offre">' +
-        '<ul class="noel-dons reveal">' +
-          '<li class="noel-don"><span class="noel-don__n">1</span><div>' +
-            '<b>Votre carte NFC d’avis Google</b>' +
-            '<span>Posée près de la caisse. Le client approche son téléphone, l’avis s’ouvre. ' +
-            'C’est ce qui transforme une bonne journée en avis écrit.</span></div></li>' +
-          '<li class="noel-don"><span class="noel-don__n">2</span><div>' +
-            '<b>Le coffret de livraison MJ Agency</b>' +
-            '<span>Votre contrat, la carte NFC de votre site, et deux ou trois choses ' +
-            'qu’on préfère vous laisser découvrir le jour de la mise en ligne.</span></div></li>' +
-          '<li class="noel-don"><span class="noel-don__n">3</span><div>' +
-            '<b>La mise en ligne prioritaire en janvier</b>' +
-            '<span>Le planning se remplit dans l’ordre des signatures. Signer en décembre, ' +
-            'c’est être en ligne avant les autres.</span></div></li>' +
-        '</ul>' +
-        '<div class="coffret reveal" aria-hidden="true"><div class="coffret__scene">' +
-          '<div class="coffret__lueur"></div><div class="coffret__corps"></div>' +
-          '<div class="coffret__couvercle"></div><div class="coffret__noeud"></div>' +
-        '</div></div>' +
-      '</div>' +
-      '<p class="noel-mention">Ce n’est pas une remise&nbsp;: le tarif ne change pas. ' +
-      'Offre valable pour toute signature avant le <span data-noel="echeance"></span>, ' +
-      'dans la limite de <span data-noel="places"></span> projets.</p>' +
-      '<div class="stack" style="margin-top:var(--s4)">' +
-        '<a href="' + C.lienDevis + '" class="btn btn--glow">Réserver mon créneau de janvier ' +
-        '<span class="arw" aria-hidden="true">↗</span></a></div>' +
-    '</section>' +
-
+    /* L'offre n'est plus une section : elle est dans une fenêtre,
+       ouverte depuis le bandeau. Voir plus bas. */
     /* ---- Le calendrier ---- */
     '<section class="container pad-y sep noel-sec" id="calendrier">' +
       '<div class="sec-head reveal">' +
@@ -714,6 +622,151 @@
     if (k === 'places') n.textContent = C.places;
     if (k === 'echeance') n.textContent = C.echeanceTexte;
   });
+
+  /* =========================================================
+     12 — L'OFFRE DE FIN D'ANNÉE, EN FENÊTRE
+
+     Elle occupait une section entière au milieu de la page. Trois
+     cadeaux, un coffret dessiné, une mention légale : beaucoup de place
+     pour quelque chose qui ne concerne que les gens déjà intéressés.
+
+     Elle s'ouvre maintenant quand on la demande — depuis le bandeau en
+     tête de page. Et elle demande une adresse e-mail, parce qu'une offre
+     qu'on regarde sans rien laisser ne sert à personne.
+
+     La fenêtre reprend la mise en forme de celle de l'audit (.pop),
+     déjà écrite et déjà éprouvée : même boîte, même fermeture, même
+     piège à clavier. Seul le contenu change.
+     ========================================================= */
+  (function fenetreOffre() {
+    var ouverte = false, avant = null, pop = null;
+
+    function construire() {
+      pop = document.createElement('div');
+      pop.className = 'pop pop--noel';
+      pop.innerHTML =
+        '<div class="pop__boite" role="dialog" aria-modal="true" aria-labelledby="pop-noel-t">' +
+          '<button type="button" class="pop__fermer" aria-label="Fermer">' +
+            '<svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" ' +
+            'stroke-width="1.8" stroke-linecap="round"><path d="M3 3l10 10M13 3L3 13"/></svg>' +
+          '</button>' +
+          '<span class="pop__marque"><i></i> MJ&nbsp;Agency <em>· Offre de fin d’année</em></span>' +
+          '<h2 class="pop__t" id="pop-noel-t">Signez avant le ' + C.echeanceTexte + ',<br>on vous offre trois choses.</h2>' +
+          '<ol class="pop__pts pop__pts--noel">' +
+            '<li><b>1</b><span><span class="pop__pt-t">Votre carte NFC d’avis Google</span>' +
+              'Posée près de la caisse. Le client approche son téléphone, l’avis s’ouvre.</span></li>' +
+            '<li><b>2</b><span><span class="pop__pt-t">Le coffret de livraison</span>' +
+              'Votre contrat, la carte NFC de votre site, et deux ou trois choses à découvrir le jour de la mise en ligne.</span></li>' +
+            '<li><b>3</b><span><span class="pop__pt-t">La mise en ligne prioritaire en janvier</span>' +
+              'Le planning se remplit dans l’ordre des signatures.</span></li>' +
+          '</ol>' +
+          '<form class="pop__form" novalidate>' +
+            '<div class="field">' +
+              '<input type="text" id="pop-noel-nom" name="nom" placeholder=" " autocomplete="organization" required maxlength="160">' +
+              '<label for="pop-noel-nom">Le nom de votre commerce</label>' +
+            '</div>' +
+            '<div class="field">' +
+              '<input type="email" id="pop-noel-email" name="email" placeholder=" " autocomplete="email" required maxlength="160">' +
+              '<label for="pop-noel-email">Votre email</label>' +
+            '</div>' +
+            '<input type="text" name="site" tabindex="-1" autocomplete="off" aria-hidden="true" ' +
+                   'style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">' +
+            '<div class="form-msg" role="status"></div>' +
+            '<button type="submit" class="btn btn--glow">Réserver mon créneau de janvier</button>' +
+            '<p class="pop__note">Ce n’est pas une remise : le tarif ne change pas. Offre valable ' +
+            'pour toute signature avant le ' + C.echeanceTexte + ', dans la limite de ' + C.places +
+            ' projets. Votre adresse ne sert qu’à vous répondre. ' +
+            '<a href="confidentialite.html">Politique de confidentialité</a></p>' +
+          '</form>' +
+        '</div>';
+      document.body.appendChild(pop);
+
+      pop.addEventListener('click', function (e) { if (e.target === pop) fermer(); });
+      pop.querySelector('.pop__fermer').addEventListener('click', fermer);
+      document.addEventListener('keydown', function (e) {
+        if (!ouverte) return;
+        if (e.key === 'Escape') { fermer(); return; }
+        if (e.key !== 'Tab') return;
+        /* Le clavier ne doit pas sortir de la fenêtre pendant qu'elle est
+           ouverte : derrière elle, la page est inerte. */
+        var f = pop.querySelectorAll('a[href],button,input,[tabindex]:not([tabindex="-1"])');
+        if (!f.length) return;
+        var premier = f[0], dernier = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === premier) { e.preventDefault(); dernier.focus(); }
+        else if (!e.shiftKey && document.activeElement === dernier) { e.preventDefault(); premier.focus(); }
+      });
+
+      envoi(pop.querySelector('form'));
+    }
+
+    function envoi(f) {
+      var msg = f.querySelector('.form-msg');
+      var btn = f.querySelector('button[type=submit]');
+      var htmlBtn = btn.innerHTML;
+      f.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var nom = f.nom.value.trim(), email = f.email.value.trim();
+        if (!nom) return dire('Le nom de votre commerce, s’il vous plaît.', false);
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return dire('Cette adresse ne semble pas valide.', false);
+
+        btn.disabled = true; btn.textContent = 'Envoi…';
+        fetch('/api/contact', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            nom: nom, email: email, site: f.site.value,
+            message: 'Offre de fin d’année — demande de créneau de janvier.'
+          })
+        })
+          .then(function (r) { return r.json().catch(function () { return {}; })
+                                 .then(function (j) { return { ok: r.ok && j.ok !== false, j: j }; }); })
+          .then(function (o) {
+            if (o.ok) {
+              f.reset();
+              dire('C’est noté. Nous vous écrivons sous 24 h pour caler janvier.', true);
+            } else {
+              dire('L’envoi n’a pas abouti. Appelez-nous au ' + (C.tel || '06 11 71 83 68') + '.', false);
+            }
+          })
+          .catch(function () {
+            dire('L’envoi n’a pas abouti. Appelez-nous au ' + (C.tel || '06 11 71 83 68') + '.', false);
+          })
+          .finally(function () { btn.disabled = false; btn.innerHTML = htmlBtn; });
+      });
+      function dire(t, ok) { msg.textContent = t; msg.className = 'form-msg' + (ok ? ' form-msg--ok' : ' form-msg--ko'); }
+    }
+
+    function ouvrir() {
+      if (!pop) construire();
+      avant = document.activeElement;
+      pop.classList.add('montre');
+      requestAnimationFrame(function () { pop.classList.add('vu'); });
+      document.body.style.overflow = 'hidden';
+      ouverte = true;
+      var p = pop.querySelector('input'); if (p) p.focus();
+    }
+    function fermer() {
+      if (!pop) return;
+      pop.classList.remove('vu');
+      setTimeout(function () { pop.classList.remove('montre'); }, 320);
+      document.body.style.overflow = '';
+      ouverte = false;
+      if (avant && avant.focus) avant.focus();
+    }
+
+    /* Tout ce qui pointe vers la page de l'offre ouvre la fenêtre, sur
+       l'accueil. Ailleurs, le lien continue de mener à la page : une
+       fenêtre qui s'ouvre sur la page qu'on est déjà en train de lire
+       n'apporterait rien. */
+    if (!document.body.classList.contains('p-home')) return;
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest ? e.target.closest('a[href]') : null;
+      if (!a) return;
+      var h = a.getAttribute('href') || '';
+      if (h.indexOf('offre-noel') === -1) return;
+      e.preventDefault();
+      ouvrir();
+    });
+  })();
 
   /* ---------------- La date, en heure de Paris ---------------- */
   function jourParis() {

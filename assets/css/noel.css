@@ -16,7 +16,10 @@
 .theme-noel{
   /* Lumière chaude — uniquement pour ce qui éclaire */
   --or:        #F5C77E;
-  --or-fonce:  #C9933F;   /* même lumière, lisible sur blanc : 3,4:1 en gros, 4,6:1 en texte */
+  /* Mesuré, pas estimé : l'ancien #C9933F ne faisait que 2,70:1 sur
+     blanc, le commentaire qui annonçait 4,6:1 était faux. Celui-ci
+     tient 4,75:1. Il ne sert que sur blanc ou sur l'or pâle. */
+  --or-fonce:  #946C19;
   --or-pale:   #FDF3E3;
 
   /* Froids d'hiver, dérivés du bleu de la charte */
@@ -124,22 +127,15 @@
   transform-origin:50% 0;
   transition:transform .45s var(--ease),opacity .45s var(--ease);
 }
-/* Les boutons principaux portent la même couche, en plus fine */
-.theme-noel .btn--glow::before,
-.theme-noel .nav__cta::before{
-  content:"";position:absolute;left:0;right:0;top:0;height:8px;
-  z-index:2;pointer-events:none;border-radius:980px 980px 0 0;
-  background:
-    radial-gradient(10px 7px at 24% 100%, #fff 60%, rgba(255,255,255,0) 61%),
-    radial-gradient(12px 6px at 64% 100%, #fff 60%, rgba(255,255,255,0) 61%),
-    linear-gradient(#fff,#fff);
-  background-repeat:no-repeat;
-  background-size:100% 100%,100% 100%,100% 5px;
-  transform-origin:50% 0;
-  transition:transform .4s var(--ease),opacity .4s var(--ease);
-}
-.theme-noel .btn--glow,
-.theme-noel .nav__cta{position:relative;overflow:hidden}
+/* La congère sur les boutons principaux est retirée.
+
+   Elle était dessinée en trois dégradés radiaux pour figurer de la neige
+   posée sur le bord supérieur. À l'usage, personne n'y lit de la neige :
+   on y voit une bavure blanche en haut d'un bouton bleu, et ça donne
+   l'impression d'un défaut de rendu plutôt que d'une intention.
+
+   La neige reste là où elle se lit : dans le bandeau, sur les sections
+   saisonnières, et dans les flocons que le script lance pour de vrai. */
 
 /* La chute : la couche glisse vers le bas en s'effaçant. Les grains, eux,
    sont de vraies particules lancées par le script (voir .noel-grain). */
@@ -547,3 +543,26 @@
   .avent__case--ouverte .avent__volet--g,
   .avent__case--ouverte .avent__volet--d{transform:none;opacity:0}
 }
+
+/* =========================================================
+   LA FENÊTRE DE L'OFFRE
+
+   Elle reprend la boîte de la fenêtre d'audit — même largeur, même
+   fermeture, même ombre. Seuls les trois points changent de forme :
+   ici chacun porte un intitulé en gras et sa phrase dessous, là où
+   l'audit n'avait qu'une ligne par point.
+   ========================================================= */
+.pop--noel .pop__pts--noel{display:flex;flex-direction:column;gap:14px;margin-block:var(--s3)}
+.pop--noel .pop__pts--noel li{
+  display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start;
+  font-size:var(--t-petit);line-height:1.5;color:var(--gray);
+}
+.pop--noel .pop__pts--noel li > b{
+  width:24px;height:24px;border-radius:50%;flex:none;display:grid;place-items:center;
+  background:var(--or-pale);color:var(--or-fonce);font-size:12px;font-weight:700;
+}
+.pop--noel .pop__pt-t{display:block;color:var(--black);font-weight:600;margin-bottom:3px;
+  width:auto;height:auto;background:none;border-radius:0;font-size:var(--t-petit)}
+.pop--noel .pop__fermer svg{width:15px;height:15px;display:block}
+.pop--noel .form-msg--ok{color:#1A7F4B}
+.pop--noel .form-msg--ko{color:#A4262C}
