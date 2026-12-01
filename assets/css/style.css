@@ -230,23 +230,21 @@ body{
      — un halo violet très pâle en haut à droite, qui donne sa couleur au
        premier écran de chaque page (celui du hero, souvent vide) ;
      — un reflet vert en haut à gauche, pour que le halo ne soit pas seul
-       de son côté ;
-     — une trame de points fine, qui se répète sur toute la hauteur.
+       de son côté.
 
-     La trame ne se voit QUE sur la crème nue : les cartes blanches, les
-     photos et les grands blocs verts sont opaques et la recouvrent. Elle
-     remplit donc exactement les endroits qui paraissaient vides, et
-     nulle part ailleurs.
+     Il y avait aussi une trame de points. Elle est retirée : une grille
+     de points réguliers derrière le contenu est l'un des signes qui font
+     dire « ce site a été généré ». Ce qui doit distinguer les sections,
+     ce sont les sections — on les sépare par des bandes de couleur
+     pleine largeur, pas par de la texture.
 
      Sur le <body> plutôt que sur un élément décoratif : aucune balise en
      plus, aucun contexte d'empilement créé, et rien à repeindre au
      défilement. */
   background-image:
-    radial-gradient(900px 560px at 86% -40px, rgba(124,58,237,.11), transparent 68%),
-    radial-gradient(680px 420px at 0% 60px,   rgba(31,61,43,.05),   transparent 70%),
-    radial-gradient(circle at 1px 1px,        rgba(31,61,43,.07) 1px, transparent 1.7px);
-  background-size:auto, auto, 26px 26px;
-  background-repeat:no-repeat, no-repeat, repeat;
+    radial-gradient(900px 560px at 86% -40px, rgba(124,58,237,.10), transparent 68%),
+    radial-gradient(680px 420px at 0% 60px,   rgba(31,61,43,.05),   transparent 70%);
+  background-repeat:no-repeat, no-repeat;
   color:var(--dark-gray);
   font-family:var(--font);
   font-size:var(--t-lead);line-height:1.55;
@@ -2397,6 +2395,35 @@ main > section:first-of-type .rs > *{
    La signature de cette mise en page : un bloc pleine largeur, coloré,
    dont les coins sont franchement arrondis. On arrondit le haut quand le
    bloc arrive, le bas quand il repart. */
+/* =========================================================
+   LES MOUVEMENTS — CE QUI SÉPARE DEUX SECTIONS
+
+   Toutes les sections étaient sur la même crème, séparées par un filet
+   d'un pixel. À la lecture, la page devenait un seul long bloc : rien ne
+   disait où un sujet finissait et où le suivant commençait.
+
+   Un mouvement est une section pleine largeur qui porte sa propre
+   couleur ;
+   son contenu reste dans .container. Deux sections de la même couleur se
+   rejoignent et forment un mouvement : c'est voulu, et c'est ce qui fait
+   la différence entre un rythme et des rayures.
+
+   La page lit donc : nuit (hero) · crème (ce qu'on fait) · forêt
+   (l'agence) · sable (les preuves et la méthode) · crème (les prix) ·
+   sable (la zone, les questions) · nuit (l'appel) · forêt (le pied).
+
+   Le filet d'un pixel ne subsiste qu'À L'INTÉRIEUR d'un mouvement,
+   entre deux sections de même couleur ; à la jointure de deux couleurs,
+   c'est la couleur qui sépare.
+
+   Pas de coins arrondis ici : les blocs arrondis sont réservés aux
+   quatre grands blocs verts, qui sont des objets posés sur la page. Un
+   mouvement, lui, EST la page à cet endroit.
+
+   Le nom .bande était déjà pris par la bande de clients de l'accueil.
+   ========================================================= */
+.mouv{position:relative}
+
 .bloc-rond{border-radius:var(--radius-xl)}
 .bloc-rond--haut{border-top-left-radius:var(--radius-xl);border-top-right-radius:var(--radius-xl)}
 .bloc-rond--bas{border-bottom-left-radius:var(--radius-xl);border-bottom-right-radius:var(--radius-xl)}
@@ -2415,12 +2442,14 @@ main > section:first-of-type .rs > *{
 
    Deux couches, aucune image, aucun octet de plus :
 
-   ::before — deux halos très doux, un violet en haut à droite et un
-   sable en bas à gauche. Ce sont les deux autres couleurs de la charte ;
-   elles ne font rien d'autre que rappeler que le vert en fait partie.
+   Deux halos très doux, un violet en haut à droite et un sable en bas à
+   gauche. Ce sont les deux autres couleurs de la charte ; elles ne font
+   rien d'autre que rappeler que le vert en fait partie.
 
-   ::after — une trame de points, masquée pour s'effacer vers le bas.
-   C'est elle qui donne la matière : on ne la lit pas, on la sent.
+   Une trame de points régulière a d'abord été ajoutée par-dessus. Elle
+   est retirée : c'est l'un des signes qui font dire « ce site a été
+   généré ». Ce qui sépare les sections ici, ce sont les sections
+   elles-mêmes — voir les bandes plus bas.
 
    z-index:-1 avec isolation:isolate sur le parent : les deux couches se
    posent au-dessus du fond du bloc et sous tout son contenu, sans qu'il
@@ -2431,31 +2460,17 @@ main > section:first-of-type .rs > *{
    défilement : le coût sur la performance est nul.
    ========================================================= */
 .fond-motif{position:relative;isolation:isolate}
-.fond-motif::before,
-.fond-motif::after{
+.fond-motif::before{
   content:'';position:absolute;inset:0;z-index:-1;
   border-radius:inherit;pointer-events:none;
-}
-.fond-motif::before{
   background:
     radial-gradient(38% 42% at 88% 4%,  rgba(139,92,246,.24), transparent 72%),
     radial-gradient(40% 44% at 4% 98%,  rgba(232,220,196,.11), transparent 72%);
 }
-.fond-motif::after{
-  background-image:radial-gradient(circle at 1px 1px, rgba(232,220,196,.10) 1px, transparent 1.7px);
-  background-size:26px 26px;
-  -webkit-mask-image:linear-gradient(160deg,#000 0,rgba(0,0,0,.35) 42%,transparent 72%);
-          mask-image:linear-gradient(160deg,#000 0,rgba(0,0,0,.35) 42%,transparent 72%);
-}
-/* Sur sable et sur crème la trame devient de l'encre : des points clairs
-   sur un fond clair ne se voient pas, ils salissent. */
 .sur-sable.fond-motif::before,.sur-creme.fond-motif::before{
   background:
     radial-gradient(44% 48% at 86% 6%, rgba(124,58,237,.10), transparent 70%),
     radial-gradient(40% 44% at 4% 98%, rgba(31,61,43,.05), transparent 72%);
-}
-.sur-sable.fond-motif::after,.sur-creme.fond-motif::after{
-  background-image:radial-gradient(circle at 1px 1px, rgba(31,61,43,.07) 1px, transparent 1.7px);
 }
 
 /* Sur fond vert, un bouton violet ne se détache pas de son fond :

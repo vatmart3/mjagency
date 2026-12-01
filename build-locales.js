@@ -317,7 +317,12 @@ function bandeAppel(titre = 'Un projet&nbsp;?<br>Parlons-en.') {
 function blocOffres(mise = null) {
   const cartes = OFFRES.map(o => carteOffre(o, { mise })).join('\n');
 
-  return `  <section class="container pad-y sep" id="offres">
+  /* Mouvement sable : les offres puis la réalisation. Sur les pages
+     villes et secteurs ces deux blocs se suivent ; ils partagent donc
+     la même couleur et forment un seul temps dans la page, encadré par
+     la crème avant et après. */
+  return `  <section class="mouv sur-sable" id="offres">
+    <div class="container pad-y">
     <div class="sec-head reveal">
       <span class="eyebrow">Nos offres</span>
       <h2 class="h2">Un prix annoncé<br>avant de commencer.</h2>
@@ -329,12 +334,14 @@ ${cartes}
     <p class="zone__note reveal" style="text-align:center;margin-top:var(--s4)">
       <a href="/tarifs.html" class="link-t">Voir tous les tarifs <span class="arw" aria-hidden="true">↗</span></a>
     </p>
+    </div>
   </section>`;
 }
 
 /* Le bloc preuve : il renvoie vers l'étude de cas. */
 function blocPreuve() {
-  return `  <section class="container pad-y sep">
+  return `  <section class="mouv sur-sable">
+    <div class="container pad-y">
     <div class="preuve">
       <div class="reveal">
         <span class="eyebrow">Une réalisation</span>
@@ -349,6 +356,7 @@ function blocPreuve() {
                alt="Page d’accueil du site Couvreur Proximité 34, couvreur zingueur à Frontignan">
         </picture>
       </div>
+    </div>
     </div>
   </section>`;
 }

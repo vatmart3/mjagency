@@ -1165,7 +1165,10 @@ function blocPrixAccueil() {
         </li>`;
   };
 
-  return `  <section class="container pad-y sep" id="prix">
+  /* Pas de filet en haut : cette section suit le mouvement sable
+     (études de cas, méthode). C'est le changement de couleur qui la
+     sépare ; un filet d'un pixel posé pile sur la jointure fait sale. */
+  return `  <section class="container pad-y" id="prix">
     <div class="tz reveal">
       <div class="tz__txt">
         <span class="eyebrow">Combien ça coûte&nbsp;?</span>
@@ -1295,7 +1298,11 @@ function blocLdAccueil() {
 
 function blocZoneAccueil() {
   const n1 = VILLES.filter(v => v.niveau === 1);
-  return `  <section class="container pad-y sep" id="zone">
+  /* Cette section ouvre le second mouvement sable de l'accueil (zone,
+     questions, MJ FORM). Elle n'a donc pas de filet en haut : c'est le
+     changement de couleur qui la sépare de ce qui précède. */
+  return `  <section class="mouv sur-sable" id="zone">
+    <div class="container pad-y">
     <div class="split reveal">
       <div>
         <span class="eyebrow">Zone d’intervention</span>
@@ -1311,6 +1318,7 @@ ${SECTEURS.map(s => `          <li><a href="/${s.slug}.html">${s.lienPied}</a></
         </ul>
         <p class="zone__note">Ailleurs en France&nbsp;? Nous travaillons aussi entièrement à distance&nbsp;: même méthode, même prix.</p>
       </div>
+    </div>
     </div>
   </section>`;
 }
