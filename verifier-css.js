@@ -54,6 +54,14 @@ const PROPS = ['display', 'position', 'width', 'height', 'paddingTop', 'paddingB
           /* On écarte ce qui bouge en permanence : le gyroscope, son ombre,
              le bandeau d'avis. Comparer deux instants d'une animation ne dit
              rien de la feuille de style, seulement de l'horloge. */
+          /* Le bandeau saisonnier est posé par JavaScript et change la
+             hauteur de tête de la page. Entre le relevé source et le
+             relevé minifié, il pouvait être là d'un côté et pas de
+             l'autre : la comparaison portait alors sur deux mises en
+             page différentes, pas sur deux feuilles de style. */
+          document.querySelectorAll('[class*="bandeau"]').forEach(e => e.remove());
+          document.documentElement.style.setProperty('--bandeau-h', '0px');
+
           const anime = e => {
             /* Deux sources de mouvement, et aucune ne relève de la
                feuille de style :

@@ -182,6 +182,18 @@
        taille, et au contenu qu'il contient d'être lu par un moteur de
        recherche.
        ============================================================ -->
+  <!-- ============================================================
+       LE HERO — UN ÉCRAN POSÉ SUR UN BUREAU
+
+       Le titre devant, l'écran derrière, posé sur un plan de travail.
+       Au défilement, on entre dans l'écran : sa page blanche grandit
+       jusqu'à remplir la fenêtre, et la section suivante — blanche
+       elle aussi — prend le relais sans couture.
+
+       Ce qu'il y a dans l'écran est notre propre page, construite en
+       HTML et non capturée : le zoom reste net à n'importe quelle
+       taille, et on arrive sur le site, pas sur celui d'un client.
+       ============================================================ -->
   <section class="scene sur-nuit" id="haut" data-scene>
     <div class="scene__colle">
 
@@ -189,7 +201,42 @@
            srcset="/assets/img/bureau-fond-900.webp 900w, /assets/img/bureau-fond.webp 1800w"
            sizes="100vw" width="1800" height="1125" fetchpriority="high" decoding="async" alt="">
 
-      <div class="scene__texte container" data-scene-texte>
+      <div class="scene__bureau" aria-hidden="true">
+        <div class="scene__zoom" data-zoom>
+          <div class="ecran">
+            <div class="ecran__barre">
+              <i></i><i></i><i></i>
+              <span class="ecran__url">mjagency.eu</span>
+            </div>
+            <div class="ecran__vitre">
+              <!-- Notre page, en miniature. Des formes, pas du texte à
+                   lire : elle est marquée aria-hidden, le vrai contenu
+                   est celui de la page elle-même, juste en dessous. -->
+              <div class="mini">
+                <div class="mini__nav">
+                  <span class="mini__logo"><i></i>MJ Agency</span>
+                  <span class="mini__liens"><b></b><b></b><b></b><b></b></span>
+                  <span class="mini__cta"></span>
+                </div>
+                <div class="mini__hero">
+                  <span class="mini__sur"></span>
+                  <span class="mini__titre"></span>
+                  <span class="mini__titre mini__titre--court"></span>
+                  <span class="mini__texte"></span>
+                  <span class="mini__texte mini__texte--court"></span>
+                  <span class="mini__boutons"><b></b><b></b></span>
+                </div>
+                <div class="mini__bande"><b></b><b></b><b></b></div>
+              </div>
+            </div>
+          </div>
+          <span class="ecran__pied"></span>
+          <span class="ecran__socle"></span>
+        </div>
+        <span class="scene__plan"></span>
+      </div>
+
+      <div class="scene__texte container">
         <span class="eyebrow">Agence web à Sète · Bassin de Thau</span>
         <h1 class="display">Un site qui fait<br><span class="souligne">entrer des clients</span>.</h1>
         <p class="lead">Nous sommes deux Sétois. Nous construisons des sites que vos clients
@@ -209,127 +256,125 @@
           <b>5,0 sur 5</b> sur Google · 11 sites livrés · Sète, Frontignan, Balaruc, Mèze, Marseillan
         </p>
         <span class="scene__invite" aria-hidden="true">
-          <span>Faites défiler</span>
+          <span>Faites défiler pour entrer</span>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
         </span>
       </div>
-
-      <div class="scene__zoom" data-zoom>
-        <div class="ecran">
-          <div class="ecran__barre" aria-hidden="true">
-            <i></i><i></i><i></i>
-            <span class="ecran__url">couvreurproximite34.fr</span>
-          </div>
-          <div class="ecran__vitre">
-            <img src="/assets/img/vitrine-couvreur.webp"
-                 srcset="/assets/img/vitrine-couvreur-620.webp 620w, /assets/img/vitrine-couvreur-760.webp 760w, /assets/img/vitrine-couvreur.webp 1100w"
-                 sizes="(max-width:900px) 92vw, 60vw"
-                 width="1100" height="688" decoding="async"
-                 alt="Le site de Couvreur Proximité 34, couvreur zingueur à Frontignan, que nous avons réalisé">
-          </div>
-        </div>
-        <span class="ecran__pied" aria-hidden="true"></span>
-      </div>
     </div>
   </section>
 
   <!-- ============================================================
-       CE QUE ÇA CHANGE — trois bénéfices, portés par l'icône
+       CE QUE ÇA CHANGE
+
+       Pas trois cartes côte à côte : un titre qui reste à gauche
+       pendant qu'on parcourt trois constats séparés par des filets.
        ============================================================ -->
   <section class="sur-clair pad-y" id="pourquoi">
-    <div class="container">
-      <div class="sec-head sec-head--centre reveal">
+    <div class="container deux-colonnes">
+      <div class="colonne-fixe reveal">
         <span class="eyebrow">Ce que ça change</span>
         <h2 class="h2">Trois choses qu'un site<br>bien fait vous rapporte.</h2>
+        <p class="lead">Pas des fonctionnalités. Des résultats que vous verrez dans
+          votre boîte mail et sur votre comptoir.</p>
       </div>
 
-      <div class="gains">
-        <article class="gain reveal">
-          <span class="gain__icone" aria-hidden="true">
-            <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="14" cy="14" r="9"/><path d="m21 21 7 7"/><path d="M14 10.5v3.5l2.5 2"/>
+      <ol class="constats">
+        <li class="constat reveal">
+          <span class="constat__icone" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="17" cy="17" r="11"/><path d="m25.5 25.5 8.5 8.5"/><path d="M17 12v5l3.5 2.5"/>
             </svg>
           </span>
-          <h3 class="h3">On vous trouve</h3>
-          <p>Quand quelqu'un cherche votre métier dans votre commune, vous sortez dans
-            les premiers résultats. Pas en page trois.</p>
-          <span class="gain__chiffre"><b>9</b> recherches locales sur 10 s'arrêtent aux trois premiers résultats</span>
-        </article>
-
-        <article class="gain reveal">
-          <span class="gain__icone" aria-hidden="true">
-            <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M4 8h24v16H4z"/><path d="m4 10 12 8 12-8"/>
+          <div class="constat__corps">
+            <h3 class="h3">On vous trouve</h3>
+            <p>Quand quelqu'un cherche votre métier dans votre commune, vous sortez
+              dans les premiers résultats. Pas en page trois.</p>
+            <p class="constat__chiffre"><b>9</b> recherches locales sur 10 s'arrêtent aux trois premiers résultats</p>
+          </div>
+        </li>
+        <li class="constat reveal">
+          <span class="constat__icone" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="5" y="10" width="30" height="20" rx="2"/><path d="m5 12 15 10 15-10"/>
             </svg>
           </span>
-          <h3 class="h3">On vous contacte</h3>
-          <p>Le formulaire arrive dans votre boîte, pas dans un espace à consulter.
-            Vous répondez depuis votre téléphone, entre deux clients.</p>
-          <span class="gain__chiffre">Appel, message ou devis — <b>trois</b> façons de vous joindre sur chaque page</span>
-        </article>
-
-        <article class="gain reveal">
-          <span class="gain__icone" aria-hidden="true">
-            <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M16 3 5 8v8c0 7 4.7 11.8 11 13 6.3-1.2 11-6 11-13V8z"/><path d="m11.5 16 3 3 6-6.5"/>
+          <div class="constat__corps">
+            <h3 class="h3">On vous contacte</h3>
+            <p>Le formulaire arrive dans votre boîte, pas dans un espace à consulter.
+              Vous répondez depuis votre téléphone, entre deux clients.</p>
+            <p class="constat__chiffre">Appel, message ou devis — <b>trois</b> façons de vous joindre sur chaque page</p>
+          </div>
+        </li>
+        <li class="constat reveal">
+          <span class="constat__icone" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 4 7 10v10c0 8.8 5.9 14.8 13 16 7.1-1.2 13-7.2 13-16V10z"/><path d="m14.5 20 4 4 7.5-8"/>
             </svg>
           </span>
-          <h3 class="h3">Le site est à vous</h3>
-          <p>Le nom de domaine est à votre nom, les fichiers sont à vous, les accès
-            vous sont remis. Dès la mise en ligne, sans condition.</p>
-          <span class="gain__chiffre">Pas de location, pas d'engagement de <b>24</b> mois reconductible</span>
-        </article>
-      </div>
+          <div class="constat__corps">
+            <h3 class="h3">Le site est à vous</h3>
+            <p>Le nom de domaine est déposé à votre nom, les fichiers sont à vous, les
+              accès vous sont remis. Dès la mise en ligne, sans condition.</p>
+            <p class="constat__chiffre">Pas de location, pas d'engagement de <b>24</b> mois reconductible</p>
+          </div>
+        </li>
+      </ol>
     </div>
   </section>
 
   <!-- ============================================================
-       LA MÉTHODE — trois temps, une photo par temps
+       LA MÉTHODE
+
+       Une image qui tient toute la hauteur à gauche, les trois temps
+       empilés à droite. Asymétrique à dessein : trois colonnes égales
+       de plus, et la page se lirait comme un gabarit.
        ============================================================ -->
   <section class="sur-nuit pad-y" id="methode">
     <div class="container">
       <div class="sec-head reveal">
         <span class="eyebrow">Comment ça se passe</span>
-        <h2 class="h2">Trois étapes, et vous<br>n'avez presque rien à faire.</h2>
-        <p class="lead">Vous savez à chaque instant où en est votre projet. Pas de jargon,
-          pas de rendez-vous inutile, pas de mauvaise surprise sur la facture.</p>
+        <h2 class="h2">Trois temps, et vous<br>n'avez presque rien à faire.</h2>
       </div>
 
-      <ol class="temps">
-        <li class="temps__t reveal">
-          <figure class="temps__img">
-            <img src="/assets/img/photo-echange.webp" width="900" height="675" loading="lazy" decoding="async"
-                 alt="Deux personnes assises à une table, en train de dessiner ensemble la structure d’un site">
-          </figure>
-          <span class="temps__no" aria-hidden="true">01</span>
-          <h3 class="h3">On échange</h3>
-          <p>Un café chez vous, ou trente minutes au téléphone. On regarde votre métier,
-            vos clients, et ce qui vous distingue vraiment du voisin.</p>
-          <span class="temps__quand">Jour 1</span>
-        </li>
-        <li class="temps__t reveal">
-          <figure class="temps__img">
-            <img src="/assets/img/photo-mains.webp" width="900" height="675" loading="lazy" decoding="async"
-                 alt="Mains sur un clavier, en train de construire un site">
-          </figure>
-          <span class="temps__no" aria-hidden="true">02</span>
-          <h3 class="h3">On construit</h3>
-          <p>Nous dessinons, nous écrivons, nous développons. Vous suivez l'avancée sur
-            un lien privé et vous validez avant chaque étape.</p>
-          <span class="temps__quand">2 à 4 semaines</span>
-        </li>
-        <li class="temps__t reveal">
-          <figure class="temps__img">
-            <img src="/assets/img/photo-equipe.webp" width="900" height="675" loading="lazy" decoding="async"
-                 alt="Une équipe réunie autour d’une table de travail dans un bureau">
-          </figure>
-          <span class="temps__no" aria-hidden="true">03</span>
-          <h3 class="h3">Les demandes arrivent</h3>
-          <p>Le site est en ligne, votre fiche Google est en ordre, et les messages
-            tombent dans votre boîte. Nous vous montrons comment le faire vivre.</p>
-          <span class="temps__quand">Et on reste joignables</span>
-        </li>
-      </ol>
+      <div class="methode">
+        <figure class="methode__img reveal">
+          <img src="/assets/img/photo-echange.webp" width="900" height="675" loading="lazy" decoding="async"
+               alt="Deux personnes assises à une table, en train de dessiner ensemble la structure d’un site">
+          <figcaption>Un premier échange, chez vous ou au téléphone.</figcaption>
+        </figure>
+
+        <ol class="methode__temps">
+          <li class="temps reveal">
+            <span class="temps__no" aria-hidden="true">01</span>
+            <div>
+              <h3 class="h3">On échange</h3>
+              <p>Un café chez vous, ou trente minutes au téléphone. On regarde votre
+                métier, vos clients, et ce qui vous distingue vraiment du voisin.</p>
+              <span class="temps__quand">Jour 1</span>
+            </div>
+          </li>
+          <li class="temps reveal">
+            <span class="temps__no" aria-hidden="true">02</span>
+            <div>
+              <h3 class="h3">On construit</h3>
+              <p>Nous dessinons, nous écrivons, nous développons. Vous suivez
+                l'avancée sur un lien privé et vous validez avant chaque étape.
+                Vous ne découvrez rien à la fin.</p>
+              <span class="temps__quand">2 à 4 semaines</span>
+            </div>
+          </li>
+          <li class="temps reveal">
+            <span class="temps__no" aria-hidden="true">03</span>
+            <div>
+              <h3 class="h3">Les demandes arrivent</h3>
+              <p>Le site est en ligne, votre fiche Google est en ordre, et les
+                messages tombent dans votre boîte. Nous vous montrons comment le
+                faire vivre vous-même.</p>
+              <span class="temps__quand">Et on reste joignables</span>
+            </div>
+          </li>
+        </ol>
+      </div>
     </div>
   </section>
 
@@ -531,13 +576,13 @@
       </div>
 
       <ul class="paroles">
+        <li class="parole parole--grande reveal">
+          <blockquote>J’ai fait appel à la MJ AGENCY, pour un événement. Tout s’est très bien passé, je recommande fortement. Équipe professionnelle et à l’écoute.</blockquote>
+          <p class="parole__qui">valentin <span>Avis Google</span></p>
+        </li>
         <li class="parole reveal">
           <blockquote>Je leurs est demandé de crée mon identité visuel pour ma marque de vêtement. J’en suis très content.</blockquote>
           <p class="parole__qui">powerebook <span>Avis Google</span></p>
-        </li>
-        <li class="parole reveal">
-          <blockquote>J’ai fait appel à la MJ AGENCY, pour un événement. Tout s’est très bien passé, je recommande fortement. Équipe professionnelle et à l’écoute.</blockquote>
-          <p class="parole__qui">valentin <span>Avis Google</span></p>
         </li>
         <li class="parole reveal">
           <blockquote>J’ai choisi de leurs faire confiance, et cela n’a pas loupé. Ont va pas ce mentir ce qui m’a attiré ces leurs prix très variable. Merci encore</blockquote>
