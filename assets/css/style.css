@@ -2523,19 +2523,27 @@ main > section:first-of-type .rs > *{
    panneaux ne bougent pas, et le reste de la page est identique.
    Rien ne dépend de cette animation pour être lisible.
    ========================================================= */
-@media (prefers-reduced-motion:no-preference){
-  @supports (animation-timeline:view()){
-    .mouv,.confiance,.appel{
-      animation:panneau-monte linear both;
-      animation-timeline:view();
-      animation-range:entry 0% entry 58%;
-    }
-    @keyframes panneau-monte{
-      from{transform:translateY(42px) scale(.975)}
-      to  {transform:none}
-    }
-  }
-}
+/* CETTE ANIMATION A ÉTÉ RETIRÉE, ET VOICI POURQUOI.
+
+   Elle faisait entrer chaque panneau en le montant de 42 px et en le
+   réduisant à 97,5 %. C'était juste tant que les panneaux étaient des
+   cartes posées en retrait au milieu d'une page claire.
+
+   Les bandes vont maintenant d'un bord à l'autre et se touchent. Une
+   bande réduite à 97,5 % est 36 px plus étroite que ses voisines
+   pendant toute son entrée : on voit une marche sur le côté, puis
+   elle se résorbe. Et les 42 px de montée ouvrent un vide au-dessus
+   d'elle, c'est-à-dire exactement l'espacement blanc qu'on vient de
+   supprimer.
+
+   Relevé qui l'a montré : une section mesurée à 18 px des bords alors
+   que sa marge valait zéro. Ce n'était pas une marge, c'était la
+   transformation prise en pleine course.
+
+   Le mouvement n'est pas perdu : ce sont les CONTENUS qui entrent,
+   par .reveal, à l'intérieur d'une bande qui, elle, ne bouge plus.
+   C'est d'ailleurs plus juste — une coulée de couleur qui glisse,
+   ça n'existe pas ; ce qui est posé dessus, si. */
 
 .bloc-rond{border-radius:var(--radius-xl)}
 .bloc-rond--haut{border-top-left-radius:var(--radius-xl);border-top-right-radius:var(--radius-xl)}
@@ -3566,9 +3574,29 @@ main > section:first-of-type .rs > *{
   min-height:100svh;display:flex;align-items:center;
   margin-bottom:0;
 }
+/* POURQUOI bottom:-4% ET PAS -34%
+
+   Une ligne horizontale nette se voyait à la jointure avec la section
+   des prix. Les deux sections ont pourtant exactement le même fond :
+   le relevé donnait rgb(34,22,60) au-dessus et rgb(10,9,18) en
+   dessous, un écart de 41 sur 255 à la ligne près.
+
+   Ce n'était pas le fond, c'était CE halo. À -34 %, son centre tombait
+   à 166 px du bas du premier écran — c'est-à-dire que overflow:hidden
+   le coupait à l'endroit où il est le plus lumineux. Un dégradé tranché
+   en pleine lumière, c'est une arête, et aucune couleur de fond ne la
+   rattrape.
+
+   C'est la même erreur que la couture du texte sur la photographie du
+   port : un dégradé doit avoir atteint la transparence AVANT le bord de
+   sa boîte, jamais au bord. À -4 %, le bord du premier écran tombe à
+   93 % du rayon : il ne reste que .018 d'opacité violette, soit deux ou
+   trois points de luminosité — invisible.
+
+   Et la lueur remonte là où elle sert : derrière le −30 %. */
 .hero-halo{
   position:absolute;z-index:0;pointer-events:none;
-  left:50%;bottom:-34%;transform:translateX(-50%);
+  left:50%;bottom:-4%;transform:translateX(-50%);
   width:min(1500px,135vw);height:min(1050px,105vh);
   background:
     radial-gradient(46% 50% at 50% 50%,
@@ -3577,13 +3605,40 @@ main > section:first-of-type .rs > *{
     radial-gradient(70% 46% at 50% 64%,
       rgba(18,16,32,.80) 0%, rgba(18,16,32,.34) 55%,
       rgba(18,16,32,0) 100%);
+  /* Remonter le halo a ramené l'écart de 41 à 7. Les 7 qui restaient
+     venaient du second dégradé, encore à .23 d'opacité au bord : assez
+     peu pour ne pas se nommer, assez pour se voir sur un fond sombre,
+     où l'œil lit les paliers bien mieux que sur un fond clair.
+
+     Ce masque éteint le halo dans SA propre boîte, 40 px avant le bord
+     du premier écran. Le rapport tient sur toutes les tailles : la
+     boîte vaut 105 vh et son décalage 4 % de 100 svh, donc le bord
+     tombe toujours vers 96 % de sa hauteur, que l'écran soit un
+     téléphone ou un moniteur. */
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 66%,transparent 92%);
+  mask-image:linear-gradient(180deg,#000 0%,#000 66%,transparent 92%);
 }
 /* Le grain. Une turbulence SVG de 120 px répétée, à 4 % : sans lui, un
    dégradé de cette taille se découpe en bandes visibles sur les écrans
    qui n'affichent que 8 bits par couleur — c'est-à-dire la plupart. Le
    bruit casse les bandes. Il pèse 220 octets et ne demande aucun
    fichier. */
-.hero-nuit::after{
+/* Le grain couvre AUSSI la section des prix.
+
+   Il ne la couvrait pas, et c'est ce qui restait à la jointure après
+   avoir remonté puis masqué le halo : 4 points de luminosité, le
+   relevé donnait rgb(14,13,21) contre rgb(10,9,18). Pas un dégradé
+   tranché cette fois, un simple palier — mais sur un fond sombre, un
+   palier de 4 sur 255 se lit, c'est précisément pour ça que ce grain
+   existe.
+
+   La vraie correction n'était donc pas d'enlever le grain au premier
+   écran, c'était de le donner à la section d'après. Les deux sont
+   noires et pleine largeur : rien ne justifiait que l'une ait sa
+   texture et l'autre pas. La section des prix y gagne la même
+   protection contre les bandes. */
+.hero-nuit::after,
+.prix5::before{
   content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
   opacity:.045;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E");
@@ -4490,6 +4545,12 @@ main > section:first-of-type .rs > *{
   .sec-head .lead{max-width:none}
   .confiance,.appel{margin-block:var(--s6);padding-block:var(--s6)}
   .hero-bloc{margin-bottom:var(--s4)}
+  /* …sauf celui de l'offre, qui doit rester collé à la section des
+     prix. Mesuré : 32 px de blanc entre les deux sur un téléphone,
+     invisibles sur ordinateur parce que cette règle est dans un
+     palier mobile. Le genre d'écart qu'on ne voit qu'en mesurant la
+     jointure à trois largeurs au lieu d'une. */
+  .hero-nuit{margin-bottom:0}
   .bande-sec{padding-block:var(--s3) var(--s4)}
 }
 
@@ -5131,7 +5192,19 @@ main > section:first-of-type .rs > *{
    l'élévation — jamais par une étiquette « la plus populaire », qui
    serait une affirmation invérifiable.
    ========================================================= */
-.prix5{padding-block:0}
+/* Pleine largeur, collée au premier écran. Aucune marge extérieure :
+   la respiration vient du .container.pad-y à l'intérieur. Le
+   padding-top est réduit parce que le bloc du dessus se termine déjà
+   par de l'air — sans ça, deux respirations s'additionnent et la
+   jointure se voit comme un vide. */
+.prix5{
+  margin:0;border-radius:0;
+  padding-block:0;
+  /* isolation:isolate pour que le grain reste dans cette section, et
+     position:relative pour qu'il s'y accroche. */
+  position:relative;isolation:isolate;
+}
+.prix5 > .container{position:relative;z-index:1;padding-top:clamp(28px,4.5vh,56px)}
 
 /* Le sélecteur de mode de paiement. Deux pilules dans une gouttière,
    la pastille active glisse. role="tablist" et flèches gauche/droite :
@@ -6252,4 +6325,61 @@ main > section:first-of-type .rs > *{
 }
 @media (max-width:760px){
   .feature__photo img{aspect-ratio:3/2}
+}
+
+/* =========================================================
+   TOUT EST COLLÉ : LES BANDES VONT D'UN BORD À L'AUTRE
+
+   Le site posait ses sections colorées comme des PANNEAUX EN RETRAIT :
+   45 px de gouttière de chaque côté, 44 px d'arrondi, et 130 à 175 px
+   de vide entre deux. Relevé sur l'accueil : huit sections dans ce
+   cas.
+
+   Ça marche quand une section colorée flotte seule au milieu d'une
+   page claire. Ça ne marche plus du tout quand les sections
+   s'enchaînent : on voit une pile de cartes séparées par des
+   gouttières, pas une page qui descend. Et deux aplats de la même
+   couleur qui se suivent se retrouvent coupés par une bande blanche
+   au milieu de ce qui devrait être une seule coulée.
+
+   Les bandes vont donc d'un bord à l'autre et se touchent. La
+   respiration passe à l'intérieur, dans le padding — là où elle ne
+   découpe rien.
+
+   Écrit APRÈS les règles d'origine, à spécificité égale : c'est la
+   dernière qui gagne. Et volontairement en un seul endroit, pour
+   qu'on puisse revenir en arrière en supprimant ce bloc.
+   ========================================================= */
+.mouv,
+.port,
+.confiance,
+.appel,
+.bloc-rond,
+.bloc-rond--haut,
+.bloc-rond--bas{
+  margin-inline:0;
+  margin-block:0;
+  border-radius:0;
+}
+/* La respiration rentre à l'intérieur. Les sections qui portaient déjà
+   un .container.pad-y n'ont rien à recevoir — il s'en charge. */
+.confiance,
+.appel{padding-block:var(--sec)}
+
+/* Deux bandes de la même couleur qui se suivent ne forment plus qu'une
+   seule coulée : la seconde ne doit pas rajouter sa propre
+   respiration en haut, sinon la jointure se voit comme un vide. */
+.mouv + .mouv > .container{padding-top:0}
+/* La marge négative qui faisait se chevaucher deux mouvements n'a plus
+   lieu d'être : elle servait à recoller deux panneaux SÉPARÉS par leur
+   marge. Les marges valent zéro, donc elle ne recolle plus rien — elle
+   fait réellement se recouvrir deux sections de 120 px. Mesuré. */
+.mouv + .mouv{margin-top:0}
+
+/* Même raison pour les deux sections qui portaient leur propre marge
+   extérieure : la respiration passe par leur padding intérieur. */
+.autres,.ress,.quest{margin-block:0;padding-block:var(--sec)}
+
+@media (max-width:700px){
+  .bloc-rond,.bloc-rond--haut,.bloc-rond--bas,.mouv{border-radius:0}
 }

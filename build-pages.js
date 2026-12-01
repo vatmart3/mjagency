@@ -1600,7 +1600,20 @@ ${o.inclus.map(i => `            <li>${i}</li>`).join('\n')}
     `      <button type="button" class="ong5__b${actif ? ' est-actif' : ''}" role="tab"
               id="ong5-${cle}" aria-controls="pan5-${cle}" aria-selected="${actif}"${actif ? '' : ' tabindex="-1"'}>${libelle}</button>`;
 
-  return `  <section class="sur-nuit mouv prix5" id="prix" aria-labelledby="prix5-t">
+  /* PAS de classe .mouv ici, et c'est le point de la section.
+
+     .mouv pose un panneau EN RETRAIT : marges sur les côtés, coins
+     arrondis, marge en haut et en bas. C'est joli pour une section
+     qui flotte au milieu d'une page claire. Ici, la section des prix
+     suit immédiatement le premier écran, qui est noir lui aussi :
+     deux aplats de la même couleur séparés par une gouttière blanche
+     et deux coins arrondis, ça fait un trou au milieu de ce qui
+     devrait être une seule coulée.
+
+     Elle est donc pleine largeur et collée au bloc du dessus. La
+     respiration vient de son padding intérieur, pas d'une marge
+     extérieure. */
+  return `  <section class="sur-nuit prix5" id="prix" aria-labelledby="prix5-t">
     <div class="container pad-y">
       <div class="sec-head sec-head--centre reveal">
         <span class="eyebrow">Nos formules</span>
