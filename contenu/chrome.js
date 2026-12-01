@@ -33,9 +33,9 @@ const TEL_URI = '+33611718368';
 function annonce() {
   return `<div class="annonce" id="annonce" hidden>
   <div class="annonce__in">
-    <span class="annonce__t">Audit gratuit<span class="annonce__long"> de votre présence en ligne</span> — réponse sous 48&nbsp;h</span>
-    <button type="button" class="annonce__go" data-audit>Je le demande<span class="arw" aria-hidden="true">&#8594;</span></button>
+    <span class="annonce__t"><b>Audit gratuit</b><span class="annonce__long"> de votre présence en ligne</span> — réponse sous 48&nbsp;h</span>
   </div>
+  <button type="button" class="annonce__go" data-audit>Je le demande</button>
   <button type="button" class="annonce__x" aria-label="Fermer l’annonce">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
   </button>
@@ -50,10 +50,7 @@ function annonce() {
 
    Deux actions seulement, et les deux sont des raccourcis vers une
    personne : appeler, ou demander l'audit. Pas de troisième bouton —
-   une barre qui propose trois choses ne fait plus choisir.
-
-   Elle n'apparaît qu'après le premier écran : posée tout de suite, elle
-   recouvrirait le bouton du hero avec le même appel. */
+   une barre qui propose trois choses ne fait plus choisir. */
 function barreMobile({ legale = false } = {}) {
   /* Sur une page légale, le second bouton n'ouvre pas l'audit : la
      fenêtre d'audit s'y refuse déjà d'elle-même — on ne colle pas une
@@ -158,15 +155,20 @@ ${carte('/index.html#carte-cadeau', 'cadeau', 'Carte cadeau', 'Offrir un audit, 
   </nav>
 
   <div class="nav__droite">
-    <!-- aria-label obligatoire : sous 1180 px le numéro est masqué en
-         CSS et il ne reste que le pictogramme, qui est aria-hidden. Le
-         lien n'avait alors plus aucun nom — Lighthouse le relevait, et
-         un lecteur d'écran annonçait « lien » sans rien d'autre. -->
+    <!-- « Connexion » mène à l'espace stagiaire de MJ FORM, qui existe
+         vraiment et demande un identifiant. C'est le seul espace
+         connecté de la maison : il n'y en a pas sur ce site, et un
+         bouton de connexion qui ne connecte à rien coûte plus cher
+         qu'un bouton en moins. -->
+    <a href="${MJFORM}/espace" target="_blank" rel="noopener" class="nav__co">Connexion</a>
+    <button type="button" class="nav__cta" data-audit data-magnetic="0.3">Audit gratuit</button>
+    <!-- aria-label : sous 1180 px le numéro est masqué en CSS et il ne
+         reste que le pictogramme, qui est aria-hidden. Le lien n'avait
+         alors plus aucun nom. -->
     <a href="tel:${TEL_URI}" class="nav__tel" aria-label="Nous appeler au ${TEL_AFF}">
       <span class="nav__tel-i">${ICONES.tel}</span>
       <span class="nav__tel-n">${TEL_AFF}</span>
     </a>
-    <button type="button" class="nav__cta" data-audit data-magnetic="0.3">Audit gratuit</button>
   </div>
 
   <button class="nav__burger" aria-label="Ouvrir le menu" aria-expanded="false"><span></span><span></span><span></span></button>
@@ -211,6 +213,8 @@ ${services}
 
   <a href="/studio.html" class="mobile-menu__l"><small>05</small>Le studio</a>
   <a href="/contact.html" class="mobile-menu__l"><small>06</small>Contact</a>
+
+  <a href="${MJFORM}/espace" target="_blank" rel="noopener" class="mobile-menu__l"><small>07</small>Connexion</a>
 
   <a href="tel:${TEL_URI}" class="mobile-menu__tel">${TEL_AFF}</a>
   <button type="button" class="btn btn--glow mobile-menu__cta" data-audit>Demander mon audit gratuit</button>

@@ -134,15 +134,20 @@
   </nav>
 
   <div class="nav__droite">
-    <!-- aria-label obligatoire : sous 1180 px le numéro est masqué en
-         CSS et il ne reste que le pictogramme, qui est aria-hidden. Le
-         lien n'avait alors plus aucun nom — Lighthouse le relevait, et
-         un lecteur d'écran annonçait « lien » sans rien d'autre. -->
+    <!-- « Connexion » mène à l'espace stagiaire de MJ FORM, qui existe
+         vraiment et demande un identifiant. C'est le seul espace
+         connecté de la maison : il n'y en a pas sur ce site, et un
+         bouton de connexion qui ne connecte à rien coûte plus cher
+         qu'un bouton en moins. -->
+    <a href="https://mjformv2.vercel.app/espace" target="_blank" rel="noopener" class="nav__co">Connexion</a>
+    <button type="button" class="nav__cta" data-audit data-magnetic="0.3">Audit gratuit</button>
+    <!-- aria-label : sous 1180 px le numéro est masqué en CSS et il ne
+         reste que le pictogramme, qui est aria-hidden. Le lien n'avait
+         alors plus aucun nom. -->
     <a href="tel:+33611718368" class="nav__tel" aria-label="Nous appeler au 06 11 71 83 68">
       <span class="nav__tel-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8.1 3.6H5.8A2.2 2.2 0 0 0 3.6 6c.5 7.6 6.8 13.9 14.4 14.4a2.2 2.2 0 0 0 2.4-2.2v-2.3a1.5 1.5 0 0 0-1.2-1.5l-3-.6a1.5 1.5 0 0 0-1.5.6l-.9 1.2a12.6 12.6 0 0 1-5.4-5.4l1.2-.9a1.5 1.5 0 0 0 .6-1.5l-.6-3a1.5 1.5 0 0 0-1.5-1.2Z"/></svg></span>
       <span class="nav__tel-n">06 11 71 83 68</span>
     </a>
-    <button type="button" class="nav__cta" data-audit data-magnetic="0.3">Audit gratuit</button>
   </div>
 
   <button class="nav__burger" aria-label="Ouvrir le menu" aria-expanded="false"><span></span><span></span><span></span></button>
@@ -178,6 +183,8 @@
 
   <a href="/studio" class="mobile-menu__l"><small>05</small>Le studio</a>
   <a href="/contact" class="mobile-menu__l"><small>06</small>Contact</a>
+
+  <a href="https://mjformv2.vercel.app/espace" target="_blank" rel="noopener" class="mobile-menu__l"><small>07</small>Connexion</a>
 
   <a href="tel:+33611718368" class="mobile-menu__tel">06 11 71 83 68</a>
   <button type="button" class="btn btn--glow mobile-menu__cta" data-audit>Demander mon audit gratuit</button>

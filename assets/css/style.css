@@ -2471,7 +2471,7 @@ main > section:first-of-type .rs > *{
 .nav--descendu .nav__links a,
 .nav--descendu .nav__sous-b{color:var(--sable)}
 .nav--descendu .nav__tel{color:var(--sable);border-color:rgba(232,220,196,.28)}
-.nav--descendu .nav__logo .dot{background:var(--violet-vif)}
+.nav--descendu .nav__logo .dot{background:var(--violet-clair)}
 
 .nav__logo{font-family:var(--titre);font-weight:700;letter-spacing:-.02em}
 .nav__links{gap:var(--s3)}
@@ -3197,3 +3197,151 @@ main > section:first-of-type .rs > *{
   .cal{min-width:0;padding:16px 12px}
   .cal__day{min-width:0}
 }
+
+/* =========================================================
+   LE MODE SOMBRE DU HAUT DE PAGE
+
+   La mise en page de référence pose son premier écran en aplat sombre,
+   arrêté en courbe, et fait commencer la page claire dessous. L'en-tête
+   y est sombre en permanence — pas seulement au défilement — parce
+   qu'il flotte sur ce même aplat.
+
+   Le vert nuit est un cran sous le vert forêt : il faut que les cartes
+   et les encadrés posés dessus, eux en vert forêt, se détachent.
+   ========================================================= */
+:root{
+  --nuit: #15301F;
+  --violet-clair: #C4B5FD;   /* l'accent des fonds sombres : 7,73:1 sur le vert nuit */
+}
+
+/* ---------- Les jetons du fond sombre ----------
+   Même discipline que .sur-foret : TOUS les noms sont redéfinis, les
+   hérités compris. En oublier un donne du texte vert sur vert. */
+.sur-nuit{
+  background:var(--nuit);
+  --black:      #FFFFFF;
+  --dark-gray:  #DCD3BE;
+  --gray:       #DCD3BE;
+  --encre:      #DCD3BE;
+  --gris-muet:  #9CA79D;
+  --blue:       #C9B8F5;
+  --blue-dark:  #FFFFFF;
+  --white:      #15301F;
+  --off-white:  #1F3D2B;
+  --light-gray: #1F3D2B;
+  --rule:       rgba(220,211,190,.18);
+  --rule-2:     rgba(220,211,190,.30);
+  color:#DCD3BE;
+}
+
+/* ---------- Le bandeau d'annonce, en violet ----------
+   Il change de couleur pour ne pas se confondre avec la barre qui le
+   suit : deux aplats sombres superposés ne se distinguent plus, et on
+   ne voit plus qu'il y a une annonce. */
+.annonce{
+  background:var(--violet);color:#FFFFFF;
+  padding:10px clamp(14px,3vw,28px);
+  gap:14px;
+}
+.annonce__t{color:rgba(255,255,255,.90)}
+.annonce__t b{color:#FFFFFF;font-weight:700}
+/* Un bouton plein, pas un lien souligné : sur un aplat de couleur, un
+   souligné se lit comme du texte décoré, un bouton se lit comme une
+   action. Noir sur violet, mesuré à 5,43:1. */
+.annonce__go{
+  /* #15301F ne donnait que 2,50:1 contre le violet du bandeau : un
+     bouton plein doit se détacher de son fond à 3:1 au moins, sinon on
+     ne voit pas que c'en est un. #0C1C12 tient 3,11:1. */
+  flex:none;background:#0C1C12;color:#FFFFFF;
+  font-family:var(--titre);font-weight:600;font-size:13.5px;
+  padding:8px 18px;border-radius:var(--pilule);
+  text-decoration:none;
+  transition:background .2s var(--ease);
+}
+.annonce__go:hover{background:#FFFFFF;color:#6D28D9}
+.annonce__x{color:rgba(255,255,255,.82)}
+.annonce__x:hover{background:rgba(255,255,255,.16)}
+@media (max-width:760px){
+  .annonce__go{padding:7px 13px;font-size:12.5px}
+}
+
+/* ---------- La barre, sombre en permanence ---------- */
+.nav{
+  background:rgba(21,48,31,.92);
+  backdrop-filter:saturate(160%) blur(18px);
+  border-bottom:1px solid rgba(220,211,190,.12);
+  --black:#FFFFFF; --dark-gray:#DCD3BE; --gray:#DCD3BE; --encre:#DCD3BE;
+}
+/* .nav--descendu ne change plus la couleur : la barre est déjà sombre
+   en haut de page. Elle ne sert plus qu'à épaissir un peu le fond quand
+   du contenu clair passe dessous. */
+.nav--descendu{
+  background:rgba(14,32,20,.96);
+  border-bottom-color:rgba(220,211,190,.18);
+}
+.nav__logo{color:#FFFFFF}
+.nav__logo em{color:var(--sable)}
+.nav__logo .dot{background:var(--violet-clair)}
+.nav__links a,.nav__sous-b{color:#E6DECB;font-weight:500}
+.nav__links a:hover,.nav__sous-b:hover,
+.nav--descendu .nav__links a:hover,.nav--descendu .nav__sous-b:hover{color:#FFFFFF}
+.nav__links a.active{color:#FFFFFF}
+
+.nav__droite{gap:10px}
+/* « Connexion » en lien souligné, comme sur la référence : c'est une
+   porte de service, pas l'action principale. Elle ne doit pas peser
+   autant que le bouton d'audit juste à côté. */
+.nav__co{
+  font-size:14.5px;font-weight:500;color:#FFFFFF;
+  text-decoration:underline;text-underline-offset:4px;
+  text-decoration-thickness:1.5px;
+  text-decoration-color:rgba(255,255,255,.45);
+  padding:6px 2px;white-space:nowrap;
+  transition:text-decoration-color .2s var(--ease);
+}
+.nav__co:hover{text-decoration-color:#FFFFFF}
+/* Le violet VIF sur le vert nuit ne donne que 3,36:1 — mesuré, dans les
+   deux sens. Sur un fond sombre, l'accent doit être clair, pas vif :
+   #C4B5FD tient 7,73:1 et se lit toujours comme du violet. C'est le
+   même raisonnement que la référence, qui pose un vert pâle sur son
+   noir plutôt que son vert de marque. */
+.nav__cta{background:var(--violet-clair);color:#15301F;font-weight:700}
+.nav__cta:hover{background:#DCD3FE}
+/* Le téléphone passe en bouton à contour, deuxième pilule de la paire. */
+.nav__tel{
+  color:#E6DECB;border-color:rgba(220,211,190,.38);
+  font-family:var(--titre);font-weight:600;
+}
+.nav__tel:hover{border-color:#FFFFFF;color:#FFFFFF}
+@media (max-width:1240px){ .nav__co{display:none} }
+
+/* ---------- Le bloc du hero ---------- */
+.hero-bloc{
+  padding-bottom:clamp(40px,5vw,72px);
+  margin-bottom:var(--s6);
+}
+.hero-bloc .hero{padding-bottom:var(--s4)}
+.hero-bloc .hero__title{color:#FFFFFF}
+.hero-bloc .hero__lead{color:#DCD3BE}
+.hero-bloc .eyebrow{color:var(--violet-clair)}
+.hero-bloc .gages{border-top-color:rgba(220,211,190,.20);color:#DCD3BE}
+.hero-bloc .gages__i{color:var(--violet-clair)}
+.hero-bloc .hero__note-l{color:#FFFFFF;text-decoration:underline;text-underline-offset:3px}
+.hero-bloc .btn--glow{background:var(--violet-clair);color:#15301F;border-color:var(--violet-clair);font-weight:700}
+.hero-bloc .btn--glow:hover{background:#DCD3FE;border-color:#DCD3FE}
+.hero-bloc .link-t{color:#FFFFFF}
+
+/* Les maquettes gardent leur fond clair : ce sont des écrans, ils ne
+   deviennent pas sombres parce que la section l'est. Elles redéclarent
+   donc leurs couleurs, comme le méga-menu plus haut. */
+.hero-bloc .pile__ecran{
+  --white:#FFFFFF; --sable-clair:#F1EADC; --gris-muet:#6E6A5E;
+  --rule:rgba(31,61,43,.12); --rule-2:rgba(31,61,43,.20);
+  background:#FFFFFF;border-color:rgba(31,61,43,.10);
+}
+.hero-bloc .pile__barre{background:#F1EADC;border-bottom-color:rgba(31,61,43,.10)}
+.hero-bloc .pile__barre i{background:rgba(31,61,43,.20)}
+.hero-bloc .pile__barre span{background:#FFFFFF;color:#6E6A5E}
+.hero-bloc .pile__l{background:rgba(31,61,43,.20)}
+.hero-bloc .pile__grille i{background:#F1EADC}
+.hero-bloc .pile__tel-page{background:#FFFFFF}
