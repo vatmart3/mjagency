@@ -3467,7 +3467,12 @@ main > section:first-of-type .rs > *{
 .hero-fond{position:absolute;inset:0;z-index:0;pointer-events:none}
 .hero-fond img{
   display:block;width:100%;height:100%;
-  object-fit:cover;object-position:50% 42%;
+  object-fit:cover;
+  /* Comparé sur trois cadrages. Au centre, le quai se retrouvait coincé
+     contre le bord droit ; trop à droite, il était coupé. À 66 % la
+     ville tient sa place et sa lueur se diffuse derrière le texte —
+     c'est ce qui rend le premier écran chaleureux plutôt que sombre. */
+  object-position:66% 45%;
 }
 
 /* LE VOILE — juste ce qu'il faut pour lire, pas un mur
@@ -4530,10 +4535,14 @@ main > section:first-of-type .rs > *{
   .hero{padding-top:calc(78px + var(--bandeau-h));padding-bottom:var(--s4)}
   .hero-plein .hero__lead{font-size:16px;line-height:1.5;margin-top:var(--s2)}
   .hero-plein .hero__actions{margin-top:var(--s3)}
+  /* L'ombre s'arrête plus haut : le ciel de l'image est déjà sombre,
+     c'est le quai éclairé du bas qu'il faut laisser voir. Avec
+     l'ellipse précédente, le téléphone n'affichait plus qu'un filet
+     d'image en bas à droite. */
   .hero__txt::before{
-    inset:-24% -40% -16% -40%;
-    background:radial-gradient(74% 58% at 42% 44%,
-      rgba(9,13,10,.93) 0%, rgba(9,13,10,.89) 48%,
-      rgba(9,13,10,.58) 76%, rgba(9,13,10,0) 100%);
+    inset:-30% -40% -14% -40%;
+    background:radial-gradient(78% 58% at 42% 42%,
+      rgba(9,13,10,.93) 0%, rgba(9,13,10,.90) 48%,
+      rgba(9,13,10,.58) 78%, rgba(9,13,10,0) 100%);
   }
 }

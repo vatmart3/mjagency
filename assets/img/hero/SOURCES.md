@@ -1,47 +1,47 @@
-# La photographie du premier écran
+# L'image du premier écran
 
-Un marché de village du Midi : étals de figues, mur en pierre sèche,
-prix écrits à la main en euros. C'est ce que fait MJ Agency — des sites
-pour les gens qui tiennent ces étals.
+Un port méditerranéen au coucher du soleil, avec un arc violet dans le
+ciel qui reprend l'accent de la charte.
 
-| Fichier | Usage | Photo d'origine |
-|---|---|---|
-| `marche.webp` / `marche@2x.webp` | écrans larges, 1440 × 810 et 2000 × 1125 | pexels.com/photo/32615777 |
-| `marche-haut.webp` / `marche-haut@2x.webp` | téléphones, 640 × 1138 et 1000 × 1778 | la même, recadrée |
+| Fichier | Usage |
+|---|---|
+| `port.webp` / `port@2x.webp` | écrans larges — 1440 × 810 et 1672 × 941 |
+| `port-haut.webp` / `port-haut@2x.webp` | téléphones — 640 × 1138 et 1000 × 1778 |
 
-Licence Pexels : usage commercial autorisé, aucune attribution
-obligatoire, modification autorisée.
+Le cadrage vertical n'est pas la même image redimensionnée : il est
+découpé dans la partie droite de la source (530 px de large à partir de
+x = 950), là où se trouvent la colline, le quai et les reflets. Recadré
+au centre, le téléphone n'affichait que du ciel et de l'eau — comparé
+sur trois découpes avant de choisir.
 
-## Deux cadrages, pas un seul redimensionné
+**Fournie par le client.** Elle remplace une photographie de marché sous
+licence Pexels, qui est supprimée du dépôt (l'historique git la garde).
 
-En paysage on voit la rue, les acheteurs et le commerçant. Recadrée en
-portrait au centre, il ne restait que des barquettes de figues : le
-sujet disparaissait. Le cadrage vertical est donc pris plus haut dans
-l'image, pour garder l'arche de pierre, les maisons et l'étal.
+## Ce qu'elle est, et ce qu'elle n'est pas
 
-C'est `<source media="(max-width:760px)">` qui choisit. Un téléphone ne
-télécharge jamais la version large.
+**C'est une illustration, pas une photographie.** L'eau y est trop
+lisse, les façades trop régulières, la ville est un composite
+méditerranéen. Ce n'est pas davantage une vue de Sète.
 
-## Ce qu'elle n'est pas
+Conséquence tenue partout sur le site : aucun texte ne la présente
+comme une photo, aucune légende ne lui attribue un lieu, et son `alt`
+est vide — elle est décorative au sens strict, le titre juste à côté dit
+déjà ce qu'elle évoque.
 
-**Ce n'est pas une photo de client, ni une photo de Sète.** Aucun texte
-ne le laisse entendre. Les pages Pexels étant inaccessibles depuis
-l'atelier, il était impossible de vérifier le lieu exact : revendiquer
-une ville qu'on n'a pas vérifiée, sur le site d'une agence locale, se
-retourne au premier visiteur du coin qui reconnaît l'endroit.
+Si elle doit un jour être présentée comme une vue de Sète, il faut
+d'abord une vraie photographie de Sète. Un visiteur du coin reconnaît sa
+ville, et ne pas la reconnaître sur le site d'une agence qui se dit
+locale, c'est le seul détail qu'il retiendra.
 
-Le jour où une photo de Sète, prise par vous ou libre de droits et
-vérifiée, est disponible, elle prend la place de celle-ci.
+## Pourquoi `srcset` en largeurs et non en `1x`/`2x`
 
-## Son traitement
+La source fait 1672 px de large. Annoncer une version « 2x » de 2880 px
+serait faux : il n'y a pas de 2x. Les largeurs réelles (640w, 1000w,
+1440w, 1672w) laissent le navigateur prendre la plus grande disponible
+en sachant ce qu'il prend.
 
-`-modulate 97,92` : à peine assombrie, à peine désaturée. Une première
-version à `80,48` avait été faite pour tenir sous un voile vert dense ;
-ce voile a été supprimé — il éteignait la photo — et l'image est
-revenue à ses couleurs.
+## Poids
 
-Le voile actuel est un gris très sombre et presque neutre, léger, plus
-une ombre attachée au bloc de texte. Les contrastes du titre, du chapô,
-des gages et des liens ont été mesurés **sur les pixels réels de la
-photo**, pas sur une couleur de fond supposée : au-dessus d'une image,
-il n'existe pas de couleur de fond à interroger.
+24 à 75 Ko selon la version — contre 115 à 255 Ko pour la photographie
+qu'elle remplace. Un dégradé lisse se compresse beaucoup mieux qu'un
+étal de figues. C'est autant de gagné sur le premier affichage.

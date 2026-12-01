@@ -30,11 +30,11 @@
      reste vert uni pendant ce temps. Les deux media correspondent
      exactement à ceux du <picture>, sinon on télécharge les deux. -->
 <link rel="preload" as="image" media="(min-width:761px)" fetchpriority="high"
-      href="/assets/img/hero/marche.webp"
-      imagesrcset="/assets/img/hero/marche.webp 1x, /assets/img/hero/marche@2x.webp 2x">
+      href="/assets/img/hero/port.webp" imagesizes="100vw"
+      imagesrcset="/assets/img/hero/port.webp 1440w, /assets/img/hero/port@2x.webp 1672w">
 <link rel="preload" as="image" media="(max-width:760px)" fetchpriority="high"
-      href="/assets/img/hero/marche-haut.webp"
-      imagesrcset="/assets/img/hero/marche-haut.webp 1x, /assets/img/hero/marche-haut@2x.webp 2x">
+      href="/assets/img/hero/port-haut.webp" imagesizes="100vw"
+      imagesrcset="/assets/img/hero/port-haut.webp 640w, /assets/img/hero/port-haut@2x.webp 1000w">
 <link rel="stylesheet" href="/assets/css/style.min.css">
 
 <noscript><style>
@@ -276,20 +276,22 @@
   <section class="hero-bloc sur-nuit bloc-rond--bas hero-plein">
     <!-- L'IMAGE DU PREMIER ÉCRAN
          ============================================================
-         Un marché de village du Midi : étals de figues, mur en pierre,
-         prix en euros écrits à la main. C'est ce que fait MJ Agency —
-         des sites pour les gens qui tiennent ces étals.
+         Un port méditerranéen au coucher du soleil, fourni par le
+         client. C'EST UNE ILLUSTRATION, PAS UNE PHOTOGRAPHIE, et ce
+         n'est pas une vue de Sète : l'eau y est trop lisse et la ville
+         est un composite. Donc aucun texte de cette page ne la présente
+         comme une photo ni ne lui attribue un lieu. Voir
+         assets/img/hero/SOURCES.md.
 
-         Ce n'est PAS une photo de client, et aucun texte ne le laisse
-         entendre. alt="" parce qu'elle est décorative au sens strict :
-         le titre juste à côté dit déjà tout ce qu'elle raconte, et un
-         lecteur d'écran n'a pas à l'entendre deux fois. Sa licence est
-         notée dans assets/img/hero/SOURCES.md.
+         alt="" parce qu'elle est décorative au sens strict : le titre
+         juste à côté dit déjà ce qu'elle évoque, et un lecteur d'écran
+         n'a pas à l'entendre deux fois.
 
-         Deux cadrages, pas un seul redimensionné : en paysage on voit
-         la rue et les acheteurs, en portrait il ne resterait que des
-         barquettes de figues. C'est <source media> qui choisit, donc le
-         téléphone ne télécharge jamais la version large.
+         Deux cadrages, pas un seul redimensionné. srcset en largeurs
+         (640w, 1000w, 1440w, 1672w) plutôt qu'en 1x/2x : la source fait
+         1672 px de large, annoncer une version « 2x » de 2880 px serait
+         faux. Avec les largeurs réelles, le navigateur prend la plus
+         grande disponible et sait ce qu'il prend.
 
          fetchpriority="high" et pas de loading="lazy" : c'est l'image
          la plus grande du premier écran, celle que Google chronomètre.
@@ -297,10 +299,10 @@
          ============================================================ -->
     <div class="hero-fond">
       <picture>
-        <source media="(max-width:760px)"
-                srcset="/assets/img/hero/marche-haut.webp 1x, /assets/img/hero/marche-haut@2x.webp 2x">
-        <img src="/assets/img/hero/marche.webp"
-             srcset="/assets/img/hero/marche.webp 1x, /assets/img/hero/marche@2x.webp 2x"
+        <source media="(max-width:760px)" sizes="100vw"
+                srcset="/assets/img/hero/port-haut.webp 640w, /assets/img/hero/port-haut@2x.webp 1000w">
+        <img src="/assets/img/hero/port.webp" sizes="100vw"
+             srcset="/assets/img/hero/port.webp 1440w, /assets/img/hero/port@2x.webp 1672w"
              width="1440" height="810" fetchpriority="high" decoding="async" alt="">
       </picture>
     </div>
