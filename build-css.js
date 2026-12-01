@@ -96,7 +96,7 @@ function minifier(css) {
     .trim();
 }
 
-const fichiers = ['assets/css/style.css', 'assets/css/noel.css'];
+const fichiers = ['assets/css/style.css'];
 const resultats = [];
 
 for (const f of fichiers) {

@@ -83,7 +83,6 @@ const out = `<title>MJ Agency — Studio créatif digital</title>
 
 <style>
 ${read('assets/css/style.min.css')}
-${read('assets/css/noel.min.css')}
 /* Le build en fichier unique n'affiche qu'une page à la fois */
 .page{display:none}
 .page.active{display:block}
@@ -93,8 +92,6 @@ ${read('assets/css/noel.min.css')}
   .reveal,.rs>*{opacity:1!important;transform:none!important}
   .loader{display:none}
 </style></noscript>
-
-<canvas id="bg-canvas"></canvas>
 
 ${nav}
 
@@ -109,39 +106,9 @@ ${bodies}
 ${footer}
 
 <script>
-${read('assets/js/bg.js')}
-</script>
-<script>
 ${read('assets/js/main.js')}
 </script>
 
-<!-- THÈME DE NOËL — version fichier unique.
-     L'amorce des pages normales télécharge le thème ; ici tout est déjà
-     inline, elle se réduit donc au test de période. Les liens du thème
-     pointent vers des fichiers absents de ce build : dans l'aperçu ils ne
-     mènent nulle part, c'est attendu. -->
-<script>
-(function(){
-  try{
-    var q = new URLSearchParams(location.search).get('theme');
-    if (q === 'normal') return;
-    var on = (q === 'noel');
-    if (!on) {
-      var p = new Intl.DateTimeFormat('fr-FR', { timeZone:'Europe/Paris',
-                month:'2-digit', day:'2-digit' })
-              .formatToParts(new Date())
-              .reduce(function(a,x){ a[x.type]=x.value; return a; }, {});
-      on = (+p.month === 12 && +p.day >= 1) || (+p.month === 1 && +p.day <= 6);
-    }
-    if (!on) return;
-    var r = document.documentElement;
-    r.className = (r.className ? r.className + ' ' : '') + 'theme-noel';
-    document.body.classList.add('p-home');
-  } catch (e) {}
-})();
-${read('assets/js/noel-config.js')}
-${read('assets/js/noel.js')}
-</script>
 `;
 
 fs.writeFileSync(path.join(root, 'onepage.html'), out);

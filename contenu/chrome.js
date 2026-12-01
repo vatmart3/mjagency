@@ -3,8 +3,8 @@
 
    Une seule source pour toutes les pages, écrites à la main comme
    générées. build-locales.js s'en sert pour ce qu'il génère, et
-   recolle les mêmes blocs dans index, work, studio, contact et
-   offre-noel : impossible qu'une page ait un menu en retard.
+   recolle les mêmes blocs dans index, work, studio et contact :
+   impossible qu'une page ait un menu en retard.
 
    Les liens sont racine-relatifs (« /tarifs.html » et non
    « tarifs.html ») parce que les guides vivent dans un sous-dossier.

@@ -2,8 +2,7 @@
    MJ AGENCY — Générateur des pages locales, services et guides
 
    Une seule source pour tout ce qui se répète : l'en-tête, le menu
-   mobile, le pied de page, la tête HTML, l'amorce du thème de Noël et
-   le plan du site. Les textes vivent dans contenu/.
+   mobile, le pied de page, la tête HTML et le plan du site. Les textes vivent dans contenu/.
 
    Ce fichier produit :
      — 32 pages villes          creation-site-internet-<ville>.html
@@ -19,7 +18,7 @@
      — le plan du site          sitemap.xml
 
    Et il recolle l'en-tête, le menu et le pied dans les pages écrites à
-   la main : index, work, studio, contact, offre-noel. Aucune page ne
+   la main : index, work, studio, contact. Aucune page ne
    peut donc avoir un menu en retard sur les autres.
 
    Usage : node build-locales.js
@@ -191,47 +190,17 @@ ${blocTarif(o)}
 /* =========================================================
    LA TÊTE HTML, COMMUNE À TOUTES LES PAGES GÉNÉRÉES
    ========================================================= */
-const AMORCE_NOEL = `
-<!-- AMORCE DU THÈME DE NOËL ===============================================
-     Décide, avant le premier pixel, si la saison est ouverte. Hors période
-     ce bloc ne fait rien et aucun fichier du thème n'est téléchargé : le
-     site est alors strictement identique à sa version normale.
+/* Le thème de Noël a été retiré. Il s'amorçait ici, avant le premier
+   pixel : un test de date qui, du 1er décembre au 6 janvier, ajoutait une
+   classe à la racine puis téléchargeait une feuille, deux scripts et un
+   favicon à part. Hors saison il ne faisait rien, mais il restait sur le
+   chemin critique de chacune des soixante pages.
 
-     ?theme=normal  force le site normal.   ?theme=noel  force le thème.
-     Les dates vivent dans assets/js/noel-config.js ; elles sont redites ici
-     parce que ce test doit tomber AVANT le chargement de la config.
-     ====================================================================== -->
-<script>
-(function(){
-  try{
-    var q = new URLSearchParams(location.search).get('theme');
-    if (q === 'normal') return;
-    var on = (q === 'noel');
-    if (!on) {
-      var p = new Intl.DateTimeFormat('fr-FR', { timeZone:'Europe/Paris',
-                month:'2-digit', day:'2-digit' })
-              .formatToParts(new Date())
-              .reduce(function(a,x){ a[x.type]=x.value; return a; }, {});
-      var m = +p.month, j = +p.day;
-      on = (m === 12 && j >= 1) || (m === 1 && j <= 6);   /* 1er déc. → 6 janv. */
-    }
-    if (!on) return;
-    var r = document.documentElement;
-    r.className = (r.className ? r.className + ' ' : '') + 'theme-noel';
-    var l = document.createElement('link');
-    l.rel = 'stylesheet'; l.href = '/assets/css/noel.css';
-    document.head.appendChild(l);
-    ['/assets/js/noel-config.js','/assets/js/noel.js'].forEach(function(s){
-      var e = document.createElement('script');
-      e.src = s; e.async = false; document.head.appendChild(e);
-    });
-    var f = document.querySelector('link[rel="icon"]');
-    if (f) f.href = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' fill='%23FFFFFF'/%3E%3Cg fill='none' stroke='%230071E3' stroke-width='1.9' stroke-linecap='round'%3E%3Cpath d='M12 2.6v18.8M3.9 7.3l16.2 9.4M20.1 7.3 3.9 16.7'/%3E%3Cpath d='M12 6.6 9.9 4.5M12 6.6l2.1-2.1M12 17.4l-2.1 2.1M12 17.4l2.1 2.1'/%3E%3C/g%3E%3C/svg%3E";
-    var t = document.querySelector('meta[name="theme-color"]');
-    if (t) t.content = '#0071E3';
-  } catch (e) { /* le site normal reste la valeur sûre */ }
-})();
-</script>
+   Ce qui mérite d'être gardé en mémoire : la règle <noscript> ci-dessous
+   n'avait rien de saisonnier. Sans JavaScript, les éléments qui attendent
+   leur animation d'apparition restent invisibles pour toujours. Elle les
+   rend visibles, et doit survivre à toute refonte des animations. */
+const SANS_SCRIPT = `
 <noscript><style>
   .reveal,.rs>*{opacity:1!important;transform:none!important}
   .masque>span,.hero__title .line>span{transform:none!important}
@@ -264,11 +233,10 @@ function tete({ url, titre, desc, geo, placename, ld = [] }) {
 <meta name="color-scheme" content="light">
 <link rel="icon" href="${FAVICON}">
 <link rel="stylesheet" href="/assets/css/style.css">
-${AMORCE_NOEL}
+${SANS_SCRIPT}
 ${ld.map(o => `<script type="application/ld+json">${JSON.stringify(o)}</script>`).join('\n')}
 </head>
 <body>
-<canvas id="bg-canvas" aria-hidden="true"></canvas>
 
 ${NAV}
 
@@ -279,7 +247,6 @@ ${MENU}
 const PIEDS_DE_PAGE = `
 ${PIED}
 
-<script src="/assets/js/bg.js" defer></script>
 <script src="/assets/js/main.js" defer></script>
 </body>
 </html>
@@ -582,7 +549,7 @@ module.exports = {};
 Object.assign(module.exports, {
   VILLES, SECTEURS, SERVICES, GUIDES, OFFRES, OPTIONS, SUR_MESURE, REASSURANCE,
   ETAPES_BASE, MARQUES, carteOffre, parSlug, secteurParCle, serviceParSlug, offreParCle, optionParCle,
-  NAV, MENU, PIED, SITE, TEL_AFF, TEL_URI, MAIL, FAVICON, AMORCE_NOEL,
+  NAV, MENU, PIED, SITE, TEL_AFF, TEL_URI, MAIL, FAVICON, SANS_SCRIPT,
   tete, PIEDS_DE_PAGE, faqLd, crumbLd, blocFaq, bandeAppel, blocOffres, blocPreuve, filAriane,
   pageVille, pageSecteur, nom, brut, prixTexte, prixConnu, euros, legal, chrome
 });

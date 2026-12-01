@@ -172,41 +172,18 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 /* Éléments hérités de l'ancienne direction, sans objet ici */
 .loader,.curtain,.frame,.rail,.status,.guides,.cursor-dot,.cursor-ring{display:none!important}
 
-/* Le fond couvre toutes les pages et se voit à travers les sections */
-/* =========================================================
-   L'image fixe du fond
+/* L'orbe 3D du fond a été retirée.
 
-   Elle est peinte dès la première image, avant tout JavaScript : c'est
-   elle que voit le visiteur pendant que la page se charge, et c'est elle
-   qui reste pour de bon sur les appareils où l'on refuse d'animer.
+   Elle vivait sur un <canvas> en position:fixed, inset:0, derrière tout
+   le site : un ruban peint dans un Worker via OffscreenCanvas, posé sur
+   une photo de bureau en WebP/AVIF servie en image-set. Comme le canvas
+   était fixe et les sections transparentes, l'orbe traversait la page au
+   défilement et passait derrière le texte — ce qu'on voyait sur « Quatre
+   étapes ».
 
-   Quand le ruban 3D démarre, le canvas se dessine par-dessus en montant
-   son alpha sur 600 ms. L'image reste dessous, elle ne gêne pas.
-
-   WebP est annoncé avant AVIF à dessein : sur une image aussi lisse,
-   l'AVIF pèse 29 Ko contre 17 pour le WebP. Le navigateur prend le
-   premier format qu'il comprend, donc tout le monde reçoit le plus léger.
+   Les deux fonds (fond-bureau, fond-mobile) restent dans assets/img : ils
+   ne servent plus à rien ici, mais ils sont à vous.
    ========================================================= */
-#bg-canvas{
-  position:fixed;inset:0;z-index:0;width:100%;height:100%;pointer-events:none;
-  background-image:
-    image-set(url("../img/fond-bureau.webp") type("image/webp"),
-              url("../img/fond-bureau.avif") type("image/avif"));
-  background-image:
-    -webkit-image-set(url("../img/fond-bureau.webp") type("image/webp"),
-                      url("../img/fond-bureau.avif") type("image/avif"));
-  background-size:cover;background-position:center;background-repeat:no-repeat;
-}
-@media (max-width:860px){
-  #bg-canvas{
-    background-image:
-      image-set(url("../img/fond-mobile.webp") type("image/webp"),
-                url("../img/fond-mobile.avif") type("image/avif"));
-    background-image:
-      -webkit-image-set(url("../img/fond-mobile.webp") type("image/webp"),
-                        url("../img/fond-mobile.avif") type("image/avif"));
-  }
-}
 
 /* ---------- Gabarit ---------- */
 .wrap,.footer{position:relative;z-index:2}

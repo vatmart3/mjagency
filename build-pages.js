@@ -29,7 +29,6 @@ function liensPropres(html) {
     /* Les pages chargent la feuille minifiée ; style.css reste la source
        commentée, que l'on édite. Voir build-css.js. */
     .replace(/\/?assets\/css\/style\.css/g, '/assets/css/style.min.css')
-    .replace(/\/?assets\/css\/noel\.css/g, '/assets/css/noel.min.css')
     .replace(/href="\/guides\/index\.html"/g, 'href="/guides"')
     .replace(/href="\/index\.html"/g, 'href="/"')
     .replace(/href="(\/[^"]+)\.html(#[^"]*)?"/g, 'href="$1$2"');
@@ -814,7 +813,7 @@ function tranche(html, debut, fin) {
   return [d, f + fin.length];
 }
 
-const A_LA_MAIN = ['index.html', 'work.html', 'studio.html', 'contact.html', 'offre-noel.html'];
+const A_LA_MAIN = ['index.html', 'work.html', 'studio.html', 'contact.html'];
 
 /* Deux sections de l'accueil sont générées plutôt qu'écrites à la main :
    les prix, pour qu'ils ne puissent pas diverger de contenu/offres.js, et
@@ -1065,8 +1064,6 @@ const urls = [
   ...SERVICES.map(s => [`/${s.slug}`, 'monthly', '0.8']),
   ...SECTEURS.map(s => [`/${s.slug}`, 'monthly', '0.7']),
   ...VILLES.map(v => [`/${v.slug}`, 'monthly', v.niveau === 1 ? '0.8' : '0.6']),
-  // THÈME DE NOËL — à retirer avec le thème (voir build-noel.js)
-  ['/offre-noel', 'weekly', '0.7'],
   ['/mentions-legales', 'yearly', '0.3'],
   ['/confidentialite', 'yearly', '0.3']
 ];
