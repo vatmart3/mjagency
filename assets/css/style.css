@@ -4630,3 +4630,57 @@ main > section:first-of-type .rs > *{
       rgba(9,13,10,.58) 78%, rgba(9,13,10,0) 100%);
   }
 }
+
+/* =========================================================
+   ===  REFONTE — AGENCEMENT CALQUÉ SUR UNE GRANDE PLATEFORME
+   ===  Composants neufs, noms neufs. Rien ici ne touche aux
+   ===  soixante autres pages : elles gardent leurs classes.
+   ========================================================= */
+
+/* ---------- S0 · La barre promo ----------
+   40 px de haut, violet plein, texte blanc centré. Le compte à rebours
+   est à droite du texte, discret : il mesure l'offre, il ne la crie
+   pas. Il arrive masqué et c'est le script qui l'ouvre, une fois la
+   date vérifiée — sinon on verrait un instant des tirets. */
+.promo{
+  position:relative;z-index:600;
+  background:var(--violet-btn);color:#FFFFFF;
+  min-height:40px;display:flex;align-items:center;justify-content:center;
+  padding:6px clamp(44px,6vw,64px) 6px clamp(14px,3vw,24px);
+}
+.promo__in{
+  display:flex;align-items:center;justify-content:center;
+  flex-wrap:wrap;gap:6px 12px;
+  font-size:14px;font-weight:600;line-height:1.35;text-align:center;
+}
+.promo__i{display:inline-flex;flex:none}
+.promo__i svg{width:16px;height:16px;display:block}
+.promo__t b{font-weight:700}
+.promo__l{
+  color:#FFFFFF;text-decoration:underline;text-underline-offset:3px;
+  text-decoration-thickness:1px;font-weight:600;
+}
+.promo__l:hover{text-decoration-thickness:2px}
+/* Les chiffres en tabulaire : sans cela la largeur change à chaque
+   minute et la barre tressaute. */
+.promo__cd{
+  display:inline-flex;align-items:baseline;gap:2px;
+  font-variant-numeric:tabular-nums;
+  background:rgba(0,0,0,.22);border-radius:var(--r-badge);
+  padding:3px 9px;font-size:13px;
+}
+.promo__cd b{font-weight:700}
+.promo__cd i{font-style:normal;opacity:.72;margin-right:5px}
+.promo__cd i:last-child{margin-right:0}
+.promo__x{
+  position:absolute;right:8px;top:50%;translate:0 -50%;
+  width:32px;height:32px;border-radius:50%;
+  display:grid;place-items:center;color:#FFFFFF;
+  background:transparent;transition:background .2s var(--ease);
+}
+.promo__x:hover{background:rgba(0,0,0,.20)}
+.promo__x svg{width:16px;height:16px}
+@media (max-width:620px){
+  .promo__long{display:none}
+  .promo__in{font-size:13px}
+}

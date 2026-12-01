@@ -76,11 +76,68 @@
     mesurer();
     addEventListener('resize', mesurer, { passive: true });
 
-    b.querySelector('.annonce__x').addEventListener('click', () => {
+    const fermer = b.querySelector('.promo__x, .annonce__x');
+    if (fermer) fermer.addEventListener('click', () => {
       b.hidden = true;
       document.documentElement.style.setProperty('--bandeau-h', '0px');
       try { localStorage.setItem(CLE, '1'); } catch (e) { /* tant pis */ }
     });
+
+    /* ---- Le compte à rebours de l'offre ----
+
+       La date de fin vient de l'attribut data-fin, lui-même écrit
+       depuis OFFRE.fin dans contenu/chrome.js : une seule source.
+
+       Deux règles tenues ici :
+
+       — passé la date, on ne montre PAS « 00j 00h 00min ». La barre
+         entière se referme et les badges de remise disparaissent de la
+         page. Un compte à rebours à zéro annonce au visiteur que
+         l'offre est finie ET que personne ne s'occupe du site ;
+
+       — si la date est absente ou illisible, le compte à rebours reste
+         caché et le reste de la barre s'affiche normalement. Une
+         mauvaise valeur ne doit pas emporter l'annonce avec elle.
+
+       Rafraîchi à la minute, pas à la seconde : des secondes qui
+       défilent sur une offre qui dure un mois font gadget, et c'est un
+       réveil par seconde pour rien sur la batterie. */
+    (function compteARebours() {
+      const cd = b.querySelector('[data-compte]');
+      const brut = b.getAttribute('data-fin');
+      if (!cd || !brut) return;
+
+      const fin = Date.parse(brut);
+      if (!Number.isFinite(fin)) return;
+
+      const champs = {
+        j: cd.querySelector('[data-cd-j]'),
+        h: cd.querySelector('[data-cd-h]'),
+        m: cd.querySelector('[data-cd-m]')
+      };
+      if (!champs.j || !champs.h || !champs.m) return;
+
+      const expirer = () => {
+        b.hidden = true;
+        document.documentElement.style.setProperty('--bandeau-h', '0px');
+        document.querySelectorAll('[data-remise]').forEach(e => e.remove());
+      };
+
+      const battre = () => {
+        const reste = fin - Date.now();
+        if (reste <= 0) { expirer(); return false; }
+        const min = Math.floor(reste / 60000);
+        champs.j.textContent = Math.floor(min / 1440);
+        champs.h.textContent = Math.floor(min % 1440 / 60);
+        champs.m.textContent = min % 60;
+        return true;
+      };
+
+      if (!battre()) return;
+      cd.hidden = false;
+      mesurer();
+      const t = setInterval(() => { if (!battre()) clearInterval(t); }, 60000);
+    })();
   })();
 
   /* ---------------- Mobile menu ---------------- */

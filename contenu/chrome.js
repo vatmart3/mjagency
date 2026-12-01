@@ -30,13 +30,48 @@ const TEL_URI = '+33611718368';
 
    Fermable, et le choix est retenu : un bandeau qui revient à chaque
    page est une publicité, pas une information. */
+/* =========================================================
+   LA BARRE PROMO — L'OFFRE DE FIN D'ANNÉE
+
+   Une seule source pour la date de fin : OFFRE.fin, ci-dessous. Le
+   compte à rebours la lit, le texte la lit, et les badges des cartes
+   d'offres la liront aussi. Changer la date à un seul endroit suffit.
+
+   CE QU'IL FAUDRA FAIRE LE 1er JANVIER. Passé la date, le compte à
+   rebours ne s'affiche pas à zéro : la barre entière disparaît, et
+   main.js retire les badges « −30 % ». Un site qui annonce une offre
+   expirée fait plus de mal que pas d'offre du tout — mais il faudra
+   quand même repasser retirer les mentions écrites en dur dans les
+   textes des cartes.
+
+   L'offre a été confirmée comme réelle par le client ; sans cette
+   confirmation ce bloc n'aurait pas été écrit. On n'invente pas une
+   remise.
+   ========================================================= */
+const OFFRE = {
+  actif:   true,
+  /* Fin au 31 décembre à 23 h 59 min 59 s, heure de Paris. Le décalage
+     +01:00 est celui de l'heure d'hiver : au 31 décembre la France y
+     est toujours, donc la valeur est juste. */
+  fin:     '2026-12-31T23:59:59+01:00',
+  remise:  '30',
+  intitule:'Offre de fin d’année',
+};
+
 function annonce() {
-  return `<div class="annonce" id="annonce" hidden>
-  <div class="annonce__in">
-    <span class="annonce__t"><b>Audit gratuit</b><span class="annonce__long"> de votre présence en ligne</span> — réponse sous 48&nbsp;h</span>
+  if (!OFFRE.actif) return '<!-- /annonce -->';
+  return `<div class="promo" id="annonce" data-fin="${OFFRE.fin}" hidden>
+  <div class="promo__in">
+    <span class="promo__i" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0l-7.2-7.2A2 2 0 0 1 2.8 12V4.8A2 2 0 0 1 4.8 2.8H12a2 2 0 0 1 1.4.6l7.2 7.2a2 2 0 0 1 0 2.8Z"/><circle cx="7.6" cy="7.6" r="1.2" fill="currentColor"/></svg>
+    </span>
+    <span class="promo__t"><b>${OFFRE.intitule}</b><span class="promo__long"> : jusqu’à −${OFFRE.remise} % sur votre site</span></span>
+    <a href="/tarifs.html#offres" class="promo__l">Voir les offres</a>
+    <span class="promo__cd" data-compte hidden aria-label="Temps restant">
+      <b data-cd-j>—</b><i>j</i><b data-cd-h>—</b><i>h</i><b data-cd-m>—</b><i>min</i>
+    </span>
   </div>
-  <button type="button" class="annonce__go" data-audit>Je le demande</button>
-  <button type="button" class="annonce__x" aria-label="Fermer l’annonce">
+  <button type="button" class="promo__x" aria-label="Fermer l’annonce">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
   </button>
 </div>
@@ -303,4 +338,4 @@ ${col('Ressources', [
 </footer>`;
 }
 
-module.exports = { nav, annonce, barreMobile, menuMobile, pied, MJFORM, MAIL, TEL_AFF, TEL_URI };
+module.exports = { nav, annonce, barreMobile, menuMobile, pied, OFFRE, MJFORM, MAIL, TEL_AFF, TEL_URI };

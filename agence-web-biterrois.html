@@ -37,12 +37,18 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://www.mjagency.eu/"},{"@type":"ListItem","position":2,"name":"Zone d'intervention","item":"https://www.mjagency.eu/zone-intervention"},{"@type":"ListItem","position":3,"name":"Biterrois","item":"https://www.mjagency.eu/agence-web-biterrois"}]}</script>
 </head>
 <body>
-<div class="annonce" id="annonce" hidden>
-  <div class="annonce__in">
-    <span class="annonce__t"><b>Audit gratuit</b><span class="annonce__long"> de votre présence en ligne</span> — réponse sous 48&nbsp;h</span>
+<div class="promo" id="annonce" data-fin="2026-12-31T23:59:59+01:00" hidden>
+  <div class="promo__in">
+    <span class="promo__i" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0l-7.2-7.2A2 2 0 0 1 2.8 12V4.8A2 2 0 0 1 4.8 2.8H12a2 2 0 0 1 1.4.6l7.2 7.2a2 2 0 0 1 0 2.8Z"/><circle cx="7.6" cy="7.6" r="1.2" fill="currentColor"/></svg>
+    </span>
+    <span class="promo__t"><b>Offre de fin d’année</b><span class="promo__long"> : jusqu’à −30 % sur votre site</span></span>
+    <a href="/tarifs#offres" class="promo__l">Voir les offres</a>
+    <span class="promo__cd" data-compte hidden aria-label="Temps restant">
+      <b data-cd-j>—</b><i>j</i><b data-cd-h>—</b><i>h</i><b data-cd-m>—</b><i>min</i>
+    </span>
   </div>
-  <button type="button" class="annonce__go" data-audit>Je le demande</button>
-  <button type="button" class="annonce__x" aria-label="Fermer l’annonce">
+  <button type="button" class="promo__x" aria-label="Fermer l’annonce">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
   </button>
 </div>
