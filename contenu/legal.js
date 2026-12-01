@@ -105,7 +105,7 @@ ${PIED}
      vers le contact plutôt que vers l'audit. -->
 ${BARRE_M_LEGALE}
 
-<script src="/assets/js/main.js" defer></script>
+<script src="/assets/js/main.min.js" defer></script>
 </body>
 </html>
 `;

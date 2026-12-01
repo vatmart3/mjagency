@@ -261,7 +261,7 @@ ${PIED}
 
 ${BARRE_M}
 
-<script src="/assets/js/main.js" defer></script>
+<script src="/assets/js/main.min.js" defer></script>
 </body>
 </html>
 `;
@@ -584,5 +584,6 @@ Object.assign(module.exports, {
 /* Lancé directement : on génère tout. */
 if (require.main === module) {
   require('./build-css.js');      // les .min doivent exister avant la génération
+  require('./build-js.js');
   require('./build-pages.js');
 }
