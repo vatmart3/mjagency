@@ -2851,15 +2851,13 @@ main > section:first-of-type .rs > *{
 .onglets__txt .h3{font-family:var(--titre);font-size:clamp(21px,2.4vw,28px);font-weight:700;color:var(--black);letter-spacing:-.02em}
 .onglets__txt .ticks{margin-block:var(--s3)}
 .onglets__viz{
-  display:grid;place-items:center;aspect-ratio:1.15;
+  aspect-ratio:4/3;overflow:hidden;
   background:var(--sable-clair);border-radius:var(--radius);
-  color:var(--foret);
 }
-.onglets__viz svg{width:38%;max-width:150px;height:auto;stroke-width:1.1}
+.onglets__viz img{width:100%;height:100%;object-fit:cover;display:block}
 @media (max-width:860px){
   .onglets__p{grid-template-columns:1fr}
-  .onglets__viz{order:-1;aspect-ratio:2.2}
-  .onglets__viz svg{width:auto;height:58%}
+  .onglets__viz{order:-1;aspect-ratio:2/1}
   .onglets__b{width:100%;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none}
   .onglets__b::-webkit-scrollbar{display:none}
 }
@@ -2914,12 +2912,27 @@ main > section:first-of-type .rs > *{
 .carrou__f:hover{background:var(--foret);border-color:var(--foret);color:#FFFFFF}
 .carrou__f[disabled]{opacity:.35;pointer-events:none}
 
-.carrou{margin-top:var(--s4);margin-inline:calc(var(--pad) * -1);padding-inline:var(--pad)}
+/* Les quatre cartes tiennent entières dans le conteneur de 1200 px :
+   1200 - 3 gouttières de 24 = 1128, soit 282 px par carte. Sur
+   ordinateur elles sont donc posées en grille, sans débordement et sans
+   rien de coupé — une carte tronquée au bord laisse croire qu'on a raté
+   quelque chose.
+
+   Le défilement ne revient qu'en dessous de 1100 px, là où il sert
+   vraiment : au doigt, sur un écran étroit. */
+.carrou{margin-top:var(--s4)}
 .carrou__p{
-  list-style:none;display:grid;grid-auto-flow:column;
-  grid-auto-columns:minmax(272px,1fr);gap:var(--s3);
-  overflow-x:auto;scroll-snap-type:x mandatory;
-  scrollbar-width:none;padding-bottom:6px;
+  list-style:none;display:grid;
+  grid-template-columns:repeat(4,1fr);gap:var(--s3);
+}
+@media (max-width:1100px){
+  .carrou{margin-inline:calc(var(--pad) * -1);padding-inline:var(--pad)}
+  .carrou__p{
+    grid-template-columns:none;grid-auto-flow:column;
+    grid-auto-columns:minmax(258px,76%);
+    overflow-x:auto;scroll-snap-type:x mandatory;
+    scrollbar-width:none;padding-bottom:6px;
+  }
 }
 .carrou__p::-webkit-scrollbar{display:none}
 .outil-c{
@@ -2937,6 +2950,9 @@ main > section:first-of-type .rs > *{
 .outil-c__t{font-family:var(--titre);font-size:var(--t-h3);font-weight:700;letter-spacing:-.018em;color:var(--black)}
 .outil-c__d{font-size:var(--t-corps);line-height:1.5;color:var(--gray);flex:1}
 .outil-c .link-t{margin-top:4px}
+/* Les flèches ne servent que quand il y a quelque chose à faire
+   défiler : au-dessus de 1100 px tout est visible, elles disparaissent. */
+@media (min-width:1101px){ .carrou__fleches{display:none} }
 @media (max-width:860px){
   .sec-head--rang{flex-direction:column;align-items:flex-start}
   .carrou__fleches{display:none}

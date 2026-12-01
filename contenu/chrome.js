@@ -152,6 +152,7 @@ ${carte('/index.html#carte-cadeau', 'cadeau', 'Carte cadeau', 'Offrir un audit, 
     </div>
 
     ${lien('/studio.html', 'Le studio', 'studio')}
+    ${lien('/contact.html', 'Contact', 'contact')}
   </nav>
 
   <div class="nav__droite">
