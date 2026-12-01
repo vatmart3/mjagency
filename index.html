@@ -377,53 +377,189 @@
        de confiance juste en dessous, qui est fait pour ça. Le premier
        écran ne porte plus qu'une promesse, un prix et deux boutons.
        ============================================================= -->
-  <section class="hero-bloc sur-nuit hero-nuit">
+  <!-- =============================================================
+       LE PREMIER ÉCRAN : L'OFFRE, ET RIEN D'AUTRE
+       =============================================================
+       Le client a demandé qu'il n'y ait « presque pas de titre » :
+       la remise en très grand, et on défile.
+
+       Ce qui reste, et pourquoi :
+
+       — un H1. Il en faut un, et il doit porter les mots qu'on tape
+         pour nous trouver. Il est donc là, mais petit : c'est le
+         chiffre qui occupe l'écran, pas la phrase. Le H1 CONTIENT le
+         chiffre — « Création de site internet à Sète » et « −30 % »
+         sont deux parties du même titre, pas deux éléments voisins.
+         Un moteur lit la phrase entière, l'œil ne voit que le nombre.
+
+       — le compte à rebours. Il était dans la barre du haut ; il
+         descend ici, où il a du sens, et reste là-haut pour les
+         autres pages.
+
+       — un indice de défilement. Un écran qui ne contient qu'un
+         chiffre ne dit pas qu'il y a une suite.
+
+       CE QUI N'EST PAS ÉCRIT « BLACK FRIDAY », ET POURQUOI
+       Le Black Friday 2026 était le 27 novembre. Nous sommes en
+       décembre, et l'offre du site court jusqu'au 31. Garder
+       l'étiquette après coup est précisément ce que la répression des
+       fraudes regarde sur les opérations de ce type. Le traitement
+       graphique est celui qui était demandé ; le mot est celui qui est
+       vrai, et il vient de contenu/chrome.js.
+       ============================================================= -->
+  <section class="hero-bloc sur-nuit hero-nuit hero-offre">
     <div class="hero-halo" aria-hidden="true"></div>
 
     <div class="hero container">
     <div class="hero__txt">
-      <h1 class="hero__title display">
-        <span class="eyebrow hero__eyebrow">Agence web · Sète &amp; Bassin de Thau</span>
-        <span class="line"><span>Votre commerce mérite</span></span>
-        <span class="line"><span>un site qui fait venir</span></span>
-        <span class="line"><span>des clients.</span></span>
+      <h1 class="ho">
+        <span class="ho__k">Création de site internet à Sète et dans l’Hérault</span>
+        <span class="ho__sur" data-remise>Offre de fin d’année</span>
+        <span class="ho__n" data-remise>&#8722;30&nbsp;%</span>
       </h1>
 
-      <!-- LA PASTILLE DE L'OFFRE
-           ========================================================
-           La charte la veut rouge (--promo). Elle est violette, et
-           c'est un choix : la même offre est déjà annoncée en violet
-           dans la barre du haut. Deux couleurs pour une seule offre,
-           sur un site qui en compte déjà trois, se lisent comme deux
-           offres différentes.
+      <p class="ho__d" data-remise>sur la création de votre site,<br>jusqu’au 31&nbsp;décembre</p>
 
-           Le rouge posait en plus un problème mesurable : du blanc
-           sur #FF5A4E donne 3,2:1 — assez pour un chiffre de 70 px,
-           pas pour la ligne qui le suit.
-
-           data-remise : quand la date de fin passe, le script retire
-           cette pastille en même temps que la barre du haut. Rien
-           dans la page ne promet une remise expirée.
-           ======================================================== -->
-      <p class="tampon" data-remise>
-        <span class="tampon__et" aria-hidden="true">
-          <svg viewBox="0 0 100 100" focusable="false"><polygon points="50.0,0.0 58.0,9.8 69.1,3.8 72.8,15.9 85.4,14.6 84.1,27.2 96.2,30.9 90.2,42.0 100.0,50.0 90.2,58.0 96.2,69.1 84.1,72.8 85.4,85.4 72.8,84.1 69.1,96.2 58.0,90.2 50.0,100.0 42.0,90.2 30.9,96.2 27.2,84.1 14.6,85.4 15.9,72.8 3.8,69.1 9.8,58.0 0.0,50.0 9.8,42.0 3.8,30.9 15.9,27.2 14.6,14.6 27.2,15.9 30.9,3.8 42.0,9.8"/></svg>
-          <b>Jusqu’à</b>
-        </span>
-        <span class="tampon__n">&#8722;30&nbsp;%</span>
-        <span class="tampon__q">sur la création de votre site,<br>jusqu’au 31&nbsp;décembre</span>
-      </p>
-
-      <p class="lead hero__lead">Nous sommes deux, installés à Sète. Prix annoncé avant
-      de commencer, et un seul interlocuteur du premier appel à la mise en ligne.</p>
+      <!-- Le compte à rebours. Rempli par le script depuis la même
+           date que la barre du haut : une seule source, donc jamais
+           deux dates différentes sur le même écran. -->
+      <p class="ho__cd" data-compte-hero hidden aria-live="off"></p>
 
       <div class="hero__actions">
         <a href="/tarifs#offres" class="btn btn--glow">Profiter de l’offre</a>
         <button type="button" class="btn" data-audit>Demander mon audit gratuit</button>
       </div>
+
+      <p class="ho__f">Agence web à Sète · Prix annoncé avant de commencer · Un seul interlocuteur</p>
     </div>
+    </div>
+
+    <!-- Le nom accessible CONTIENT le texte visible. Première version :
+         « Voir la suite de la page » pour un lien qui affiche « Les
+         formules » — exactement la faute corrigée la veille sur le lien
+         Connexion. Quelqu'un qui pilote à la voix dit ce qu'il lit. -->
+    <a href="#prix" class="ho__plus" aria-label="Les formules, plus bas dans la page">
+      <span class="ho__plus-t">Les formules</span>
+      <span class="ho__plus-f" aria-hidden="true"></span>
+    </a>
+  </section>
+
+  <!-- PRIX — bloc généré par build-pages.js, ne pas éditer à la main -->
+  <section class="sur-nuit mouv prix5" id="prix" aria-labelledby="prix5-t">
+    <div class="container pad-y">
+      <div class="sec-head sec-head--centre reveal">
+        <span class="eyebrow">Nos formules</span>
+        <h2 class="h2" id="prix5-t">Un prix écrit,<br>avant de commencer.</h2>
+      </div>
+
+      <div class="ong5 reveal" role="tablist" aria-label="Mode de paiement">
+      <button type="button" class="ong5__b est-actif" role="tab"
+              id="ong5-u" aria-controls="pan5-u" aria-selected="true">Paiement unique</button>
+      <button type="button" class="ong5__b" role="tab"
+              id="ong5-a" aria-controls="pan5-a" aria-selected="false" tabindex="-1">Abonnement mensuel</button>
+      </div>
+
+      <ul class="rass5 reveal">
+        <li><span class="rass5__i" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11.1 3.2H19a1.8 1.8 0 0 1 1.8 1.8v7.9a1.8 1.8 0 0 1-.5 1.3l-6.9 6.9a1.8 1.8 0 0 1-2.6 0l-7-7a1.8 1.8 0 0 1 0-2.6l6.9-6.9a1.8 1.8 0 0 1 1.3-.5Z"/><circle cx="16.1" cy="7.9" r="1.3"/></svg></span><b>Devis gratuit · Réponse sous 24 h</b><span>Un chiffre ferme et écrit après le premier échange. Il ne bouge plus ensuite.</span></li>
+        <li><span class="rass5__i" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13.4 2.8 4.6 13.4h6.2l-1.2 7.8 8.8-10.6h-6.2Z"/></svg></span><b>Paiement en 2 ou 3 fois</b><span>Une facture à chaque versement. Aucun prélèvement automatique, aucun mandat à signer.</span></li>
+        <li><span class="rass5__i" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21.2s7.4-3.4 7.4-9V5.6L12 2.8 4.6 5.6v6.6c0 5.6 7.4 9 7.4 9Z"/><path d="m8.8 11.8 2.3 2.3 4.1-4.5"/></svg></span><b>Pas d'engagement piège</b><span>Le site vous appartient. Vous partez avec les fichiers, le domaine et les accès, quand vous voulez.</span></li>
+      </ul>
+
+      <div class="prix5__p" id="pan5-u" role="tabpanel" aria-labelledby="ong5-u">
+        <div class="c7l">
+        <article class="c7">
+          <span class="c7__b" data-remise>Jusqu’à &#8722;30&nbsp;%</span>
+          <h3 class="c7__nom">Essentiel</h3>
+          <p class="c7__pour">Vous démarrez, ou vous n'avez encore rien en ligne.</p>
+          <p class="c7__prix"><span class="c7__des">à partir de</span><b>690</b><span class="c7__dev">&nbsp;€</span></p>
+          <p class="c7__rem" data-remise>Remise de fin d’année déduite de votre devis.</p>
+          <a href="/contact?offre=Essentiel" class="btn c7__cta">Demander un devis</a>
+          <p class="c7__it">Ce qui est compris&nbsp;:</p>
+          <ul class="c7__l">
+            <li>Une page sur mesure, dessinée pour votre activité — pas un modèle recoloré</li>
+            <li>Votre nom de domaine réservé et configuré</li>
+            <li>Une adresse e-mail professionnelle à votre nom</li>
+            <li>Votre fiche Google Business créée ou reprise en main</li>
+            <li>Formulaire de contact qui arrive dans votre boîte</li>
+            <li>Hébergement de la première année compris</li>
+          </ul>
+          <p class="c7__d">Mise en ligne en 2 à 3 semaines.</p>
+          <a href="/tarifs#essentiel" class="c7__plus">Voir le détail <span class="arw" aria-hidden="true">&#8594;</span></a>
+        </article>
+        <article class="c7 c7--phare">
+          <span class="c7__b" data-remise>Jusqu’à &#8722;30&nbsp;%</span>
+          <h3 class="c7__nom">Vitrine</h3>
+          <p class="c7__pour">Vous avez plusieurs prestations, ou plusieurs communes à couvrir.</p>
+          <p class="c7__prix"><span class="c7__des">à partir de</span><b>1 490</b><span class="c7__dev">&nbsp;€</span></p>
+          <p class="c7__rem" data-remise>Remise de fin d’année déduite de votre devis.</p>
+          <a href="/contact?offre=Vitrine" class="btn btn--glow c7__cta">Demander un devis</a>
+          <p class="c7__it">Ce qui est compris&nbsp;:</p>
+          <ul class="c7__l">
+            <li>5 à 8 pages sur mesure, structurées pour le référencement local</li>
+            <li>Une page par prestation et par commune importante</li>
+            <li>Tout ce que contient l'offre Essentiel</li>
+            <li>Rédaction des textes à partir d'un entretien avec vous</li>
+            <li>Photos de votre activité intégrées et optimisées</li>
+            <li>Suivi des demandes reçues depuis le site</li>
+          </ul>
+          <p class="c7__d">Mise en ligne en 3 à 4 semaines.</p>
+          <a href="/tarifs#vitrine" class="c7__plus">Voir le détail <span class="arw" aria-hidden="true">&#8594;</span></a>
+        </article>
+        <article class="c7">
+          <span class="c7__b" data-remise>Jusqu’à &#8722;30&nbsp;%</span>
+          <h3 class="c7__nom">Boutique</h3>
+          <p class="c7__pour">Vous voulez vendre en ligne, livrer ou faire retirer sur place.</p>
+          <p class="c7__prix"><span class="c7__des">à partir de</span><b>2 990</b><span class="c7__dev">&nbsp;€</span></p>
+          <p class="c7__rem" data-remise>Remise de fin d’année déduite de votre devis.</p>
+          <a href="/contact?offre=Boutique" class="btn c7__cta">Demander un devis</a>
+          <p class="c7__it">Ce qui est compris&nbsp;:</p>
+          <ul class="c7__l">
+            <li>Boutique en ligne sur mesure, catalogue et fiches produits</li>
+            <li>Paiement en ligne sécurisé, sans commission prélevée par nous</li>
+            <li>Livraison, retrait en magasin, ou les deux</li>
+            <li>Tout ce que contient l'offre Vitrine</li>
+            <li>Formation à la prise en main, chez vous</li>
+            <li>Gestion des stocks et des commandes</li>
+          </ul>
+          <p class="c7__d">Mise en ligne en 6 à 8 semaines.</p>
+          <a href="/tarifs#boutique" class="c7__plus">Voir le détail <span class="arw" aria-hidden="true">&#8594;</span></a>
+        </article>
+        </div>
+      </div>
+
+      <div class="prix5__p" id="pan5-a" role="tabpanel" aria-labelledby="ong5-a" hidden>
+        <div class="c7l c7l--seule">
+        <article class="c7 c7--phare">
+          <span class="c7__b" data-remise>Jusqu’à &#8722;30&nbsp;%</span>
+          <h3 class="c7__nom">Abonnement</h3>
+          <p class="c7__pour">Vous préférez étaler la dépense plutôt que de sortir la somme d'un coup.</p>
+          <p class="c7__prix"><span class="c7__des">à partir de</span><b>99</b><span class="c7__dev">&nbsp;€</span><span class="c7__u">/mois</span></p>
+          <p class="c7__rem" data-remise>Remise de fin d’année déduite de votre devis.</p>
+          <a href="/contact?offre=Abonnement" class="btn btn--glow c7__cta">Demander un devis</a>
+          <p class="c7__it">Ce qui est compris&nbsp;:</p>
+          <ul class="c7__l">
+            <li>Aucun frais au démarrage</li>
+            <li>Le site, l'hébergement, le nom de domaine et l'entretien compris</li>
+            <li>Les corrections et les petites évolutions comprises</li>
+            <li>Au bout de 24 mois, le site vous appartient — vous pouvez partir avec</li>
+            <li>Pas de reconduction automatique imposée après ces 24 mois</li>
+            <li>Facture mensuelle, résiliable avec un préavis d'un mois après la première année</li>
+          </ul>
+          <p class="c7__d">Mise en ligne en identique à la formule choisie.</p>
+          <a href="/tarifs#abonnement" class="c7__plus">Voir le détail <span class="arw" aria-hidden="true">&#8594;</span></a>
+        </article>
+        </div>
+        <p class="prix5__n">L’abonnement n’est pas une quatrième formule&nbsp;: c’est une façon
+        de payer les trois autres. Le montant exact dépend de celle que vous choisissez — il
+        est chiffré dans le devis, et il ne bouge plus ensuite.</p>
+      </div>
+
+      <p class="prix5__l">
+        <a href="/tarifs" class="link-t">Comparer les formules ligne par ligne <span class="arw" aria-hidden="true">&#8594;</span></a>
+      </p>
     </div>
   </section>
+  <!-- /PRIX -->
 
   <!-- =============================================================
        S4 · LE BANDEAU DE CONFIANCE
@@ -510,6 +646,106 @@
        ============================================================= -->
   <div class="bascule" aria-hidden="true"></div>
 
+  <!-- QUIZ — bloc généré par build-pages.js, ne pas éditer à la main -->
+  <section class="container quest" aria-labelledby="quest-t">
+    <div class="quest__b reveal">
+      <div class="quest__x">
+        <h2 class="quest__t" id="quest-t">Vous hésitez entre plusieurs formules&nbsp;?</h2>
+        <p class="quest__d">Quatre questions, trente secondes, et une réponse argumentée.
+        Sans adresse e-mail à donner.</p>
+      </div>
+      <button type="button" class="btn quest__cta" data-quiz>Répondre au questionnaire</button>
+    </div>
+  </section>
+
+  <!-- Le questionnaire lui-même : caché, sorti par le script au clic.
+       Il vit dans la page et non dans le script pour que ses prix
+       viennent de contenu/offres.js comme partout ailleurs. -->
+  <div class="pop quiz" id="quiz" hidden>
+    <div class="pop__boite quiz__boite" role="dialog" aria-modal="true" aria-labelledby="quiz-t">
+      <button type="button" class="pop__fermer" aria-label="Fermer le questionnaire">&#10005;</button>
+      <h2 class="pop__t" id="quiz-t">Quelle formule pour vous&nbsp;?</h2>
+
+      <div class="quiz__barre" role="progressbar" aria-valuemin="1" aria-valuemax="4" aria-valuenow="1" aria-label="Avancement">
+        <span class="quiz__jauge" style="width:25%"></span>
+      </div>
+      <p class="quiz__n"><span data-no>1</span> sur 4</p>
+
+      <form class="quiz__f" novalidate>
+        <fieldset class="quiz__e" data-etape="0">
+          <legend class="quiz__q">Votre activité</legend>
+          <div class="quiz__c">
+            <button type="button" class="quiz__ch" data-cle="activite" data-val="commerce">Commerce de proximité</button>
+            <button type="button" class="quiz__ch" data-cle="activite" data-val="artisan">Artisan du bâtiment</button>
+            <button type="button" class="quiz__ch" data-cle="activite" data-val="restaurant">Restaurant ou café</button>
+            <button type="button" class="quiz__ch" data-cle="activite" data-val="independant">Indépendant ou profession libérale</button>
+            <button type="button" class="quiz__ch" data-cle="activite" data-val="autre">Autre chose</button>
+          </div>
+        </fieldset>
+        <fieldset class="quiz__e" hidden data-etape="1">
+          <legend class="quiz__q">Avez-vous déjà un site ?</legend>
+          <div class="quiz__c">
+            <button type="button" class="quiz__ch" data-cle="site" data-val="non">Non, rien en ligne</button>
+            <button type="button" class="quiz__ch" data-cle="site" data-val="vieux">Oui, mais il date</button>
+            <button type="button" class="quiz__ch" data-cle="site" data-val="refonte">Oui, et il est à refaire entièrement</button>
+          </div>
+        </fieldset>
+        <fieldset class="quiz__e" hidden data-etape="2">
+          <legend class="quiz__q">Que doit faire votre site, d’abord ?</legend>
+          <div class="quiz__c">
+            <button type="button" class="quiz__ch" data-cle="but" data-val="trouve">Qu’on me trouve quand on me cherche</button>
+            <button type="button" class="quiz__ch" data-cle="but" data-val="presenter">Présenter plusieurs prestations ou communes</button>
+            <button type="button" class="quiz__ch" data-cle="but" data-val="vendre">Vendre en ligne</button>
+            <button type="button" class="quiz__ch" data-cle="but" data-val="fideliser">Faire revenir mes clients</button>
+          </div>
+        </fieldset>
+        <fieldset class="quiz__e" hidden data-etape="3">
+          <legend class="quiz__q">Comment préférez-vous payer ?</legend>
+          <div class="quiz__c">
+            <button type="button" class="quiz__ch" data-cle="paiement" data-val="unique">En une fois</button>
+            <button type="button" class="quiz__ch" data-cle="paiement" data-val="mensuel">Mensuellement, sans frais au démarrage</button>
+          </div>
+        </fieldset>
+      </form>
+
+      <div class="quiz__res" hidden>
+        <div class="quiz__r" data-offre="essentiel" hidden>
+          <p class="quiz__rt">Ce qui vous correspond&nbsp;:</p>
+          <h3 class="quiz__rn">Essentiel</h3>
+          <p class="quiz__rp"><span>à partir de</span> <b>690&nbsp;€</b></p>
+          <p class="quiz__rd">Une page, mais une vraie : tout ce qu'un client cherche avant d'appeler.</p>
+          <p class="quiz__rm" data-mensuel hidden>En abonnement&nbsp;: aucun frais au démarrage,
+          à partir de 99&nbsp;€/mois selon la formule, et le site est à vous au bout de 24&nbsp;mois.</p>
+          <a href="/contact?offre=Essentiel" class="btn btn--glow quiz__rb">Demander un devis pour cette formule</a>
+        </div>
+        <div class="quiz__r" data-offre="vitrine" hidden>
+          <p class="quiz__rt">Ce qui vous correspond&nbsp;:</p>
+          <h3 class="quiz__rn">Vitrine</h3>
+          <p class="quiz__rp"><span>à partir de</span> <b>1 490&nbsp;€</b></p>
+          <p class="quiz__rd">Cinq à huit pages, une par chose que vous vendez. C'est ce qui vous fait sortir sur Google.</p>
+          <p class="quiz__rm" data-mensuel hidden>En abonnement&nbsp;: aucun frais au démarrage,
+          à partir de 99&nbsp;€/mois selon la formule, et le site est à vous au bout de 24&nbsp;mois.</p>
+          <a href="/contact?offre=Vitrine" class="btn btn--glow quiz__rb">Demander un devis pour cette formule</a>
+        </div>
+        <div class="quiz__r" data-offre="boutique" hidden>
+          <p class="quiz__rt">Ce qui vous correspond&nbsp;:</p>
+          <h3 class="quiz__rn">Boutique</h3>
+          <p class="quiz__rp"><span>à partir de</span> <b>2 990&nbsp;€</b></p>
+          <p class="quiz__rd">Une boutique qui vous appartient, sans commission sur vos ventes.</p>
+          <p class="quiz__rm" data-mensuel hidden>En abonnement&nbsp;: aucun frais au démarrage,
+          à partir de 99&nbsp;€/mois selon la formule, et le site est à vous au bout de 24&nbsp;mois.</p>
+          <a href="/contact?offre=Boutique" class="btn btn--glow quiz__rb">Demander un devis pour cette formule</a>
+        </div>
+        <p class="quiz__note">Une recommandation, pas un devis. Le prix définitif est
+        écrit après le premier échange, et il ne bouge plus ensuite.</p>
+        <button type="button" class="link-t quiz__rec">Recommencer</button>
+      </div>
+
+      <button type="button" class="link-t quiz__prec" hidden>&#8592; Question précédente</button>
+    </div>
+  </div>
+  <!-- /QUIZ -->
+
   <!-- BANDE CLIENTS
        La charte demande un défilement infini de logos. Il n'y a pas de
        logos : il y a deux clients réels, et une démo qui n'en est pas un.
@@ -579,38 +815,18 @@
           </ul>
           <a href="/creation-site-vitrine" class="btn mt-m">Découvrir nos sites <span class="arw" aria-hidden="true">&#8599;</span></a>
         </div>
-        <div class="feature__viz feature__viz--nav" aria-hidden="true">
-          <div class="nave">
-            <div class="nave__barre">
-              <span class="nave__pastilles"><i></i><i></i><i></i></span>
-              <span class="nave__url">mjagency.eu</span>
-            </div>
-            <div class="nave__ecran">
-              <div class="nave__page">
-                <div class="nave__tete"><i></i><b>Votre marque</b><span><em></em><em></em><em></em></span></div>
-                <div class="nave__titre"></div>
-                <div class="nave__titre"></div>
-                <div class="nave__ligne"></div>
-                <div class="nave__ligne nave__ligne--court"></div>
-                <div class="nave__cta">Nous contacter</div>
-                <div class="nave__cartes">
-                  <div class="nave__carte"><i></i><em></em><em></em></div>
-                  <div class="nave__carte"><i></i><em></em><em></em></div>
-                  <div class="nave__carte"><i></i><em></em><em></em></div>
-                </div>
-                <div class="nave__ligne"></div>
-                <div class="nave__ligne nave__ligne--court"></div>
-              </div>
-            </div>
-          </div>
-          <div class="tel-mini">
-            <u><s></s><q></q></u>
-            <i></i><i></i>
-            <em></em><em></em>
-            <b></b>
-          </div>
+        <div class="feature__viz feature__photo">
+          <picture>
+            <source media="(max-width:760px)" sizes="92vw"
+                    srcset="/assets/img/services/creation-site-vitrine.webp 640w, /assets/img/services/creation-site-vitrine@2x.webp 1280w">
+            <img src="/assets/img/services/creation-site-vitrine.webp"
+                 srcset="/assets/img/services/creation-site-vitrine.webp 640w, /assets/img/services/creation-site-vitrine@2x.webp 1280w"
+                 sizes="(max-width:980px) 92vw, 46vw"
+                 width="640" height="800" loading="lazy" decoding="async"
+                 alt="Devanture d’une épicerie de quartier, étals de fruits et légumes sur le trottoir">
+          </picture>
         </div>
-      </article>
+        </article>
 
       <article class="feature feature--rev reveal">
         <div class="feature__txt">
@@ -623,51 +839,18 @@
             <li>Fichiers sources, ils vous appartiennent</li>
           </ul>
         </div>
-        <div class="feature__viz feature__viz--board" aria-hidden="true">
-          <div class="board">
-            <div class="board__head">
-              <span class="board__mark">
-                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
-                  <path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4"/>
-                </svg>
-              </span>
-              Charte graphique
-            </div>
-
-            <div class="board__grid">
-              <div class="board__cell">
-                <span class="board__lab">Palette</span>
-                <div class="board__swatches">
-                  <i style="--c:#0F172A"></i><i style="--c:#2563EB"></i><i style="--c:#38BDF8"></i>
-                  <i style="--c:#F8FAFC"></i><i style="--c:#C8D5E1"></i>
-                </div>
-              </div>
-
-              <div class="board__cell">
-                <span class="board__lab">Typographie</span>
-                <div class="board__type"><b>Aa</b><small>Display · Texte</small></div>
-              </div>
-
-              <div class="board__cell">
-                <span class="board__lab">Boutons</span>
-                <div class="board__btns">
-                  <span class="board__btn board__btn--p">Principal</span>
-                  <span class="board__btn">Secondaire</span>
-                </div>
-              </div>
-
-              <div class="board__cell">
-                <span class="board__lab">Composant</span>
-                <div class="board__card">
-                  <span class="board__card-i"></span>
-                  <span class="board__bar" style="width:74%"></span>
-                  <span class="board__bar" style="width:52%"></span>
-                </div>
-              </div>
-            </div>
-          </div>
+        <div class="feature__viz feature__photo">
+          <picture>
+            <source media="(max-width:760px)" sizes="92vw"
+                    srcset="/assets/img/services/identite-de-marque.webp 640w, /assets/img/services/identite-de-marque@2x.webp 1280w">
+            <img src="/assets/img/services/identite-de-marque.webp"
+                 srcset="/assets/img/services/identite-de-marque.webp 640w, /assets/img/services/identite-de-marque@2x.webp 1280w"
+                 sizes="(max-width:980px) 92vw, 46vw"
+                 width="640" height="800" loading="lazy" decoding="async"
+                 alt="Planche de présentation et échantillons de couleurs posés sur un bureau">
+          </picture>
         </div>
-      </article>
+        </article>
 
       <!-- « Motion & 3D » occupait cette place. C'est le seul bloc de
            l'accueil qui annonçait une prestation sans page pour la
@@ -691,22 +874,18 @@
 
         <!-- Le bloc local de Google, dessiné : trois résultats, une
              épingle, des étoiles. Aucune marque reproduite. -->
-        <div class="feature__viz feature__viz--local" aria-hidden="true">
-          <div class="pack">
-            <div class="pack__recherche"><span></span>couvreur à Sète</div>
-            <div class="pack__carte"><i class="pack__pin"></i></div>
-            <ul class="pack__l">
-              <li class="pack__vous">
-                <b>Votre commerce</b>
-                <span class="pack__eto">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
-                <em>Ouvert · Sète</em>
-              </li>
-              <li><b></b><span class="pack__eto pack__eto--pale">&#9733;&#9733;&#9733;&#9733;&#9734;</span><em></em></li>
-              <li><b></b><span class="pack__eto pack__eto--pale">&#9733;&#9733;&#9733;&#9734;&#9734;</span><em></em></li>
-            </ul>
-          </div>
+        <div class="feature__viz feature__photo">
+          <picture>
+            <source media="(max-width:760px)" sizes="92vw"
+                    srcset="/assets/img/services/fiche-google-business.webp 640w, /assets/img/services/fiche-google-business@2x.webp 1280w">
+            <img src="/assets/img/services/fiche-google-business.webp"
+                 srcset="/assets/img/services/fiche-google-business.webp 640w, /assets/img/services/fiche-google-business@2x.webp 1280w"
+                 sizes="(max-width:980px) 92vw, 46vw"
+                 width="640" height="800" loading="lazy" decoding="async"
+                 alt="Une commerçante prend une commande au téléphone derrière son comptoir">
+          </picture>
         </div>
-      </article>
+        </article>
     </div>
 
     <!-- Tous les services, cliquables. Les six qui existent vraiment. -->
@@ -1029,222 +1208,7 @@
     </div>
   </section>
 
-  <!-- PRIX — bloc généré par build-pages.js, ne pas éditer à la main -->
-  <section class="sur-nuit mouv prix5" id="prix" aria-labelledby="prix5-t">
-    <div class="container pad-y">
-      <div class="sec-head sec-head--centre reveal">
-        <span class="eyebrow">Nos formules</span>
-        <h2 class="h2" id="prix5-t">Un prix écrit,<br>avant de commencer.</h2>
-      </div>
 
-      <div class="ong5 reveal" role="tablist" aria-label="Mode de paiement">
-      <button type="button" class="ong5__b est-actif" role="tab"
-              id="ong5-u" aria-controls="pan5-u" aria-selected="true">Paiement unique</button>
-      <button type="button" class="ong5__b" role="tab"
-              id="ong5-a" aria-controls="pan5-a" aria-selected="false" tabindex="-1">Abonnement mensuel</button>
-      </div>
-
-      <ul class="rass5 reveal">
-        <li><span class="rass5__i" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11.1 3.2H19a1.8 1.8 0 0 1 1.8 1.8v7.9a1.8 1.8 0 0 1-.5 1.3l-6.9 6.9a1.8 1.8 0 0 1-2.6 0l-7-7a1.8 1.8 0 0 1 0-2.6l6.9-6.9a1.8 1.8 0 0 1 1.3-.5Z"/><circle cx="16.1" cy="7.9" r="1.3"/></svg></span><b>Devis gratuit · Réponse sous 24 h</b><span>Un chiffre ferme et écrit après le premier échange. Il ne bouge plus ensuite.</span></li>
-        <li><span class="rass5__i" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13.4 2.8 4.6 13.4h6.2l-1.2 7.8 8.8-10.6h-6.2Z"/></svg></span><b>Paiement en 2 ou 3 fois</b><span>Une facture à chaque versement. Aucun prélèvement automatique, aucun mandat à signer.</span></li>
-        <li><span class="rass5__i" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21.2s7.4-3.4 7.4-9V5.6L12 2.8 4.6 5.6v6.6c0 5.6 7.4 9 7.4 9Z"/><path d="m8.8 11.8 2.3 2.3 4.1-4.5"/></svg></span><b>Pas d'engagement piège</b><span>Le site vous appartient. Vous partez avec les fichiers, le domaine et les accès, quand vous voulez.</span></li>
-      </ul>
-
-      <div class="prix5__p" id="pan5-u" role="tabpanel" aria-labelledby="ong5-u">
-        <div class="c7l">
-        <article class="c7">
-          <span class="c7__b" data-remise>Jusqu’à &#8722;30&nbsp;%</span>
-          <h3 class="c7__nom">Essentiel</h3>
-          <p class="c7__pour">Vous démarrez, ou vous n'avez encore rien en ligne.</p>
-          <p class="c7__prix"><span class="c7__des">à partir de</span><b>690</b><span class="c7__dev">&nbsp;€</span></p>
-          <p class="c7__rem" data-remise>Remise de fin d’année déduite de votre devis.</p>
-          <a href="/contact?offre=Essentiel" class="btn c7__cta">Demander un devis</a>
-          <p class="c7__it">Ce qui est compris&nbsp;:</p>
-          <ul class="c7__l">
-            <li>Une page sur mesure, dessinée pour votre activité — pas un modèle recoloré</li>
-            <li>Votre nom de domaine réservé et configuré</li>
-            <li>Une adresse e-mail professionnelle à votre nom</li>
-            <li>Votre fiche Google Business créée ou reprise en main</li>
-            <li>Formulaire de contact qui arrive dans votre boîte</li>
-            <li>Hébergement de la première année compris</li>
-          </ul>
-          <p class="c7__d">Mise en ligne en 2 à 3 semaines.</p>
-          <a href="/tarifs#essentiel" class="c7__plus">Voir le détail <span class="arw" aria-hidden="true">&#8594;</span></a>
-        </article>
-        <article class="c7 c7--phare">
-          <span class="c7__b" data-remise>Jusqu’à &#8722;30&nbsp;%</span>
-          <h3 class="c7__nom">Vitrine</h3>
-          <p class="c7__pour">Vous avez plusieurs prestations, ou plusieurs communes à couvrir.</p>
-          <p class="c7__prix"><span class="c7__des">à partir de</span><b>1 490</b><span class="c7__dev">&nbsp;€</span></p>
-          <p class="c7__rem" data-remise>Remise de fin d’année déduite de votre devis.</p>
-          <a href="/contact?offre=Vitrine" class="btn btn--glow c7__cta">Demander un devis</a>
-          <p class="c7__it">Ce qui est compris&nbsp;:</p>
-          <ul class="c7__l">
-            <li>5 à 8 pages sur mesure, structurées pour le référencement local</li>
-            <li>Une page par prestation et par commune importante</li>
-            <li>Tout ce que contient l'offre Essentiel</li>
-            <li>Rédaction des textes à partir d'un entretien avec vous</li>
-            <li>Photos de votre activité intégrées et optimisées</li>
-            <li>Suivi des demandes reçues depuis le site</li>
-          </ul>
-          <p class="c7__d">Mise en ligne en 3 à 4 semaines.</p>
-          <a href="/tarifs#vitrine" class="c7__plus">Voir le détail <span class="arw" aria-hidden="true">&#8594;</span></a>
-        </article>
-        <article class="c7">
-          <span class="c7__b" data-remise>Jusqu’à &#8722;30&nbsp;%</span>
-          <h3 class="c7__nom">Boutique</h3>
-          <p class="c7__pour">Vous voulez vendre en ligne, livrer ou faire retirer sur place.</p>
-          <p class="c7__prix"><span class="c7__des">à partir de</span><b>2 990</b><span class="c7__dev">&nbsp;€</span></p>
-          <p class="c7__rem" data-remise>Remise de fin d’année déduite de votre devis.</p>
-          <a href="/contact?offre=Boutique" class="btn c7__cta">Demander un devis</a>
-          <p class="c7__it">Ce qui est compris&nbsp;:</p>
-          <ul class="c7__l">
-            <li>Boutique en ligne sur mesure, catalogue et fiches produits</li>
-            <li>Paiement en ligne sécurisé, sans commission prélevée par nous</li>
-            <li>Livraison, retrait en magasin, ou les deux</li>
-            <li>Tout ce que contient l'offre Vitrine</li>
-            <li>Formation à la prise en main, chez vous</li>
-            <li>Gestion des stocks et des commandes</li>
-          </ul>
-          <p class="c7__d">Mise en ligne en 6 à 8 semaines.</p>
-          <a href="/tarifs#boutique" class="c7__plus">Voir le détail <span class="arw" aria-hidden="true">&#8594;</span></a>
-        </article>
-        </div>
-      </div>
-
-      <div class="prix5__p" id="pan5-a" role="tabpanel" aria-labelledby="ong5-a" hidden>
-        <div class="c7l c7l--seule">
-        <article class="c7 c7--phare">
-          <span class="c7__b" data-remise>Jusqu’à &#8722;30&nbsp;%</span>
-          <h3 class="c7__nom">Abonnement</h3>
-          <p class="c7__pour">Vous préférez étaler la dépense plutôt que de sortir la somme d'un coup.</p>
-          <p class="c7__prix"><span class="c7__des">à partir de</span><b>99</b><span class="c7__dev">&nbsp;€</span><span class="c7__u">/mois</span></p>
-          <p class="c7__rem" data-remise>Remise de fin d’année déduite de votre devis.</p>
-          <a href="/contact?offre=Abonnement" class="btn btn--glow c7__cta">Demander un devis</a>
-          <p class="c7__it">Ce qui est compris&nbsp;:</p>
-          <ul class="c7__l">
-            <li>Aucun frais au démarrage</li>
-            <li>Le site, l'hébergement, le nom de domaine et l'entretien compris</li>
-            <li>Les corrections et les petites évolutions comprises</li>
-            <li>Au bout de 24 mois, le site vous appartient — vous pouvez partir avec</li>
-            <li>Pas de reconduction automatique imposée après ces 24 mois</li>
-            <li>Facture mensuelle, résiliable avec un préavis d'un mois après la première année</li>
-          </ul>
-          <p class="c7__d">Mise en ligne en identique à la formule choisie.</p>
-          <a href="/tarifs#abonnement" class="c7__plus">Voir le détail <span class="arw" aria-hidden="true">&#8594;</span></a>
-        </article>
-        </div>
-        <p class="prix5__n">L’abonnement n’est pas une quatrième formule&nbsp;: c’est une façon
-        de payer les trois autres. Le montant exact dépend de celle que vous choisissez — il
-        est chiffré dans le devis, et il ne bouge plus ensuite.</p>
-      </div>
-
-      <p class="prix5__l">
-        <a href="/tarifs" class="link-t">Comparer les formules ligne par ligne <span class="arw" aria-hidden="true">&#8594;</span></a>
-      </p>
-    </div>
-  </section>
-  <!-- /PRIX -->
-
-  <!-- QUIZ — bloc généré par build-pages.js, ne pas éditer à la main -->
-  <section class="container quest" aria-labelledby="quest-t">
-    <div class="quest__b reveal">
-      <div class="quest__x">
-        <h2 class="quest__t" id="quest-t">Vous hésitez entre plusieurs formules&nbsp;?</h2>
-        <p class="quest__d">Quatre questions, trente secondes, et une réponse argumentée.
-        Sans adresse e-mail à donner.</p>
-      </div>
-      <button type="button" class="btn quest__cta" data-quiz>Répondre au questionnaire</button>
-    </div>
-  </section>
-
-  <!-- Le questionnaire lui-même : caché, sorti par le script au clic.
-       Il vit dans la page et non dans le script pour que ses prix
-       viennent de contenu/offres.js comme partout ailleurs. -->
-  <div class="pop quiz" id="quiz" hidden>
-    <div class="pop__boite quiz__boite" role="dialog" aria-modal="true" aria-labelledby="quiz-t">
-      <button type="button" class="pop__fermer" aria-label="Fermer le questionnaire">&#10005;</button>
-      <h2 class="pop__t" id="quiz-t">Quelle formule pour vous&nbsp;?</h2>
-
-      <div class="quiz__barre" role="progressbar" aria-valuemin="1" aria-valuemax="4" aria-valuenow="1" aria-label="Avancement">
-        <span class="quiz__jauge" style="width:25%"></span>
-      </div>
-      <p class="quiz__n"><span data-no>1</span> sur 4</p>
-
-      <form class="quiz__f" novalidate>
-        <fieldset class="quiz__e" data-etape="0">
-          <legend class="quiz__q">Votre activité</legend>
-          <div class="quiz__c">
-            <button type="button" class="quiz__ch" data-cle="activite" data-val="commerce">Commerce de proximité</button>
-            <button type="button" class="quiz__ch" data-cle="activite" data-val="artisan">Artisan du bâtiment</button>
-            <button type="button" class="quiz__ch" data-cle="activite" data-val="restaurant">Restaurant ou café</button>
-            <button type="button" class="quiz__ch" data-cle="activite" data-val="independant">Indépendant ou profession libérale</button>
-            <button type="button" class="quiz__ch" data-cle="activite" data-val="autre">Autre chose</button>
-          </div>
-        </fieldset>
-        <fieldset class="quiz__e" hidden data-etape="1">
-          <legend class="quiz__q">Avez-vous déjà un site ?</legend>
-          <div class="quiz__c">
-            <button type="button" class="quiz__ch" data-cle="site" data-val="non">Non, rien en ligne</button>
-            <button type="button" class="quiz__ch" data-cle="site" data-val="vieux">Oui, mais il date</button>
-            <button type="button" class="quiz__ch" data-cle="site" data-val="refonte">Oui, et il est à refaire entièrement</button>
-          </div>
-        </fieldset>
-        <fieldset class="quiz__e" hidden data-etape="2">
-          <legend class="quiz__q">Que doit faire votre site, d’abord ?</legend>
-          <div class="quiz__c">
-            <button type="button" class="quiz__ch" data-cle="but" data-val="trouve">Qu’on me trouve quand on me cherche</button>
-            <button type="button" class="quiz__ch" data-cle="but" data-val="presenter">Présenter plusieurs prestations ou communes</button>
-            <button type="button" class="quiz__ch" data-cle="but" data-val="vendre">Vendre en ligne</button>
-            <button type="button" class="quiz__ch" data-cle="but" data-val="fideliser">Faire revenir mes clients</button>
-          </div>
-        </fieldset>
-        <fieldset class="quiz__e" hidden data-etape="3">
-          <legend class="quiz__q">Comment préférez-vous payer ?</legend>
-          <div class="quiz__c">
-            <button type="button" class="quiz__ch" data-cle="paiement" data-val="unique">En une fois</button>
-            <button type="button" class="quiz__ch" data-cle="paiement" data-val="mensuel">Mensuellement, sans frais au démarrage</button>
-          </div>
-        </fieldset>
-      </form>
-
-      <div class="quiz__res" hidden>
-        <div class="quiz__r" data-offre="essentiel" hidden>
-          <p class="quiz__rt">Ce qui vous correspond&nbsp;:</p>
-          <h3 class="quiz__rn">Essentiel</h3>
-          <p class="quiz__rp"><span>à partir de</span> <b>690&nbsp;€</b></p>
-          <p class="quiz__rd">Une page, mais une vraie : tout ce qu'un client cherche avant d'appeler.</p>
-          <p class="quiz__rm" data-mensuel hidden>En abonnement&nbsp;: aucun frais au démarrage,
-          à partir de 99&nbsp;€/mois selon la formule, et le site est à vous au bout de 24&nbsp;mois.</p>
-          <a href="/contact?offre=Essentiel" class="btn btn--glow quiz__rb">Demander un devis pour cette formule</a>
-        </div>
-        <div class="quiz__r" data-offre="vitrine" hidden>
-          <p class="quiz__rt">Ce qui vous correspond&nbsp;:</p>
-          <h3 class="quiz__rn">Vitrine</h3>
-          <p class="quiz__rp"><span>à partir de</span> <b>1 490&nbsp;€</b></p>
-          <p class="quiz__rd">Cinq à huit pages, une par chose que vous vendez. C'est ce qui vous fait sortir sur Google.</p>
-          <p class="quiz__rm" data-mensuel hidden>En abonnement&nbsp;: aucun frais au démarrage,
-          à partir de 99&nbsp;€/mois selon la formule, et le site est à vous au bout de 24&nbsp;mois.</p>
-          <a href="/contact?offre=Vitrine" class="btn btn--glow quiz__rb">Demander un devis pour cette formule</a>
-        </div>
-        <div class="quiz__r" data-offre="boutique" hidden>
-          <p class="quiz__rt">Ce qui vous correspond&nbsp;:</p>
-          <h3 class="quiz__rn">Boutique</h3>
-          <p class="quiz__rp"><span>à partir de</span> <b>2 990&nbsp;€</b></p>
-          <p class="quiz__rd">Une boutique qui vous appartient, sans commission sur vos ventes.</p>
-          <p class="quiz__rm" data-mensuel hidden>En abonnement&nbsp;: aucun frais au démarrage,
-          à partir de 99&nbsp;€/mois selon la formule, et le site est à vous au bout de 24&nbsp;mois.</p>
-          <a href="/contact?offre=Boutique" class="btn btn--glow quiz__rb">Demander un devis pour cette formule</a>
-        </div>
-        <p class="quiz__note">Une recommandation, pas un devis. Le prix définitif est
-        écrit après le premier échange, et il ne bouge plus ensuite.</p>
-        <button type="button" class="link-t quiz__rec">Recommencer</button>
-      </div>
-
-      <button type="button" class="link-t quiz__prec" hidden>&#8592; Question précédente</button>
-    </div>
-  </div>
-  <!-- /QUIZ -->
 
   <!-- AUTRES — bloc généré par build-pages.js, ne pas éditer à la main -->
   <section class="container autres" aria-labelledby="autres-t">

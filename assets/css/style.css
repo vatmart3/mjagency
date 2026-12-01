@@ -6123,3 +6123,133 @@ main > section:first-of-type .rs > *{
 .sur-sable + .sur-nuit{
   box-shadow:0 -1px 0 rgba(255,255,255,.06);
 }
+
+/* =========================================================
+   LE PREMIER ÉCRAN DE L'OFFRE
+
+   Presque pas de titre : un chiffre qui occupe l'écran, deux lignes,
+   deux boutons, et un indice qui dit qu'il y a une suite.
+
+   LE TITRE EST LÀ, MAIS IL NE SE VOIT PAS COMME UN TITRE.
+   Le H1 contient trois morceaux : les mots qu'on tape pour nous
+   trouver, l'intitulé de l'offre, et le chiffre. Un moteur lit la
+   phrase entière ; l'œil ne voit que le nombre. C'est préférable à un
+   H1 masqué en CSS, qui raconte aux moteurs autre chose qu'aux
+   visiteurs, et préférable à pas de H1 du tout.
+   ========================================================= */
+.ho{margin:0;display:grid;justify-items:center;gap:0}
+/* Les mots de référencement : présents, lisibles, mais à la taille
+   d'une étiquette. Ce ne sont pas eux qu'on vient lire. */
+.ho__k{
+  font-family:var(--titre);font-size:13px;font-weight:600;
+  letter-spacing:.09em;text-transform:uppercase;
+  color:rgba(251,251,253,.6);
+  margin-bottom:clamp(18px,3vh,34px);
+}
+.ho__sur{
+  display:inline-block;
+  padding:7px 18px;margin-bottom:clamp(10px,1.6vh,18px);
+  border-radius:var(--pilule);
+  background:rgba(124,58,237,.22);
+  border:1px solid rgba(167,139,250,.45);
+  font-family:var(--titre);font-size:13.5px;font-weight:700;
+  letter-spacing:.06em;text-transform:uppercase;color:#D7C8FB;
+}
+/* Le chiffre. Il descend jusqu'à 86 px sur un téléphone et monte à
+   280 sur un grand écran : c'est le seul élément de la page qui a le
+   droit d'être aussi gros, et c'est ce qui fait que le reste n'a pas
+   besoin de l'être. */
+.ho__n{
+  font-family:var(--titre);font-weight:700;
+  font-size:clamp(86px,19vw,280px);
+  line-height:.84;letter-spacing:-.05em;
+  color:#FFFFFF;
+  /* Une lueur violette derrière le chiffre, pas une ombre portée :
+     sur du noir, une ombre ne se voit pas, une lueur si. */
+  text-shadow:0 0 90px rgba(124,58,237,.55), 0 0 28px rgba(124,58,237,.35);
+}
+.ho__d{
+  margin:clamp(16px,2.4vh,26px) 0 0;
+  font-size:clamp(16px,1.5vw,20px);line-height:1.45;
+  color:rgba(251,251,253,.82);
+}
+.ho__cd{
+  display:inline-flex;align-items:baseline;gap:9px;
+  margin:clamp(14px,2vh,22px) 0 0;padding:9px 18px;
+  border-radius:var(--pilule);
+  background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.14);
+  font-family:var(--titre);font-size:15px;font-weight:600;
+  color:#FBFBFD;
+}
+.ho__cd b{font-size:19px;font-weight:700}
+.ho__cd span{font-size:12.5px;font-weight:600;opacity:.62;letter-spacing:.04em}
+.ho__f{
+  margin:clamp(20px,3vh,32px) 0 0;
+  font-size:13.5px;line-height:1.5;color:rgba(251,251,253,.56);
+}
+.hero-offre .hero__actions{margin-top:clamp(22px,3.2vh,34px)}
+
+/* L'indice de défilement. Un écran qui ne contient qu'un chiffre ne
+   dit pas qu'il y a une suite — et c'est précisément ce qu'on veut
+   qu'il fasse ensuite. C'est un vrai lien vers la section des
+   formules : au clavier comme au doigt, il mène quelque part. */
+.ho__plus{
+  position:absolute;left:50%;bottom:clamp(18px,3.4vh,40px);
+  transform:translateX(-50%);
+  display:inline-flex;flex-direction:column;align-items:center;gap:9px;
+  padding:8px 14px;border-radius:var(--pilule);
+  font-family:var(--titre);font-size:12px;font-weight:600;
+  letter-spacing:.08em;text-transform:uppercase;
+  color:rgba(251,251,253,.55);
+  transition:color .25s var(--ease);
+}
+.ho__plus:hover{color:#FFFFFF}
+.ho__plus-f{
+  width:10px;height:10px;
+  border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;
+  transform:rotate(45deg);
+}
+@media (prefers-reduced-motion:no-preference){
+  .ho__plus-f{animation:ho-descend 2.4s var(--ease) infinite}
+  @keyframes ho-descend{
+    0%,100%{transform:rotate(45deg) translate(0,0)}
+    50%    {transform:rotate(45deg) translate(3px,3px)}
+  }
+}
+@media (max-height:700px){
+  .ho__plus{display:none}   /* pas la place : il mangerait les boutons */
+}
+
+/* ---------- Les blocs éditoriaux portent une photographie ----------
+   Ils portaient des maquettes de sites dessinées en CSS : une barre de
+   navigateur, une planche de marque, un faux résultat Google. Le client
+   les a trouvées bon marché, et il a raison — un faux écran dessiné se
+   reconnaît tout de suite, et il raconte un site qui n'existe pas.
+
+   Les photographies sont celles des pages services, déjà présentes
+   dans le dépôt : aucun octet de plus à télécharger pour quelqu'un qui
+   visite ensuite une de ces pages. */
+.feature__photo{
+  position:relative;overflow:hidden;
+  border-radius:var(--r-card,24px);
+  box-shadow:var(--ombre-leve);
+}
+.feature__photo picture{display:block}
+.feature__photo img{
+  display:block;width:100%;height:100%;
+  aspect-ratio:4/3;object-fit:cover;
+  transition:transform .7s var(--ease);
+}
+.feature:hover .feature__photo img{transform:scale(1.04)}
+@media (prefers-reduced-motion:reduce){ .feature__photo img{transition:none} }
+/* Un voile très léger en bas : les photos sont claires, le bloc est sur
+   fond clair, et sans lui l'image flotte sans se poser. */
+.feature__photo::after{
+  content:"";position:absolute;inset:auto 0 0 0;height:38%;
+  background:linear-gradient(180deg, rgba(6,5,11,0) 0%, rgba(6,5,11,.16) 100%);
+  pointer-events:none;
+}
+@media (max-width:760px){
+  .feature__photo img{aspect-ratio:3/2}
+}

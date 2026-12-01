@@ -133,10 +133,35 @@
         return true;
       };
 
+      /* Le compte à rebours du premier écran. Il lit la MÊME date que
+         la barre du haut — celle-ci — plutôt que d'en recevoir une
+         copie : deux sources, c'est deux dates différentes le jour où
+         l'une change. Il n'existe que sur l'accueil ; ailleurs, seule
+         la barre le porte. */
+      const heros = document.querySelector('[data-compte-hero]');
+      function battreHero(reste) {
+        if (!heros) return;
+        if (reste <= 0) { heros.hidden = true; return; }
+        const min = Math.floor(reste / 60000);
+        const j = Math.floor(min / 1440);
+        const h = Math.floor(min % 1440 / 60);
+        const m = min % 60;
+        heros.innerHTML =
+          '<b>' + j + '</b><span>j</span>' +
+          '<b>' + h + '</b><span>h</span>' +
+          '<b>' + m + '</b><span>min</span>' +
+          '<span>restants</span>';
+        heros.hidden = false;
+      }
+
       if (!battre()) return;
       cd.hidden = false;
       mesurer();
-      const t = setInterval(() => { if (!battre()) clearInterval(t); }, 60000);
+      battreHero(fin - Date.now());
+      const t = setInterval(() => {
+        battreHero(fin - Date.now());
+        if (!battre()) clearInterval(t);
+      }, 60000);
     })();
   })();
 
