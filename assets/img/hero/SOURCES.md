@@ -6,13 +6,14 @@ ciel qui reprend l'accent de la charte.
 | Fichier | Usage |
 |---|---|
 | `port.webp` / `port@2x.webp` | écrans larges — 1440 × 810 et 1672 × 941 |
-| `port-haut.webp` / `port-haut@2x.webp` | téléphones — 640 × 1138 et 1000 × 1778 |
+| `port-haut.webp` / `port-haut@2x.webp` | téléphones — 640 × 1138 et 941 × 1672 |
 
-Le cadrage vertical n'est pas la même image redimensionnée : il est
-découpé dans la partie droite de la source (530 px de large à partir de
-x = 950), là où se trouvent la colline, le quai et les reflets. Recadré
-au centre, le téléphone n'affichait que du ciel et de l'eau — comparé
-sur trois découpes avant de choisir.
+**Ce sont deux images distinctes**, fournies toutes les deux par le
+client : une cadrée en paysage, une cadrée en portrait. Ce n'est pas un
+même fichier redimensionné, et c'est ce qui fait la différence — une
+version intermédiaire avait été découpée dans la droite du paysage,
+faute de portrait disponible, et le voilier comme le soleil en étaient
+absents. La version portrait les garde.
 
 **Fournie par le client.** Elle remplace une photographie de marché sous
 licence Pexels, qui est supprimée du dépôt (l'historique git la garde).
@@ -35,13 +36,13 @@ locale, c'est le seul détail qu'il retiendra.
 
 ## Pourquoi `srcset` en largeurs et non en `1x`/`2x`
 
-La source fait 1672 px de large. Annoncer une version « 2x » de 2880 px
-serait faux : il n'y a pas de 2x. Les largeurs réelles (640w, 1000w,
-1440w, 1672w) laissent le navigateur prendre la plus grande disponible
-en sachant ce qu'il prend.
+Les sources font 1672 px (paysage) et 941 px (portrait) de large.
+Annoncer une version « 2x » de 2880 px serait faux : il n'y a pas de 2x.
+Les largeurs réelles (640w, 941w, 1440w, 1672w) laissent le navigateur
+prendre la plus grande disponible en sachant ce qu'il prend.
 
 ## Poids
 
-24 à 75 Ko selon la version — contre 115 à 255 Ko pour la photographie
+40 à 83 Ko selon la version — contre 115 à 255 Ko pour la photographie
 qu'elle remplace. Un dégradé lisse se compresse beaucoup mieux qu'un
 étal de figues. C'est autant de gagné sur le premier affichage.

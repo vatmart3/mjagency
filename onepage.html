@@ -211,7 +211,7 @@
        bas franchement arrondis. C'est la signature de la mise en page de
        référence : le premier écran est un aplat sombre qui s'arrête en
        courbe, et la page claire commence dessous. -->
-  <section class="hero-bloc sur-nuit bloc-rond--bas hero-plein">
+  <section class="hero-bloc sur-nuit hero-plein">
     <!-- L'IMAGE DU PREMIER ÉCRAN
          ============================================================
          Un port méditerranéen au coucher du soleil, fourni par le
@@ -225,11 +225,15 @@
          juste à côté dit déjà ce qu'elle évoque, et un lecteur d'écran
          n'a pas à l'entendre deux fois.
 
-         Deux cadrages, pas un seul redimensionné. srcset en largeurs
-         (640w, 1000w, 1440w, 1672w) plutôt qu'en 1x/2x : la source fait
-         1672 px de large, annoncer une version « 2x » de 2880 px serait
-         faux. Avec les largeurs réelles, le navigateur prend la plus
-         grande disponible et sait ce qu'il prend.
+         Deux images distinctes, pas un seul fichier redimensionné : le
+         client a fourni une version paysage et une version portrait,
+         cadrées chacune pour son écran. Un téléphone ne télécharge
+         jamais la version large.
+
+         srcset en largeurs réelles (640w, 941w, 1440w, 1672w) plutôt
+         qu'en 1x/2x : les sources font 1672 et 941 px, annoncer un
+         « 2x » de 2880 px serait faux. Avec les largeurs, le navigateur
+         prend la plus grande disponible et sait ce qu'il prend.
 
          fetchpriority="high" et pas de loading="lazy" : c'est l'image
          la plus grande du premier écran, celle que Google chronomètre.
@@ -238,7 +242,7 @@
     <div class="hero-fond">
       <picture>
         <source media="(max-width:760px)" sizes="100vw"
-                srcset="/assets/img/hero/port-haut.webp 640w, /assets/img/hero/port-haut@2x.webp 1000w">
+                srcset="/assets/img/hero/port-haut.webp 640w, /assets/img/hero/port-haut@2x.webp 941w">
         <img src="/assets/img/hero/port.webp" sizes="100vw"
              srcset="/assets/img/hero/port.webp 1440w, /assets/img/hero/port@2x.webp 1672w"
              width="1440" height="810" fetchpriority="high" decoding="async" alt="">

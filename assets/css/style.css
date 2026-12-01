@@ -3456,8 +3456,13 @@ main > section:first-of-type .rs > *{
    derrière elle. svh est la petite hauteur, celle qui reste visible en
    permanence.
 
-   overflow:hidden parce que le bloc a des coins bas arrondis : sans
-   lui, l'image dépasserait des courbes.
+   Bords droits : le bloc n'a plus de coins arrondis. L'arrondi venait
+   de la mise en page de référence, où le premier écran s'arrêtait en
+   courbe ; sur une image pleine largeur il coupait le ciel et la mer en
+   deux virages, et la photo avait l'air posée dans une boîte.
+
+   overflow:hidden reste utile : il borne l'image au bloc, quelle que
+   soit la hauteur que prend object-fit.
    ========================================================= */
 .hero-plein{
   position:relative;isolation:isolate;overflow:hidden;
