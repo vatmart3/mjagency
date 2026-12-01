@@ -214,7 +214,24 @@ ${carte('/index.html#carte-cadeau', 'cadeau', 'Carte cadeau', 'Offrir un audit, 
          connecté de la maison : il n'y en a pas sur ce site, et un
          bouton de connexion qui ne connecte à rien coûte plus cher
          qu'un bouton en moins. -->
-    <a href="/espace-client.html" class="nav__co">Connexion</a>
+    <!-- La pilule « Assistant » : bordure en dégradé violet, picto
+         étincelle. C'est le seul élément en pilule qui reste dans
+         l'en-tête — le reste est passé en rectangle à 12 px de rayon.
+         Elle ouvre le panneau d'assistance, pas une page : un bouton
+         qui ouvre quelque chose sur place ne doit pas ressembler à un
+         lien de navigation. -->
+    <button type="button" class="nav__ia" data-assistant aria-expanded="false" aria-controls="assistant">
+      <span class="nav__ia-i" aria-hidden="true">${ICONES.eclair}</span>
+      <span class="nav__ia-t">Assistant</span>
+    </button>
+    <!-- Une seule langue sur ce site : la mention est un état, pas un
+         sélecteur. L'afficher comme un menu déroulant promettrait un
+         anglais qui n'existe pas. -->
+    <span class="nav__lang" aria-label="Site en français">FR</span>
+    <a href="/espace-client.html" class="nav__co" aria-label="Espace client">
+      <span class="nav__co-i" aria-hidden="true">${ICONES.cle}</span>
+      <span class="nav__co-t">Connexion</span>
+    </a>
     <button type="button" class="nav__cta" data-audit data-magnetic="0.3">Audit gratuit</button>
     <!-- aria-label : sous 1180 px le numéro est masqué en CSS et il ne
          reste que le pictogramme, qui est aria-hidden. Le lien n'avait

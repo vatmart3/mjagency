@@ -226,7 +226,24 @@
          connecté de la maison : il n'y en a pas sur ce site, et un
          bouton de connexion qui ne connecte à rien coûte plus cher
          qu'un bouton en moins. -->
-    <a href="/espace-client" class="nav__co">Connexion</a>
+    <!-- La pilule « Assistant » : bordure en dégradé violet, picto
+         étincelle. C'est le seul élément en pilule qui reste dans
+         l'en-tête — le reste est passé en rectangle à 12 px de rayon.
+         Elle ouvre le panneau d'assistance, pas une page : un bouton
+         qui ouvre quelque chose sur place ne doit pas ressembler à un
+         lien de navigation. -->
+    <button type="button" class="nav__ia" data-assistant aria-expanded="false" aria-controls="assistant">
+      <span class="nav__ia-i" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13.4 2.8 4.6 13.4h6.2l-1.2 7.8 8.8-10.6h-6.2Z"/></svg></span>
+      <span class="nav__ia-t">Assistant</span>
+    </button>
+    <!-- Une seule langue sur ce site : la mention est un état, pas un
+         sélecteur. L'afficher comme un menu déroulant promettrait un
+         anglais qui n'existe pas. -->
+    <span class="nav__lang" aria-label="Site en français">FR</span>
+    <a href="/espace-client" class="nav__co" aria-label="Espace client">
+      <span class="nav__co-i" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="8" cy="15.8" r="4"/><path d="m10.9 13 8.3-8.3"/><path d="m16.4 7.5 2 2M14.2 9.7l2 2"/></svg></span>
+      <span class="nav__co-t">Connexion</span>
+    </a>
     <button type="button" class="nav__cta" data-audit data-magnetic="0.3">Audit gratuit</button>
     <!-- aria-label : sous 1180 px le numéro est masqué en CSS et il ne
          reste que le pictogramme, qui est aria-hidden. Le lien n'avait

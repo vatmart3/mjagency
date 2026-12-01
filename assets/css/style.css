@@ -2684,7 +2684,7 @@ main > section:first-of-type .rs > *{
 .nav__tel-i{width:16px;height:16px;flex:none}
 .nav__tel-i svg{width:100%;height:100%;display:block}
 .nav__tel:hover{border-color:var(--violet);color:var(--violet)}
-@media (max-width:1180px){ .nav__tel-n{display:none} .nav__tel{padding:8px} }
+@media (max-width:1400px){ .nav__tel-n{display:none} .nav__tel{padding:8px} }
 
 .nav__cta{
   font-family:var(--titre);font-weight:600;
@@ -3515,7 +3515,6 @@ main > section:first-of-type .rs > *{
   font-family:var(--titre);font-weight:600;
 }
 .nav__tel:hover{border-color:#FFFFFF;color:#FFFFFF}
-@media (max-width:1240px){ .nav__co{display:none} }
 
 /* ---------- Le bloc du hero ---------- */
 .hero-bloc{
@@ -4738,3 +4737,119 @@ main > section:first-of-type .rs > *{
 @media (max-width:560px){
   .met-l li{grid-template-columns:1fr;gap:12px;padding:18px}
 }
+
+/* ---------- S1 · La droite de l'en-tête ----------
+   Assistant · FR · Connexion · Audit gratuit. Quatre éléments, trois
+   formes différentes : la pilule à bordure dégradée pour l'assistant,
+   le texte nu pour la langue et la connexion, le rectangle plein pour
+   l'appel à l'action. C'est la hiérarchie, pas la décoration. */
+.nav__ia{
+  display:inline-flex;align-items:center;gap:7px;
+  height:36px;padding:0 15px;border-radius:var(--r-pill);
+  font-size:var(--t-petit);font-weight:600;color:#FFFFFF;
+  background:
+    linear-gradient(var(--night),var(--night)) padding-box,
+    linear-gradient(118deg,var(--violet-vif),var(--violet-soft) 55%,rgba(139,92,246,.30)) border-box;
+  border:1px solid transparent;
+  transition:filter .25s var(--ease),transform .25s var(--ease);
+}
+.nav__ia:hover{filter:brightness(1.3);transform:translateY(-1px)}
+.nav__ia-i{display:inline-flex;color:var(--violet-soft)}
+.nav__ia-i svg{width:15px;height:15px}
+
+.nav__lang{
+  font-size:var(--t-petit);font-weight:600;letter-spacing:.04em;
+  color:var(--gris-muet);padding-inline:2px;
+}
+.nav__co{display:inline-flex;align-items:center;gap:7px}
+.nav__co-i{display:inline-flex}
+.nav__co-i svg{width:16px;height:16px}
+
+/* Sous 1280 px, l'en-tête n'a plus la place de tout dire. On retire
+   les intitulés dans l'ordre inverse de leur importance : d'abord la
+   langue, puis le mot « Connexion » — son picto de clé suffit, et le
+   lien garde son aria-label. L'audit, lui, ne bouge jamais. */
+@media (max-width:1400px){ .nav__lang{display:none} }
+/* Sans son mot, la clé flottait entre deux pilules sans rien pour dire
+   qu'on peut cliquer dessus. Elle prend alors la forme du téléphone :
+   même rond, même contour, même taille de cible. */
+@media (max-width:1280px){
+  .nav__co-t{display:none}
+  .nav__co{
+    width:38px;height:38px;justify-content:center;padding:0;
+    border:1px solid rgba(220,211,190,.38);border-radius:var(--pilule);
+    text-decoration:none;
+    transition:border-color .2s var(--ease),color .2s var(--ease);
+  }
+  .nav__co:hover{border-color:#FFFFFF}
+  .nav__co-i svg{width:17px;height:17px}
+}
+
+/* ---------- S1 · L'en-tête ne déborde plus ----------
+   Les paliers d'avant (1280 / 1180) étaient posés au jugé, et faux.
+   Largeurs relevées à 1440 px, barre complète :
+
+     logo              96 px
+     les sept liens   628 px   (écart 24)
+     le bloc droit    550 px   (Assistant 117, FR 22, Connexion 98,
+                                Audit 134, téléphone 140)
+     ------------------------
+     total          1 274 px   + 88 px de marges = 1 362 px
+
+   Autrement dit la barre complète demande 1 362 px : entre 1 362 et
+   1 281 px elle se cassait sans qu'aucun palier ne l'aide. D'où le
+   premier palier à 1 400 px, avant la casse et non après.
+
+   Palier 1 400 px — écarts resserrés, « FR » et le numéro écrit
+   retirés (le picto du téléphone reste, le lien garde son aria-label).
+   Reste ≈ 1 096 px, soit 1 184 px de fenêtre : la barre tient jusqu'à
+   1 200 px.
+
+   Palier 1 200 px — le menu passe au burger. Plus tôt que les 900 px
+   d'origine, parce que la barre porte maintenant un assistant et un
+   espace client qu'elle n'avait pas. Mieux vaut un burger lisible
+   qu'une barre qui se casse.
+
+   Le bouton « Audit gratuit » ne disparaît à aucun palier : c'est le
+   seul élément de la barre qui fait vendre. */
+@media (max-width:1400px){
+  .nav__links{gap:18px}
+  .nav__droite{gap:8px}
+  .nav__cta{white-space:nowrap}
+}
+@media (max-width:1200px){
+  .nav__links,.nav__ia,.nav__co{display:none}
+  .nav__burger{
+    display:flex;flex-direction:column;justify-content:center;align-items:flex-end;
+    gap:5px;width:44px;height:44px;margin-right:-10px;
+  }
+  .nav__burger span{height:1.5px;background:var(--dark-gray);width:20px;border-radius:2px;transition:.3s var(--ease)}
+  .nav.open .nav__burger span:nth-child(1){transform:translateY(6.5px) rotate(45deg)}
+  .nav.open .nav__burger span:nth-child(2){opacity:0}
+  .nav.open .nav__burger span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
+}
+/* Sous 900 px l'audit quitte aussi la barre : la barre collante du bas
+   le propose déjà, à portée de pouce, et deux fois le même bouton sur
+   un écran de 390 px prend la place du logo. */
+@media (max-width:900px){ .nav__cta{display:none} }
+
+/* ---------- S1 · Aucun élément de l'en-tête ne se casse ----------
+   Deux contrôles successifs m'ont dit que tout allait bien alors que la
+   capture montrait « Le studio », « Audit gratuit » et le numéro de
+   téléphone cassés en deux lignes :
+
+   — mesurer la hauteur de .nav ne sert à rien, elle est fixe et le
+     texte se casse à l'intérieur sans la changer ;
+   — getClientRects() renvoie UN rectangle pour une boîte flex dont le
+     texte passe à la ligne : la casse est dans la boîte, pas dans sa
+     géométrie.
+
+   white-space:nowrap rend le défaut visible : un élément qui ne tient
+   plus déborde au lieu de se plier, et un débordement, lui, se mesure.
+   C'est le principe : rendre l'erreur bruyante plutôt que silencieuse. */
+.nav__links > a,
+.nav__sous-b,
+.nav__cta,
+.nav__co,
+.nav__ia,
+.nav__tel{white-space:nowrap}
