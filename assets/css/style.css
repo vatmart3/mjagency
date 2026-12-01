@@ -3361,3 +3361,86 @@ main > section:first-of-type .rs > *{
 .hero-bloc .pile__l{background:rgba(31,61,43,.20)}
 .hero-bloc .pile__grille i{background:#F1EADC}
 .hero-bloc .pile__tel-page{background:#FFFFFF}
+
+/* =========================================================
+   LA BANDE DÉFILANTE DES OUTILS
+
+   Deux pistes identiques, l'ensemble translaté de -50 % en boucle :
+   quand la première a fini de passer, la seconde est exactement là où
+   la première commençait. La jointure ne se voit pas, et rien n'est
+   recalculé en JavaScript.
+
+   Le masque coupe aux deux bords : c'est ce qui dit que la bande
+   continue au-delà de l'écran plutôt que de s'arrêter net.
+   ========================================================= */
+.ruban-o{
+  display:flex;gap:14px;width:max-content;
+  animation:ruban-o 46s linear infinite;
+}
+/* Le masque s'applique à la fenêtre, pas à la piste qui bouge : sinon
+   il défilerait avec elle et ne couperait plus les bords. */
+.ruban-o-fen{
+  overflow:hidden;margin-top:var(--s6);
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);
+          mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);
+}
+.ruban-o__p{
+  list-style:none;display:flex;gap:14px;flex:none;margin:0;
+}
+.ruban-o__e{
+  display:inline-flex;align-items:center;gap:11px;white-space:nowrap;
+  padding:15px 24px;border-radius:var(--pilule);
+  background:var(--white);border:1px solid var(--rule);
+  font-weight:500;color:var(--black);
+  box-shadow:var(--shadow-s);
+  transition:border-color .2s var(--ease),color .2s var(--ease),background .2s var(--ease);
+}
+.ruban-o__e:hover{border-color:var(--violet);color:var(--violet)}
+.ruban-o__i{width:20px;height:20px;flex:none;color:var(--violet)}
+.ruban-o__i svg{width:100%;height:100%;display:block}
+
+@keyframes ruban-o{ from{transform:translateX(0)} to{transform:translateX(calc(-50% - 7px))} }
+
+/* Au survol on s'arrête : une bande qui bouge sous le curseur est
+   impossible à cliquer. */
+.ruban-o:hover{animation-play-state:paused}
+
+/* Et on ne bouge pas du tout si l'on a demandé moins de mouvement.
+   La bande redevient alors une simple rangée que l'on fait défiler
+   au doigt — le contenu reste atteignable. */
+@media (prefers-reduced-motion:reduce){
+  .ruban-o{animation:none;width:auto;overflow-x:auto;scrollbar-width:none}
+  .ruban-o__p:last-child{display:none}
+}
+
+/* =========================================================
+   LE PIED DE PAGE PLEIN ÉCRAN
+
+   100svh et non 100vh : sur un téléphone, vh compte la barre d'adresse
+   du navigateur comme si elle n'était pas là, et le pied dépasse alors
+   de la hauteur de cette barre. svh mesure l'écran réellement visible.
+
+   min-height, pas height : si le contenu demande plus de place — dix
+   villes, un écran court — il la prend plutôt que de déborder.
+   ========================================================= */
+.footer{
+  min-height:100svh;
+  display:flex;flex-direction:column;
+  padding-block:var(--s8);
+}
+/* margin-block:auto centre les colonnes dans la place qui RESTE une
+   fois la ligne du bas posée. Avec justify-content:center et un
+   margin-top:auto sur le bas, on obtenait l'inverse : les colonnes
+   collées en haut, la ligne collée en bas, et un trou entre les deux. */
+.footer__cols{
+  margin-block:auto;border-top:none;
+  padding-block:0 var(--s6);
+  align-items:start;
+}
+.footer__bottom{margin-top:0}
+/* Sous 1080 px le pied est déjà plus haut qu'un écran : le forcer à
+   100svh ajouterait du vide sans rien apporter. */
+@media (max-width:1080px){
+  .footer{min-height:auto;padding-block:var(--s8)}
+  .footer__cols{padding-bottom:var(--s6)}
+}

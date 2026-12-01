@@ -975,30 +975,60 @@
   </section>
   <!-- /PRIX -->
 
-  <!-- OUTILS CONNECTÉS
-       Des noms écrits, pas des logos. Afficher la marque d'un tiers
-       dans une bande intitulée « nos outils » laisse entendre un
-       partenariat qui n'existe pas — c'est la même règle que pour les
-       logos de collectivités. Les noms disent la même chose sans rien
-       laisser croire de faux.
+  <!-- OUTILS CONNECTÉS — bande défilante
+       Deux pistes identiques côte à côte, translatées de -50 % en
+       boucle : quand la première a fini de passer, la seconde est
+       exactement là où la première commençait, et la jointure ne se
+       voit pas. C'est la seule façon d'avoir un défilement sans fin
+       sans recalculer de position en JavaScript.
 
-       Et seulement ce qu'on branche vraiment : pas de Stripe ni de
-       Shopify, qui n'apparaissent nulle part dans vos projets. -->
-  <section class="container pad-y sep" aria-labelledby="connect-t">
-    <div class="sec-head reveal">
-      <span class="eyebrow">Ça se branche à ce que vous avez déjà</span>
-      <h2 class="h2" id="connect-t">On connecte votre site<br>à vos outils.</h2>
-      <p class="lead">Vous ne changez pas vos habitudes. Le site vient s&rsquo;y raccorder.</p>
+       La seconde piste est aria-hidden : elle est un doublon visuel,
+       un lecteur d'écran n'a pas à lire deux fois la même liste.
+
+       Le masque de dégradé coupe aux deux bords — c'est ce qui dit que
+       la bande continue au-delà de l'écran plutôt que de s'arrêter net.
+
+       Des noms, toujours pas de logos : afficher la marque d'un tiers
+       sous « nos outils » laisse entendre un partenariat qui n'existe
+       pas. Chaque élément est cliquable et mène à la page du site qui
+       en parle. -->
+  <section class="pad-y sep" aria-labelledby="connect-t">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="eyebrow">Ça se branche à ce que vous avez déjà</span>
+        <h2 class="h2" id="connect-t">On connecte votre site<br>à vos outils.</h2>
+        <p class="lead">Vous ne changez pas vos habitudes. Le site vient s&rsquo;y raccorder.</p>
+      </div>
     </div>
-    <ul class="connect reveal">
-      <li><span class="connect__i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3.5" width="18" height="17" rx="3"/><path d="m12 8.2 1.5 3 3.3.5-2.4 2.3.6 3.3-3-1.6-3 1.6.6-3.3-2.4-2.3 3.3-.5Z"/></svg></span>Fiche Google Business</li>
-      <li><span class="connect__i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.5 11.6a7.6 7.6 0 0 1-8.2 7.6 8.6 8.6 0 0 1-2.4-.4l-5.4 1.5 1.5-4.6a7.4 7.4 0 0 1-1.1-4.1 7.6 7.6 0 0 1 8.2-7.6 7.7 7.7 0 0 1 7.4 7.6Z"/></svg></span>WhatsApp</li>
-      <li><span class="connect__i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.6" y="4.2" width="18.8" height="15.6" rx="2.6"/><path d="m3.4 16.6 4.4-4.1a2 2 0 0 1 2.7 0l3.9 3.6"/><path d="m13.4 14.2 1.9-1.7a2 2 0 0 1 2.7 0l2.6 2.4"/><circle cx="8.6" cy="9" r="1.3"/></svg></span>Instagram &amp; Facebook</li>
-      <li><span class="connect__i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11.1 3.2H19a1.8 1.8 0 0 1 1.8 1.8v7.9a1.8 1.8 0 0 1-.5 1.3l-6.9 6.9a1.8 1.8 0 0 1-2.6 0l-7-7a1.8 1.8 0 0 1 0-2.6l6.9-6.9a1.8 1.8 0 0 1 1.3-.5Z"/><circle cx="16.1" cy="7.9" r="1.3"/></svg></span>Votre logiciel de caisse</li>
-      <li><span class="connect__i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 6.4S10 4.6 6.6 4.6c-1.4 0-2.4.3-3.1.6v13c.7-.3 1.7-.6 3.1-.6 3.4 0 5.4 1.8 5.4 1.8"/><path d="M12 6.4s2-1.8 5.4-1.8c1.4 0 2.4.3 3.1.6v13c-.7-.3-1.7-.6-3.1-.6-3.4 0-5.4 1.8-5.4 1.8"/><path d="M12 6.4v13"/></svg></span>Votre agenda de rendez-vous</li>
-      <li><span class="connect__i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.5" y="5.5" width="19" height="13" rx="2.5"/><rect x="5.5" y="9" width="4.5" height="3.6" rx="1"/><path d="M14.6 9.6a4 4 0 0 1 0 4.8M17.2 7.8a7 7 0 0 1 0 8.4"/></svg></span>Carte NFC d&rsquo;avis</li>
-    </ul>
-    <p class="connect__n reveal">Une autre connexion&nbsp;? <button type="button" class="link-t" data-audit>Dites-nous laquelle <span class="arw" aria-hidden="true">&#8599;</span></button></p>
+
+    <div class="ruban-o-fen reveal">
+      <div class="ruban-o">
+      <ul class="ruban-o__p" aria-label="Les outils que l&rsquo;on connecte">
+        <li><a href="/fiche-google-business" class="ruban-o__e"><span class="ruban-o__i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3.5" width="18" height="17" rx="3"/><path d="m12 8.2 1.5 3 3.3.5-2.4 2.3.6 3.3-3-1.6-3 1.6.6-3.3-2.4-2.3 3.3-.5Z"/></svg></span>Fiche Google Business</a></li>
+        <li><a href="/contact" class="ruban-o__e"><span class="ruban-o__i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.5 11.6a7.6 7.6 0 0 1-8.2 7.6 8.6 8.6 0 0 1-2.4-.4l-5.4 1.5 1.5-4.6a7.4 7.4 0 0 1-1.1-4.1 7.6 7.6 0 0 1 8.2-7.6 7.7 7.7 0 0 1 7.4 7.6Z"/></svg></span>WhatsApp</a></li>
+        <li><a href="/identite-de-marque" class="ruban-o__e"><span class="ruban-o__i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.6" y="4.2" width="18.8" height="15.6" rx="2.6"/><path d="m3.4 16.6 4.4-4.1a2 2 0 0 1 2.7 0l3.9 3.6"/><path d="m13.4 14.2 1.9-1.7a2 2 0 0 1 2.7 0l2.6 2.4"/><circle cx="8.6" cy="9" r="1.3"/></svg></span>Instagram &amp; Facebook</a></li>
+        <li><a href="/outils-commercants" class="ruban-o__e"><span class="ruban-o__i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11.1 3.2H19a1.8 1.8 0 0 1 1.8 1.8v7.9a1.8 1.8 0 0 1-.5 1.3l-6.9 6.9a1.8 1.8 0 0 1-2.6 0l-7-7a1.8 1.8 0 0 1 0-2.6l6.9-6.9a1.8 1.8 0 0 1 1.3-.5Z"/><circle cx="16.1" cy="7.9" r="1.3"/></svg></span>Votre logiciel de caisse</a></li>
+        <li><a href="/contact" class="ruban-o__e"><span class="ruban-o__i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 6.4S10 4.6 6.6 4.6c-1.4 0-2.4.3-3.1.6v13c.7-.3 1.7-.6 3.1-.6 3.4 0 5.4 1.8 5.4 1.8"/><path d="M12 6.4s2-1.8 5.4-1.8c1.4 0 2.4.3 3.1.6v13c-.7-.3-1.7-.6-3.1-.6-3.4 0-5.4 1.8-5.4 1.8"/><path d="M12 6.4v13"/></svg></span>Votre agenda de rendez-vous</a></li>
+        <li><a href="/outils-commercants#nfc" class="ruban-o__e"><span class="ruban-o__i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.5" y="5.5" width="19" height="13" rx="2.5"/><rect x="5.5" y="9" width="4.5" height="3.6" rx="1"/><path d="M14.6 9.6a4 4 0 0 1 0 4.8M17.2 7.8a7 7 0 0 1 0 8.4"/></svg></span>Carte NFC d’avis</a></li>
+        <li><a href="/outils-commercants#fidelite" class="ruban-o__e"><span class="ruban-o__i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><circle cx="7" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="17" cy="12" r="1.5"/></svg></span>Carte de fidélité</a></li>
+        <li><a href="/referencement-local" class="ruban-o__e"><span class="ruban-o__i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21.2s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z"/><circle cx="12" cy="10.1" r="2.6"/></svg></span>Google Maps</a></li>
+      </ul>
+      <ul class="ruban-o__p" aria-hidden="true">
+        <li><a href="/fiche-google-business" class="ruban-o__e"><span class="ruban-o__i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3.5" width="18" height="17" rx="3"/><path d="m12 8.2 1.5 3 3.3.5-2.4 2.3.6 3.3-3-1.6-3 1.6.6-3.3-2.4-2.3 3.3-.5Z"/></svg></span>Fiche Google Business</a></li>
+        <li><a href="/contact" class="ruban-o__e"><span class="ruban-o__i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.5 11.6a7.6 7.6 0 0 1-8.2 7.6 8.6 8.6 0 0 1-2.4-.4l-5.4 1.5 1.5-4.6a7.4 7.4 0 0 1-1.1-4.1 7.6 7.6 0 0 1 8.2-7.6 7.7 7.7 0 0 1 7.4 7.6Z"/></svg></span>WhatsApp</a></li>
+        <li><a href="/identite-de-marque" class="ruban-o__e"><span class="ruban-o__i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.6" y="4.2" width="18.8" height="15.6" rx="2.6"/><path d="m3.4 16.6 4.4-4.1a2 2 0 0 1 2.7 0l3.9 3.6"/><path d="m13.4 14.2 1.9-1.7a2 2 0 0 1 2.7 0l2.6 2.4"/><circle cx="8.6" cy="9" r="1.3"/></svg></span>Instagram &amp; Facebook</a></li>
+        <li><a href="/outils-commercants" class="ruban-o__e"><span class="ruban-o__i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11.1 3.2H19a1.8 1.8 0 0 1 1.8 1.8v7.9a1.8 1.8 0 0 1-.5 1.3l-6.9 6.9a1.8 1.8 0 0 1-2.6 0l-7-7a1.8 1.8 0 0 1 0-2.6l6.9-6.9a1.8 1.8 0 0 1 1.3-.5Z"/><circle cx="16.1" cy="7.9" r="1.3"/></svg></span>Votre logiciel de caisse</a></li>
+        <li><a href="/contact" class="ruban-o__e"><span class="ruban-o__i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 6.4S10 4.6 6.6 4.6c-1.4 0-2.4.3-3.1.6v13c.7-.3 1.7-.6 3.1-.6 3.4 0 5.4 1.8 5.4 1.8"/><path d="M12 6.4s2-1.8 5.4-1.8c1.4 0 2.4.3 3.1.6v13c-.7-.3-1.7-.6-3.1-.6-3.4 0-5.4 1.8-5.4 1.8"/><path d="M12 6.4v13"/></svg></span>Votre agenda de rendez-vous</a></li>
+        <li><a href="/outils-commercants#nfc" class="ruban-o__e"><span class="ruban-o__i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.5" y="5.5" width="19" height="13" rx="2.5"/><rect x="5.5" y="9" width="4.5" height="3.6" rx="1"/><path d="M14.6 9.6a4 4 0 0 1 0 4.8M17.2 7.8a7 7 0 0 1 0 8.4"/></svg></span>Carte NFC d’avis</a></li>
+        <li><a href="/outils-commercants#fidelite" class="ruban-o__e"><span class="ruban-o__i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><circle cx="7" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="17" cy="12" r="1.5"/></svg></span>Carte de fidélité</a></li>
+        <li><a href="/referencement-local" class="ruban-o__e"><span class="ruban-o__i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21.2s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z"/><circle cx="12" cy="10.1" r="2.6"/></svg></span>Google Maps</a></li>
+      </ul>
+      </div>
+    </div>
+
+    <div class="container">
+      <p class="connect__n reveal">Une autre connexion&nbsp;? <button type="button" class="link-t" data-audit>Dites-nous laquelle <span class="arw" aria-hidden="true">&#8599;</span></button></p>
+    </div>
   </section>
 
   <!-- ANCRAGE LOCAL -->
@@ -1104,8 +1134,6 @@
 </main>
 
 <footer class="footer container">
-  <div class="footer__big reveal"><a href="/contact" data-cursor="Écrire">Parlons-en <span class="arw" aria-hidden="true">↗</span></a></div>
-
   <div class="footer__cols">
     <div class="footer__col">
       <h2>MJ Agency</h2>

@@ -237,9 +237,12 @@ ${liens.map(([h, t]) => h.startsWith('http')
       : `      <a href="${h}">${t}</a>`).join('\n')}
     </div>`;
 
+  /* Le gros « Parlons-en » a été retiré : la page porte déjà deux
+     appels au même endroit — la bande d'appel final juste au-dessus, et
+     la barre collante sur mobile. Un troisième, en 52 px, ne faisait
+     que répéter. Le pied redevient ce qu'il doit être : un plan du
+     site et des coordonnées, sur un écran entier. */
   return `<footer class="footer container">
-  <div class="footer__big reveal"><a href="/contact.html" data-cursor="Écrire">Parlons-en <span class="arw" aria-hidden="true">↗</span></a></div>
-
   <div class="footer__cols">
     <div class="footer__col">
       <h2>MJ Agency</h2>
