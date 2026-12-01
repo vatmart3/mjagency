@@ -223,7 +223,7 @@ function nav(actif = '') {
 ${cartesServices}
         </div>
         <div class="mega__pied">
-${carte('/outils-commercants.html#nfc', 'nfc', 'Carte NFC d’avis Google', 'Le client approche son téléphone, l’avis s’ouvre.')}
+${carte('/outils-commercants.html#avis', 'nfc', 'Carte NFC d’avis Google', 'Le client approche son téléphone, l’avis s’ouvre.')}
 ${carte('/outils-commercants.html#fidelite', 'fidelite', 'Carte de fidélité digitale', 'Dix tampons, sans carton qui se perd.', true)}
         </div>
       </div>
@@ -326,7 +326,7 @@ function menuMobile() {
     <summary><small>03</small>Services <span class="mobile-menu__chev" aria-hidden="true"></span></summary>
     <div class="mobile-menu__sous">
 ${services}
-      <a href="/outils-commercants.html#nfc">Carte NFC d’avis Google</a>
+      <a href="/outils-commercants.html#avis">Carte NFC d’avis Google</a>
       <a href="/outils-commercants.html#fidelite">Carte de fidélité digitale</a>
     </div>
   </details>

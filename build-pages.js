@@ -573,7 +573,13 @@ function pageTarifs() {
     </div>
   </section>
 
-  <section class="container" style="padding-bottom:var(--sec)">
+  <!-- id="offres" : la barre de promotion, la pastille du premier
+       écran et le menu pointent tous vers /tarifs#offres. L'ancre
+       n'existait nulle part sur cette page — le lien arrivait donc en
+       haut de /tarifs, pas sur les offres. Mesuré sur tout le site :
+       309 ancres mortes pour trois cibles absentes, répétées sur les
+       65 pages parce qu'elles vivent dans le menu et le pied. -->
+  <section class="container" id="offres" style="padding-bottom:var(--sec)">
     <div class="prix reveal">
 ${OFFRES.map(carte).join('\n')}
     </div>

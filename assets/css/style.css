@@ -5820,3 +5820,11 @@ main > section:first-of-type .rs > *{
   .footer__pay{font-size:12.5px}
   .footer__pay span{padding:5px 11px}
 }
+
+/* ---------- Toute ancre s'arrête SOUS l'en-tête ----------
+   Mesuré : /#carte-cadeau arrivait à −39 px, c'est-à-dire derrière la
+   barre du haut. :target ne vise que l'élément réellement pointé par
+   l'adresse, donc cette règle ne coûte rien aux autres et couvre
+   toutes les ancres du site d'un coup — y compris celles qui seront
+   ajoutées demain. */
+:target{scroll-margin-top:calc(110px + var(--bandeau-h, 0px))}

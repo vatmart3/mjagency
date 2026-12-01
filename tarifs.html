@@ -113,7 +113,7 @@
         </a>
         </div>
         <div class="mega__pied">
-        <a href="/outils-commercants#nfc" class="mega__c">
+        <a href="/outils-commercants#avis" class="mega__c">
           <span class="mega__i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.5" y="5.5" width="19" height="13" rx="2.5"/><rect x="5.5" y="9" width="4.5" height="3.6" rx="1"/><path d="M14.6 9.6a4 4 0 0 1 0 4.8M17.2 7.8a7 7 0 0 1 0 8.4"/></svg></span>
           <span class="mega__x">
             <span class="mega__t">Carte NFC d’avis Google</span>
@@ -270,7 +270,7 @@
       <a href="/referencement-local">Référencement local</a>
       <a href="/fiche-google-business">Fiche Google</a>
       <a href="/identite-de-marque">Identité de marque</a>
-      <a href="/outils-commercants#nfc">Carte NFC d’avis Google</a>
+      <a href="/outils-commercants#avis">Carte NFC d’avis Google</a>
       <a href="/outils-commercants#fidelite">Carte de fidélité digitale</a>
     </div>
   </details>
@@ -304,7 +304,13 @@
     </div>
   </section>
 
-  <section class="container" style="padding-bottom:var(--sec)">
+  <!-- id="offres" : la barre de promotion, la pastille du premier
+       écran et le menu pointent tous vers /tarifs#offres. L'ancre
+       n'existait nulle part sur cette page — le lien arrivait donc en
+       haut de /tarifs, pas sur les offres. Mesuré sur tout le site :
+       309 ancres mortes pour trois cibles absentes, répétées sur les
+       65 pages parce qu'elles vivent dans le menu et le pied. -->
+  <section class="container" id="offres" style="padding-bottom:var(--sec)">
     <div class="prix reveal">
       <div class="offre" id="essentiel">
         <div class="offre__tete">
