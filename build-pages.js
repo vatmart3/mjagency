@@ -1391,6 +1391,81 @@ ${carte(abo, true)}
 }
 
 
+
+/* =========================================================
+   S7 · « CE QUI S'AJOUTE À VOTRE SITE »
+
+   Quatre cartes en une rangée, aux largeurs inégales (1 / 1,9 / 1 / 1).
+   La large est colorée et porte MJ FORM ; les deux autres portent une
+   photographie ; la dernière, qui n'a pas d'image, assume un fond
+   sombre et deux pictogrammes plutôt qu'une photo de banque posée là
+   pour remplir un trou.
+
+   Les quatre pointent vers des pages qui existent. La charte proposait
+   « RÉSEAUX SOCIAUX » et « AGENTS IA » : il n'y a pas de page pour
+   l'un ni pour l'autre dans ce site, et une carte qui promet une page
+   absente est pire qu'une carte en moins.
+   ========================================================= */
+function blocAutresAccueil() {
+  const parSlug = s => SERVICES.find(x => x.slug === s);
+
+  const photo = (slug, etiquette) => {
+    const s = parSlug(slug);
+    const p = PHOTOS_SERVICES[slug] || {};
+    return `      <a class="ao" href="/${slug}">
+        <span class="ao__img">
+          <img src="/assets/img/services/${slug}.webp"
+               srcset="/assets/img/services/${slug}.webp 640w, /assets/img/services/${slug}@2x.webp 1280w"
+               sizes="(max-width:760px) 92vw, 25vw"
+               width="640" height="800" loading="lazy" decoding="async" alt="${p.alt || ''}">
+        </span>
+        <span class="ao__e">${etiquette}</span>
+        <span class="ao__f" aria-hidden="true">&#8599;</span>
+        <span class="ao__x">
+          <span class="ao__t">${s.nom}</span>
+          <span class="ao__d">${s.intro}</span>
+        </span>
+      </a>`;
+  };
+
+  return `  <section class="container autres" aria-labelledby="autres-t">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Et après le site</span>
+      <h2 class="h2" id="autres-t">Ce qui s’ajoute,<br>quand vous le décidez.</h2>
+      <p class="lead">Rien n’est obligatoire et rien n’est vendu d’avance. Chaque chose
+      ci-dessous existe parce qu’un client nous l’a demandée.</p>
+    </div>
+
+    <div class="autres__l reveal">
+${photo('refonte-site-internet', 'Refonte')}
+
+      <a class="ao ao--large ao--violet" href="/mj-form">
+        <span class="ao__e ao__e--clair">Formations</span>
+        <span class="ao__f" aria-hidden="true">&#8599;</span>
+        <span class="ao__deco" aria-hidden="true"></span>
+        <span class="ao__x">
+          <span class="ao__t">MJ&nbsp;FORM — apprendre l’IA, à Sète, en vrai</span>
+          <span class="ao__d">Des ateliers en petit groupe ou en tête-à-tête, sur vos propres
+          dossiers. On repart avec quelque chose qui tourne, pas avec des notes.</span>
+        </span>
+      </a>
+
+${photo('referencement-local', 'Référencement')}
+
+      <a class="ao ao--sombre" href="/outils-commercants">
+        <span class="ao__e ao__e--clair">En boutique</span>
+        <span class="ao__f" aria-hidden="true">&#8599;</span>
+        <span class="ao__picto" aria-hidden="true">${ICONES.nfc}${ICONES.fidelite}</span>
+        <span class="ao__x">
+          <span class="ao__t">Avis Google et fidélité</span>
+          <span class="ao__d">Une carte posée près de la caisse, et une carte de fidélité
+          qui tient dans le téléphone.</span>
+        </span>
+      </a>
+    </div>
+  </section>`;
+}
+
 /* =========================================================
    S6 · LA BANNIÈRE QUESTIONNAIRE ET SON QUIZ
 
@@ -1682,7 +1757,7 @@ function recoller() {
 
     /* Deux sections de l'accueil sont remplies entre balises. */
     const balises = f === 'index.html'
-      ? [['PRIX', blocPrixAccueil()], ['QUIZ', blocQuestionnaire()], ['ZONE', blocZoneAccueil()], ['LD', blocLdAccueil()]]
+      ? [['PRIX', blocPrixAccueil()], ['QUIZ', blocQuestionnaire()], ['AUTRES', blocAutresAccueil()], ['ZONE', blocZoneAccueil()], ['LD', blocLdAccueil()]]
       : f === 'contact.html' ? [['CHAMPS', blocChamps()]] : [];
     if (balises.length) {
       for (const [balise, contenu] of balises) {

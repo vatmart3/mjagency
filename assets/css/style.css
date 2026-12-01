@@ -5355,3 +5355,105 @@ main > section:first-of-type .rs > *{
    s'escamote en transform. :not() la laisse tranquille et suffit à
    passer devant une classe simple, sans recourir à !important. */
 [hidden]:not(.barre-m){display:none}
+
+/* =========================================================
+   S7 · LA RANGÉE DE CARTES INÉGALES
+
+   Quatre cartes, largeurs 1 / 1,9 / 1 / 1. L'inégalité est le sujet :
+   une rangée de quatre cartes identiques se lit comme un tableau, une
+   rangée déséquilibrée se lit comme une page de magazine, et l'œil
+   s'arrête sur la grande.
+
+   400 px de haut fixes, comme la charte. Sous 1 100 px la rangée passe
+   à deux colonnes et la grande occupe les deux ; sous 680 px, une
+   colonne et des cartes plus basses.
+   ========================================================= */
+.autres{margin-block:var(--sec)}
+.autres__l{
+  display:grid;gap:var(--s3);margin-top:var(--s4);
+  grid-template-columns:1fr 1.9fr 1fr 1fr;
+}
+.ao{
+  position:relative;isolation:isolate;overflow:hidden;
+  display:flex;flex-direction:column;justify-content:flex-end;
+  min-height:400px;padding:22px;
+  border-radius:var(--r-card,24px);
+  background:var(--card-dark,#13241A);color:#FFFFFF;
+  transition:transform .3s var(--ease),box-shadow .3s var(--ease);
+}
+.ao:hover{transform:translateY(-6px);box-shadow:0 30px 56px -30px rgba(9,13,10,.6)}
+
+.ao__img{position:absolute;inset:0;z-index:-2}
+.ao__img img{display:block;width:100%;height:100%;object-fit:cover;
+  transition:transform .5s var(--ease)}
+.ao:hover .ao__img img{transform:scale(1.05)}
+/* Le voile. Il ne couvre que la moitié basse : c'est là qu'est le
+   texte, et assombrir toute la photo pour protéger trois lignes
+   reviendrait à ne plus montrer la photo. */
+.ao__img::after{
+  content:"";position:absolute;inset:0;
+  /* Mesuré sur les pixels réels : avec un voile à .58 au niveau du
+     titre, le blanc tombait à 3,10:1 sur la photo la plus claire —
+     juste au-dessus du seuil du grand texte, et donc trop juste pour
+     une photo qu'on pourrait remplacer demain. .70 le remonte sans
+     éteindre le haut de l'image. */
+  background:linear-gradient(180deg,
+    rgba(9,13,10,.46) 0%, rgba(9,13,10,.10) 30%,
+    rgba(9,13,10,.70) 68%, rgba(9,13,10,.93) 100%);
+}
+
+.ao__e{
+  position:absolute;top:18px;left:18px;z-index:1;
+  padding:6px 13px;border-radius:var(--pilule);
+  background:rgba(9,13,10,.72);
+  font-family:var(--titre);font-size:11.5px;font-weight:700;
+  letter-spacing:.07em;text-transform:uppercase;color:#FFFFFF;
+}
+.ao__e--clair{background:rgba(255,255,255,.18)}
+.ao__f{
+  position:absolute;top:18px;right:18px;z-index:1;
+  width:34px;height:34px;display:grid;place-items:center;
+  border-radius:50%;background:rgba(255,255,255,.16);
+  font-size:15px;line-height:1;
+  transition:background .25s var(--ease),transform .25s var(--ease);
+}
+.ao:hover .ao__f{background:#FFFFFF;color:#16201A;transform:translate(2px,-2px)}
+
+.ao__x{position:relative;z-index:1;display:block}
+.ao__t{
+  display:block;font-family:var(--titre);font-weight:700;
+  font-size:clamp(18px,1.5vw,21px);line-height:1.22;letter-spacing:-.015em;
+}
+.ao__d{
+  display:block;margin-top:8px;
+  font-size:14px;line-height:1.45;color:rgba(255,255,255,.82);
+}
+
+/* La grande carte. Pas de photo : un aplat violet et une forme en
+   fond, parce qu'une photo étirée sur deux fois la largeur des autres
+   ne tient pas le cadrage. */
+.ao--large{grid-column:span 1;background:var(--violet-btn)}
+.ao--large .ao__t{font-size:clamp(22px,2vw,30px)}
+.ao--large .ao__d{max-width:46ch;color:rgba(255,255,255,.9)}
+.ao__deco{
+  position:absolute;z-index:-1;right:-14%;top:-22%;
+  width:min(380px,62%);aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle at 36% 34%,
+    rgba(255,255,255,.26) 0%, rgba(255,255,255,.08) 46%, rgba(255,255,255,0) 72%);
+}
+
+.ao--sombre{background:linear-gradient(162deg, #1A2E21 0%, #13241A 64%)}
+.ao__picto{
+  position:absolute;z-index:-1;left:22px;top:84px;
+  display:flex;gap:14px;color:rgba(167,139,250,.5);
+}
+.ao__picto svg{width:52px;height:52px}
+
+@media (max-width:1100px){
+  .autres__l{grid-template-columns:1fr 1fr}
+  .ao--large{grid-column:span 2;min-height:300px}
+}
+@media (max-width:680px){
+  .autres__l{grid-template-columns:1fr}
+  .ao,.ao--large{min-height:320px;grid-column:span 1}
+}
