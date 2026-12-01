@@ -2389,7 +2389,12 @@ main > section:first-of-type .rs > *{
    ce qui le rend franchement visible. */
 .sur-foret .btn--glow{background:var(--sable);color:var(--foret);border-color:var(--sable)}
 .sur-foret .btn--glow:hover{background:#FFFFFF;border-color:#FFFFFF}
-.sur-foret .btn{border-color:rgba(232,220,196,.42);color:#E8DCC4;background:transparent}
+/* :not(.btn--glow) n'est pas cosmétique. Sans lui, cette règle a la même
+   spécificité que la précédente, arrive après, et repeint le bouton
+   principal en transparent : il s'affichait en contour alors qu'il doit
+   être plein. */
+.sur-foret .btn:not(.btn--glow){border-color:rgba(232,220,196,.42);color:#E8DCC4;background:transparent}
+.sur-foret .btn:not(.btn--glow):hover{border-color:var(--sable);background:rgba(232,220,196,.10)}
 .sur-foret .link-t{color:#E8DCC4}
 
 /* Le badge « Nouveau », seul endroit où le violet vif sert vraiment.
@@ -2787,3 +2792,203 @@ main > section:first-of-type .rs > *{
    gros qu'on lit à moitié. */
 .hero__title{font-size:clamp(34px,4.4vw,54px);line-height:1.04}
 @media (max-width:980px){ .hero__title{font-size:clamp(32px,6.4vw,48px)} }
+
+/* =========================================================
+   BANDE CLIENTS
+   Prête pour un défilement quand la liste s'allongera ; aujourd'hui
+   elle tient sur une ligne et c'est tant mieux : trois noms qui
+   tournent en boucle donnent l'illusion d'une liste longue, et c'est
+   la première chose qu'un visiteur vérifie.
+   ========================================================= */
+.bande-sec{padding-block:var(--s4) var(--s6)}
+.bande{
+  display:flex;flex-wrap:wrap;align-items:center;gap:14px 34px;
+  padding:22px clamp(20px,3vw,34px);
+  background:var(--sable-clair);border-radius:var(--radius);
+}
+.bande__t{font-size:14px;color:var(--gray);flex:none}
+.bande__l{
+  list-style:none;display:flex;flex-wrap:wrap;align-items:center;
+  gap:10px 28px;margin:0;
+}
+.bande__l a{
+  font-family:var(--titre);font-weight:600;font-size:clamp(15px,1.5vw,18px);
+  color:var(--black);display:inline-flex;align-items:center;gap:5px;
+  transition:color .2s var(--ease);
+}
+.bande__l a:hover{color:var(--violet)}
+.bande__l li:last-child a{font-weight:500;font-size:14px;color:var(--violet)}
+@media (max-width:700px){ .bande{flex-direction:column;align-items:flex-start;gap:12px} }
+
+/* =========================================================
+   ONGLETS PAR MÉTIER
+   ========================================================= */
+.onglets{margin-top:var(--s6)}
+.onglets__b{
+  display:flex;flex-wrap:wrap;gap:8px;
+  padding:6px;background:var(--sable-clair);border-radius:var(--pilule);
+  width:max-content;max-width:100%;
+}
+.onglet{
+  font-family:var(--titre);font-weight:600;font-size:15px;
+  padding:10px 20px;border-radius:var(--pilule);
+  color:var(--gray);white-space:nowrap;
+  transition:background .2s var(--ease),color .2s var(--ease);
+}
+.onglet:hover{color:var(--black)}
+.onglet.is-on{background:var(--foret);color:#FFFFFF}
+.onglets__p{
+  display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(24px,4vw,56px);
+  align-items:center;
+  margin-top:var(--s4);padding:clamp(24px,4vw,44px);
+  background:var(--white);border-radius:var(--radius-l);box-shadow:var(--shadow-s);
+}
+.onglets__p[hidden]{display:none}
+.onglets__txt .h3{font-family:var(--titre);font-size:clamp(21px,2.4vw,28px);font-weight:700;color:var(--black);letter-spacing:-.02em}
+.onglets__txt .ticks{margin-block:var(--s3)}
+.onglets__viz{
+  display:grid;place-items:center;aspect-ratio:1.15;
+  background:var(--sable-clair);border-radius:var(--radius);
+  color:var(--foret);
+}
+.onglets__viz svg{width:38%;max-width:150px;height:auto;stroke-width:1.1}
+@media (max-width:860px){
+  .onglets__p{grid-template-columns:1fr}
+  .onglets__viz{order:-1;aspect-ratio:2.2}
+  .onglets__viz svg{width:auto;height:58%}
+  .onglets__b{width:100%;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none}
+  .onglets__b::-webkit-scrollbar{display:none}
+}
+
+/* =========================================================
+   OUTILS CONNECTÉS
+   Des noms, pas des logos : afficher la marque d'un tiers dans une
+   bande intitulée « nos outils » laisse entendre un partenariat qui
+   n'existe pas.
+   ========================================================= */
+.connect{
+  list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;
+  margin-top:var(--s6);
+}
+.connect li{
+  display:flex;align-items:center;gap:13px;
+  padding:16px 20px;background:var(--white);
+  border-radius:var(--radius-s);box-shadow:var(--shadow-s);
+  font-weight:500;color:var(--black);
+}
+.connect__i{width:21px;height:21px;flex:none;color:var(--violet)}
+.connect__i svg{width:100%;height:100%;display:block}
+.connect__n{margin-top:var(--s4);text-align:center;font-size:var(--t-corps);color:var(--gray)}
+.connect__n .link-t{display:inline-flex;vertical-align:baseline}
+@media (max-width:860px){ .connect{grid-template-columns:repeat(2,1fr)} }
+@media (max-width:520px){ .connect{grid-template-columns:1fr} }
+
+/* =========================================================
+   LE CARROUSEL D'OUTILS
+
+   Le défilement natif fait tout le travail : scroll-snap pour l'arrêt
+   sur chaque carte, overflow-x pour le glissement au doigt. Le script
+   n'ajoute que les deux flèches. Sans script, on glisse — ce qui est le
+   geste qu'on fait de toute façon sur un téléphone.
+   ========================================================= */
+/* flex-direction:row n'est pas redondant : .sec-head est en column, et
+   sans ce retour en ligne, align-items:flex-end pousse le titre et les
+   flèches contre le bord droit au lieu de les répartir. */
+.sec-head--rang{
+  display:flex;flex-direction:row;align-items:flex-end;justify-content:space-between;
+  gap:var(--s4);text-align:left;max-width:none;
+}
+.sec-head--rang > div:first-child{display:flex;flex-direction:column;align-items:flex-start;gap:var(--s2)}
+.carrou__fleches{display:flex;gap:8px;flex:none}
+.carrou__f{
+  width:44px;height:44px;border-radius:50%;flex:none;
+  display:grid;place-items:center;color:var(--black);
+  border:1px solid var(--rule-2);background:var(--white);
+  transition:background .2s var(--ease),border-color .2s var(--ease),opacity .2s;
+}
+.carrou__f svg{width:19px;height:19px}
+.carrou__f:hover{background:var(--foret);border-color:var(--foret);color:#FFFFFF}
+.carrou__f[disabled]{opacity:.35;pointer-events:none}
+
+.carrou{margin-top:var(--s4);margin-inline:calc(var(--pad) * -1);padding-inline:var(--pad)}
+.carrou__p{
+  list-style:none;display:grid;grid-auto-flow:column;
+  grid-auto-columns:minmax(272px,1fr);gap:var(--s3);
+  overflow-x:auto;scroll-snap-type:x mandatory;
+  scrollbar-width:none;padding-bottom:6px;
+}
+.carrou__p::-webkit-scrollbar{display:none}
+.outil-c{
+  scroll-snap-align:start;
+  display:flex;flex-direction:column;align-items:flex-start;gap:9px;
+  padding:clamp(20px,2.4vw,28px);
+  background:var(--white);border-radius:var(--radius);box-shadow:var(--shadow-s);
+}
+.outil-c__i{
+  width:46px;height:46px;border-radius:13px;flex:none;
+  display:grid;place-items:center;margin-bottom:4px;
+  background:var(--violet-pale);color:var(--violet-fonce);
+}
+.outil-c__i svg{width:24px;height:24px}
+.outil-c__t{font-family:var(--titre);font-size:var(--t-h3);font-weight:700;letter-spacing:-.018em;color:var(--black)}
+.outil-c__d{font-size:var(--t-corps);line-height:1.5;color:var(--gray);flex:1}
+.outil-c .link-t{margin-top:4px}
+@media (max-width:860px){
+  .sec-head--rang{flex-direction:column;align-items:flex-start}
+  .carrou__fleches{display:none}
+  .carrou__p{grid-auto-columns:minmax(252px,86%)}
+}
+
+/* =========================================================
+   LE BLOC DE CONFIANCE LOCALE, EN VERT
+   ========================================================= */
+.confiance,.appel{
+  margin-block:var(--sec);
+  padding-block:clamp(52px,7vw,92px);
+  margin-inline:clamp(12px,2.4vw,28px);
+}
+.confiance__in{
+  display:grid;grid-template-columns:1.25fr .75fr;
+  gap:clamp(28px,4vw,64px);align-items:center;
+}
+.confiance__l{list-style:none;display:flex;flex-direction:column;gap:18px;margin-block:var(--s4)}
+.confiance__l li{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start}
+.confiance__l b{color:#FFFFFF;font-weight:600}
+.confiance__i{
+  width:38px;height:38px;border-radius:11px;flex:none;
+  display:grid;place-items:center;
+  background:rgba(232,220,196,.14);color:var(--sable);
+}
+.confiance__i svg{width:20px;height:20px}
+
+.eux{
+  background:rgba(232,220,196,.10);
+  border:1px solid rgba(232,220,196,.18);
+  border-radius:var(--radius-l);
+  padding:clamp(22px,3vw,32px);
+  display:flex;flex-direction:column;align-items:flex-start;gap:14px;
+}
+.eux__photos{display:flex}
+.eux__photos img{
+  width:68px;height:68px;border-radius:50%;object-fit:cover;
+  border:3px solid var(--foret);
+}
+.eux__photos img + img{margin-left:-20px}
+.eux__d{font-size:var(--t-corps);line-height:1.55;color:var(--sable)}
+@media (max-width:900px){ .confiance__in{grid-template-columns:1fr} }
+
+/* =========================================================
+   L'APPEL FINAL
+   ========================================================= */
+.appel__in{
+  display:flex;flex-direction:column;align-items:center;
+  text-align:center;gap:var(--s2);
+}
+.appel__in .lead{max-width:48ch}
+.appel__btns{justify-content:center;margin-top:var(--s3)}
+
+/* Le chapô collait au titre dans les blocs verts : .h2 n'a pas de marge
+   basse et .lead pas de marge haute, ce qui va quand un .sec-head les
+   espace, et pas quand ils se suivent directement. */
+.confiance__txt .lead,.appel__in .lead{margin-top:var(--s2)}
+.confiance__txt .h2{margin-top:10px}

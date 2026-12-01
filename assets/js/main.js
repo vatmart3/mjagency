@@ -973,6 +973,123 @@
     });
   })();
 
+  /* =========================================================
+     LES FLÈCHES DU CARROUSEL
+
+     Le glissement, l'arrêt sur chaque carte et le clavier sont déjà
+     assurés par le navigateur : overflow-x, scroll-snap et tabindex
+     sur la liste. Ce script n'ajoute que les deux flèches, et les
+     désactive aux extrémités — une flèche qui ne fait rien se clique
+     deux fois avant qu'on comprenne qu'on est au bout.
+     ========================================================= */
+  (function carrousel() {
+    const piste = document.querySelector('.carrou__p');
+    if (!piste) return;
+    const fleches = [...document.querySelectorAll('[data-carrou]')];
+    if (!fleches.length) return;
+
+    const pas = () => {
+      const c = piste.firstElementChild;
+      return c ? c.getBoundingClientRect().width + 24 : 300;
+    };
+
+    fleches.forEach(f => f.addEventListener('click', () => {
+      piste.scrollBy({ left: pas() * Number(f.dataset.carrou), behavior: 'smooth' });
+    }));
+
+    function bornes() {
+      const max = piste.scrollWidth - piste.clientWidth;
+      fleches[0].disabled = piste.scrollLeft < 8;
+      fleches[1].disabled = piste.scrollLeft > max - 8;
+    }
+    bornes();
+    piste.addEventListener('scroll', bornes, { passive: true });
+    addEventListener('resize', bornes, { passive: true });
+  })();
+
+  /* =========================================================
+     LES ONGLETS PAR MÉTIER
+
+     Le motif ARIA complet, parce qu'il coûte vingt lignes et qu'il
+     change tout au clavier : une seule tabulation entre dans le groupe,
+     les flèches passent d'un onglet à l'autre, Début et Fin vont aux
+     extrémités. Sans ça, il faut quatre tabulations pour traverser, et
+     rien ne dit qu'on est dans un groupe.
+
+     Les panneaux sont masqués par l'attribut hidden, pas par une classe :
+     un lecteur d'écran ne lit pas ce qui est hidden, alors qu'il lit
+     volontiers ce qui n'est caché qu'en CSS.
+     ========================================================= */
+  (function onglets() {
+    const groupe = document.querySelector('.onglets__b');
+    if (!groupe) return;
+    const bs = [...groupe.querySelectorAll('[role="tab"]')];
+    if (!bs.length) return;
+
+    function montrer(b) {
+      bs.forEach(x => {
+        const on = x === b;
+        x.setAttribute('aria-selected', on ? 'true' : 'false');
+        x.classList.toggle('is-on', on);
+        x.tabIndex = on ? 0 : -1;
+        const p = document.getElementById(x.getAttribute('aria-controls'));
+        if (p) p.hidden = !on;
+      });
+    }
+
+    bs.forEach((b, i) => {
+      b.addEventListener('click', () => montrer(b));
+      b.addEventListener('keydown', ev => {
+        const k = ev.key;
+        let j = null;
+        if (k === 'ArrowRight') j = (i + 1) % bs.length;
+        else if (k === 'ArrowLeft') j = (i - 1 + bs.length) % bs.length;
+        else if (k === 'Home') j = 0;
+        else if (k === 'End') j = bs.length - 1;
+        if (j === null) return;
+        ev.preventDefault();
+        montrer(bs[j]);
+        bs[j].focus();
+      });
+    });
+  })();
+
+  /* =========================================================
+     L'INCLINAISON DE LA PILE DU HERO
+
+     Deux variables CSS écrites dans une boucle d'affichage, rien de
+     plus : pas de mesure de mise en page, donc pas de saccade. Au
+     repos, ou si l'on refuse les animations, la pile garde l'angle
+     défini dans la feuille de style — la composition reste juste.
+     ========================================================= */
+  (function pileHero() {
+    const scene = document.querySelector('.hero__viz');
+    const pile = scene && scene.querySelector('.pile');
+    if (!pile) return;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+
+    let brut = null;
+    const cible = { x: 0, y: 0 };
+    let x = 0, y = 0;
+
+    addEventListener('pointermove', e => {
+      const b = scene.getBoundingClientRect();
+      cible.x = ((e.clientX - b.left) / b.width - 0.5) * 2;
+      cible.y = ((e.clientY - b.top) / b.height - 0.5) * 2;
+      if (!brut) brut = requestAnimationFrame(peindre);
+    }, { passive: true });
+
+    function peindre() {
+      x += (cible.x - x) * 0.08;
+      y += (cible.y - y) * 0.08;
+      pile.style.setProperty('--ry', (-9 + x * 5).toFixed(2) + 'deg');
+      pile.style.setProperty('--rx', (3 - y * 3).toFixed(2) + 'deg');
+      brut = (Math.abs(cible.x - x) > 0.002 || Math.abs(cible.y - y) > 0.002)
+        ? requestAnimationFrame(peindre) : null;
+    }
+  })();
+
   if (document.readyState === 'complete') boot();
   else addEventListener('load', boot);
 })();

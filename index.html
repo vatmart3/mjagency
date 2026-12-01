@@ -318,6 +318,27 @@
     </div>
   </section>
 
+  <!-- BANDE CLIENTS
+       La charte demande un défilement infini de logos. Il n'y a pas de
+       logos : il y a deux clients réels, et une démo qui n'en est pas un.
+       Faire tourner deux noms en boucle donnerait l'illusion d'une liste
+       longue, ce qui est exactement ce qu'un visiteur vérifie en premier.
+
+       On annonce donc le nombre vrai, et on nomme les clients. Le jour
+       où la liste s'allonge, le défilement reprend son sens — et le CSS
+       de .bande est déjà prêt pour ça.
+       TODO: ajouter les clients suivants dans <ul class="bande__l"> -->
+  <section class="container bande-sec" aria-labelledby="bande-t">
+    <div class="bande reveal">
+      <p class="bande__t" id="bande-t">Ils nous ont fait confiance</p>
+      <ul class="bande__l">
+        <li><a href="https://couvreurproximite34.fr" target="_blank" rel="noopener">Couvreur Proximité&nbsp;34</a></li>
+        <li><a href="https://boucherievatuonefidelite.fr" target="_blank" rel="noopener">Boucherie Vatuone</a></li>
+        <li><a href="work.html">et les projets en cours <span class="arw" aria-hidden="true">&#8599;</span></a></li>
+      </ul>
+    </div>
+  </section>
+
   <!-- CE QUE NOUS FAISONS -->
   <section class="container pad-y sep">
     <div class="sec-head reveal">
@@ -449,6 +470,200 @@
           </div>
         </div>
       </article>
+    </div>
+  </section>
+
+  <!-- OUTILS : CARROUSEL
+       Quatre cartes, flèches + glissement au doigt + clavier. Le
+       défilement natif fait le travail (scroll-snap) : pas de
+       bibliothèque, pas de hauteur calculée en JavaScript, et ça
+       fonctionne même si le script ne se charge pas — on glisse.
+
+       Ce sont quatre choses qui existent vraiment. Le brief demandait
+       « Agents IA » ; il n'y a pas de page ni d'offre d'agents IA dans
+       le projet, et on n'annonce pas un service qu'on ne vend pas. La
+       carte cadeau prend sa place : elle existe, elle est demandée, et
+       elle revient ici hors saison. -->
+  <section class="container pad-y sep" id="outils" aria-labelledby="outils-t">
+    <div class="sec-head sec-head--rang reveal">
+      <div>
+        <span class="eyebrow">Pour les commerces</span>
+        <h2 class="h2" id="outils-t">Nos outils pour faire<br>revenir vos clients.</h2>
+      </div>
+      <div class="carrou__fleches">
+        <button type="button" class="carrou__f" data-carrou="-1" aria-label="Carte précédente">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.5 5-7 7 7 7"/></svg>
+        </button>
+        <button type="button" class="carrou__f" data-carrou="1" aria-label="Carte suivante">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9.5 5 7 7-7 7"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="carrou reveal">
+      <ul class="carrou__p" tabindex="0" aria-label="Nos outils, liste glissante">
+        <li class="outil-c">
+          <span class="outil-c__i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.5" y="5.5" width="19" height="13" rx="2.5"/><rect x="5.5" y="9" width="4.5" height="3.6" rx="1"/><path d="M14.6 9.6a4 4 0 0 1 0 4.8M17.2 7.8a7 7 0 0 1 0 8.4"/></svg></span>
+          <h3 class="outil-c__t">Carte NFC d’avis Google</h3>
+          <p class="outil-c__d">Posée près de la caisse. Le client approche son téléphone, votre page d’avis s’ouvre. Dix secondes, pas de recherche.</p>
+          <a href="/outils-commercants#nfc" class="link-t">Voir la carte <span class="arw" aria-hidden="true">&#8599;</span></a>
+        </li>
+        <li class="outil-c">
+          <span class="outil-c__i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><circle cx="7" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="17" cy="12" r="1.5"/></svg></span>
+          <h3 class="outil-c__t">Carte de fidélité digitale <span class="badge-neuf">Nouveau</span></h3>
+          <p class="outil-c__d">Dix tampons sur le téléphone, rien à installer. Le carton qui se perd au fond d’un sac, c’est fini.</p>
+          <a href="/outils-commercants#fidelite" class="link-t">Voir la carte <span class="arw" aria-hidden="true">&#8599;</span></a>
+        </li>
+        <li class="outil-c">
+          <span class="outil-c__i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.8" y="9.2" width="18.4" height="11.4" rx="2"/><path d="M2.8 13.4h18.4M12 9.2v11.4"/><path d="M12 9.2S10.6 4 8.2 4a2.2 2.2 0 0 0 0 5.2Z"/><path d="M12 9.2S13.4 4 15.8 4a2.2 2.2 0 0 1 0 5.2Z"/></svg></span>
+          <h3 class="outil-c__t">Carte cadeau</h3>
+          <p class="outil-c__d">Offrir un audit, ou le site entier. Pour l’associé qui repousse depuis deux ans, ou le parent qui vient d’ouvrir.</p>
+          <a href="#carte-cadeau" class="link-t">Offrir une carte <span class="arw" aria-hidden="true">&#8599;</span></a>
+        </li>
+        <li class="outil-c">
+          <span class="outil-c__i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4 2.8 8.4 12 12.8l9.2-4.4L12 4Z"/><path d="M6.4 10.5v4.9c0 1.6 2.5 2.9 5.6 2.9s5.6-1.3 5.6-2.9v-4.9"/><path d="M21.2 8.4v5.2"/></svg></span>
+          <h3 class="outil-c__t">Formations IA — MJ FORM</h3>
+          <p class="outil-c__d">Des ateliers à Sète pour s’en servir vraiment dans son commerce, pas pour en parler.</p>
+          <a href="https://mjformv2.vercel.app" class="link-t">Voir les ateliers <span class="arw" aria-hidden="true">&#8599;</span></a>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ONGLETS PAR MÉTIER
+       Les quatre panneaux reprennent des arguments déjà écrits ailleurs
+       sur le site (pages secteurs et villes) : rien n'est inventé ici.
+       Les boutons sont de vrais boutons avec role="tab" — au clavier,
+       les flèches passent d'un onglet à l'autre. -->
+  <section class="container pad-y sep" id="metiers" aria-labelledby="metiers-t">
+    <div class="sec-head reveal">
+      <span class="eyebrow">À chaque métier ses besoins</span>
+      <h2 class="h2" id="metiers-t">On ne vend pas<br>la même chose à tout le monde.</h2>
+      <p class="lead">Un restaurant n'a pas besoin de ce qu'il faut à un couvreur. Choisissez votre activité&nbsp;: on vous montre ce qui change.</p>
+    </div>
+
+    <div class="onglets reveal">
+      <div class="onglets__b" role="tablist" aria-label="Type d&rsquo;activité">
+        <button type="button" role="tab" id="o-com" aria-controls="p-com" aria-selected="true"  class="onglet is-on">Commerçants</button>
+        <button type="button" role="tab" id="o-art" aria-controls="p-art" aria-selected="false" class="onglet" tabindex="-1">Artisans</button>
+        <button type="button" role="tab" id="o-res" aria-controls="p-res" aria-selected="false" class="onglet" tabindex="-1">Restaurants</button>
+        <button type="button" role="tab" id="o-ind" aria-controls="p-ind" aria-selected="false" class="onglet" tabindex="-1">Indépendants</button>
+      </div>
+
+      <div class="onglets__p" role="tabpanel" id="p-com" aria-labelledby="o-com">
+        <div class="onglets__txt">
+          <h3 class="h3">Faire entrer dans la boutique</h3>
+          <ul class="ticks">
+            <li>Vos horaires justes sur Google, y compris les jours fériés</li>
+            <li>La carte NFC près de la caisse&nbsp;: le client laisse son avis en dix secondes</li>
+            <li>La carte de fidélité sur le téléphone, qui ne se perd pas au fond d&rsquo;un sac</li>
+            <li>Des photos de vos produits, pas des photos de banque d&rsquo;images</li>
+          </ul>
+          <button type="button" class="btn btn--glow" data-audit>Demander mon audit gratuit</button>
+        </div>
+        <div class="onglets__viz" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 8h16l-1.2 11.2a1.6 1.6 0 0 1-1.6 1.4H6.8a1.6 1.6 0 0 1-1.6-1.4Z"/><path d="M8.6 10.6V7a3.4 3.4 0 0 1 6.8 0v3.6"/></svg></div>
+      </div>
+
+      <div class="onglets__p" role="tabpanel" id="p-art" aria-labelledby="o-art" hidden>
+        <div class="onglets__txt">
+          <h3 class="h3">Être trouvé avant le concurrent</h3>
+          <ul class="ticks">
+            <li>Une page par commune où vous intervenez réellement</li>
+            <li>Vos chantiers en photo&nbsp;: avant, pendant, après</li>
+            <li>Un formulaire de devis qui arrive sur votre téléphone</li>
+            <li>Vos assurances et garanties affichées, parce qu&rsquo;on vous les demande</li>
+          </ul>
+          <button type="button" class="btn btn--glow" data-audit>Demander mon audit gratuit</button>
+        </div>
+        <div class="onglets__viz" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.6 10.4 12 3.6l8.4 6.8"/><path d="M5.6 9v10.2a1.2 1.2 0 0 0 1.2 1.2h10.4a1.2 1.2 0 0 0 1.2-1.2V9"/><path d="M9.8 20.4v-5.6h4.4v5.6"/></svg></div>
+      </div>
+
+      <div class="onglets__p" role="tabpanel" id="p-res" aria-labelledby="o-res" hidden>
+        <div class="onglets__txt">
+          <h3 class="h3">Remplir les tables, pas les commissions</h3>
+          <ul class="ticks">
+            <li>La carte à jour en deux minutes, par vous, depuis le téléphone</li>
+            <li>La réservation en direct, sans intermédiaire qui prélève</li>
+            <li>Le menu du jour visible avant midi, quand on le cherche</li>
+            <li>Les avis Google mis en avant plutôt que subis</li>
+          </ul>
+          <button type="button" class="btn btn--glow" data-audit>Demander mon audit gratuit</button>
+        </div>
+        <div class="onglets__viz" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3.5" width="18" height="17" rx="3"/><path d="m12 8.2 1.5 3 3.3.5-2.4 2.3.6 3.3-3-1.6-3 1.6.6-3.3-2.4-2.3 3.3-.5Z"/></svg></div>
+      </div>
+
+      <div class="onglets__p" role="tabpanel" id="p-ind" aria-labelledby="o-ind" hidden>
+        <div class="onglets__txt">
+          <h3 class="h3">Inspirer confiance avant le premier appel</h3>
+          <ul class="ticks">
+            <li>Une page qui dit ce que vous faites, pour qui, et à quel prix</li>
+            <li>La prise de rendez-vous en ligne, reliée à votre agenda</li>
+            <li>Vos références et votre parcours, lisibles en trente secondes</li>
+            <li>Un site que vous mettez à jour sans nous rappeler</li>
+          </ul>
+          <button type="button" class="btn btn--glow" data-audit>Demander mon audit gratuit</button>
+        </div>
+        <div class="onglets__viz" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.5 11.6a7.6 7.6 0 0 1-8.2 7.6 8.6 8.6 0 0 1-2.4-.4l-5.4 1.5 1.5-4.6a7.4 7.4 0 0 1-1.1-4.1 7.6 7.6 0 0 1 8.2-7.6 7.7 7.7 0 0 1 7.4 7.6Z"/></svg></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONFIANCE LOCALE
+       Les trois points sont tenus par des pages du site, pas par une
+       formule publicitaire : le déplacement est écrit dans les pages
+       secteurs, la propriété du site dans les garanties de la page
+       tarifs, et l'absence de traceur est vérifiable — il n'y a aucun
+       script de mesure d'audience dans ce projet, le bandeau de
+       consentement le dit déjà.
+
+       Ce que je n'ai PAS écrit : « vos données hébergées en Europe ».
+       Vos mentions légales déclarent Vercel comme hébergeur, et la
+       région de déploiement n'est fixée nulle part dans le projet.
+       Annoncer un hébergement européen serait une affirmation
+       invérifiable sur un sujet — le RGPD — où elle se retourne contre
+       vous. Dites-moi la région et je l'ajoute. -->
+  <section class="sur-foret bloc-rond confiance" aria-labelledby="confiance-t">
+    <div class="container confiance__in">
+      <div class="confiance__txt reveal">
+        <span class="eyebrow">D’ici, pour d’ici</span>
+        <h2 class="h2" id="confiance-t">Une agence d’ici,<br>pour les commerces d’ici.</h2>
+        <p class="lead">Le studio est à Sète. Ce n’est pas une adresse sur une carte&nbsp;: c’est la raison pour laquelle on peut passer vous voir.</p>
+
+        <ul class="confiance__l">
+          <li>
+            <span class="confiance__i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.6 10.4 12 3.6l8.4 6.8"/><path d="M5.6 9v10.2a1.2 1.2 0 0 0 1.2 1.2h10.4a1.2 1.2 0 0 0 1.2-1.2V9"/><path d="M9.8 20.4v-5.6h4.4v5.6"/></svg></span>
+            <span><b>On se déplace chez vous.</b> Premier rendez-vous et livraison sur place, dans tout l’Hérault. Entre les deux, la visio évite de vous faire perdre une demi-journée.</span>
+          </li>
+          <li>
+            <span class="confiance__i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="8" cy="15.8" r="4"/><path d="m10.9 13 8.3-8.3"/><path d="m16.4 7.5 2 2M14.2 9.7l2 2"/></svg></span>
+            <span><b>Vous restez propriétaire.</b> À la fin, les fichiers, le nom de domaine et tous les accès sont à votre nom. Vous partez quand vous voulez, avec tout.</span>
+          </li>
+          <li>
+            <span class="confiance__i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21.2s7.4-3.4 7.4-9V5.6L12 2.8 4.6 5.6v6.6c0 5.6 7.4 9 7.4 9Z"/><path d="m8.8 11.8 2.3 2.3 4.1-4.5"/></svg></span>
+            <span><b>Aucun traceur publicitaire.</b> Ni sur ce site, ni sur les vôtres. Pas de régie, pas de revente de données, et des mentions légales écrites pour être lues.</span>
+          </li>
+        </ul>
+
+        <div class="hero__actions">
+          <button type="button" class="btn btn--glow" data-audit>Demander mon audit gratuit</button>
+          <a href="/zone-intervention" class="link-t">Où l’on se déplace <span class="arw" aria-hidden="true">&#8599;</span></a>
+        </div>
+      </div>
+
+      <!-- Les deux visages, pour de vrai. Un site d'agence qui ne montre
+           personne ressemble à tous les autres sites d'agence. -->
+      <div class="confiance__eux reveal">
+        <div class="eux">
+          <span class="eux__photos">
+            <img src="/assets/img/matheis-rond.webp" width="74" height="74" loading="lazy" decoding="async"
+                 alt="Matheis, cofondateur de MJ Agency">
+            <img src="/assets/img/jeremy-rond.webp" width="74" height="74" loading="lazy" decoding="async"
+                 alt="Jérémy, cofondateur de MJ Agency">
+          </span>
+          <p class="eux__d">Matheis et Jérémy. Ce sont les deux personnes qui prendront votre appel, viendront vous voir et feront votre site.</p>
+          <a href="/studio" class="link-t">Le studio <span class="arw" aria-hidden="true">&#8599;</span></a>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -690,57 +905,30 @@
   </section>
   <!-- /PRIX -->
 
-  <!-- POURQUOI NOUS -->
-  <section class="container pad-y sep">
+  <!-- OUTILS CONNECTÉS
+       Des noms écrits, pas des logos. Afficher la marque d'un tiers
+       dans une bande intitulée « nos outils » laisse entendre un
+       partenariat qui n'existe pas — c'est la même règle que pour les
+       logos de collectivités. Les noms disent la même chose sans rien
+       laisser croire de faux.
+
+       Et seulement ce qu'on branche vraiment : pas de Stripe ni de
+       Shopify, qui n'apparaissent nulle part dans vos projets. -->
+  <section class="container pad-y sep" aria-labelledby="connect-t">
     <div class="sec-head reveal">
-      <span class="eyebrow">Pourquoi nous</span>
-      <h2 class="h2">Trois choses<br>qui ne se négocient pas.</h2>
+      <span class="eyebrow">Ça se branche à ce que vous avez déjà</span>
+      <h2 class="h2" id="connect-t">On connecte votre site<br>à vos outils.</h2>
+      <p class="lead">Vous ne changez pas vos habitudes. Le site vient s&rsquo;y raccorder.</p>
     </div>
-    <div class="pourquoi reveal">
-      <div class="pq">
-        <h3 class="pq__t">Sur mesure</h3>
-        <p class="pq__d">Votre site est dessiné pour votre activité. Jamais un modèle recoloré, jamais une structure pensée pour le métier d’un autre. C’est plus long à faire, et c’est ce qui se voit.</p>
-      </div>
-      <div class="pq">
-        <h3 class="pq__t">Prix clair, site à vous</h3>
-        <p class="pq__d">Le prix est annoncé avant de commencer et il ne bouge plus. Paiement en deux ou trois fois si vous préférez. À la fin, les fichiers, le domaine et les accès sont à votre nom.</p>
-      </div>
-      <div class="pq">
-        <h3 class="pq__t">Direct et local</h3>
-        <p class="pq__d">Deux associés, un seul interlocuteur, réponse sous 24 heures. Le studio est à Sète et le déplacement est gratuit dans tout l’Hérault.</p>
-      </div>
-    </div>
-
-    <!-- Les deux visages, pour de vrai. Un site d'agence qui ne montre
-         personne ressemble à tous les autres sites d'agence. -->
-    <div class="visages reveal">
-      <span class="visages__photos">
-        <img src="/assets/img/matheis-rond.webp" width="74" height="74" loading="lazy" decoding="async"
-             alt="Matheis, cofondateur de MJ Agency">
-        <img src="/assets/img/jeremy-rond.webp" width="74" height="74" loading="lazy" decoding="async"
-             alt="Jérémy, cofondateur de MJ Agency">
-      </span>
-      <p class="lead" style="max-width:46ch;margin:0">
-        Matheis et Jérémy. Ce sont les deux personnes qui prendront votre appel,
-        viendront vous voir et feront votre site.
-        <a href="/studio" class="link-t">Le studio ↗</a>
-      </p>
-    </div>
-  </section>
-
-  <!-- OUTILS COMMERÇANTS -->
-  <section class="container pad-y sep">
-    <div class="split">
-      <div class="reveal">
-        <span class="eyebrow">Pour les commerces</span>
-        <h2 class="h2 mt-m">Deux objets<br>posés près<br>de la caisse.</h2>
-      </div>
-      <div class="reveal">
-        <p class="lead">Une carte sans contact qui ouvre votre page d’avis Google d’un geste. Et une carte de fidélité digitale, sans application à installer.</p>
-        <p class="lead mt-m dim">Ils ne remplacent pas un site. Ils font le travail qu’un site ne peut pas faire&nbsp;: capter le client au moment où il est content.</p>
-        <a href="/outils-commercants" class="btn mt-m">Voir les deux outils <span class="arw" aria-hidden="true">↗</span></a>
-      </div>
-    </div>
+    <ul class="connect reveal">
+      <li><span class="connect__i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3.5" width="18" height="17" rx="3"/><path d="m12 8.2 1.5 3 3.3.5-2.4 2.3.6 3.3-3-1.6-3 1.6.6-3.3-2.4-2.3 3.3-.5Z"/></svg></span>Fiche Google Business</li>
+      <li><span class="connect__i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.5 11.6a7.6 7.6 0 0 1-8.2 7.6 8.6 8.6 0 0 1-2.4-.4l-5.4 1.5 1.5-4.6a7.4 7.4 0 0 1-1.1-4.1 7.6 7.6 0 0 1 8.2-7.6 7.7 7.7 0 0 1 7.4 7.6Z"/></svg></span>WhatsApp</li>
+      <li><span class="connect__i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.6" y="4.2" width="18.8" height="15.6" rx="2.6"/><path d="m3.4 16.6 4.4-4.1a2 2 0 0 1 2.7 0l3.9 3.6"/><path d="m13.4 14.2 1.9-1.7a2 2 0 0 1 2.7 0l2.6 2.4"/><circle cx="8.6" cy="9" r="1.3"/></svg></span>Instagram &amp; Facebook</li>
+      <li><span class="connect__i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11.1 3.2H19a1.8 1.8 0 0 1 1.8 1.8v7.9a1.8 1.8 0 0 1-.5 1.3l-6.9 6.9a1.8 1.8 0 0 1-2.6 0l-7-7a1.8 1.8 0 0 1 0-2.6l6.9-6.9a1.8 1.8 0 0 1 1.3-.5Z"/><circle cx="16.1" cy="7.9" r="1.3"/></svg></span>Votre logiciel de caisse</li>
+      <li><span class="connect__i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 6.4S10 4.6 6.6 4.6c-1.4 0-2.4.3-3.1.6v13c.7-.3 1.7-.6 3.1-.6 3.4 0 5.4 1.8 5.4 1.8"/><path d="M12 6.4s2-1.8 5.4-1.8c1.4 0 2.4.3 3.1.6v13c-.7-.3-1.7-.6-3.1-.6-3.4 0-5.4 1.8-5.4 1.8"/><path d="M12 6.4v13"/></svg></span>Votre agenda de rendez-vous</li>
+      <li><span class="connect__i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.5" y="5.5" width="19" height="13" rx="2.5"/><rect x="5.5" y="9" width="4.5" height="3.6" rx="1"/><path d="M14.6 9.6a4 4 0 0 1 0 4.8M17.2 7.8a7 7 0 0 1 0 8.4"/></svg></span>Carte NFC d&rsquo;avis</li>
+    </ul>
+    <p class="connect__n reveal">Une autre connexion&nbsp;? <button type="button" class="link-t" data-audit>Dites-nous laquelle <span class="arw" aria-hidden="true">&#8599;</span></button></p>
   </section>
 
   <!-- ANCRAGE LOCAL -->
@@ -830,15 +1018,15 @@
     </div>
   </section>
 
-  <!-- APPEL -->
-  <section class="container pad-y sep">
-    <div class="cta-band reveal">
-      <span class="eyebrow">Devis gratuit · Réponse sous 24 h</span>
-      <h2 class="h2">Parlons de votre projet.</h2>
-      <p class="lead">Trente minutes au téléphone, sans engagement. On cadre votre besoin, puis vous recevez une proposition claire, adaptée à ce que vous voulez atteindre.</p>
-      <div class="hero__actions">
-        <a href="contact.html" class="btn btn--glow">Parlons de votre projet</a>
-        <a href="tel:+33611718368" class="link-t">06 11 71 83 68</a>
+  <!-- APPEL FINAL -->
+  <section class="sur-foret bloc-rond appel" aria-labelledby="appel-t">
+    <div class="container appel__in reveal">
+      <span class="eyebrow">Gratuit et sans engagement</span>
+      <h2 class="h2" id="appel-t">Prêt à faire décoller<br>votre commerce&nbsp;?</h2>
+      <p class="lead">Trente minutes au téléphone. On cadre votre besoin, puis vous recevez une proposition claire et un prix ferme — réponse sous 24&nbsp;h.</p>
+      <div class="hero__actions appel__btns">
+        <button type="button" class="btn btn--glow" data-audit>Demander mon audit gratuit</button>
+        <a href="tel:+33611718368" class="btn">Nous appeler — 06 11 71 83 68</a>
       </div>
     </div>
   </section>
