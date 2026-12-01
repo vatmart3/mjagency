@@ -560,7 +560,7 @@ function pageTarifs() {
   return tete({
     url,
     titre: "Tarifs — création de site internet dans l'Hérault | MJ Agency",
-    desc: "Nos prix, annoncés d'avance : site one-page à partir de 690 €, vitrine 1 490 €, boutique 2 990 €, abonnement 99 €/mois. Paiement en 2 ou 3 fois, le site vous appartient.",
+    desc: "Nos prix, annoncés d'avance : one-page dès 690 €, vitrine 1 490 €, boutique 2 990 €, abonnement 99 €/mois. Paiement en 2 ou 3 fois, le site vous appartient.",
     ld: [...offreLd, faqLd(FAQ_PRIX), crumbLd([['Accueil', `${SITE}/`], ['Tarifs', url]])]
   }) + `
 <main class="wrap">
@@ -758,7 +758,7 @@ function pageCouvreur() {
   return tete({
     url,
     titre: "Couvreur Proximité 34 — étude de cas | MJ Agency",
-    desc: "Comment nous avons construit le site de Couvreur Proximité 34, couvreur zingueur à Frontignan : plus de 30 pages, 11 services, 14 communes, domaine et fiche Google compris.",
+    desc: "Le site de Couvreur Proximité 34, couvreur zingueur à Frontignan : plus de 30 pages, 11 services, 14 communes, domaine et fiche Google compris.",
     ld: [ld, crumbLd([['Accueil', `${SITE}/`], ['Réalisations', `${SITE}/work`], ['Couvreur Proximité 34', url]])]
   }) + `
 <main class="wrap">

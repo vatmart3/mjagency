@@ -26,7 +26,7 @@ const VILLES_THAU = [
                'creation-site-internet-balaruc-les-bains', 'creation-site-internet-marseillan'],
     lienPied: 'Site internet à Sète',
     titre: 'Création de site internet à Sète — agence web | MJ Agency',
-    desc: "Agence web à Sète (34200) : création de site internet sur mesure, refonte et boutique en ligne. Studio installé sur place, déplacement gratuit, prix annoncé d'avance.",
+    desc: "Agence web à Sète (34200) : création de site sur mesure, refonte et boutique en ligne. Studio sur place, déplacement gratuit, prix annoncé d'avance.",
     h1: 'Agence web à Sète,<br>création de<br>site internet',
     intro: "Nous sommes installés à Sète. Pas de plateforme à distance ni de commercial de passage : on se voit, on regarde votre activité, et on construit un site qui vous ressemble.",
     contexte: [

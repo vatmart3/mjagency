@@ -69,7 +69,7 @@ const GUIDES = [
     slug: 'fiche-google-business-sortir-dans-le-pack-local',
     titre: "Fiche Google Business : 10 actions pour sortir dans le pack local",
     titreSeo: "Fiche Google Business : sortir dans le pack local | MJ Agency",
-    desc: "Dix actions concrètes pour que votre fiche Google Business apparaisse dans les trois résultats affichés sur la carte. Guide pour commerçants et artisans de l'Hérault.",
+    desc: "Dix actions concrètes pour que votre fiche Google Business sorte dans les trois résultats de la carte. Guide pour commerçants et artisans de l'Hérault.",
     date: '2026-11-30',
     resume: "Le « pack local », ce sont les trois établissements affichés sur la carte avant tous les autres résultats. Y figurer rapporte souvent plus que dix places gagnées en dessous.",
     lecture: '7 min',

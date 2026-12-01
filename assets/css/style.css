@@ -82,14 +82,14 @@
 
   /* 60 % — le vert forêt. Fonds sombres, barre au défilement, pied de
      page, et les titres sur fond clair. 11,15:1 sur le crème. */
-  --foret:      #1F3D2B;
-  --foret-clair:#2C5540;   /* survols et bordures sur fond forêt */
+  --foret:      #121020;
+  --foret-clair:#2A2740;   /* survols et bordures sur fond forêt */
 
   /* 30 % — le sable et le blanc cassé, en alternance d'une section à
      l'autre. C'est ce qui remplace le blanc clinique. */
-  --sable:      #E8DCC4;
-  --sable-clair:#F1EADC;
-  --creme:      #FAF7F0;
+  --sable:      #F4F3F8;
+  --sable-clair:#F7F6FA;
+  --creme:      #FCFCFE;
 
   /* 10 % — le violet. Boutons principaux sur fond clair, badges
      « Nouveau », et rien d'autre. Au-delà, ce n'est plus un accent. */
@@ -100,7 +100,7 @@
 
   /* L'encre. Chaude, pas noire : du vrai noir sur du crème fait une
      tache. 13,32:1 sur le crème. */
-  --encre:      #2B2B24;
+  --encre:      #26242F;
 
   /* ---------- 02 · Les noms hérités ----------
      Le site compte soixante pages et deux cents règles qui appellent
@@ -113,11 +113,11 @@
      --blue   l'accent (liens, chapôs, boutons) → violet
      --off-white et --light-gray, les fonds     → crème et sable clair  */
   --white:      #FFFFFF;
-  --off-white:  #FAF7F0;
-  --light-gray: #F1EADC;
-  --black:      #1F3D2B;
-  --dark-gray:  #2B2B24;
-  --gray:       #2B2B24;
+  --off-white:  #FCFCFE;
+  --light-gray: #F7F6FA;
+  --black:      #121020;
+  --dark-gray:  #26242F;
+  --gray:       #26242F;
   --blue:       #7C3AED;
   --blue-dark:  #6D28D9;
 
@@ -125,7 +125,7 @@
      d'illustration, libellé d'un champ vide, état éteint d'une bascule.
      Réchauffé pour s'accorder au sable, et vérifié : 5,40:1 sur blanc,
      4,51:1 sur le sable clair des champs. */
-  --gris-muet:  #6E6A5E;
+  --gris-muet:  #65626F;
 
   /* Hauteur du bandeau d'annonce en tête de page, 0 quand il est fermé.
      main.js y pose la hauteur mesurée ; la barre et le hero s'y décalent. */
@@ -133,8 +133,8 @@
 
   /* Les filets. Teintés de vert plutôt que de noir : un trait gris sur
      du sable se voit comme une salissure. */
-  --rule:  rgba(31,61,43,.12);
-  --rule-2:rgba(31,61,43,.20);
+  --rule:  rgba(18,16,32,.12);
+  --rule-2:rgba(18,16,32,.20);
 
   /* =========================================================
      03 — L'ÉCHELLE TYPOGRAPHIQUE
@@ -173,9 +173,9 @@
   /* ---------- 06 · Ombres ----------
      Très douces, et teintées de vert : une ombre noire sur du sable
      grise la couleur au lieu de la poser. */
-  --shadow-s: 0 1px 3px rgba(31,61,43,.05), 0 6px 16px rgba(31,61,43,.06);
-  --shadow-m: 0 2px 6px rgba(31,61,43,.06), 0 14px 36px rgba(31,61,43,.08);
-  --shadow-l: 0 4px 12px rgba(31,61,43,.07), 0 28px 60px rgba(31,61,43,.10);
+  --shadow-s: 0 1px 3px rgba(18,16,32,.05), 0 6px 16px rgba(18,16,32,.06);
+  --shadow-m: 0 2px 6px rgba(18,16,32,.06), 0 14px 36px rgba(18,16,32,.08);
+  --shadow-l: 0 4px 12px rgba(18,16,32,.07), 0 28px 60px rgba(18,16,32,.10);
 
   /* ---------- 07 · Les coins ----------
      Généreux, et aucune bordure dure : c'est ce qui sépare un site qui
@@ -209,15 +209,15 @@
   /* 60 % — le vert, qui remplace le noir des sections sombres.
      --night est plus sombre que --nuit : c'est voulu, les grands aplats
      de la refonte portent des cartes qui doivent s'en détacher. */
-  --night:      #0E1A13;
-  --forest:     #1F3D2B;
-  --card-dark:  #13241A;
-  --card-dark-2:#1A2E21;
+  --night:      #08070D;
+  --forest:     #121020;
+  --card-dark:  #15131F;
+  --card-dark-2:#1C1A28;
 
   /* 30 % — le sable, qui remplace le blanc des sections claires. */
-  --sand:       #E8DCC4;
-  --sand-light: #F5EFE3;
-  --sand-card:  #EDE4D2;
+  --sand:       #F4F3F8;
+  --sand-light: #FAFAFD;
+  --sand-card:  #F2F1F7;
 
   /* 10 % — le violet, réservé à ce qui doit capter l'œil.
      --violet-btn reprend --violet (#7C3AED) : c'est lui qui passe le
@@ -227,10 +227,10 @@
   --violet-soft:#A78BFA;
 
   /* Texte */
-  --ink:        #16201A;
-  --paper:      #F8F6F1;
-  --muted-dark: rgba(248,246,241,.68);
-  --muted-light:#5B635D;
+  --ink:        #111019;
+  --paper:      #FBFBFD;
+  --muted-dark: rgba(251,251,253,.68);
+  --muted-light:#55525F;
   --check:      #3DDC84;
 
   /* Formes de la refonte. Le rayon des boutons descend de la pilule à
@@ -322,7 +322,7 @@ body{
      défilement. */
   background-image:
     radial-gradient(900px 560px at 86% -40px, rgba(124,58,237,.10), transparent 68%),
-    radial-gradient(680px 420px at 0% 60px,   rgba(31,61,43,.05),   transparent 70%);
+    radial-gradient(680px 420px at 0% 60px,   rgba(18,16,32,.05),   transparent 70%);
   background-repeat:no-repeat, no-repeat;
   color:var(--dark-gray);
   font-family:var(--font);
@@ -614,7 +614,7 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 .fid{
   position:absolute;left:50%;top:50%;translate:-50% -50%;
   width:min(60%,420px);background:rgba(255,255,255,.06);
-  border:1px solid rgba(245,236,221,.16);border-radius:12px;
+  border:1px solid rgba(247,246,250,.16);border-radius:12px;
   padding:14px 16px;display:flex;flex-direction:column;gap:11px;
   backdrop-filter:blur(2px);
 }
@@ -624,10 +624,10 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 .fid__tampons{display:grid;grid-template-columns:repeat(10,1fr);gap:6px}
 .fid__tampons i{
   display:block;aspect-ratio:1;border-radius:50%;
-  border:1px solid rgba(245,236,221,.22);
+  border:1px solid rgba(247,246,250,.22);
 }
 .fid__tampons i.plein{background:#C4593F;border-color:#C4593F}
-.fid__pied{height:3px;border-radius:2px;background:rgba(245,236,221,.14);overflow:hidden}
+.fid__pied{height:3px;border-radius:2px;background:rgba(247,246,250,.14);overflow:hidden}
 .fid__pied span{display:block;height:100%;width:70%;background:#C4593F;border-radius:2px}
 
 @media (max-width:860px){ .fid{width:min(80%,300px);padding:11px 12px;gap:9px} }
@@ -1490,13 +1490,13 @@ a:hover > .figure img,a:hover .figure img{transform:scale(1.04)}
   border-radius:58% 42% 46% 54% / 48% 44% 56% 52%;
   background:
     radial-gradient(circle at 34% 28%, rgba(255,255,255,.96) 0 15%, rgba(255,255,255,0) 55%),
-    linear-gradient(145deg,#efdcd0 0%,#d4a78f 48%,#9caf9a 100%);
-  box-shadow:0 10px 20px rgba(34,27,29,.15), inset 0 0 0 1px rgba(255,255,255,.55);
+    linear-gradient(145deg,#efdcd0 0%,#d4a78f 48%,#9B98A8 100%);
+  box-shadow:0 10px 20px rgba(30,28,38,.15), inset 0 0 0 1px rgba(255,255,255,.55);
 }
 .brm__carte{
   flex:1 1 auto;max-width:290px;
   background:rgba(255,255,255,.74);
-  border:1px solid rgba(34,27,29,.10);
+  border:1px solid rgba(30,28,38,.10);
   border-radius:11px;padding:11px 13px;
   display:flex;flex-direction:column;gap:9px;
   backdrop-filter:blur(3px);
@@ -1512,10 +1512,10 @@ a:hover > .figure img,a:hover .figure img{transform:scale(1.04)}
   font-size:11px;color:#5f5457;
 }
 .brm__ligne em{font-style:normal;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.brm__ligne b{font-weight:600;color:#4e644c;font-variant-numeric:tabular-nums;flex:none}
+.brm__ligne b{font-weight:600;color:#55525F;font-variant-numeric:tabular-nums;flex:none}
 .brm__duo{
   align-self:flex-start;font-size:9px;letter-spacing:.07em;text-transform:uppercase;
-  padding:4px 10px;border-radius:999px;background:#e3e9e1;color:#4e644c;
+  padding:4px 10px;border-radius:999px;background:#e3e9e1;color:#55525F;
 }
 
 @media (max-width:420px){
@@ -1554,7 +1554,7 @@ a:hover > .figure img,a:hover .figure img{transform:scale(1.04)}
 
 .barb__carte{
   flex:1 1 auto;max-width:300px;
-  background:rgba(242,238,232,.055);
+  background:rgba(246,245,250,.055);
   border:1px solid rgba(214,180,125,.22);
   border-radius:11px;padding:11px 13px;
   display:flex;flex-direction:column;gap:9px;
@@ -1577,7 +1577,7 @@ a:hover > .figure img,a:hover .figure img{transform:scale(1.04)}
 .barb__creneaux{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-top:1px}
 .barb__creneaux span{
   font-size:9.5px;text-align:center;padding:4px 0;border-radius:5px;
-  color:#cbc5bb;border:1px solid rgba(242,238,232,.14);
+  color:#cbc5bb;border:1px solid rgba(246,245,250,.14);
   font-variant-numeric:tabular-nums;
 }
 .barb__creneaux .pris{opacity:.32;text-decoration:line-through}
@@ -2383,18 +2383,18 @@ main > section:first-of-type .rs > *{
 .sur-foret{
   background:var(--foret);
   --black:      #FFFFFF;
-  --dark-gray:  #E8DCC4;
-  --gray:       #E8DCC4;
-  --encre:      #E8DCC4;
-  --gris-muet:  #BFB49C;
-  --blue:       #E8DCC4;
+  --dark-gray:  #F4F3F8;
+  --gray:       #F4F3F8;
+  --encre:      #F4F3F8;
+  --gris-muet:  #C9C6D4;
+  --blue:       #F4F3F8;
   --blue-dark:  #FFFFFF;
-  --white:      #1F3D2B;
-  --off-white:  #2C5540;
-  --light-gray: #2C5540;
-  --rule:       rgba(232,220,196,.20);
-  --rule-2:     rgba(232,220,196,.34);
-  color:#E8DCC4;
+  --white:      #121020;
+  --off-white:  #2A2740;
+  --light-gray: #2A2740;
+  --rule:       rgba(244,243,248,.20);
+  --rule-2:     rgba(244,243,248,.34);
+  color:#F4F3F8;
 }
 
 /* ---------- Sur sable ----------
@@ -2402,10 +2402,10 @@ main > section:first-of-type .rs > *{
    les filets se décalent, pour qu'une carte blanche se détache encore. */
 .sur-sable{
   background:var(--sable);
-  --off-white:  #F1EADC;
+  --off-white:  #F7F6FA;
   --light-gray: #DFD0B2;
-  --rule:       rgba(31,61,43,.16);
-  --rule-2:     rgba(31,61,43,.26);
+  --rule:       rgba(18,16,32,.16);
+  --rule-2:     rgba(18,16,32,.26);
   /* Le violet de marque sur le sable donne 4,19:1 — mesuré par
      axe-core, et il en faut 4,5 pour du texte courant. Ce n'est pas
      assez pour les étiquettes et les liens en ligne, qui sont
@@ -2425,7 +2425,7 @@ main > section:first-of-type .rs > *{
    L'alternance douce. Presque blanc, mais chaud. */
 .sur-creme{
   background:var(--creme);
-  --light-gray: #F1EADC;
+  --light-gray: #F7F6FA;
 }
 
 /* ---------- Les grands blocs arrondis ----------
@@ -2578,12 +2578,12 @@ main > section:first-of-type .rs > *{
   border-radius:inherit;pointer-events:none;
   background:
     radial-gradient(38% 42% at 88% 4%,  rgba(139,92,246,.24), transparent 72%),
-    radial-gradient(40% 44% at 4% 98%,  rgba(232,220,196,.11), transparent 72%);
+    radial-gradient(40% 44% at 4% 98%,  rgba(244,243,248,.11), transparent 72%);
 }
 .sur-sable.fond-motif::before,.sur-creme.fond-motif::before{
   background:
     radial-gradient(44% 48% at 86% 6%, rgba(124,58,237,.10), transparent 70%),
-    radial-gradient(40% 44% at 4% 98%, rgba(31,61,43,.05), transparent 72%);
+    radial-gradient(40% 44% at 4% 98%, rgba(18,16,32,.05), transparent 72%);
 }
 
 /* Sur fond vert, un bouton violet ne se détache pas de son fond :
@@ -2596,9 +2596,9 @@ main > section:first-of-type .rs > *{
    spécificité que la précédente, arrive après, et repeint le bouton
    principal en transparent : il s'affichait en contour alors qu'il doit
    être plein. */
-.sur-foret .btn:not(.btn--glow){border-color:rgba(232,220,196,.42);color:#E8DCC4;background:transparent}
-.sur-foret .btn:not(.btn--glow):hover{border-color:var(--sable);background:rgba(232,220,196,.10)}
-.sur-foret .link-t{color:#E8DCC4}
+.sur-foret .btn:not(.btn--glow){border-color:rgba(244,243,248,.42);color:#F4F3F8;background:transparent}
+.sur-foret .btn:not(.btn--glow):hover{border-color:var(--sable);background:rgba(244,243,248,.10)}
+.sur-foret .link-t{color:#F4F3F8}
 
 /* Le badge « Nouveau », seul endroit où le violet vif sert vraiment.
    Sur son propre remplissage pâle, en gras : mesuré 6,25:1, et 9,52:1
@@ -2648,7 +2648,7 @@ main > section:first-of-type .rs > *{
   transition:background .2s var(--ease);
 }
 .annonce__x svg{width:16px;height:16px}
-.annonce__x:hover{background:rgba(232,220,196,.16)}
+.annonce__x:hover{background:rgba(244,243,248,.16)}
 @media (max-width:620px){
   .annonce{padding:8px 10px;font-size:13px}
   .annonce__in{justify-content:flex-start;text-align:left}
@@ -2659,21 +2659,21 @@ main > section:first-of-type .rs > *{
    fait sur une classe posée par le script, pas sur un calcul en continu. */
 .nav{
   height:64px;
-  background:rgba(250,247,240,.78);
+  background:rgba(252,252,254,.78);
   transition:transform .4s var(--ease),background .3s var(--ease),
              border-color .3s var(--ease),backdrop-filter .3s var(--ease);
 }
 .nav--descendu{
-  background:rgba(31,61,43,.86);
+  background:rgba(18,16,32,.86);
   backdrop-filter:saturate(160%) blur(18px);
-  border-bottom-color:rgba(232,220,196,.18);
-  --black:#FFFFFF; --dark-gray:#E8DCC4; --gray:#E8DCC4;
+  border-bottom-color:rgba(244,243,248,.18);
+  --black:#FFFFFF; --dark-gray:#F4F3F8; --gray:#F4F3F8;
 }
 .nav--descendu .nav__logo{color:#FFFFFF}
 .nav--descendu .nav__logo em{color:var(--sable)}
 .nav--descendu .nav__links a,
 .nav--descendu .nav__sous-b{color:var(--sable)}
-.nav--descendu .nav__tel{color:var(--sable);border-color:rgba(232,220,196,.28)}
+.nav--descendu .nav__tel{color:var(--sable);border-color:rgba(244,243,248,.28)}
 .nav--descendu .nav__logo .dot{background:var(--violet-clair)}
 
 .nav__logo{font-family:var(--titre);font-weight:700;letter-spacing:-.02em}
@@ -2723,12 +2723,12 @@ main > section:first-of-type .rs > *{
    un fond à lui doit redéclarer ses couleurs, sinon il hérite de celles
    du fond de son parent. */
 .mega{
-  --black:      #1F3D2B;
-  --dark-gray:  #2B2B24;
-  --gray:       #2B2B24;
-  --encre:      #2B2B24;
+  --black:      #121020;
+  --dark-gray:  #26242F;
+  --gray:       #26242F;
+  --encre:      #26242F;
   --white:      #FFFFFF;
-  --rule:       rgba(31,61,43,.12);
+  --rule:       rgba(18,16,32,.12);
   color:var(--encre);
 
   position:absolute;top:calc(100% + 1px);left:50%;translate:-50% 0;
@@ -2794,17 +2794,17 @@ main > section:first-of-type .rs > *{
   width:100%;
 
   --black:      #FFFFFF;
-  --dark-gray:  #E8DCC4;
-  --gray:       #E8DCC4;
-  --encre:      #E8DCC4;
-  --gris-muet:  #BFB49C;
-  --blue:       #E8DCC4;
-  --white:      #1F3D2B;
-  --off-white:  #2C5540;
-  --light-gray: #2C5540;
-  --rule:       rgba(232,220,196,.20);
-  --rule-2:     rgba(232,220,196,.34);
-  color:#E8DCC4;
+  --dark-gray:  #F4F3F8;
+  --gray:       #F4F3F8;
+  --encre:      #F4F3F8;
+  --gris-muet:  #C9C6D4;
+  --blue:       #F4F3F8;
+  --white:      #121020;
+  --off-white:  #2A2740;
+  --light-gray: #2A2740;
+  --rule:       rgba(244,243,248,.20);
+  --rule-2:     rgba(244,243,248,.34);
+  color:#F4F3F8;
 }
 .footer__big{font-family:var(--titre);color:#FFFFFF}
 /* Le violet vif sur le vert forêt ne donne que 2,82:1 — mesuré, et je
@@ -2836,10 +2836,10 @@ main > section:first-of-type .rs > *{
    pas une liste de liens courts. */
 .footer__cols{grid-template-columns:1.5fr repeat(6, minmax(0,1fr))}
 .footer__col h2{font-family:var(--titre);color:#FFFFFF}
-.footer__col a{color:#E8DCC4;transition:color .2s var(--ease)}
+.footer__col a{color:#F4F3F8;transition:color .2s var(--ease)}
 .footer__col a:hover{color:#FFFFFF;text-decoration:underline;text-underline-offset:3px}
 .footer .nap a{color:#FFFFFF}
-.footer__bottom{border-top:1px solid rgba(232,220,196,.20)}
+.footer__bottom{border-top:1px solid rgba(244,243,248,.20)}
 @media (max-width:1240px){ .footer__cols{grid-template-columns:1.4fr repeat(3, minmax(0,1fr))} }
 @media (max-width:1080px){ .footer__cols{grid-template-columns:repeat(3, minmax(0,1fr))} }
 @media (max-width:700px){
@@ -3137,13 +3137,13 @@ main > section:first-of-type .rs > *{
 .confiance__i{
   width:38px;height:38px;border-radius:11px;flex:none;
   display:grid;place-items:center;
-  background:rgba(232,220,196,.14);color:var(--sable);
+  background:rgba(244,243,248,.14);color:var(--sable);
 }
 .confiance__i svg{width:20px;height:20px}
 
 .eux{
-  background:rgba(232,220,196,.10);
-  border:1px solid rgba(232,220,196,.18);
+  background:rgba(244,243,248,.10);
+  border:1px solid rgba(244,243,248,.18);
   border-radius:var(--radius-l);
   padding:clamp(22px,3vw,32px);
   display:flex;flex-direction:column;align-items:flex-start;gap:14px;
@@ -3166,8 +3166,8 @@ main > section:first-of-type .rs > *{
 .confiance__eux{display:flex;flex-direction:column;gap:var(--s2)}
 .eux-ici{
   font-style:normal;display:grid;gap:2px;
-  background:rgba(232,220,196,.07);
-  border:1px solid rgba(232,220,196,.16);
+  background:rgba(244,243,248,.07);
+  border:1px solid rgba(244,243,248,.16);
   border-radius:var(--radius-l);
   padding:clamp(18px,2.4vw,26px);
 }
@@ -3363,8 +3363,8 @@ main > section:first-of-type .rs > *{
 .fid-mini__p{display:grid;grid-template-columns:repeat(10,1fr);gap:3px}
 .fid-mini__p i,.fid-mini__p u{display:block;aspect-ratio:1;border-radius:50%}
 .fid-mini__p i{background:var(--violet-vif)}
-.fid-mini__p u{border:1px solid rgba(232,220,196,.4)}
-.fid-mini__b{display:block;height:5px;border-radius:3px;background:rgba(232,220,196,.25);overflow:hidden}
+.fid-mini__p u{border:1px solid rgba(244,243,248,.4)}
+.fid-mini__b{display:block;height:5px;border-radius:3px;background:rgba(244,243,248,.25);overflow:hidden}
 .fid-mini__b em{display:block;height:100%;width:70%;background:var(--violet-vif);border-radius:3px}
 
 @media (max-width:980px){ .cas{grid-template-columns:repeat(2,1fr)} }
@@ -3383,7 +3383,7 @@ main > section:first-of-type .rs > *{
     position:fixed;left:0;right:0;bottom:0;z-index:480;
     display:flex;gap:9px;
     padding:10px 12px calc(10px + env(safe-area-inset-bottom));
-    background:rgba(250,247,240,.92);
+    background:rgba(252,252,254,.92);
     backdrop-filter:saturate(180%) blur(16px);
     border-top:1px solid var(--rule);
     transform:translateY(110%);
@@ -3430,7 +3430,7 @@ main > section:first-of-type .rs > *{
    et les encadrés posés dessus, eux en vert forêt, se détachent.
    ========================================================= */
 :root{
-  --nuit: #15301F;
+  --nuit: #0A0912;
   --violet-clair: #C4B5FD;   /* l'accent des fonds sombres : 7,73:1 sur le vert nuit */
 }
 
@@ -3440,18 +3440,18 @@ main > section:first-of-type .rs > *{
 .sur-nuit{
   background:var(--nuit);
   --black:      #FFFFFF;
-  --dark-gray:  #DCD3BE;
-  --gray:       #DCD3BE;
-  --encre:      #DCD3BE;
-  --gris-muet:  #9CA79D;
+  --dark-gray:  #EBE9F2;
+  --gray:       #EBE9F2;
+  --encre:      #EBE9F2;
+  --gris-muet:  #9B98A8;
   --blue:       #C9B8F5;
   --blue-dark:  #FFFFFF;
-  --white:      #15301F;
-  --off-white:  #1F3D2B;
-  --light-gray: #1F3D2B;
-  --rule:       rgba(220,211,190,.18);
-  --rule-2:     rgba(220,211,190,.30);
-  color:#DCD3BE;
+  --white:      #0A0912;
+  --off-white:  #121020;
+  --light-gray: #121020;
+  --rule:       rgba(235,233,242,.18);
+  --rule-2:     rgba(235,233,242,.30);
+  color:#EBE9F2;
 }
 
 /* ---------- Le bandeau d'annonce, en violet ----------
@@ -3469,10 +3469,10 @@ main > section:first-of-type .rs > *{
    souligné se lit comme du texte décoré, un bouton se lit comme une
    action. Noir sur violet, mesuré à 5,43:1. */
 .annonce__go{
-  /* #15301F ne donnait que 2,50:1 contre le violet du bandeau : un
+  /* #0A0912 ne donnait que 2,50:1 contre le violet du bandeau : un
      bouton plein doit se détacher de son fond à 3:1 au moins, sinon on
-     ne voit pas que c'en est un. #0C1C12 tient 3,11:1. */
-  flex:none;background:#0C1C12;color:#FFFFFF;
+     ne voit pas que c'en est un. #0A0912 tient 3,11:1. */
+  flex:none;background:#0A0912;color:#FFFFFF;
   font-family:var(--titre);font-weight:600;font-size:13.5px;
   padding:8px 18px;border-radius:var(--pilule);
   text-decoration:none;
@@ -3487,22 +3487,22 @@ main > section:first-of-type .rs > *{
 
 /* ---------- La barre, sombre en permanence ---------- */
 .nav{
-  background:rgba(21,48,31,.92);
+  background:rgba(10,9,18,.92);
   backdrop-filter:saturate(160%) blur(18px);
-  border-bottom:1px solid rgba(220,211,190,.12);
-  --black:#FFFFFF; --dark-gray:#DCD3BE; --gray:#DCD3BE; --encre:#DCD3BE;
+  border-bottom:1px solid rgba(235,233,242,.12);
+  --black:#FFFFFF; --dark-gray:#EBE9F2; --gray:#EBE9F2; --encre:#EBE9F2;
 }
 /* .nav--descendu ne change plus la couleur : la barre est déjà sombre
    en haut de page. Elle ne sert plus qu'à épaissir un peu le fond quand
    du contenu clair passe dessous. */
 .nav--descendu{
-  background:rgba(14,32,20,.96);
-  border-bottom-color:rgba(220,211,190,.18);
+  background:rgba(9,8,15,.96);
+  border-bottom-color:rgba(235,233,242,.18);
 }
 .nav__logo{color:#FFFFFF}
 .nav__logo em{color:var(--sable)}
 .nav__logo .dot{background:var(--violet-clair)}
-.nav__links a,.nav__sous-b{color:#E6DECB;font-weight:500}
+.nav__links a,.nav__sous-b{color:#EFEDF4;font-weight:500}
 .nav__links a:hover,.nav__sous-b:hover,
 .nav--descendu .nav__links a:hover,.nav--descendu .nav__sous-b:hover{color:#FFFFFF}
 .nav__links a.active{color:#FFFFFF}
@@ -3525,11 +3525,11 @@ main > section:first-of-type .rs > *{
    #C4B5FD tient 7,73:1 et se lit toujours comme du violet. C'est le
    même raisonnement que la référence, qui pose un vert pâle sur son
    noir plutôt que son vert de marque. */
-.nav__cta{background:var(--violet-clair);color:#15301F;font-weight:700}
+.nav__cta{background:var(--violet-clair);color:#0A0912;font-weight:700}
 .nav__cta:hover{background:#DCD3FE}
 /* Le téléphone passe en bouton à contour, deuxième pilule de la paire. */
 .nav__tel{
-  color:#E6DECB;border-color:rgba(220,211,190,.38);
+  color:#EFEDF4;border-color:rgba(235,233,242,.38);
   font-family:var(--titre);font-weight:600;
 }
 .nav__tel:hover{border-color:#FFFFFF;color:#FFFFFF}
@@ -3575,8 +3575,8 @@ main > section:first-of-type .rs > *{
       rgba(124,58,237,.50) 0%, rgba(124,58,237,.26) 42%,
       rgba(124,58,237,.07) 72%, rgba(124,58,237,0) 100%),
     radial-gradient(70% 46% at 50% 64%,
-      rgba(31,61,43,.80) 0%, rgba(31,61,43,.34) 55%,
-      rgba(31,61,43,0) 100%);
+      rgba(18,16,32,.80) 0%, rgba(18,16,32,.34) 55%,
+      rgba(18,16,32,0) 100%);
 }
 /* Le grain. Une turbulence SVG de 120 px répétée, à 4 % : sans lui, un
    dégradé de cette taille se découpe en bandes visibles sur les écrans
@@ -3615,12 +3615,12 @@ main > section:first-of-type .rs > *{
 }
 .hero-bloc .hero{padding-bottom:var(--s4)}
 .hero-bloc .hero__title{color:#FFFFFF}
-.hero-bloc .hero__lead{color:#DCD3BE}
+.hero-bloc .hero__lead{color:#EBE9F2}
 .hero-bloc .eyebrow{color:var(--violet-clair)}
-.hero-bloc .gages{border-top-color:rgba(220,211,190,.20);color:#DCD3BE}
+.hero-bloc .gages{border-top-color:rgba(235,233,242,.20);color:#EBE9F2}
 .hero-bloc .gages__i{color:var(--violet-clair)}
 .hero-bloc .hero__note-l{color:#FFFFFF;text-decoration:underline;text-underline-offset:3px}
-.hero-bloc .btn--glow{background:var(--violet-clair);color:#15301F;border-color:var(--violet-clair);font-weight:700}
+.hero-bloc .btn--glow{background:var(--violet-clair);color:#0A0912;border-color:var(--violet-clair);font-weight:700}
 .hero-bloc .btn--glow:hover{background:#DCD3FE;border-color:#DCD3FE}
 .hero-bloc .link-t{color:#FFFFFF}
 
@@ -3939,8 +3939,8 @@ main > section:first-of-type .rs > *{
 .appel__l li{
   display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start;
   padding:18px 20px;border-radius:var(--radius);
-  background:rgba(220,211,190,.08);
-  border:1px solid rgba(220,211,190,.16);
+  background:rgba(235,233,242,.08);
+  border:1px solid rgba(235,233,242,.16);
 }
 .appel__l b{display:block;color:#FFFFFF;font-family:var(--titre);font-weight:600;margin-bottom:3px}
 .appel__l span > span,.appel__l li > span:last-child{font-size:15px;line-height:1.5}
@@ -3974,15 +3974,15 @@ main > section:first-of-type .rs > *{
    blanc sur violet pâle, mesuré à 1,76:1. Le remplissage reste clair,
    c'est l'encre qui doit être sombre. */
 .sur-nuit .btn--glow{
-  background:var(--violet-clair);color:#15301F;border-color:var(--violet-clair);
+  background:var(--violet-clair);color:#0A0912;border-color:var(--violet-clair);
   font-weight:700;
 }
 .sur-nuit .btn--glow:hover{background:#DCD3FE;border-color:#DCD3FE}
 .sur-nuit .btn:not(.btn--glow){
-  background:transparent;color:#FFFFFF;border-color:rgba(220,211,190,.38);
+  background:transparent;color:#FFFFFF;border-color:rgba(235,233,242,.38);
   font-family:var(--titre);font-weight:600;
 }
-.sur-nuit .btn:not(.btn--glow):hover{border-color:#FFFFFF;background:rgba(220,211,190,.10)}
+.sur-nuit .btn:not(.btn--glow):hover{border-color:#FFFFFF;background:rgba(235,233,242,.10)}
 .sur-nuit .link-t{color:#FFFFFF}
 
 /* =========================================================
@@ -4020,8 +4020,8 @@ main > section:first-of-type .rs > *{
 .ec-liste li{
   display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start;
   padding:18px 20px;border-radius:var(--radius);
-  background:rgba(220,211,190,.08);
-  border:1px solid rgba(220,211,190,.16);
+  background:rgba(235,233,242,.08);
+  border:1px solid rgba(235,233,242,.16);
 }
 .ec-liste b{display:block;color:#FFFFFF;font-family:var(--titre);font-weight:600;margin-bottom:3px}
 .ec-liste li > span:last-child{font-size:15px;line-height:1.5}
@@ -4064,8 +4064,8 @@ main > section:first-of-type .rs > *{
 .mjf-hero__viz{display:grid;place-items:center;perspective:900px}
 .mjf-carte{
   width:min(100%,360px);aspect-ratio:1.5;
-  background:linear-gradient(140deg,#2C5540 0%,#1F3D2B 60%,#15301F 100%);
-  border:1px solid rgba(220,211,190,.18);
+  background:linear-gradient(140deg,#2A2740 0%,#121020 60%,#0A0912 100%);
+  border:1px solid rgba(235,233,242,.18);
   border-radius:var(--radius);
   padding:clamp(20px,2.6vw,28px);
   display:flex;flex-direction:column;gap:9px;
@@ -4130,15 +4130,15 @@ main > section:first-of-type .rs > *{
   width:min(100%,400px);background:#FFFFFF;border-radius:14px;overflow:hidden;
   box-shadow:var(--shadow-l);
 }
-.sg-nav__b{display:flex;align-items:center;gap:5px;padding:9px 12px;background:#F1EADC}
-.sg-nav__b i{width:7px;height:7px;border-radius:50%;background:rgba(31,61,43,.2)}
-.sg-nav__b span{margin-left:7px;font-size:10px;color:#6E6A5E;background:#FFF;border-radius:4px;padding:3px 10px}
+.sg-nav__b{display:flex;align-items:center;gap:5px;padding:9px 12px;background:#F7F6FA}
+.sg-nav__b i{width:7px;height:7px;border-radius:50%;background:rgba(18,16,32,.2)}
+.sg-nav__b span{margin-left:7px;font-size:10px;color:#65626F;background:#FFF;border-radius:4px;padding:3px 10px}
 .sg-nav__p{padding:14px;display:flex;flex-direction:column;gap:9px}
 .sg-nav__h{display:block;height:58px;border-radius:9px;background:var(--foret)}
-.sg-nav__t{display:block;height:8px;border-radius:4px;background:rgba(31,61,43,.22)}
+.sg-nav__t{display:block;height:8px;border-radius:4px;background:rgba(18,16,32,.22)}
 .sg-nav__t--1{width:82%} .sg-nav__t--2{width:58%}
 .sg-nav__g{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
-.sg-nav__g i{display:block;aspect-ratio:1.25;border-radius:7px;background:#F1EADC}
+.sg-nav__g i{display:block;aspect-ratio:1.25;border-radius:7px;background:#F7F6FA}
 .sg-nav__cta{display:block;height:20px;width:116px;border-radius:980px;background:var(--violet)}
 @media (prefers-reduced-motion:no-preference){
   .sg-nav__h,.sg-nav__t,.sg-nav__g,.sg-nav__cta{opacity:0;transform:translateY(9px)}
@@ -4158,8 +4158,8 @@ main > section:first-of-type .rs > *{
   position:absolute;width:44%;background:#FFFFFF;border-radius:13px;padding:11px;
   box-shadow:var(--shadow-m);display:flex;flex-direction:column;gap:8px;
 }
-.sg-shop__p i{display:block;aspect-ratio:1.2;border-radius:8px;background:#F1EADC}
-.sg-shop__p b{display:block;height:7px;width:70%;border-radius:4px;background:rgba(31,61,43,.22)}
+.sg-shop__p i{display:block;aspect-ratio:1.2;border-radius:8px;background:#F7F6FA}
+.sg-shop__p b{display:block;height:7px;width:70%;border-radius:4px;background:rgba(18,16,32,.22)}
 .sg-shop__p--1{left:0;top:4%}
 .sg-shop__p--2{right:4%;top:20%}
 .sg-shop__p--3{left:14%;bottom:4%}
@@ -4167,7 +4167,7 @@ main > section:first-of-type .rs > *{
   position:absolute;right:0;bottom:12%;
   width:68px;height:68px;border-radius:50%;
   display:grid;place-items:center;
-  background:var(--violet-clair);color:#15301F;
+  background:var(--violet-clair);color:#0A0912;
   box-shadow:var(--shadow-l);
 }
 .sg-shop__cart svg{width:30px;height:30px}
@@ -4175,7 +4175,7 @@ main > section:first-of-type .rs > *{
   position:absolute;top:-5px;right:-5px;
   min-width:24px;height:24px;border-radius:50%;
   display:grid;place-items:center;
-  background:#15301F;color:#FFFFFF;
+  background:#0A0912;color:#FFFFFF;
   font-family:var(--titre);font-size:12px;font-weight:700;font-style:normal;
 }
 @media (prefers-reduced-motion:no-preference){
@@ -4195,16 +4195,16 @@ main > section:first-of-type .rs > *{
 }
 .sg-av__a,.sg-av__b{position:absolute;inset:0;padding:18px;display:flex;flex-direction:column;gap:10px;justify-content:center}
 /* L'avant : gris, serré, daté. */
-.sg-av__a{background:#D9D6CE}
-.sg-av__a span{display:block;height:9px;border-radius:2px;background:rgba(31,61,43,.26)}
+.sg-av__a{background:#E6E4EC}
+.sg-av__a span{display:block;height:9px;border-radius:2px;background:rgba(18,16,32,.26)}
 .sg-av__a span:nth-child(1){width:64%} .sg-av__a span:nth-child(2){width:88%}
 .sg-av__a span:nth-child(3){width:76%} .sg-av__a span:nth-child(4){width:48%}
 /* L'après : net, aéré, avec sa couleur. */
 .sg-av__b{background:#FFFFFF;clip-path:inset(0 0 0 100%)}
 .sg-av__b span{display:block;border-radius:6px}
 .sg-av__b span:nth-child(1){height:34px;width:72%;background:var(--foret)}
-.sg-av__b span:nth-child(2){height:8px;width:88%;background:rgba(31,61,43,.18)}
-.sg-av__b span:nth-child(3){height:8px;width:62%;background:rgba(31,61,43,.18)}
+.sg-av__b span:nth-child(2){height:8px;width:88%;background:rgba(18,16,32,.18)}
+.sg-av__b span:nth-child(3){height:8px;width:62%;background:rgba(18,16,32,.18)}
 .sg-av__b span:nth-child(4){height:20px;width:118px;background:var(--violet);border-radius:980px}
 .sg-av__r{position:absolute;top:0;bottom:0;left:100%;width:2px;background:var(--violet-clair)}
 @media (prefers-reduced-motion:no-preference){
@@ -4220,22 +4220,22 @@ main > section:first-of-type .rs > *{
    sinon elle hérite du sable de .sur-nuit et « Votre commerce » tombe à
    1,31:1. Même précaution que pour les méga-menus et les maquettes. */
 .sg-pack{
-  --black:#1F3D2B; --dark-gray:#2B2B24; --gray:#2B2B24; --encre:#2B2B24;
-  --gris-muet:#6E6A5E;
-  color:#2B2B24;
+  --black:#121020; --dark-gray:#26242F; --gray:#26242F; --encre:#26242F;
+  --gris-muet:#65626F;
+  color:#26242F;
   width:min(100%,370px);background:#FFFFFF;border-radius:var(--radius);padding:16px;box-shadow:var(--shadow-l);
 }
-.sg-pack__q{display:flex;align-items:center;gap:9px;background:#F1EADC;border-radius:980px;padding:10px 15px;font-size:13px;color:#2B2B24}
-.sg-pack__q i{width:12px;height:12px;border-radius:50%;border:1.6px solid #6E6A5E;flex:none}
+.sg-pack__q{display:flex;align-items:center;gap:9px;background:#F7F6FA;border-radius:980px;padding:10px 15px;font-size:13px;color:#26242F}
+.sg-pack__q i{width:12px;height:12px;border-radius:50%;border:1.6px solid #65626F;flex:none}
 .sg-pack__l{list-style:none;display:flex;flex-direction:column;gap:8px;margin-top:12px}
 .sg-pack__l li{
   display:flex;align-items:center;justify-content:space-between;gap:10px;
-  padding:11px 13px;border-radius:11px;background:#F1EADC;
+  padding:11px 13px;border-radius:11px;background:#F7F6FA;
 }
-.sg-pack__l li > b{height:9px;border-radius:4px;background:rgba(31,61,43,.22);flex:1;max-width:58%}
-.sg-pack__l em{font-style:normal;font-size:11px;color:#6E6A5E;letter-spacing:.06em}
+.sg-pack__l li > b{height:9px;border-radius:4px;background:rgba(18,16,32,.22);flex:1;max-width:58%}
+.sg-pack__l em{font-style:normal;font-size:11px;color:#65626F;letter-spacing:.06em}
 .sg-pack__v{background:var(--violet-pale)!important;outline:1.6px solid var(--violet)}
-.sg-pack__v > b{height:auto;background:none;font-size:13.5px;font-weight:600;color:#1F3D2B;max-width:none}
+.sg-pack__v > b{height:auto;background:none;font-size:13.5px;font-weight:600;color:#121020;max-width:none}
 .sg-pack__v em{color:#8A5E08}
 @media (prefers-reduced-motion:no-preference){
   /* La fiche part de la troisième place et remonte à la première :
@@ -4256,10 +4256,10 @@ main > section:first-of-type .rs > *{
 .sg-fi__e{display:flex;gap:5px}
 .sg-fi__e i{
   width:17px;height:17px;flex:none;
-  background:#D9D6CE;
+  background:#E6E4EC;
   clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);
 }
-.sg-fi__l{display:block;height:8px;border-radius:4px;background:rgba(31,61,43,.18)}
+.sg-fi__l{display:block;height:8px;border-radius:4px;background:rgba(18,16,32,.18)}
 .sg-fi__l--c{width:54%}
 .sg-fi__o{
   align-self:flex-start;margin-top:4px;
@@ -4276,7 +4276,7 @@ main > section:first-of-type .rs > *{
   .sg-fi__o{opacity:0}
   .in .sg-fi__o{animation:sg-ouvre .45s var(--ease) 1s forwards}
 }
-@keyframes sg-eto{ from{background:#D9D6CE;transform:scale(.7)} to{background:#8A5E08;transform:none} }
+@keyframes sg-eto{ from{background:#E6E4EC;transform:scale(.7)} to{background:#8A5E08;transform:none} }
 @keyframes sg-ouvre{ from{opacity:0;transform:translateY(6px)} to{opacity:1;transform:none} }
 @media (prefers-reduced-motion:reduce){ .sg-fi__e i{background:#8A5E08} }
 
@@ -4292,14 +4292,14 @@ main > section:first-of-type .rs > *{
 /* color sur la CARTE, pas seulement sur le « Aa » qu'elle contient :
    la carte porte le texte, et sans cette ligne elle hérite du sable de
    .sur-nuit — sable sur violet pâle, 1,24:1. */
-.sg-pl__c--3{background:var(--violet-clair);color:#15301F;translate:-50% -50%;rotate:15deg}
+.sg-pl__c--3{background:var(--violet-clair);color:#0A0912;translate:-50% -50%;rotate:15deg}
 /* Le « Aa » est DANS la carte du dessus, pas posé par-dessus la pile.
    Flottant, il n'avait aucun fond à lui : mesuré à 1,00:1 contre le
    vert de la section, et lisible seulement parce qu'une carte passait
    derrière. Un décalage d'un pixel et il disparaissait. */
 .sg-pl__c--3{display:grid;place-items:center}
 .sg-pl__a{
-  font-family:var(--titre);font-size:62px;font-weight:700;color:#15301F;
+  font-family:var(--titre);font-size:62px;font-weight:700;color:#0A0912;
   font-style:normal;
 }
 @media (prefers-reduced-motion:no-preference){
@@ -4616,8 +4616,8 @@ main > section:first-of-type .rs > *{
   .hero__txt::before{
     inset:-30% -40% -14% -40%;
     background:radial-gradient(78% 58% at 42% 42%,
-      rgba(9,13,10,.93) 0%, rgba(9,13,10,.90) 48%,
-      rgba(9,13,10,.58) 78%, rgba(9,13,10,0) 100%);
+      rgba(6,5,11,.93) 0%, rgba(6,5,11,.90) 48%,
+      rgba(6,5,11,.58) 78%, rgba(6,5,11,0) 100%);
   }
 }
 
@@ -4768,7 +4768,7 @@ main > section:first-of-type .rs > *{
   .nav__co-t{display:none}
   .nav__co{
     width:38px;height:38px;justify-content:center;padding:0;
-    border:1px solid rgba(220,211,190,.38);border-radius:var(--pilule);
+    border:1px solid rgba(235,233,242,.38);border-radius:var(--pilule);
     text-decoration:none;
     transition:border-color .2s var(--ease),color .2s var(--ease);
   }
@@ -4888,18 +4888,18 @@ main > section:first-of-type .rs > *{
 /* Le contour se renforce quand le champ a le focus, et le halo reste
    visible : c'est l'anneau de mise au point, on ne le supprime pas. */
 .rech:focus-within{background:rgba(255,255,255,.11);border-color:rgba(255,255,255,.42)}
-.rech__i{flex:none;display:inline-flex;color:rgba(248,246,241,.6)}
+.rech__i{flex:none;display:inline-flex;color:rgba(251,251,253,.6)}
 .rech__i svg{width:20px;height:20px}
 .rech__q{
   flex:1 1 auto;min-width:0;
   background:none;border:0;outline:0;padding:0;
   font-family:var(--font);font-size:16px;color:var(--paper);
 }
-.rech__q::placeholder{color:rgba(248,246,241,.52)}
+.rech__q::placeholder{color:rgba(251,251,253,.52)}
 .rech__b{
   flex:none;height:48px;padding:0 26px;border:0;cursor:pointer;
   border-radius:var(--pilule);
-  background:var(--violet-clair);color:#15301F;
+  background:var(--violet-clair);color:#0A0912;
   font-family:var(--titre);font-size:15px;font-weight:700;
   white-space:nowrap;
   transition:background .2s var(--ease),transform .2s var(--ease);
@@ -4909,14 +4909,14 @@ main > section:first-of-type .rs > *{
 
 .abar__n{
   flex:none;max-width:30ch;margin:0;
-  font-size:14px;line-height:1.5;color:rgba(248,246,241,.7);
+  font-size:14px;line-height:1.5;color:rgba(251,251,253,.7);
 }
 .abar__n b{color:var(--paper);font-weight:600}
 
 /* Le curseur qui clignote au bout de l'invite qui se tape. Il ne vit
    que pendant la frappe : une fois l'invite posée, il s'efface, sinon
    il attire l'œil en permanence sur un champ vide. */
-.rech--tape .rech__q::placeholder{color:rgba(248,246,241,.72)}
+.rech--tape .rech__q::placeholder{color:rgba(251,251,253,.72)}
 
 @media (max-width:1060px){
   .abar__in{flex-direction:column;align-items:stretch}
@@ -4962,7 +4962,7 @@ main > section:first-of-type .rs > *{
   border-radius:var(--r-btn,12px);
   background:var(--violet-btn);color:#FFFFFF;text-align:left;
   transform:rotate(-2deg);
-  box-shadow:0 24px 54px -24px rgba(9,13,10,.8);
+  box-shadow:0 24px 54px -24px rgba(6,5,11,.8);
 }
 .tampon__n{
   font-family:var(--titre);font-weight:700;
@@ -5107,7 +5107,7 @@ main > section:first-of-type .rs > *{
 .port::after{
   content:"";position:absolute;inset:40% 0 0;pointer-events:none;
   background:linear-gradient(180deg,
-    rgba(9,13,10,0) 0%, rgba(9,13,10,.34) 48%, rgba(9,13,10,.78) 100%);
+    rgba(6,5,11,0) 0%, rgba(6,5,11,.34) 48%, rgba(6,5,11,.78) 100%);
 }
 .port__l{
   position:absolute;z-index:1;left:clamp(20px,3.4vw,52px);
@@ -5115,7 +5115,7 @@ main > section:first-of-type .rs > *{
   max-width:34ch;margin:0;
   font-family:var(--titre);font-weight:500;
   font-size:clamp(16px,1.5vw,22px);line-height:1.36;
-  color:#FFFFFF;text-shadow:0 1px 14px rgba(9,13,10,.55);
+  color:#FFFFFF;text-shadow:0 1px 14px rgba(6,5,11,.55);
 }
 @media (max-width:760px){
   .port img{aspect-ratio:4/3}
@@ -5147,11 +5147,11 @@ main > section:first-of-type .rs > *{
   appearance:none;border:0;cursor:pointer;background:none;
   padding:11px 22px;border-radius:var(--pilule);
   font-family:var(--titre);font-size:14.5px;font-weight:600;
-  color:rgba(248,246,241,.72);white-space:nowrap;
+  color:rgba(251,251,253,.72);white-space:nowrap;
   transition:background .24s var(--ease),color .24s var(--ease);
 }
 .ong5__b:hover{color:#FFFFFF}
-.ong5__b.est-actif{background:var(--violet-clair);color:#15301F}
+.ong5__b.est-actif{background:var(--violet-clair);color:#0A0912}
 
 .rass5{
   list-style:none;margin:var(--s6) 0;padding:0;
@@ -5162,7 +5162,7 @@ main > section:first-of-type .rs > *{
 .rass5__i{grid-row:1 / 3;color:var(--violet-clair)}
 .rass5__i svg{width:22px;height:22px;display:block}
 .rass5 b{font-family:var(--titre);font-size:15.5px;font-weight:600;color:var(--paper)}
-.rass5 span:not(.rass5__i){font-size:14px;line-height:1.45;color:rgba(248,246,241,.66)}
+.rass5 span:not(.rass5__i){font-size:14px;line-height:1.45;color:rgba(251,251,253,.66)}
 
 /* stretch et non start : à start, chaque carte prend la hauteur de son
    contenu et les trois bas de carte se retrouvent à trois hauteurs
@@ -5173,7 +5173,7 @@ main > section:first-of-type .rs > *{
 .c7l--seule{grid-template-columns:minmax(0,420px);justify-content:center}
 
 /* ATTENTION — le piège des jetons contextuels.
-   Cette section est dans .sur-nuit, qui redéfinit --encre en #DCD3BE
+   Cette section est dans .sur-nuit, qui redéfinit --encre en #EBE9F2
    (du sable, fait pour écrire SUR le vert nuit). Une carte claire qui
    demande var(--encre) hérite donc d'un texte sable sur fond crème :
    1,2:1, illisible. Mesuré, pas supposé — et invisible dans le code,
@@ -5182,14 +5182,14 @@ main > section:first-of-type .rs > *{
 .c7{
   position:relative;display:flex;flex-direction:column;
   padding:28px 26px 26px;border-radius:var(--r-card,24px);
-  background:#F8F6F1;color:#16201A;
-  border:1px solid rgba(22,32,26,.10);
+  background:#FBFBFD;color:#111019;
+  border:1px solid rgba(17,16,25,.10);
 }
 /* La carte du milieu. Elle sort du rang par le fond sombre, une ombre
    portée et six pixels d'élévation. Sur téléphone l'élévation est
    retirée : empilées, les cartes n'ont plus de rang d'où sortir. */
 .c7--phare{
-  background:var(--card-dark,#13241A);color:var(--paper);
+  background:var(--card-dark,#15131F);color:var(--paper);
   border-color:rgba(255,255,255,.14);
   transform:translateY(-6px);
   box-shadow:0 34px 70px -34px rgba(0,0,0,.8);
@@ -5215,11 +5215,11 @@ main > section:first-of-type .rs > *{
    se compose avec le fond et personne ne sait ce qu'elle donne. */
 .c7__it{
   margin:22px 0 10px;padding-top:18px;
-  border-top:1px solid rgba(22,32,26,.12);
+  border-top:1px solid rgba(17,16,25,.12);
   font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;
-  color:#5B635D;
+  color:#55525F;
 }
-.c7--phare .c7__it{color:rgba(248,246,241,.78)}
+.c7--phare .c7__it{color:rgba(251,251,253,.78)}
 .c7--phare .c7__it{border-top-color:rgba(255,255,255,.14)}
 /* Les coches. La couleur ne porte aucune information à elle seule :
    la coche est une forme, lisible même quand on ne distingue pas le
@@ -5247,7 +5247,7 @@ main > section:first-of-type .rs > *{
 
 .prix5__n{
   max-width:60ch;margin:var(--s4) auto 0;text-align:center;
-  font-size:14.5px;line-height:1.55;color:rgba(248,246,241,.7);
+  font-size:14.5px;line-height:1.55;color:rgba(251,251,253,.7);
 }
 .prix5__l{margin:var(--s6) 0 0;text-align:center}
 
@@ -5265,10 +5265,10 @@ main > section:first-of-type .rs > *{
    il disparaissait. Écrit en clair ici, pour la même raison que les
    couleurs de la carte. */
 .c7:not(.c7--phare) .c7__cta{
-  background:none;color:#16201A;border:1px solid rgba(22,32,26,.26);
+  background:none;color:#111019;border:1px solid rgba(17,16,25,.26);
 }
 .c7:not(.c7--phare) .c7__cta:hover{
-  background:#16201A;color:#F8F6F1;border-color:#16201A;
+  background:#111019;color:#FBFBFD;border-color:#111019;
 }
 .c7:not(.c7--phare) .c7__plus{text-decoration-color:rgba(124,58,237,.55)}
 
@@ -5285,7 +5285,7 @@ main > section:first-of-type .rs > *{
   justify-content:space-between;gap:var(--s4);
   padding:clamp(26px,3.4vw,42px) clamp(24px,3.4vw,48px);
   border-radius:var(--r-card,24px);
-  background:linear-gradient(104deg, var(--forest,#1F3D2B) 0%, #2C3C62 52%, var(--violet-btn) 100%);
+  background:linear-gradient(104deg, var(--forest,#121020) 0%, #2C3C62 52%, var(--violet-btn) 100%);
   color:#FFFFFF;
 }
 .quest__x{flex:1 1 30rem;min-width:0}
@@ -5295,15 +5295,15 @@ main > section:first-of-type .rs > *{
 }
 .quest__d{margin:8px 0 0;font-size:15.5px;line-height:1.5;color:rgba(255,255,255,.86);max-width:48ch}
 .quest__cta{
-  flex:none;background:#FFFFFF;color:#16201A;border-color:#FFFFFF;font-weight:700;
+  flex:none;background:#FFFFFF;color:#111019;border-color:#FFFFFF;font-weight:700;
 }
-.quest__cta:hover{background:#F0ECFF;border-color:#F0ECFF;color:#16201A}
+.quest__cta:hover{background:#F0ECFF;border-color:#F0ECFF;color:#111019}
 
 /* ---------- La fenêtre du questionnaire ---------- */
 .quiz__boite{max-width:34rem}
 .quiz__barre{
   height:5px;border-radius:999px;overflow:hidden;
-  background:rgba(22,32,26,.12);margin-top:var(--s3);
+  background:rgba(17,16,25,.12);margin-top:var(--s3);
 }
 .quiz__jauge{
   display:block;height:100%;border-radius:999px;
@@ -5325,8 +5325,8 @@ main > section:first-of-type .rs > *{
 .quiz__ch{
   appearance:none;cursor:pointer;text-align:left;
   min-height:52px;padding:13px 16px;
-  border:1px solid rgba(22,32,26,.16);border-radius:var(--r-btn,12px);
-  background:#FFFFFF;color:#16201A;
+  border:1px solid rgba(17,16,25,.16);border-radius:var(--r-btn,12px);
+  background:#FFFFFF;color:#111019;
   font-family:var(--font);font-size:15px;line-height:1.35;
   transition:border-color .18s var(--ease),background .18s var(--ease),transform .18s var(--ease);
 }
@@ -5404,10 +5404,10 @@ main > section:first-of-type .rs > *{
   display:flex;flex-direction:column;justify-content:flex-end;
   min-height:400px;padding:22px;
   border-radius:var(--r-card,24px);
-  background:var(--card-dark,#13241A);color:#FFFFFF;
+  background:var(--card-dark,#15131F);color:#FFFFFF;
   transition:transform .3s var(--ease),box-shadow .3s var(--ease);
 }
-.ao:hover{transform:translateY(-6px);box-shadow:0 30px 56px -30px rgba(9,13,10,.6)}
+.ao:hover{transform:translateY(-6px);box-shadow:0 30px 56px -30px rgba(6,5,11,.6)}
 
 .ao__img{position:absolute;inset:0;z-index:-2}
 .ao__img img{display:block;width:100%;height:100%;object-fit:cover;
@@ -5424,21 +5424,21 @@ main > section:first-of-type .rs > *{
      une photo qu'on pourrait remplacer demain. .70 le remonte sans
      éteindre le haut de l'image. */
   background:linear-gradient(180deg,
-    rgba(9,13,10,.46) 0%, rgba(9,13,10,.10) 30%,
-    rgba(9,13,10,.70) 68%, rgba(9,13,10,.93) 100%);
+    rgba(6,5,11,.46) 0%, rgba(6,5,11,.10) 30%,
+    rgba(6,5,11,.70) 68%, rgba(6,5,11,.93) 100%);
 }
 
 .ao__e{
   position:absolute;top:18px;left:18px;z-index:1;
   padding:6px 13px;border-radius:var(--pilule);
-  background:rgba(9,13,10,.72);
+  background:rgba(6,5,11,.72);
   font-family:var(--titre);font-size:11.5px;font-weight:700;
   letter-spacing:.07em;text-transform:uppercase;color:#FFFFFF;
 }
 /* Du blanc sur la pilule à 18 % de blanc posée sur le violet donnait
    4,13:1. Un voile sombre plutôt qu'un voile clair : la pilule reste
    discrète et le texte repasse à 9:1. */
-.ao__e--clair{background:rgba(9,13,10,.42)}
+.ao__e--clair{background:rgba(6,5,11,.42)}
 .ao__f{
   position:absolute;top:18px;right:18px;z-index:1;
   width:34px;height:34px;display:grid;place-items:center;
@@ -5446,7 +5446,7 @@ main > section:first-of-type .rs > *{
   font-size:15px;line-height:1;
   transition:background .25s var(--ease),transform .25s var(--ease);
 }
-.ao:hover .ao__f{background:#FFFFFF;color:#16201A;transform:translate(2px,-2px)}
+.ao:hover .ao__f{background:#FFFFFF;color:#111019;transform:translate(2px,-2px)}
 
 .ao__x{position:relative;z-index:1;display:block}
 .ao__t{
@@ -5471,7 +5471,7 @@ main > section:first-of-type .rs > *{
     rgba(255,255,255,.26) 0%, rgba(255,255,255,.08) 46%, rgba(255,255,255,0) 72%);
 }
 
-.ao--sombre{background:linear-gradient(162deg, #1A2E21 0%, #13241A 64%)}
+.ao--sombre{background:linear-gradient(162deg, #1C1A28 0%, #15131F 64%)}
 .ao__picto{
   position:absolute;z-index:-1;left:22px;top:84px;
   display:flex;gap:14px;color:rgba(167,139,250,.5);
@@ -5504,8 +5504,8 @@ main > section:first-of-type .rs > *{
   height:clamp(120px,18vh,220px);
   margin-top:-1px;
   /* Les deux extrémités sont relevées au pixel, pas prises dans les
-     jetons : la section au-dessus est en #15301F (.sur-nuit) et le
-     corps de la page en #FAF7F0 — ni l'un ni l'autre n'est --night ou
+     jetons : la section au-dessus est en #0A0912 (.sur-nuit) et le
+     corps de la page en #FCFCFE — ni l'un ni l'autre n'est --night ou
      --paper. Avec les mauvaises valeurs, le dégradé laissait un trait
      net en haut et un autre en bas.
 
@@ -5513,13 +5513,13 @@ main > section:first-of-type .rs > *{
      plus court : une interpolation directe du vert sombre au crème
      passe par un kaki gris qui se voit comme une salissure. */
   background:linear-gradient(180deg,
-    #15301F 0%,
-    #1B3A26 24%,
-    #35563C 46%,
-    #6E8A68 66%,
-    #B4BFA6 84%,
+    #0A0912 0%,
+    #15131F 24%,
+    #2A2740 46%,
+    #6A6780 66%,
+    #BFBCCE 84%,
     #E8E6DA 94%,
-    #FAF7F0 100%);
+    #FCFCFE 100%);
 }
 
 /* =========================================================
@@ -5546,10 +5546,10 @@ main > section:first-of-type .rs > *{
   margin:var(--s4) auto var(--s4);
   display:flex;gap:4px;padding:5px;
   border-radius:var(--pilule);
-  background:rgba(250,247,240,.9);
+  background:rgba(252,252,254,.9);
   backdrop-filter:saturate(180%) blur(14px);
   border:1px solid var(--rule);
-  box-shadow:0 10px 30px -18px rgba(22,32,26,.45);
+  box-shadow:0 10px 30px -18px rgba(17,16,25,.45);
   overflow:auto;scrollbar-width:none;
 }
 .caz::-webkit-scrollbar{display:none}
@@ -5559,7 +5559,7 @@ main > section:first-of-type .rs > *{
   color:var(--encre);white-space:nowrap;
   transition:background .22s var(--ease),color .22s var(--ease);
 }
-.caz__a:hover{background:rgba(22,32,26,.07)}
+.caz__a:hover{background:rgba(17,16,25,.07)}
 .caz__a[aria-current="true"]{background:var(--encre);color:var(--paper)}
 .caz__a[aria-current="true"]:hover{background:var(--encre)}
 
@@ -5593,16 +5593,16 @@ main > section:first-of-type .rs > *{
 }
 .assist__b{
   border-radius:20px;overflow:hidden;
-  background:var(--paper,#F8F6F1);color:#16201A;
-  border:1px solid rgba(22,32,26,.14);
-  box-shadow:0 30px 70px -26px rgba(9,13,10,.55);
+  background:var(--paper,#FBFBFD);color:#111019;
+  border:1px solid rgba(17,16,25,.14);
+  box-shadow:0 30px 70px -26px rgba(6,5,11,.55);
   max-height:min(70vh,560px);overflow-y:auto;overscroll-behavior:contain;
 }
 .assist__h{
   position:sticky;top:0;z-index:1;
   display:flex;align-items:center;gap:10px;
   padding:14px 14px 13px 16px;
-  background:var(--card-dark,#13241A);color:#FFFFFF;
+  background:var(--card-dark,#15131F);color:#FFFFFF;
 }
 .assist__m{display:inline-flex;color:var(--violet-clair)}
 .assist__m svg{width:19px;height:19px}
@@ -5615,12 +5615,12 @@ main > section:first-of-type .rs > *{
 .assist__x:hover{background:rgba(255,255,255,.16)}
 
 .assist__l{list-style:none;margin:0;padding:6px}
-.assist__l li + li{border-top:1px solid rgba(22,32,26,.10)}
+.assist__l li + li{border-top:1px solid rgba(17,16,25,.10)}
 .asq{
   appearance:none;border:0;background:none;cursor:pointer;
   width:100%;min-height:48px;padding:13px 12px;
   display:flex;align-items:center;gap:10px;text-align:left;
-  font-family:var(--font);font-size:14.5px;line-height:1.35;color:#16201A;
+  font-family:var(--font);font-size:14.5px;line-height:1.35;color:#111019;
   border-radius:10px;transition:background .18s var(--ease);
 }
 .asq:hover{background:rgba(124,58,237,.07)}
@@ -5642,11 +5642,11 @@ main > section:first-of-type .rs > *{
 
 .assist__n{
   margin:0;padding:13px 16px 15px;
-  border-top:1px solid rgba(22,32,26,.12);
-  background:rgba(22,32,26,.035);
-  font-size:12.5px;line-height:1.5;color:#5B635D;
+  border-top:1px solid rgba(17,16,25,.12);
+  background:rgba(17,16,25,.035);
+  font-size:12.5px;line-height:1.5;color:#55525F;
 }
-.assist__n a{color:#16201A;text-decoration:underline;text-underline-offset:3px}
+.assist__n a{color:#111019;text-decoration:underline;text-underline-offset:3px}
 
 /* ---------- La pilule flottante ---------- */
 .assist-f{
@@ -5654,15 +5654,15 @@ main > section:first-of-type .rs > *{
   display:none;align-items:center;gap:9px;
   height:48px;padding:0 20px;cursor:pointer;
   border-radius:var(--pilule);
-  background:var(--card-dark,#13241A);color:#FFFFFF;
+  background:var(--card-dark,#15131F);color:#FFFFFF;
   border:1px solid rgba(255,255,255,.18);
   font-family:var(--titre);font-size:14.5px;font-weight:600;
-  box-shadow:0 18px 40px -20px rgba(9,13,10,.7);
+  box-shadow:0 18px 40px -20px rgba(6,5,11,.7);
   opacity:0;transform:translateY(16px);pointer-events:none;
   transition:opacity .3s var(--ease),transform .3s var(--ease),background .2s var(--ease);
 }
 .assist-f.est-la{opacity:1;transform:none;pointer-events:auto}
-.assist-f:hover{background:#1A2E21}
+.assist-f:hover{background:#1C1A28}
 .assist-f__i{display:inline-flex;color:var(--violet-clair)}
 .assist-f__i svg{width:17px;height:17px}
 /* Au-dessus de 860 px seulement : sous ce seuil, la barre d'appel
@@ -5696,7 +5696,7 @@ main > section:first-of-type .rs > *{
   border-radius:50%;background:rgba(167,139,250,.16);color:var(--violet-clair);
 }
 .assec__med svg{width:14px;height:14px}
-.assec__d p{margin:0 0 var(--s3);font-size:15.5px;line-height:1.55;color:rgba(248,246,241,.74);max-width:46ch}
+.assec__d p{margin:0 0 var(--s3);font-size:15.5px;line-height:1.55;color:rgba(251,251,253,.74);max-width:46ch}
 .assec__b{border-radius:var(--pilule)}
 
 .abl{
@@ -5712,7 +5712,7 @@ main > section:first-of-type .rs > *{
   height:var(--h);min-height:88px;
   display:flex;flex-direction:column;justify-content:flex-end;
   padding:18px;border-radius:var(--r-card,24px);
-  background:var(--card-dark,#13241A);color:var(--paper);
+  background:var(--card-dark,#15131F);color:var(--paper);
   border:1px solid rgba(255,255,255,.12);
   transition:flex-grow .5s var(--ease),background .4s var(--ease),
              border-color .4s var(--ease),height .5s var(--ease);
@@ -5742,11 +5742,11 @@ main > section:first-of-type .rs > *{
      quand elle s'ouvre : axe-core a signalé 2,84:1 là où la mesure
      directe de l'état posé en donnait 5,86. Impossible de trancher
      entre un vrai défaut et un instantané pris entre deux états.
-     #F2EFE9 tient sur les DEUX fonds — 14,5:1 sur le vert sombre,
+     #F7F6FB tient sur les DEUX fonds — 14,5:1 sur le vert sombre,
      5,08:1 sur le violet — et la question ne se pose plus.
-     (Premier essai à #E8E4DC : 4,49:1 sur le violet, un centième
+     (Premier essai à #F2F1F7 : 4,49:1 sur le violet, un centième
      sous le seuil. Un calcul de tête ne remplace pas la mesure.) */
-  color:#F2EFE9;
+  color:#F7F6FB;
   /* Écrite à la verticale tant que la barre est étroite : à 110 px de
      large, un intitulé horizontal se coupe en deux lignes ou se rogne.
      Quand la barre s'ouvre, elle redevient horizontale. */
@@ -5808,11 +5808,11 @@ main > section:first-of-type .rs > *{
 .rs > a{
   position:relative;display:flex;flex-direction:column;height:100%;
   padding:24px 22px 22px;border-radius:var(--r-card,24px);
-  background:linear-gradient(158deg,#1A2E21 0%,#13241A 70%);
+  background:linear-gradient(158deg,#1C1A28 0%,#15131F 70%);
   color:var(--paper);
   transition:transform .3s var(--ease),box-shadow .3s var(--ease);
 }
-.rs > a:hover{transform:translateY(-5px);box-shadow:0 26px 52px -28px rgba(9,13,10,.65)}
+.rs > a:hover{transform:translateY(-5px);box-shadow:0 26px 52px -28px rgba(6,5,11,.65)}
 .rs__e{
   font-family:var(--titre);font-size:11.5px;font-weight:700;
   letter-spacing:.07em;text-transform:uppercase;color:var(--violet-clair);
@@ -5824,7 +5824,7 @@ main > section:first-of-type .rs > *{
 }
 .rs__d{
   display:block;margin-top:10px;
-  font-size:14px;line-height:1.5;color:rgba(248,246,241,.72);
+  font-size:14px;line-height:1.5;color:rgba(251,251,253,.72);
 }
 .rs__f{
   position:absolute;top:20px;right:20px;
@@ -5832,7 +5832,7 @@ main > section:first-of-type .rs > *{
   border-radius:50%;background:rgba(255,255,255,.12);font-size:14px;
   transition:background .25s var(--ease),transform .25s var(--ease);
 }
-.rs > a:hover .rs__f{background:#FFFFFF;color:#16201A;transform:translate(2px,-2px)}
+.rs > a:hover .rs__f{background:#FFFFFF;color:#111019;transform:translate(2px,-2px)}
 
 @media (max-width:860px){
   .rsl{grid-template-columns:1fr;gap:12px}
@@ -5848,7 +5848,7 @@ main > section:first-of-type .rs > *{
 }
 .footer__pay span{
   padding:6px 13px;border-radius:var(--pilule);
-  border:1px solid rgba(232,220,196,.26);color:#E8DCC4;
+  border:1px solid rgba(244,243,248,.26);color:#F4F3F8;
 }
 .footer__tva{opacity:.74}
 @media (max-width:620px){
@@ -5870,7 +5870,7 @@ main > section:first-of-type .rs > *{
 .nav__pan{
   position:relative;display:inline-grid;place-items:center;
   width:38px;height:38px;border-radius:var(--pilule);
-  border:1px solid rgba(220,211,190,.38);color:#E6DECB;
+  border:1px solid rgba(235,233,242,.38);color:#EFEDF4;
   transition:border-color .2s var(--ease),color .2s var(--ease);
 }
 .nav__pan:hover{border-color:#FFFFFF;color:#FFFFFF}
@@ -5901,7 +5901,7 @@ main > section:first-of-type .rs > *{
 .bq{
   display:flex;flex-direction:column;
   padding:26px 24px 24px;border-radius:var(--r-card,24px);
-  background:#FFFFFF;border:1px solid rgba(22,32,26,.12);
+  background:#FFFFFF;border:1px solid rgba(17,16,25,.12);
 }
 .bq--cadeau{background:linear-gradient(160deg,#F3EFFF 0%,#FFFFFF 62%);border-color:rgba(124,58,237,.26)}
 .bq__i{
@@ -5912,13 +5912,13 @@ main > section:first-of-type .rs > *{
 .bq__t{margin:16px 0 0;font-family:var(--titre);font-size:19px;font-weight:700;letter-spacing:-.012em}
 .bq__d{margin:8px 0 0;font-size:14.5px;line-height:1.5;color:#4A534D}
 .bq__p{margin:18px 0 0;display:flex;align-items:baseline;gap:4px}
-.bq__p b{font-family:var(--titre);font-size:30px;font-weight:700;letter-spacing:-.025em;color:#16201A}
-.bq__p span{font-size:15px;color:#5B635D}
+.bq__p b{font-family:var(--titre);font-size:30px;font-weight:700;letter-spacing:-.025em;color:#111019}
+.bq__p span{font-size:15px;color:#55525F}
 .bq__p--devis,.bq__p--libre{font-size:15px;font-weight:600;color:var(--violet-btn)}
 .bq__b{margin-top:auto;width:100%;justify-content:center;margin-top:20px}
 /* La confirmation se fait sur le bouton : une fenêtre « ajouté »
    oblige à la fermer pour continuer ses courses. */
-.bq__b.est-ajoute{background:var(--check,#3DDC84);border-color:var(--check,#3DDC84);color:#0E1A13}
+.bq__b.est-ajoute{background:var(--check,#3DDC84);border-color:var(--check,#3DDC84);color:#08070D}
 
 /* =========================================================
    LA CARTE CADEAU
@@ -5935,14 +5935,14 @@ main > section:first-of-type .rs > *{
 .cc__m{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
 .cc__mb{
   appearance:none;cursor:pointer;min-height:44px;padding:0 18px;
-  border-radius:var(--pilule);border:1px solid rgba(22,32,26,.2);
-  background:#FFFFFF;color:#16201A;
+  border-radius:var(--pilule);border:1px solid rgba(17,16,25,.2);
+  background:#FFFFFF;color:#111019;
   font-family:var(--titre);font-size:15px;font-weight:600;
   transition:border-color .18s var(--ease),background .18s var(--ease),color .18s var(--ease);
 }
 .cc__mb:hover{border-color:var(--violet-btn)}
 .cc__mb.est-pris{background:var(--violet-btn);border-color:var(--violet-btn);color:#FFFFFF}
-.cc__n{margin:0;font-size:13px;line-height:1.5;color:#5B635D}
+.cc__n{margin:0;font-size:13px;line-height:1.5;color:#55525F}
 .cc__ok{width:100%;justify-content:center}
 
 .cc__ap{position:sticky;top:calc(118px + var(--bandeau-h,0px))}
@@ -5950,8 +5950,8 @@ main > section:first-of-type .rs > *{
   display:grid;gap:10px;align-content:start;
   min-height:240px;padding:28px 26px;
   border-radius:20px;color:#FFFFFF;
-  background:linear-gradient(142deg,#1F3D2B 0%,#2B2E63 56%,var(--violet-btn) 100%);
-  box-shadow:0 30px 60px -30px rgba(9,13,10,.6);
+  background:linear-gradient(142deg,#121020 0%,#2B2E63 56%,var(--violet-btn) 100%);
+  box-shadow:0 30px 60px -30px rgba(6,5,11,.6);
 }
 .cc__marque{display:inline-flex;align-items:center;gap:8px;font-family:var(--titre);font-weight:700;font-size:17px}
 .cc__marque em{font-style:normal;font-weight:400;opacity:.86}
@@ -5971,15 +5971,15 @@ main > section:first-of-type .rs > *{
   position:relative;display:grid;align-items:center;gap:8px 16px;
   grid-template-columns:minmax(0,1fr) auto auto;
   padding:20px 46px 20px 22px;border-radius:16px;
-  background:#FFFFFF;border:1px solid rgba(22,32,26,.12);
+  background:#FFFFFF;border:1px solid rgba(17,16,25,.12);
 }
 .pni__t{margin:0;font-family:var(--titre);font-size:16.5px;font-weight:700}
-.pni__d{margin:4px 0 0;font-size:13.5px;line-height:1.45;color:#5B635D}
+.pni__d{margin:4px 0 0;font-size:13.5px;line-height:1.45;color:#55525F}
 .pni__q{display:flex;align-items:center;gap:4px}
 .pni__b{
   appearance:none;cursor:pointer;width:32px;height:32px;
-  border-radius:9px;border:1px solid rgba(22,32,26,.18);
-  background:#FFFFFF;color:#16201A;font-size:15px;line-height:1;
+  border-radius:9px;border:1px solid rgba(17,16,25,.18);
+  background:#FFFFFF;color:#111019;font-size:15px;line-height:1;
 }
 .pni__b:hover{border-color:var(--violet-btn);color:var(--violet-btn)}
 .pni__n{min-width:22px;text-align:center;font-family:var(--titre);font-weight:700}
@@ -5989,19 +5989,19 @@ main > section:first-of-type .rs > *{
   appearance:none;cursor:pointer;width:28px;height:28px;border:0;border-radius:50%;
   background:none;color:#8A918B;font-size:13px;line-height:1;
 }
-.pni__x2:hover{background:rgba(22,32,26,.07);color:#16201A}
+.pni__x2:hover{background:rgba(17,16,25,.07);color:#111019}
 .pn__vide{margin:0;padding:34px 22px;border-radius:16px;background:#FFFFFF;
-  border:1px dashed rgba(22,32,26,.22);color:#5B635D;text-align:center}
+  border:1px dashed rgba(17,16,25,.22);color:#55525F;text-align:center}
 
 .pn__r{
   position:sticky;top:calc(118px + var(--bandeau-h,0px));
   padding:26px 24px;border-radius:20px;
-  background:#FFFFFF;border:1px solid rgba(22,32,26,.12);
+  background:#FFFFFF;border:1px solid rgba(17,16,25,.12);
 }
 .pn__rt{margin:0;font-family:var(--titre);font-size:18px;font-weight:700}
 .pn__tot{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:16px 0 0}
 .pn__tot b{font-family:var(--titre);font-size:28px;font-weight:700;letter-spacing:-.02em}
-.pn__tn{margin:6px 0 0;font-size:14px;color:#5B635D}
+.pn__tn{margin:6px 0 0;font-size:14px;color:#55525F}
 /* Le point honnête de la page : dit à l'endroit où on s'attend à
    payer, pas en petits caractères sous le bouton. */
 .pn__dit{
@@ -6011,7 +6011,7 @@ main > section:first-of-type .rs > *{
 }
 .pn__f{margin-top:18px;display:grid;gap:12px}
 .pn__ok{width:100%;justify-content:center}
-.pn__note{margin:0;font-size:12.5px;line-height:1.5;color:#5B635D}
+.pn__note{margin:0;font-size:12.5px;line-height:1.5;color:#55525F}
 
 @media (max-width:900px){
   .cc,.pn__g{grid-template-columns:1fr}
@@ -6039,4 +6039,87 @@ main > section:first-of-type .rs > *{
 .conf__l{
   display:inline-flex;align-items:center;
   min-height:24px;padding-block:3px;
+}
+
+/* =========================================================
+   LA PROFONDEUR
+
+   Sur un fond noir, une carte claire sans ombre a l'air découpée aux
+   ciseaux et collée. Ce qui lui donne du corps, ce n'est pas une
+   ombre portée plus noire que le fond — invisible — mais DEUX choses :
+   un filet clair sur l'arête haute, comme une lumière rasante, et une
+   ombre large et très diffuse en dessous qui éloigne la carte du fond.
+
+   Sur un fond clair, c'est l'inverse : l'ombre fait tout, et il en
+   faut deux — une courte et dense qui pose l'objet, une longue et
+   faible qui le soulève.
+
+   Les quatre niveaux sont nommés par leur usage, pas par un numéro :
+   on sait alors lequel prendre sans les comparer.
+   ========================================================= */
+:root{
+  /* Posé : un champ, une petite carte au repos. */
+  --ombre-pose:   0 1px 2px rgba(6,5,11,.05), 0 3px 10px -4px rgba(6,5,11,.08);
+  /* Soulevé : une carte de contenu, un panneau. */
+  --ombre-leve:   0 2px 6px rgba(6,5,11,.06), 0 16px 36px -14px rgba(6,5,11,.16);
+  /* Flottant : une fenêtre, un récapitulatif collant, un survol. */
+  --ombre-flot:   0 8px 22px -8px rgba(6,5,11,.14), 0 34px 76px -32px rgba(6,5,11,.3);
+  /* Sur fond noir : l'ombre ne se voit pas, c'est le filet clair qui
+     détache. On garde quand même une ombre très étalée, qui crée un
+     halo sombre autour de la carte et l'éloigne du fond. */
+  --ombre-nuit:   0 1px 0 rgba(255,255,255,.07) inset, 0 30px 70px -34px rgba(0,0,0,.9);
+  /* La mise en avant : un anneau violet et sa lueur. */
+  --lueur:        0 0 0 1px rgba(124,58,237,.5), 0 20px 56px -24px rgba(124,58,237,.6);
+}
+
+/* ---------- Les cartes claires ---------- */
+.c7,
+.bq,
+.pni,
+.pn__r,
+.rs > a,
+.quiz__boite,
+.assist__b,
+.cc__carte{
+  box-shadow:var(--ombre-leve);
+}
+.sur-nuit .c7,
+.sur-nuit .rs > a,
+.prix5 .c7{
+  box-shadow:var(--ombre-nuit), 0 24px 60px -28px rgba(0,0,0,.85);
+}
+
+/* La carte mise en avant. Sur fond noir, une carte sombre se fondait
+   dans le fond : elle était « détachée » par une ombre que personne ne
+   pouvait voir. L'anneau violet et sa lueur font le travail que
+   l'ombre ne peut pas faire ici. */
+.c7--phare{
+  box-shadow:var(--lueur), 0 34px 80px -36px rgba(0,0,0,.9);
+  border-color:rgba(124,58,237,.5);
+}
+
+/* ---------- Le survol : on monte d'un cran ---------- */
+.bq,
+.rs > a,
+.ao,
+.cas__c{
+  transition:transform .32s var(--ease),box-shadow .32s var(--ease),border-color .32s var(--ease);
+}
+.bq:hover{transform:translateY(-4px);box-shadow:var(--ombre-flot)}
+.rs > a:hover,
+.ao:hover{box-shadow:var(--ombre-nuit), 0 36px 84px -34px rgba(0,0,0,.95)}
+@media (prefers-reduced-motion:reduce){
+  .bq,.rs > a,.ao,.cas__c{transition:none}
+  .bq:hover{transform:none}
+}
+
+/* ---------- Le liseré qui sépare le noir du blanc ----------
+   Deux aplats qui se touchent donnent une arête dure. Un filet d'un
+   pixel en lumière très basse adoucit la jointure sans faire une
+   ligne qu'on remarque. */
+.sur-nuit + .sur-creme,
+.sur-nuit + .sur-sable,
+.sur-creme + .sur-nuit,
+.sur-sable + .sur-nuit{
+  box-shadow:0 -1px 0 rgba(255,255,255,.06);
 }

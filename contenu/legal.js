@@ -69,6 +69,18 @@ function pageLegale({ slug, titre, desc, h1, chapo, corps }, NAV, MENU, PIED, BA
 <meta name="theme-color" content="#FFFFFF">
 <meta name="color-scheme" content="light">
 <meta name="robots" content="index, follow">
+<!-- Open Graph. Les deux pages légales en étaient dépourvues : partagées
+     dans une conversation, elles n'affichaient ni titre, ni résumé, ni
+     image — juste une adresse nue. Ce sont pourtant les pages qu'on
+     envoie en lien quand quelqu'un demande qui édite le site. -->
+<meta property="og:type" content="article">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="MJ Agency">
+<meta property="og:title" content="${titre} | MJ Agency">
+<meta property="og:description" content="${desc}">
+<meta property="og:url" content="${SITE}/${slug}">
+<meta property="og:image" content="${SITE}/assets/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23FFFFFF'/%3E%3Ctext x='50' y='68' font-family='Arial' font-weight='700' font-size='54' fill='%230D0D0F' text-anchor='middle'%3EMJ%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="/assets/css/style.css">
 
