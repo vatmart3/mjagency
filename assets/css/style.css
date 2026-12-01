@@ -3665,3 +3665,232 @@ main > section:first-of-type .rs > *{
   .mjf__l{grid-template-columns:1fr}
   .mjf-carte{transform:none}
 }
+
+/* =========================================================
+   LES SIGNATURES DES PAGES SERVICES
+
+   Six ouvertures distinctes, chacune avec son illustration dessinée et
+   son animation. Toutes se déclenchent sur .in — le même observateur
+   que le reste du site — et toutes s'arrêtent sous
+   prefers-reduced-motion, où l'illustration reste à son état final.
+   ========================================================= */
+.sg-hero{
+  padding-top:calc(104px + var(--bandeau-h));
+  padding-bottom:clamp(44px,6vw,80px);
+  margin-bottom:var(--s6);
+}
+.sg-hero__in{
+  display:grid;grid-template-columns:1.05fr .95fr;
+  gap:clamp(32px,5vw,72px);align-items:center;margin-top:var(--s3);
+}
+.sg-hero__txt .display{font-size:clamp(30px,3.9vw,50px);line-height:1.06;color:#FFFFFF;margin-top:10px}
+.sg-hero__txt .lead{margin-top:var(--s3);max-width:42ch}
+.sg-hero__txt .prix-ligne{margin-top:var(--s2);color:var(--violet-clair);font-family:var(--titre);font-weight:600}
+.sg-hero .fil a,.sg-hero .fil [aria-current]{color:var(--sable)}
+.sg-hero__viz{display:grid;place-items:center;min-height:min(44vw,340px)}
+@media (max-width:900px){
+  .sg-hero__in{grid-template-columns:1fr}
+  .sg-hero__viz{order:2;min-height:0}
+}
+
+/* ---------- 1 · Site vitrine : le navigateur qui se construit ---------- */
+.sg-nav{
+  width:min(100%,400px);background:#FFFFFF;border-radius:14px;overflow:hidden;
+  box-shadow:var(--shadow-l);
+}
+.sg-nav__b{display:flex;align-items:center;gap:5px;padding:9px 12px;background:#F1EADC}
+.sg-nav__b i{width:7px;height:7px;border-radius:50%;background:rgba(31,61,43,.2)}
+.sg-nav__b span{margin-left:7px;font-size:10px;color:#6E6A5E;background:#FFF;border-radius:4px;padding:3px 10px}
+.sg-nav__p{padding:14px;display:flex;flex-direction:column;gap:9px}
+.sg-nav__h{display:block;height:58px;border-radius:9px;background:var(--foret)}
+.sg-nav__t{display:block;height:8px;border-radius:4px;background:rgba(31,61,43,.22)}
+.sg-nav__t--1{width:82%} .sg-nav__t--2{width:58%}
+.sg-nav__g{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.sg-nav__g i{display:block;aspect-ratio:1.25;border-radius:7px;background:#F1EADC}
+.sg-nav__cta{display:block;height:20px;width:116px;border-radius:980px;background:var(--violet)}
+@media (prefers-reduced-motion:no-preference){
+  .sg-nav__h,.sg-nav__t,.sg-nav__g,.sg-nav__cta{opacity:0;transform:translateY(9px)}
+  .in .sg-nav__h,.in .sg-nav__t,.in .sg-nav__g,.in .sg-nav__cta{
+    opacity:1;transform:none;transition:opacity .5s var(--ease),transform .5s var(--ease);
+  }
+  .in .sg-nav__h{transition-delay:.10s}
+  .in .sg-nav__t--1{transition-delay:.22s}
+  .in .sg-nav__t--2{transition-delay:.30s}
+  .in .sg-nav__g{transition-delay:.40s}
+  .in .sg-nav__cta{transition-delay:.54s}
+}
+
+/* ---------- 2 · Boutique : le panier qui se remplit ---------- */
+.sg-shop{position:relative;width:min(100%,380px);aspect-ratio:1.15}
+.sg-shop__p{
+  position:absolute;width:44%;background:#FFFFFF;border-radius:13px;padding:11px;
+  box-shadow:var(--shadow-m);display:flex;flex-direction:column;gap:8px;
+}
+.sg-shop__p i{display:block;aspect-ratio:1.2;border-radius:8px;background:#F1EADC}
+.sg-shop__p b{display:block;height:7px;width:70%;border-radius:4px;background:rgba(31,61,43,.22)}
+.sg-shop__p--1{left:0;top:4%}
+.sg-shop__p--2{right:4%;top:20%}
+.sg-shop__p--3{left:14%;bottom:4%}
+.sg-shop__cart{
+  position:absolute;right:0;bottom:12%;
+  width:68px;height:68px;border-radius:50%;
+  display:grid;place-items:center;
+  background:var(--violet-clair);color:#15301F;
+  box-shadow:var(--shadow-l);
+}
+.sg-shop__cart svg{width:30px;height:30px}
+.sg-shop__cart em{
+  position:absolute;top:-5px;right:-5px;
+  min-width:24px;height:24px;border-radius:50%;
+  display:grid;place-items:center;
+  background:#15301F;color:#FFFFFF;
+  font-family:var(--titre);font-size:12px;font-weight:700;font-style:normal;
+}
+@media (prefers-reduced-motion:no-preference){
+  .sg-shop__p{opacity:0;transform:translateY(14px) scale(.96)}
+  .in .sg-shop__p{opacity:1;transform:none;transition:opacity .5s var(--ease),transform .5s var(--ease)}
+  .in .sg-shop__p--1{transition-delay:.10s}
+  .in .sg-shop__p--2{transition-delay:.22s}
+  .in .sg-shop__p--3{transition-delay:.34s}
+  .sg-shop__cart{opacity:0;transform:scale(.6)}
+  .in .sg-shop__cart{opacity:1;transform:none;transition:opacity .4s var(--ease) .5s,transform .5s cubic-bezier(.34,1.56,.64,1) .5s}
+}
+
+/* ---------- 3 · Refonte : le volet qui découvre ---------- */
+.sg-av{
+  position:relative;width:min(100%,400px);aspect-ratio:1.4;
+  border-radius:14px;overflow:hidden;box-shadow:var(--shadow-l);
+}
+.sg-av__a,.sg-av__b{position:absolute;inset:0;padding:18px;display:flex;flex-direction:column;gap:10px;justify-content:center}
+/* L'avant : gris, serré, daté. */
+.sg-av__a{background:#D9D6CE}
+.sg-av__a span{display:block;height:9px;border-radius:2px;background:rgba(31,61,43,.26)}
+.sg-av__a span:nth-child(1){width:64%} .sg-av__a span:nth-child(2){width:88%}
+.sg-av__a span:nth-child(3){width:76%} .sg-av__a span:nth-child(4){width:48%}
+/* L'après : net, aéré, avec sa couleur. */
+.sg-av__b{background:#FFFFFF;clip-path:inset(0 0 0 100%)}
+.sg-av__b span{display:block;border-radius:6px}
+.sg-av__b span:nth-child(1){height:34px;width:72%;background:var(--foret)}
+.sg-av__b span:nth-child(2){height:8px;width:88%;background:rgba(31,61,43,.18)}
+.sg-av__b span:nth-child(3){height:8px;width:62%;background:rgba(31,61,43,.18)}
+.sg-av__b span:nth-child(4){height:20px;width:118px;background:var(--violet);border-radius:980px}
+.sg-av__r{position:absolute;top:0;bottom:0;left:100%;width:2px;background:var(--violet-clair)}
+@media (prefers-reduced-motion:no-preference){
+  .in .sg-av__b{animation:sg-av 1.5s var(--ease) .35s forwards}
+  .in .sg-av__r{animation:sg-av-r 1.5s var(--ease) .35s forwards}
+}
+@keyframes sg-av{ to{clip-path:inset(0 0 0 0)} }
+@keyframes sg-av-r{ to{left:0} }
+@media (prefers-reduced-motion:reduce){ .sg-av__b{clip-path:none} .sg-av__r{display:none} }
+
+/* ---------- 4 · Référencement local : la remontée ---------- */
+/* La fiche a SON fond blanc : elle doit reprendre les jetons clairs,
+   sinon elle hérite du sable de .sur-nuit et « Votre commerce » tombe à
+   1,31:1. Même précaution que pour les méga-menus et les maquettes. */
+.sg-pack{
+  --black:#1F3D2B; --dark-gray:#2B2B24; --gray:#2B2B24; --encre:#2B2B24;
+  --gris-muet:#6E6A5E;
+  color:#2B2B24;
+  width:min(100%,370px);background:#FFFFFF;border-radius:var(--radius);padding:16px;box-shadow:var(--shadow-l);
+}
+.sg-pack__q{display:flex;align-items:center;gap:9px;background:#F1EADC;border-radius:980px;padding:10px 15px;font-size:13px;color:#2B2B24}
+.sg-pack__q i{width:12px;height:12px;border-radius:50%;border:1.6px solid #6E6A5E;flex:none}
+.sg-pack__l{list-style:none;display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.sg-pack__l li{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:11px 13px;border-radius:11px;background:#F1EADC;
+}
+.sg-pack__l li > b{height:9px;border-radius:4px;background:rgba(31,61,43,.22);flex:1;max-width:58%}
+.sg-pack__l em{font-style:normal;font-size:11px;color:#6E6A5E;letter-spacing:.06em}
+.sg-pack__v{background:var(--violet-pale)!important;outline:1.6px solid var(--violet)}
+.sg-pack__v > b{height:auto;background:none;font-size:13.5px;font-weight:600;color:#1F3D2B;max-width:none}
+.sg-pack__v em{color:#8A5E08}
+@media (prefers-reduced-motion:no-preference){
+  /* La fiche part de la troisième place et remonte à la première :
+     deux hauteurs de ligne plus deux gouttières. */
+  .in .sg-pack__v{animation:sg-monte 1.3s var(--ease) .4s both}
+  .in .sg-pack__l li:not(.sg-pack__v){animation:sg-descend 1.3s var(--ease) .4s both}
+}
+@keyframes sg-monte{ from{transform:translateY(96px)} to{transform:none} }
+@keyframes sg-descend{ from{transform:translateY(-48px)} to{transform:none} }
+
+/* ---------- 5 · Fiche Google : la fiche qui se remplit ---------- */
+.sg-fi{
+  width:min(100%,340px);background:#FFFFFF;border-radius:var(--radius);
+  padding:22px;box-shadow:var(--shadow-l);
+  display:flex;flex-direction:column;gap:11px;
+}
+.sg-fi__t{display:block;height:13px;width:66%;border-radius:5px;background:var(--foret)}
+.sg-fi__e{display:flex;gap:5px}
+.sg-fi__e i{
+  width:17px;height:17px;flex:none;
+  background:#D9D6CE;
+  clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);
+}
+.sg-fi__l{display:block;height:8px;border-radius:4px;background:rgba(31,61,43,.18)}
+.sg-fi__l--c{width:54%}
+.sg-fi__o{
+  align-self:flex-start;margin-top:4px;
+  font-family:var(--titre);font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+  padding:5px 13px;border-radius:980px;background:var(--violet-pale);color:var(--violet-fonce);
+}
+@media (prefers-reduced-motion:no-preference){
+  .in .sg-fi__e i{animation:sg-eto .4s var(--ease) both}
+  .in .sg-fi__e i:nth-child(1){animation-delay:.35s}
+  .in .sg-fi__e i:nth-child(2){animation-delay:.47s}
+  .in .sg-fi__e i:nth-child(3){animation-delay:.59s}
+  .in .sg-fi__e i:nth-child(4){animation-delay:.71s}
+  .in .sg-fi__e i:nth-child(5){animation-delay:.83s}
+  .sg-fi__o{opacity:0}
+  .in .sg-fi__o{animation:sg-ouvre .45s var(--ease) 1s forwards}
+}
+@keyframes sg-eto{ from{background:#D9D6CE;transform:scale(.7)} to{background:#8A5E08;transform:none} }
+@keyframes sg-ouvre{ from{opacity:0;transform:translateY(6px)} to{opacity:1;transform:none} }
+@media (prefers-reduced-motion:reduce){ .sg-fi__e i{background:#8A5E08} }
+
+/* ---------- 6 · Identité de marque : la planche en éventail ---------- */
+.sg-pl{position:relative;width:min(100%,360px);aspect-ratio:1.25}
+.sg-pl__c{
+  position:absolute;left:50%;top:50%;
+  width:54%;aspect-ratio:.78;border-radius:16px;
+  box-shadow:var(--shadow-l);transform-origin:50% 100%;
+}
+.sg-pl__c--1{background:var(--foret);color:var(--sable);translate:-50% -50%;rotate:-14deg}
+.sg-pl__c--2{background:var(--sable);color:var(--foret);translate:-50% -50%;rotate:1deg}
+/* color sur la CARTE, pas seulement sur le « Aa » qu'elle contient :
+   la carte porte le texte, et sans cette ligne elle hérite du sable de
+   .sur-nuit — sable sur violet pâle, 1,24:1. */
+.sg-pl__c--3{background:var(--violet-clair);color:#15301F;translate:-50% -50%;rotate:15deg}
+/* Le « Aa » est DANS la carte du dessus, pas posé par-dessus la pile.
+   Flottant, il n'avait aucun fond à lui : mesuré à 1,00:1 contre le
+   vert de la section, et lisible seulement parce qu'une carte passait
+   derrière. Un décalage d'un pixel et il disparaissait. */
+.sg-pl__c--3{display:grid;place-items:center}
+.sg-pl__a{
+  font-family:var(--titre);font-size:62px;font-weight:700;color:#15301F;
+  font-style:normal;
+}
+@media (prefers-reduced-motion:no-preference){
+  .sg-pl__c{rotate:0deg;opacity:0}
+  .in .sg-pl__c{opacity:1;transition:rotate .8s cubic-bezier(.22,1,.36,1),opacity .4s var(--ease)}
+  .in .sg-pl__c--1{rotate:-14deg;transition-delay:.25s}
+  .in .sg-pl__c--2{rotate:1deg;transition-delay:.15s}
+  .in .sg-pl__c--3{rotate:15deg;transition-delay:.35s}
+  .sg-pl__a{opacity:0}
+  .in .sg-pl__a{opacity:1;transition:opacity .5s var(--ease) .7s}
+}
+
+/* À 320 px — un iPhone SE de première génération, et le plus petit
+   écran encore en circulation — deux colonnes de pied ne laissent que
+   132 px par colonne. « Montpellier Métropole » et « Formations IA —
+   MJ FORM » y débordaient. Une seule colonne en dessous de 400 px. */
+@media (max-width:400px){
+  .footer__cols{grid-template-columns:1fr;gap:var(--s4)}
+}
+
+/* La seconde piste est un doublon visuel : aria-hidden la retire du
+   lecteur d'écran, mais ses liens restaient atteignables au clavier —
+   on pouvait tabuler dans du contenu annoncé comme masqué. tabindex=-1
+   les sort de l'ordre de tabulation ; inert ferait pareil mais n'est
+   pas encore partout. */
+.ruban-o__p[aria-hidden="true"] a{pointer-events:none}

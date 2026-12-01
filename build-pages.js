@@ -206,12 +206,103 @@ ${PIEDS_DE_PAGE}`;
 /* =========================================================
    PAGES SERVICES
    ========================================================= */
+/* =========================================================
+   LA SIGNATURE DE CHAQUE PAGE SERVICE
+
+   Les six pages partageaient le même en-tête : un titre centré, un
+   chapô, deux boutons. Six fois de suite, on ne distingue plus sur
+   laquelle on se trouve.
+
+   Chacune reçoit donc son ouverture : une mise en page, une
+   illustration DESSINÉE et une animation qui disent de quoi la page
+   parle avant qu'on ait lu la première ligne. Toutes les illustrations
+   sont en CSS — nettes partout, légères, et elles ne montrent le site
+   de personne.
+
+   Toutes les animations sont déclenchées par .in, posé par le même
+   observateur que le reste du site, et toutes s'effacent sous
+   prefers-reduced-motion.
+   ========================================================= */
+const SIGNATURES = {
+  'creation-site-vitrine': {
+    classe: 'sg-vitrine',
+    /* Un navigateur qui se construit : la barre, puis le titre, puis
+       les blocs, puis le bouton. Ce qu'on vend, en dix-huit cases. */
+    viz: `<div class="sg-nav">
+            <div class="sg-nav__b"><i></i><i></i><i></i><span>votre-commerce.fr</span></div>
+            <div class="sg-nav__p">
+              <span class="sg-nav__h"></span>
+              <span class="sg-nav__t sg-nav__t--1"></span>
+              <span class="sg-nav__t sg-nav__t--2"></span>
+              <span class="sg-nav__g"><i></i><i></i><i></i></span>
+              <span class="sg-nav__cta"></span>
+            </div>
+          </div>`
+  },
+  'creation-boutique-en-ligne': {
+    classe: 'sg-boutique',
+    /* Trois produits, et un panier qui se remplit. */
+    viz: `<div class="sg-shop">
+            <span class="sg-shop__p sg-shop__p--1"><i></i><b></b></span>
+            <span class="sg-shop__p sg-shop__p--2"><i></i><b></b></span>
+            <span class="sg-shop__p sg-shop__p--3"><i></i><b></b></span>
+            <span class="sg-shop__cart">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h16l-1.2 11.2a1.6 1.6 0 0 1-1.6 1.4H6.8a1.6 1.6 0 0 1-1.6-1.4Z"/><path d="M8.6 10.6V7a3.4 3.4 0 0 1 6.8 0v3.6"/></svg>
+              <em>3</em>
+            </span>
+          </div>`
+  },
+  'refonte-site-internet': {
+    classe: 'sg-refonte',
+    /* Avant / après : le volet glisse et découvre le site refait. */
+    viz: `<div class="sg-av">
+            <div class="sg-av__a"><span></span><span></span><span></span><span></span></div>
+            <div class="sg-av__b"><span></span><span></span><span></span><span></span></div>
+            <div class="sg-av__r"></div>
+          </div>`
+  },
+  'referencement-local': {
+    classe: 'sg-local',
+    /* Le bloc local de Google, et votre fiche qui remonte en première
+       position. */
+    viz: `<div class="sg-pack">
+            <div class="sg-pack__q"><i></i><span>couvreur à Sète</span></div>
+            <ul class="sg-pack__l">
+              <li class="sg-pack__v"><b>Votre commerce</b><em>&#9733;&#9733;&#9733;&#9733;&#9733;</em></li>
+              <li><b></b><em>&#9733;&#9733;&#9733;&#9733;&#9734;</em></li>
+              <li><b></b><em>&#9733;&#9733;&#9733;&#9734;&#9734;</em></li>
+            </ul>
+          </div>`
+  },
+  'fiche-google-business': {
+    classe: 'sg-fiche',
+    /* Une fiche qui se remplit : le nom, les horaires, les avis. */
+    viz: `<div class="sg-fi">
+            <span class="sg-fi__t"></span>
+            <span class="sg-fi__e"><i></i><i></i><i></i><i></i><i></i></span>
+            <span class="sg-fi__l"></span>
+            <span class="sg-fi__l sg-fi__l--c"></span>
+            <span class="sg-fi__o">Ouvert</span>
+          </div>`
+  },
+  'identite-de-marque': {
+    classe: 'sg-marque',
+    /* Une planche de charte qui s'ouvre en éventail. */
+    viz: `<div class="sg-pl">
+            <span class="sg-pl__c sg-pl__c--1"></span>
+            <span class="sg-pl__c sg-pl__c--2"></span>
+            <span class="sg-pl__c sg-pl__c--3"><em class="sg-pl__a">Aa</em></span>
+          </div>`
+  }
+};
+
 function pageService(s) {
   const url = `${SITE}/${s.slug}`;
   const offre = s.offre ? offreParCle[s.offre] : null;
   const option = s.optionCle ? optionParCle[s.optionCle] : null;
   const prix = offre || option;
   const villes = (s.villes || []).map(x => parSlug[x]).filter(Boolean);
+  const sg = SIGNATURES[s.slug] || { classe: '', viz: '' };
 
   const ld = {
     '@context': 'https://schema.org', '@type': 'Service',
@@ -237,16 +328,23 @@ function pageService(s) {
   }) + `
 <main class="wrap">
 
-  <section class="container" style="padding-top:clamp(130px,18vh,200px);padding-bottom:clamp(36px,5vw,60px)">
+  <section class="sur-nuit bloc-rond--bas sg-hero ${sg.classe}">
+    <div class="container">
 ${filAriane([['Accueil', '/'], ['Services', '/zone-intervention'], [s.nom, null]])}
-    <div class="stack">
-      <span class="eyebrow reveal">Service · Hérault</span>
-      <h1 class="display reveal">${s.h1}</h1>
-      <p class="lead reveal">${s.intro}</p>
-      ${prix ? `<p class="prix-ligne reveal" style="margin-top:var(--s2)">${prixTexte(prix)}</p>` : ''}
-      <div class="hero__actions reveal">
-        <a href="/contact.html?offre=${encodeURIComponent(s.nom)}" class="btn btn--glow">Demander un devis <span class="arw" aria-hidden="true">↗</span></a>
-        <a href="/tarifs.html" class="link-t">Voir tous les tarifs <span class="arw" aria-hidden="true">↗</span></a>
+      <div class="sg-hero__in">
+        <div class="sg-hero__txt">
+          <span class="eyebrow reveal">Service · Hérault</span>
+          <h1 class="display reveal">${s.h1}</h1>
+          <p class="lead reveal">${s.intro}</p>
+          ${prix ? `<p class="prix-ligne reveal">${prixTexte(prix)}</p>` : ''}
+          <div class="hero__actions reveal">
+            <a href="/contact.html?offre=${encodeURIComponent(s.nom)}" class="btn btn--glow">Demander un devis <span class="arw" aria-hidden="true">↗</span></a>
+            <a href="/tarifs.html" class="btn">Voir tous les tarifs</a>
+          </div>
+        </div>
+        <div class="sg-hero__viz reveal" aria-hidden="true">
+${sg.viz}
+        </div>
       </div>
     </div>
   </section>
