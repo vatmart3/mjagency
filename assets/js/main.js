@@ -1557,6 +1557,54 @@
     });
   })();
 
+  /* =========================================================
+     S8 · LE SUIVI DE LECTURE DE LA BARRE COLLANTE
+
+     Quelle des trois ancres est « en cours » ? Un IntersectionObserver
+     et non un écouteur de défilement : le navigateur fait le calcul
+     hors du fil principal, et un écouteur de scroll sur une page de
+     cette longueur se paie en saccades sur téléphone.
+
+     rootMargin découpe une bande horizontale au tiers haut de l'écran.
+     C'est là qu'on lit. Sans cette bande, le bloc « en cours » serait
+     celui qui touche le bas de l'écran, c'est-à-dire celui qu'on n'a
+     pas encore lu.
+
+     Quand deux blocs sont dans la bande — ils sont hauts, ça arrive en
+     défilant vite — on garde le plus haut des deux : c'est celui dont
+     on vient, et l'œil ne saute pas d'une étiquette à l'autre.
+     ========================================================= */
+  (function suiviLecture() {
+    const liens = [...document.querySelectorAll('.caz__a[data-spy]')];
+    if (!liens.length || !('IntersectionObserver' in window)) return;
+
+    const cibles = liens
+      .map(a => ({ a, el: document.querySelector(a.getAttribute('href')) }))
+      .filter(c => c.el);
+    if (!cibles.length) return;
+
+    const vus = new Set();
+
+    function marque() {
+      let gagnant = null;
+      for (const c of cibles) {
+        if (!vus.has(c.el)) continue;
+        if (!gagnant || c.el.getBoundingClientRect().top < gagnant.el.getBoundingClientRect().top) gagnant = c;
+      }
+      cibles.forEach(c => {
+        if (gagnant && c === gagnant) c.a.setAttribute('aria-current', 'true');
+        else c.a.removeAttribute('aria-current');
+      });
+    }
+
+    const oeil = new IntersectionObserver(es => {
+      es.forEach(e => { if (e.isIntersecting) vus.add(e.target); else vus.delete(e.target); });
+      marque();
+    }, { rootMargin: '-18% 0px -62% 0px' });
+
+    cibles.forEach(c => oeil.observe(c.el));
+  })();
+
   if (document.readyState === 'complete') boot();
   else addEventListener('load', boot);
 })();

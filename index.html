@@ -471,6 +471,27 @@
     </div>
   </section>
 
+  <!-- =============================================================
+       S8 · LA BASCULE DU SOMBRE VERS LE CLAIR
+       =============================================================
+       La charte demande un fond qui passe de --night à --sand-light
+       « en scrub », c'est-à-dire piloté par le défilement.
+
+       Ce n'est PAS fait avec une animation au défilement, et la raison
+       est nette : une vraie bascule de section doit aussi faire passer
+       le texte du clair au sombre, et une couleur de texte ne s'anime
+       ni en transform ni en opacity — les deux seules propriétés que
+       ce site s'autorise pour ne pas perdre d'images par seconde. La
+       seule façon d'y arriver aurait été une bande vide de 40 vh dont
+       le seul rôle est de porter l'effet : beaucoup d'écran pour rien.
+
+       Donc une bande de dégradé. Elle produit exactement la même chose
+       à l'œil — le vert se dissout dans le crème pendant qu'on défile
+       — pour zéro calcul, zéro script, et aucun risque de saccade sur
+       un téléphone d'entrée de gamme.
+       ============================================================= -->
+  <div class="bascule" aria-hidden="true"></div>
+
   <!-- BANDE CLIENTS
        La charte demande un défilement infini de logos. Il n'y a pas de
        logos : il y a deux clients réels, et une démo qui n'en est pas un.
@@ -493,6 +514,32 @@
   </section>
 
   <!-- CE QUE NOUS FAISONS -->
+  <!-- L'enveloppe des trois temps. Elle existe pour une seule raison :
+       position:sticky ne colle que tant qu'on est dans le parent. La
+       barre vivait dans la section « ce qu'on fait », et elle
+       disparaissait donc avant d'arriver au troisième temps, qui est
+       dans la section suivante. L'enveloppe réunit les deux. -->
+  <div class="trois">
+  <!-- =============================================================
+       S8 · LE SÉLECTEUR COLLANT
+       =============================================================
+       Trois ancres qui se collent sous l'en-tête et suivent la
+       lecture. Ce ne sont pas des onglets : rien ne s'affiche ni ne
+       se cache, les trois blocs restent dans la page et on peut les
+       lire en défilant sans jamais toucher la barre. C'est donc une
+       navigation — <nav> et des liens — et surtout pas un tablist :
+       annoncer des onglets à un lecteur d'écran pour des ancres lui
+       ferait chercher des panneaux qui n'existent pas.
+
+       aria-current="true" marque l'étape en cours. Le script le
+       pose ; sans script, les trois liens fonctionnent quand même.
+       ============================================================= -->
+  <nav class="caz" aria-label="Les trois temps">
+    <a href="#creez"   class="caz__a" data-spy>Créez</a>
+    <a href="#attirez" class="caz__a" data-spy>Attirez</a>
+    <a href="#outils"  class="caz__a" data-spy>Gérez</a>
+  </nav>
+
   <section class="container pad-y sep">
     <div class="sec-head reveal">
       <span class="eyebrow">Ce qu’on fait pour vous</span>
@@ -500,8 +547,9 @@
       <p class="lead">Être vu, être choisi, être reconnu. Chacun demande un travail différent — on les mène depuis Sète, pour tout l’Hérault.</p>
     </div>
 
+
     <div class="features">
-      <article class="feature reveal">
+      <article class="feature reveal" id="creez">
         <div class="feature__txt">
           <span class="eyebrow">Sites web</span>
           <h3 class="feature__t">Un site qui vend,<br>pas une simple vitrine.</h3>
@@ -610,7 +658,7 @@
 
            La visibilité locale, elle, a deux pages, une offre chiffrée
            et c'est la première question que pose un commerçant. -->
-      <article class="feature reveal">
+      <article class="feature reveal" id="attirez">
         <div class="feature__txt">
           <span class="eyebrow">Visibilité locale</span>
           <h3 class="feature__t">Soyez trouvé sur Google,<br>à Sète et dans tout l’Hérault.</h3>
@@ -712,6 +760,8 @@
       </ul>
     </div>
   </section>
+  </div>
+
 
   <!-- ONGLETS PAR MÉTIER
        Les quatre panneaux reprennent des arguments déjà écrits ailleurs

@@ -5457,3 +5457,88 @@ main > section:first-of-type .rs > *{
   .autres__l{grid-template-columns:1fr}
   .ao,.ao--large{min-height:320px;grid-column:span 1}
 }
+
+/* =========================================================
+   S8 · LA BASCULE DU SOMBRE VERS LE CLAIR
+
+   Une bande de dégradé entre la dernière section sombre et la
+   première section claire. Hauteur en vh plutôt qu'en pixels : sur un
+   grand écran, 160 px de dégradé se voient comme un trait ; il faut
+   que la dissolution occupe une part de l'écran pour se lire comme
+   une dissolution.
+
+   La marge négative la fait remonter SOUS la section sombre : sans
+   elle, le haut du dégradé et le bas du bloc sombre sont deux verts
+   voisins mais pas identiques, et la jointure se voit.
+   ========================================================= */
+.bascule{
+  height:clamp(120px,18vh,220px);
+  margin-top:-1px;
+  /* Les deux extrémités sont relevées au pixel, pas prises dans les
+     jetons : la section au-dessus est en #15301F (.sur-nuit) et le
+     corps de la page en #FAF7F0 — ni l'un ni l'autre n'est --night ou
+     --paper. Avec les mauvaises valeurs, le dégradé laissait un trait
+     net en haut et un autre en bas.
+
+     Les étapes du milieu suivent la teinte verte au lieu de couper au
+     plus court : une interpolation directe du vert sombre au crème
+     passe par un kaki gris qui se voit comme une salissure. */
+  background:linear-gradient(180deg,
+    #15301F 0%,
+    #1B3A26 24%,
+    #35563C 46%,
+    #6E8A68 66%,
+    #B4BFA6 84%,
+    #E8E6DA 94%,
+    #FAF7F0 100%);
+}
+
+/* =========================================================
+   S8 · LE SÉLECTEUR COLLANT « CRÉEZ · ATTIREZ · GÉREZ »
+
+   Une pilule centrée qui se colle sous l'en-tête pendant qu'on
+   traverse les trois blocs. L'étape en cours passe en fond sombre.
+
+   top vaut la hauteur de l'en-tête plus celle du bandeau : collée
+   plus haut, elle passerait dessous. --bandeau-h est posée par le
+   script et vaut zéro quand le bandeau est fermé — la barre remonte
+   alors toute seule.
+   ========================================================= */
+/* .trois réunit les deux sections que la barre doit accompagner.
+   position:sticky ne colle que dans les limites du PARENT : tant que
+   la barre vivait dans la première section, elle décollait avant
+   d'arriver au troisième temps, qui est dans la seconde. Mesuré :
+   elle était à −46 px au moment où « Gérez » devenait actif. */
+.trois{position:relative}
+.caz{
+  position:sticky;z-index:40;
+  top:calc(76px + var(--bandeau-h, 0px));
+  width:max-content;max-width:100%;
+  margin:var(--s4) auto var(--s4);
+  display:flex;gap:4px;padding:5px;
+  border-radius:var(--pilule);
+  background:rgba(250,247,240,.9);
+  backdrop-filter:saturate(180%) blur(14px);
+  border:1px solid var(--rule);
+  box-shadow:0 10px 30px -18px rgba(22,32,26,.45);
+  overflow:auto;scrollbar-width:none;
+}
+.caz::-webkit-scrollbar{display:none}
+.caz__a{
+  padding:10px 20px;border-radius:var(--pilule);
+  font-family:var(--titre);font-size:14.5px;font-weight:600;
+  color:var(--encre);white-space:nowrap;
+  transition:background .22s var(--ease),color .22s var(--ease);
+}
+.caz__a:hover{background:rgba(22,32,26,.07)}
+.caz__a[aria-current="true"]{background:var(--encre);color:var(--paper)}
+.caz__a[aria-current="true"]:hover{background:var(--encre)}
+
+/* Les ancres doivent s'arrêter SOUS l'en-tête et sous la barre
+   collante, sinon le titre visé se range derrière elles. */
+#creez,#attirez,#outils{scroll-margin-top:calc(150px + var(--bandeau-h, 0px))}
+
+@media (max-width:560px){
+  .caz{justify-content:flex-start}
+  .caz__a{padding:10px 16px;font-size:14px}
+}
