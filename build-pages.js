@@ -19,6 +19,81 @@ const { ICONES } = require('./contenu/icones');
    en plein milieu des titres, qui se lisaient barrés. */
 const PICTOS_ETAPES = ['echange', 'conception', 'code', 'envol'];
 
+/* =========================================================
+   LA PHOTO DE CHAQUE PAGE SERVICE
+
+   Ce sont des photographies sous licence libre (Pexels), choisies une
+   par une et regardées avant d'être retenues — trois candidates ont été
+   écartées : un intérieur trop sombre et granuleux, un plan de carte de
+   métro qui ne dit rien d'une fiche d'établissement, et une devanture
+   aux volets fermés, qui est exactement le message à ne pas envoyer sur
+   une page qui vend des vitrines.
+
+   CE NE SONT PAS DES PHOTOS DE CLIENTS, et aucune légende ne le laisse
+   entendre. Elles illustrent le métier dont la page parle, rien de
+   plus. Le jour où un client accepte d'être photographié, sa photo
+   prend la place de celle-ci — et là, on pourra le nommer.
+
+   La phrase à côté n'est pas une légende décorative : elle dit quelque
+   chose que la page ne dit pas ailleurs. Une image sans propos, c'est
+   du remplissage, et ça se voit.
+   ========================================================= */
+const PHOTOS_SERVICES = {
+  'creation-site-vitrine': {
+    alt: "Devanture d'une épicerie de quartier, étals de fruits et légumes sur le trottoir",
+    mot: 'Votre devanture ne se voit que depuis le trottoir',
+    txt: "Un site vitrine, c'est la même devanture — visible depuis un canapé, à 23 h, au moment où quelqu'un décide qui il appellera demain matin."
+  },
+  'creation-boutique-en-ligne': {
+    alt: "Préparation d'une commande : un colis refermé sur une table, un ordinateur portable à côté",
+    mot: 'Vendre en ligne, ça commence par un carton',
+    txt: "Le reste, la boutique s'en charge : le paiement, le suivi de commande, la facture et le stock. Vous, vous préparez et vous expédiez."
+  },
+  'refonte-site-internet': {
+    alt: 'Deux personnes travaillant ensemble sur un ordinateur portable, nuanciers et carnets posés sur la table',
+    mot: 'Une refonte ne commence pas par un dessin',
+    txt: "Elle commence par regarder ce que votre site fait déjà bien, ce qui vous amène des clients, et ce qu'il faut garder. On ne jette que le reste."
+  },
+  'referencement-local': {
+    alt: "Rue commerçante d'un centre ancien, devanture bleue d'un petit restaurant",
+    mot: 'Être trouvé, pas découvert en passant',
+    txt: "Le référencement local, c'est apparaître quand quelqu'un cherche votre métier « près de moi » — pas seulement quand il passe devant chez vous."
+  },
+  'fiche-google-business': {
+    alt: 'Une commerçante prend une commande au téléphone derrière son comptoir',
+    mot: 'Une fiche remplie, c’est un appel',
+    txt: "Horaires justes, photos à jour, questions répondues : le téléphone sonne souvent avant même que le client ait ouvert votre site."
+  },
+  'identite-de-marque': {
+    alt: 'Planche de présentation et échantillons de couleurs posés sur un bureau',
+    mot: 'Une identité, ce n’est pas un logo',
+    txt: "C'est ce qui fait qu'on vous reconnaît sur une enseigne, sur une étiquette et sur un écran, sans avoir à lire le nom."
+  }
+};
+
+function bandePhoto(service) {
+  const slug = service.slug;
+  const p = PHOTOS_SERVICES[slug];
+  if (!p) return '';
+  return `  <section class="mouv sur-sable">
+    <div class="container pad-y">
+      <div class="pbande reveal">
+        <figure class="pbande__img">
+          <img src="/assets/img/services/${slug}.webp"
+               srcset="/assets/img/services/${slug}.webp 1x, /assets/img/services/${slug}@2x.webp 2x"
+               width="760" height="428" loading="lazy" decoding="async"
+               alt="${p.alt}">
+        </figure>
+        <div class="pbande__txt">
+          <h2 class="h2">${p.mot}.</h2>
+          <p class="lead">${p.txt}</p>
+          <a href="/contact.html?offre=${encodeURIComponent(service.nom)}" class="link-t">Parler de votre projet <span class="arw" aria-hidden="true">&#8599;</span></a>
+        </div>
+      </div>
+    </div>
+  </section>`;
+}
+
 const {
   ANNONCE, BARRE_M, VILLES, SECTEURS, SERVICES, GUIDES, OFFRES, OPTIONS, SUR_MESURE, REASSURANCE,
   ETAPES_BASE, carteOffre, parSlug, serviceParSlug, offreParCle, optionParCle,
@@ -413,6 +488,8 @@ ${offre.inclus.map(i => `        <div class="compare__l"><span>${i}</span><b>com
 ${ETAPES_BASE.map(([t, d], i) => `      <div class="step"><span class="step__ico" aria-hidden="true">${ICONES[PICTOS_ETAPES[i]]}</span><div class="step__no">0${i + 1}</div><h3 class="step__name">${t}</h3><p class="step__desc">${d}</p></div>`).join('\n')}
     </div>
   </section>
+
+${bandePhoto(s)}
 
 ${blocPreuve()}
 

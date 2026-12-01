@@ -699,6 +699,10 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 .split{display:grid;grid-template-columns:1fr 1fr;gap:var(--s6);align-items:center;max-width:1180px;margin-inline:auto}
 .split .lead{max-width:44ch}
 .figure{border-radius:var(--radius);overflow:hidden;aspect-ratio:4/3;box-shadow:var(--shadow-s)}
+/* Une image dans un cadre qui déborde : elle peut donc bouger sans
+   pousser quoi que ce soit autour. */
+.figure img{transition:transform .7s var(--ease)}
+a:hover > .figure img,a:hover .figure img{transform:scale(1.04)}
 .figure .ph{width:100%;height:100%}
 
 /* ---------- Cohérence de marque ----------
@@ -2370,6 +2374,28 @@ main > section:first-of-type .rs > *{
 
    Le retrait est en clamp pour qu'il se resserre sur téléphone, où
    28 px de marge de chaque côté mangeraient la ligne de texte. */
+/* ---------- La bande photo des pages services ----------
+   L'image à gauche, le propos à droite. Elle est en 16/9 fixe et
+   recadrée au centre à la fabrication : la bande garde donc la même
+   hauteur d'une page à l'autre, qu'on parte d'un portrait ou d'un
+   paysage. Les dimensions sont écrites dans la balise, la place est
+   réservée avant le chargement, et rien ne saute. */
+.pbande{
+  display:grid;grid-template-columns:1.05fr .95fr;
+  gap:clamp(28px,4vw,60px);align-items:center;
+}
+.pbande__img{
+  margin:0;border-radius:var(--radius-l);overflow:hidden;
+  box-shadow:var(--shadow-m);
+}
+.pbande__img img{
+  display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;
+  transition:transform .8s var(--ease);
+}
+.pbande:hover .pbande__img img{transform:scale(1.03)}
+.pbande__txt .lead{margin-top:var(--s2);max-width:44ch}
+.pbande__txt .link-t{margin-top:var(--s3)}
+
 .mouv{
   position:relative;
   border-radius:var(--radius-xl);
@@ -3260,7 +3286,20 @@ main > section:first-of-type .rs > *{
   padding:14px 14px 24px;box-shadow:var(--shadow-s);
   transition:transform .3s var(--ease),box-shadow .3s var(--ease);
 }
-.cas__c:hover{transform:translateY(-4px);box-shadow:var(--shadow-m)}
+.cas__c:hover{transform:translateY(-6px);box-shadow:var(--shadow-m)}
+/* La carte montait, mais l'image restait plate dedans : rien ne se
+   passait DANS la carte, et le survol se résumait à un décalage de
+   quatre pixels. L'image avance maintenant d'elle-même — c'est le
+   détail qui fait qu'on a envie de cliquer plutôt que de passer. */
+.cas__viz img{
+  transition:transform .6s var(--ease);
+  will-change:transform;
+}
+.cas__c:hover .cas__viz img{transform:scale(1.055)}
+/* Une flèche qui part quand on survole la carte entière, pas seulement
+   quand on vise le lien : la cible, c'est la carte. */
+.cas__c .link-t .arw{transition:transform .3s var(--ease)}
+.cas__c:hover .link-t .arw{transform:translate(3px,-3px)}
 .cas__viz{
   width:100%;aspect-ratio:16/10;border-radius:var(--radius-s);overflow:hidden;
   background:var(--sable-clair);display:grid;place-items:center;margin-bottom:10px;
@@ -4275,6 +4314,58 @@ main > section:first-of-type .rs > *{
 }
 
 /* =========================================================
+   LA TRANSITION D'UNE PAGE À L'AUTRE
+
+   Jusqu'ici, cliquer sur « Tarifs » faisait disparaître la page d'un
+   coup et réapparaître l'autre — le clignotement blanc classique d'un
+   site statique. C'est l'endroit où un site se trahit le plus : entre
+   deux pages, il n'y a rien.
+
+   @view-transition demande au navigateur de garder la page sortante en
+   image, de peindre l'entrante par-dessus, et de passer de l'une à
+   l'autre. Deux lignes, aucun JavaScript, aucune bibliothèque, et pas
+   une page du site n'a été touchée.
+
+   L'en-tête, le bandeau et la barre du bas sont NOMMÉS : un élément
+   nommé qui existe des deux côtés n'est pas fondu, il est déplacé.
+   L'en-tête reste donc en place pendant que le contenu change, ce qui
+   est exactement ce qu'on attend d'un en-tête. Sans ces noms, il
+   disparaissait et revenait à chaque clic, et le résultat était pire
+   qu'avant.
+
+   Un navigateur qui ne connaît pas la règle l'ignore et navigue comme
+   avant : rien ne dépend d'elle.
+   ========================================================= */
+@view-transition{ navigation:auto }
+
+.nav{view-transition-name:entete}
+.annonce{view-transition-name:annonce}
+.barre-m{view-transition-name:barre-mobile}
+.footer{view-transition-name:pied}
+
+/* Le contenu, lui, glisse : il sort vers le haut et le suivant monte.
+   Un fondu seul ne dit pas qu'on a changé de page — un déplacement, si.
+   Les durées sont courtes exprès : au-delà de 300 ms on a l'impression
+   que le site rame, pas qu'il est soigné. */
+::view-transition-old(root){
+  animation:vt-sort .22s var(--ease) both;
+}
+::view-transition-new(root){
+  animation:vt-entre .3s var(--ease) both;
+}
+@keyframes vt-sort { to  { opacity:0; transform:translateY(-14px) } }
+@keyframes vt-entre{ from{ opacity:0; transform:translateY(18px)  } }
+
+/* Mouvement réduit : la transition reste, mais sans déplacement. Le
+   fondu court évite le clignotement sans rien faire bouger. */
+@media (prefers-reduced-motion:reduce){
+  ::view-transition-old(root){animation:vt-fond-sort .12s linear both}
+  ::view-transition-new(root){animation:vt-fond-entre .12s linear both}
+  @keyframes vt-fond-sort { to  { opacity:0 } }
+  @keyframes vt-fond-entre{ from{ opacity:0 } }
+}
+
+/* =========================================================
    CORRECTIONS TÉLÉPHONE — ÉCRIT EN DERNIER, EXPRÈS
 
    Les règles ajoutées au fil de la refonte ont été écrites à la fin du
@@ -4408,4 +4499,13 @@ main > section:first-of-type .rs > *{
 @media (max-width:560px){
   .footer__marque{font-size:34px;gap:11px}
   .footer__sig{font-size:15px}
+}
+
+/* ---------- La bande photo sur petit écran ----------
+   Une colonne, l'image au-dessus : en pile, c'est l'ordre du document
+   qui compte, et l'image doit venir en premier — c'est elle qui fait
+   s'arrêter. */
+@media (max-width:860px){
+  .pbande{grid-template-columns:1fr;gap:var(--s4)}
+  .pbande__txt .lead{max-width:none}
 }
