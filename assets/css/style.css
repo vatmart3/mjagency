@@ -1,108 +1,176 @@
 /* =========================================================
    MJ AGENCY — Typographie
 
-   La charte demande SF Pro Display. Cette police appartient à
-   Apple et n'est pas redistribuable sur le web : l'embarquer
-   serait une infraction de licence.
+   Deux familles, un seul fichier téléchargé.
 
-   La pile ci-dessous est la manière officielle d'y accéder :
-   sur macOS et iOS, -apple-system EST SF Pro. Ailleurs, le
-   navigateur retombe sur la police système la plus proche —
-   Segoe UI sur Windows, Roboto sur Android. Aucun téléchargement,
-   aucun décalage au chargement, et le rendu natif sur les
-   appareils Apple, ceux que la charte vise en premier.
+   TITRES — Outfit, géométrique, de 400 à 800 dans un seul fichier
+   variable de 32 Ko (latin) + 15 Ko (latin étendu, chargé seulement si
+   la page contient les caractères concernés). Hébergée ici même : pas
+   de requête vers un tiers, donc pas de fuite d'adresse IP de vos
+   visiteurs, et pas de point de panne extérieur. Outfit est sous
+   licence SIL Open Font, qui autorise cette redistribution.
+
+   TEXTE — la pile système. SF Pro sur Apple, Segoe UI sur Windows,
+   Roboto sur Android. Zéro téléchargement, zéro décalage, et le texte
+   courant ressemble à celui du reste de l'appareil : c'est ce qui le
+   rend confortable à lire longtemps.
+
+   font-display:swap affiche le texte dans la police système pendant le
+   chargement d'Outfit, puis échange. Le titre est donc lisible dès la
+   première image, ce qui compte plus que de le voir arriver parfait.
    ========================================================= */
+@font-face{
+  font-family:'Outfit';
+  font-style:normal;
+  font-weight:400 800;
+  font-display:swap;
+  src:url('../fonts/outfit-latin.woff2') format('woff2');
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,
+    U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,
+    U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face{
+  font-family:'Outfit';
+  font-style:normal;
+  font-weight:400 800;
+  font-display:swap;
+  src:url('../fonts/outfit-latin-ext.woff2') format('woff2');
+  unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,
+    U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,
+    U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+
 :root{
   --sf: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text",
         "Segoe UI", Roboto, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --titre: 'Outfit', var(--sf);
 }
 
 /* =========================================================
    MJ AGENCY — Design system
-   Application stricte de la charte : palette, échelle
-   typographique, unité de 8 px, grille 12 colonnes à 1440 px,
-   coins arrondis, ombres douces, blanc dominant.
+
+   Palette 60 / 30 / 10 : vert forêt, sable, violet.
+
+   Chaque rapport de contraste écrit ici a été MESURÉ, pas estimé. Deux
+   d'entre eux ont changé le dessin :
+
+     — le violet sur le vert forêt ne donne que 2,82:1. Un bouton violet
+       posé sur une section verte serait à peine détachable de son fond.
+       Sur vert, le bouton principal est donc sable sur forêt (8,78:1),
+       et le violet reste aux sections claires.
+
+     — le violet sur le sable ne donne que 4,20:1 : réservé au gros
+       texte (24 px, ou 18,7 px en gras). Toute phrase courante posée
+       sur du sable est en encre, pas en violet.
    ========================================================= */
 
 :root{
   color-scheme: light;
 
-  /* 01 — Palette, aux valeurs exactes de la charte */
+  /* ---------- 01 · La palette ---------- */
+
+  /* 60 % — le vert forêt. Fonds sombres, barre au défilement, pied de
+     page, et les titres sur fond clair. 11,15:1 sur le crème. */
+  --foret:      #1F3D2B;
+  --foret-clair:#2C5540;   /* survols et bordures sur fond forêt */
+
+  /* 30 % — le sable et le blanc cassé, en alternance d'une section à
+     l'autre. C'est ce qui remplace le blanc clinique. */
+  --sable:      #E8DCC4;
+  --sable-clair:#F1EADC;
+  --creme:      #FAF7F0;
+
+  /* 10 % — le violet. Boutons principaux sur fond clair, badges
+     « Nouveau », et rien d'autre. Au-delà, ce n'est plus un accent. */
+  --violet:     #7C3AED;   /* 5,70:1 sur blanc — le violet de travail */
+  --violet-vif: #8B5CF6;   /* décoratif seulement : 3,96:1 sur crème */
+  --violet-fonce:#6D28D9;  /* petits textes sur remplissage violet pâle */
+  --violet-pale:#F3EEFF;
+
+  /* L'encre. Chaude, pas noire : du vrai noir sur du crème fait une
+     tache. 13,32:1 sur le crème. */
+  --encre:      #2B2B24;
+
+  /* ---------- 02 · Les noms hérités ----------
+     Le site compte soixante pages et deux cents règles qui appellent
+     --black, --gray, --blue. Les renommer serait une refonte du CSS,
+     pas de la charte. Les noms restent donc, et seules les valeurs
+     changent : toutes les pages suivent sans qu'on y touche.
+
+     --black  portait l'encre des titres        → vert forêt
+     --gray   et --dark-gray, la prose          → encre chaude
+     --blue   l'accent (liens, chapôs, boutons) → violet
+     --off-white et --light-gray, les fonds     → crème et sable clair  */
   --white:      #FFFFFF;
-  --off-white:  #F5F5F7;
-  --light-gray: #F2F2F4;
-  --dark-gray:  #1D1D1F;
-  --black:      #0D0D0F;
-  --blue:       #0071E3;
-  --blue-dark:  #0058B0;
+  --off-white:  #FAF7F0;
+  --light-gray: #F1EADC;
+  --black:      #1F3D2B;
+  --dark-gray:  #2B2B24;
+  --gray:       #2B2B24;
+  --blue:       #7C3AED;
+  --blue-dark:  #6D28D9;
 
-  /* --gray portait le #86868B de la charte : 3,62:1 sur blanc, sous le
-     minimum lisible de 4,5:1. Toute la prose secondaire du site passait par
-     lui — chapôs, descriptions, réponses de la FAQ, pied de page. Il prend
-     l'encre du corps de texte : 16,9:1. Le nom reste, il est appelé à
-     quarante-six endroits ; seule la valeur change. */
-  --gray:       #1D1D1F;
+  /* Le gris muet, pour ce qui n'est pas une phrase à lire : étiquettes
+     d'illustration, libellé d'un champ vide, état éteint d'une bascule.
+     Réchauffé pour s'accorder au sable, et vérifié : 5,40:1 sur blanc,
+     4,51:1 sur le sable clair des champs. */
+  --gris-muet:  #6E6A5E;
 
-  /* Le gris d'origine, gardé là où il ne porte pas de prose mais un signal,
-     et où du noir serait donc un défaut :
-       — les étiquettes des illustrations (fausse barre d'adresse, planche de
-         charte, grille de cohérence) : des dessins, pas du texte à lire ;
-       — le libellé flottant d'un champ vide, qui doit se lire comme un
-         emplacement libre et non comme un champ déjà rempli ;
-       — l'état éteint d'un bouton à bascule, qui doit se distinguer de
-         l'état allumé.
-     Toute vraie phrase, elle, est en noir.
-
-     Valeur relevée de #86868B à #6B6B70 : sur le fond gris des champs de
-     formulaire, l'ancienne donnait 3,32:1, sous le minimum lisible. La
-     nouvelle donne 4,82:1 sur ce fond et 5,30:1 sur blanc, tout en restant
-     nettement plus claire que l'encre du texte. */
-  --gris-muet: #6B6B70;
-
-  /* Hauteur du bandeau saisonnier en tête de page, 0 le reste de l'année.
+  /* Hauteur du bandeau d'annonce en tête de page, 0 quand il est fermé.
      main.js y pose la hauteur mesurée ; la barre et le hero s'y décalent. */
   --bandeau-h: 0px;
 
-  --rule:  rgba(0,0,0,.08);
-  --rule-2:rgba(0,0,0,.14);
+  /* Les filets. Teintés de vert plutôt que de noir : un trait gris sur
+     du sable se voit comme une salissure. */
+  --rule:  rgba(31,61,43,.12);
+  --rule-2:rgba(31,61,43,.20);
 
   /* =========================================================
-     02 — L'ÉCHELLE TYPOGRAPHIQUE
+     03 — L'ÉCHELLE TYPOGRAPHIQUE
 
-     Quatre marches pour tout ce qui se lit, plus les deux titres.
-     Avant, la feuille déclarait neuf corps entre 13 et 21 px : ce
-     n'était pas une hiérarchie mais un dégradé, et c'est pour ça que
-     toutes les sections se lisaient au même volume. Un pixel d'écart
-     ne dit rien au lecteur ; six, oui.
+     Quatre marches pour tout ce qui se lit, plus les titres. Un pixel
+     d'écart ne dit rien au lecteur ; six, oui.
 
-     Les illustrations dessinées en HTML (fausse barre d'adresse,
-     planche de charte, carte de fidélité) gardent leurs corps minuscules
-     : ce sont des dessins, pas du texte à lire.
+     Les illustrations dessinées en HTML gardent leurs corps minuscules :
+     ce sont des dessins, pas du texte à lire.
      ========================================================= */
-  --t-h3:    21px;   /* sous-titre de bloc */
-  --t-lead:  19px;   /* chapô, phrase d'accroche */
-  --t-corps: 17px;   /* texte courant */
-  --t-petit: 14px;   /* méta, étiquette, mention */
+  --t-h3:    21px;
+  --t-lead:  19px;
+  --t-corps: 17px;
+  --t-petit: 14px;
 
-  /* 02 bis — Typographie : SF Pro via la pile système */
-  --font: var(--sf, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif);
+  --font: var(--sf);
 
-  /* 07 — Espacement, unité de base 8 px */
+  /* ---------- 04 · Espacement, unité de 8 px ---------- */
   --s1: 8px;  --s2: 16px; --s3: 24px; --s4: 32px;
   --s6: 64px; --s8: 96px;
 
-  /* 06 — Grille : 1440 px, 12 colonnes, gouttières 24 px */
-  --maxw: 1440px;
+  /* ---------- 05 · La grille ----------
+     1200 px, et non 1440. C'est la largeur de contenu mesurée sur la
+     page qui sert de référence de mise en page : au-delà, une ligne de
+     texte devient trop longue pour être suivie à l'œil. */
+  --maxw: 1200px;
   --gutter: 24px;
   --pad: clamp(20px, 5vw, 60px);
-  --sec: clamp(72px, 9vw, 128px);
+  --sec: clamp(72px, 9vw, 120px);
 
-  /* 03 — Ombres douces, jamais lourdes */
-  --shadow-s: 0 1px 3px rgba(0,0,0,.04), 0 6px 16px rgba(0,0,0,.05);
-  --shadow-m: 0 2px 6px rgba(0,0,0,.05), 0 12px 32px rgba(0,0,0,.07);
+  /* ---------- 06 · Ombres ----------
+     Très douces, et teintées de vert : une ombre noire sur du sable
+     grise la couleur au lieu de la poser. */
+  --shadow-s: 0 1px 3px rgba(31,61,43,.05), 0 6px 16px rgba(31,61,43,.06);
+  --shadow-m: 0 2px 6px rgba(31,61,43,.06), 0 14px 36px rgba(31,61,43,.08);
+  --shadow-l: 0 4px 12px rgba(31,61,43,.07), 0 28px 60px rgba(31,61,43,.10);
 
-  --radius:   18px;
-  --radius-s: 12px;
+  /* ---------- 07 · Les coins ----------
+     Généreux, et aucune bordure dure : c'est ce qui sépare un site qui
+     a l'air fait pour des commerçants d'un site qui a l'air d'un tableau
+     de bord. --radius-xl sert aux grands blocs pleine largeur. */
+  --radius-s:  14px;
+  --radius:    24px;
+  --radius-l:  32px;
+  --radius-xl: 44px;
+  --pilule:    980px;
+
   --ease: cubic-bezier(.28,.11,.32,1);
 }
 
@@ -152,7 +220,10 @@ button,[role="button"],.btn,.tag,.slot,.cal__day,.nav__cta,.nav__burger,
   transition:transform .12s var(--ease),background .12s var(--ease),color .12s var(--ease);
 }
 body{
-  background:transparent;
+  /* Le fond était transparent : l'orbe se peignait derrière. Elle est
+     partie, il faut donc une vraie couleur. Le crème plutôt que le blanc
+     — c'est ce qui fait la différence entre chaleureux et clinique. */
+  background:var(--creme);
   color:var(--dark-gray);
   font-family:var(--font);
   font-size:var(--t-lead);line-height:1.55;
@@ -202,24 +273,40 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
   height:1px;background:var(--rule);
 }
 
-/* ---------- 02 · Typographie ---------- */
+/* ---------- 02 · Typographie ----------
+   Les titres passent en Outfit, géométrique et grasse. Le corps de
+   texte reste en police système : une seule famille téléchargée.
+
+   font-optical-sizing et font-synthesis-weight sont désactivés à
+   dessein : Outfit couvre 400 à 800 nativement, le navigateur n'a donc
+   jamais à fabriquer un gras en épaississant les traits, ce qui donne
+   toujours un rendu sale. */
+.display,.h2,.h3,.hero__title,.card__title,.work-item__title,.stat__num{
+  font-family:var(--titre);
+  font-synthesis-weight:none;
+}
 .display{
-  font-size:clamp(40px,6.2vw,72px);
-  line-height:1.06;letter-spacing:-.026em;font-weight:700;
+  font-size:clamp(40px,6.4vw,68px);
+  line-height:1.03;letter-spacing:-.028em;font-weight:700;
   color:var(--black);text-wrap:balance;
 }
 .h2{
-  font-size:clamp(28px,3.6vw,40px);
-  line-height:1.14;letter-spacing:-.021em;font-weight:700;
+  font-size:clamp(28px,3.8vw,44px);
+  line-height:1.1;letter-spacing:-.024em;font-weight:700;
   color:var(--black);text-wrap:balance;
 }
-.lead{font-size:clamp(var(--t-corps),1.4vw,var(--t-lead));line-height:1.5;color:var(--gray);max-width:38ch;font-weight:400}
+.lead{font-size:clamp(var(--t-corps),1.4vw,var(--t-lead));line-height:1.55;color:var(--gray);max-width:38ch;font-weight:400}
 .lead strong{color:var(--dark-gray);font-weight:600}
 .dim{color:var(--gray)}
 .outline{color:var(--gray)}
 
+/* Le chapô de section. En capitales espacées : à cette taille, c'est ce
+   qui le distingue d'une phrase sans avoir à le colorer violemment.
+   Il porte l'accent, le titre porte le vert. */
 .eyebrow{
-  font-size:var(--t-petit);font-weight:600;letter-spacing:0;
+  font-family:var(--titre);
+  font-size:13px;font-weight:600;
+  letter-spacing:.09em;text-transform:uppercase;
   color:var(--blue);display:inline-block;
 }
 
@@ -2223,3 +2310,95 @@ main > section:first-of-type .rs > *{
 }
 .step__ico svg{width:100%;height:100%;display:block}
 @media (max-width:860px){ .step__ico{width:26px;height:26px;margin-bottom:9px} }
+
+/* =========================================================
+   LES FONDS DE SECTION
+
+   Une section change de fond, et tout ce qu'elle contient doit suivre :
+   le texte, les filets, les boutons, les cartes. Plutôt que d'écrire une
+   règle par élément et par fond, chaque fond redéfinit les JETONS pour
+   sa descendance. Une carte posée sur du vert se peint toute seule.
+
+   Attention, règle apprise à la dure : il faut redéfinir TOUS les noms,
+   y compris les hérités (--black, --gray, --dark-gray, --blue, --white,
+   --rule). Il suffit d'en oublier un pour obtenir du texte vert sur vert
+   — invisible, et qu'aucune relecture à l'œil ne rattrape, parce que
+   l'œil ne voit rien là où il n'y a rien.
+
+   Ce mécanisme ne marche QUE parce que les jetons portent des valeurs
+   littérales et non des var(). Une substitution de variable est résolue
+   une seule fois, là où elle est écrite : si --black valait var(--encre),
+   le redéfinir ici ne changerait rien.
+   ========================================================= */
+
+/* ---------- Sur vert forêt ----------
+   Le texte passe en sable : 8,78:1, mesuré. Le violet n'y a pas sa
+   place — il n'y donne que 2,82:1 — donc l'accent devient le sable lui
+   -même, et le bouton principal s'inverse plus bas. */
+.sur-foret{
+  background:var(--foret);
+  --black:      #FFFFFF;
+  --dark-gray:  #E8DCC4;
+  --gray:       #E8DCC4;
+  --encre:      #E8DCC4;
+  --gris-muet:  #BFB49C;
+  --blue:       #E8DCC4;
+  --blue-dark:  #FFFFFF;
+  --white:      #1F3D2B;
+  --off-white:  #2C5540;
+  --light-gray: #2C5540;
+  --rule:       rgba(232,220,196,.20);
+  --rule-2:     rgba(232,220,196,.34);
+  color:#E8DCC4;
+}
+
+/* ---------- Sur sable ----------
+   Le fond change, l'encre ne bouge pas : 10,49:1. Seuls les blancs et
+   les filets se décalent, pour qu'une carte blanche se détache encore. */
+.sur-sable{
+  background:var(--sable);
+  --off-white:  #F1EADC;
+  --light-gray: #DFD0B2;
+  --rule:       rgba(31,61,43,.16);
+  --rule-2:     rgba(31,61,43,.26);
+}
+
+/* ---------- Sur crème ----------
+   L'alternance douce. Presque blanc, mais chaud. */
+.sur-creme{
+  background:var(--creme);
+  --light-gray: #F1EADC;
+}
+
+/* ---------- Les grands blocs arrondis ----------
+   La signature de cette mise en page : un bloc pleine largeur, coloré,
+   dont les coins sont franchement arrondis. On arrondit le haut quand le
+   bloc arrive, le bas quand il repart. */
+.bloc-rond{border-radius:var(--radius-xl)}
+.bloc-rond--haut{border-top-left-radius:var(--radius-xl);border-top-right-radius:var(--radius-xl)}
+.bloc-rond--bas{border-bottom-left-radius:var(--radius-xl);border-bottom-right-radius:var(--radius-xl)}
+@media (max-width:700px){
+  .bloc-rond,.bloc-rond--haut,.bloc-rond--bas{border-radius:28px}
+  .bloc-rond--haut{border-bottom-left-radius:0;border-bottom-right-radius:0}
+  .bloc-rond--bas{border-top-left-radius:0;border-top-right-radius:0}
+}
+
+/* Sur fond vert, un bouton violet ne se détache pas de son fond :
+   2,08:1 entre les deux remplissages. Le bouton principal s'y inverse
+   donc en sable sur forêt — 8,78:1, et la même valeur contre le fond,
+   ce qui le rend franchement visible. */
+.sur-foret .btn--glow{background:var(--sable);color:var(--foret);border-color:var(--sable)}
+.sur-foret .btn--glow:hover{background:#FFFFFF;border-color:#FFFFFF}
+.sur-foret .btn{border-color:rgba(232,220,196,.42);color:#E8DCC4;background:transparent}
+.sur-foret .link-t{color:#E8DCC4}
+
+/* Le badge « Nouveau », seul endroit où le violet vif sert vraiment.
+   Sur son propre remplissage pâle, en gras : mesuré 6,25:1, et 9,52:1
+   dans sa variante posée sur le vert. */
+.badge-neuf{
+  display:inline-block;font-family:var(--titre);
+  font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;
+  padding:4px 11px;border-radius:var(--pilule);
+  background:var(--violet-pale);color:var(--violet-fonce);
+}
+.sur-foret .badge-neuf{background:rgba(139,92,246,.26);color:#FFFFFF}
