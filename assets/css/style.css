@@ -5542,3 +5542,258 @@ main > section:first-of-type .rs > *{
   .caz{justify-content:flex-start}
   .caz__a{padding:10px 16px;font-size:14px}
 }
+
+/* =========================================================
+   S10 · L'ASSISTANT
+
+   Un panneau ancré en bas à droite, et une pilule flottante qui
+   l'ouvre. Ce n'est pas une modale : on peut lire la page derrière,
+   le défilement n'est pas bloqué, et aria-modal vaut false. Les cinq
+   réponses renvoient vers des pages du site — enfermer le visiteur
+   serait le contraire de ce qu'on cherche.
+   ========================================================= */
+.assist{
+  position:fixed;z-index:500;right:20px;bottom:20px;
+  width:min(380px,calc(100vw - 40px));
+  opacity:0;transform:translateY(14px) scale(.98);
+  transition:opacity .26s var(--ease),transform .26s var(--ease);
+}
+.assist.vu{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  .assist{transition:none}
+}
+.assist__b{
+  border-radius:20px;overflow:hidden;
+  background:var(--paper,#F8F6F1);color:#16201A;
+  border:1px solid rgba(22,32,26,.14);
+  box-shadow:0 30px 70px -26px rgba(9,13,10,.55);
+  max-height:min(70vh,560px);overflow-y:auto;overscroll-behavior:contain;
+}
+.assist__h{
+  position:sticky;top:0;z-index:1;
+  display:flex;align-items:center;gap:10px;
+  padding:14px 14px 13px 16px;
+  background:var(--card-dark,#13241A);color:#FFFFFF;
+}
+.assist__m{display:inline-flex;color:var(--violet-clair)}
+.assist__m svg{width:19px;height:19px}
+.assist__t{flex:1;margin:0;font-family:var(--titre);font-size:15px;font-weight:600}
+.assist__x{
+  appearance:none;border:0;background:none;cursor:pointer;color:#FFFFFF;
+  width:32px;height:32px;border-radius:50%;font-size:14px;line-height:1;
+  transition:background .2s var(--ease);
+}
+.assist__x:hover{background:rgba(255,255,255,.16)}
+
+.assist__l{list-style:none;margin:0;padding:6px}
+.assist__l li + li{border-top:1px solid rgba(22,32,26,.10)}
+.asq{
+  appearance:none;border:0;background:none;cursor:pointer;
+  width:100%;min-height:48px;padding:13px 12px;
+  display:flex;align-items:center;gap:10px;text-align:left;
+  font-family:var(--font);font-size:14.5px;line-height:1.35;color:#16201A;
+  border-radius:10px;transition:background .18s var(--ease);
+}
+.asq:hover{background:rgba(124,58,237,.07)}
+.asq span:first-child{flex:1}
+/* Le chevron : deux traits, pas un caractère. Un « + » ou une flèche
+   en texte change de dessin selon la police installée. */
+.asq__p{
+  flex:none;width:9px;height:9px;
+  border-right:2px solid currentColor;border-bottom:2px solid currentColor;
+  transform:rotate(45deg) translate(-2px,-2px);opacity:.5;
+  transition:transform .24s var(--ease);
+}
+.asq[aria-expanded="true"] .asq__p{transform:rotate(-135deg) translate(-2px,-2px);opacity:.9}
+.asr{padding:0 12px 14px}
+.asr p{margin:0;font-size:14px;line-height:1.55;color:#3C4640}
+.asr__l{margin-top:10px!important}
+.asr__l .link-t{font-size:14px;font-weight:600}
+.asr__l button.link-t{appearance:none;border:0;background:none;cursor:pointer;padding:0}
+
+.assist__n{
+  margin:0;padding:13px 16px 15px;
+  border-top:1px solid rgba(22,32,26,.12);
+  background:rgba(22,32,26,.035);
+  font-size:12.5px;line-height:1.5;color:#5B635D;
+}
+.assist__n a{color:#16201A;text-decoration:underline;text-underline-offset:3px}
+
+/* ---------- La pilule flottante ---------- */
+.assist-f{
+  position:fixed;z-index:499;right:20px;bottom:20px;
+  display:none;align-items:center;gap:9px;
+  height:48px;padding:0 20px;cursor:pointer;
+  border-radius:var(--pilule);
+  background:var(--card-dark,#13241A);color:#FFFFFF;
+  border:1px solid rgba(255,255,255,.18);
+  font-family:var(--titre);font-size:14.5px;font-weight:600;
+  box-shadow:0 18px 40px -20px rgba(9,13,10,.7);
+  opacity:0;transform:translateY(16px);pointer-events:none;
+  transition:opacity .3s var(--ease),transform .3s var(--ease),background .2s var(--ease);
+}
+.assist-f.est-la{opacity:1;transform:none;pointer-events:auto}
+.assist-f:hover{background:#1A2E21}
+.assist-f__i{display:inline-flex;color:var(--violet-clair)}
+.assist-f__i svg{width:17px;height:17px}
+/* Au-dessus de 860 px seulement : sous ce seuil, la barre d'appel
+   collante occupe déjà le bas de l'écran, et deux objets flottants
+   l'un sur l'autre font un seul objet cassé. */
+@media (min-width:861px){ .assist-f{display:inline-flex} }
+@media (max-width:860px){
+  .assist{right:10px;left:10px;bottom:calc(74px + env(safe-area-inset-bottom));width:auto}
+}
+
+/* =========================================================
+   S10 · LES CINQ BARRES DE L'ASSISTANT
+
+   Cinq boutons verticaux, hauteurs inégales, alignés en bas. Celui
+   qui est ouvert s'élargit et montre sa réponse.
+
+   L'élargissement passe par flex-grow et non par une largeur en
+   pourcentage : flex-grow se partage le reste, donc les quatre autres
+   se resserrent exactement de ce que prend l'ouvert, sans qu'aucun
+   calcul ne soit écrit nulle part. La charte le fait avec GSAP Flip ;
+   le résultat est le même et il n'y a rien à charger.
+   ========================================================= */
+.assec{padding-block:0}
+.assec__h{
+  display:grid;gap:var(--s4) var(--s6);align-items:end;
+  grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);
+}
+.assec__e{display:inline-flex;align-items:center;gap:8px}
+.assec__med{
+  display:inline-grid;place-items:center;width:26px;height:26px;
+  border-radius:50%;background:rgba(167,139,250,.16);color:var(--violet-clair);
+}
+.assec__med svg{width:14px;height:14px}
+.assec__d p{margin:0 0 var(--s3);font-size:15.5px;line-height:1.55;color:rgba(248,246,241,.74);max-width:46ch}
+.assec__b{border-radius:var(--pilule)}
+
+.abl{
+  display:flex;align-items:flex-end;gap:10px;
+  margin-top:var(--s6);min-height:300px;
+}
+/* La carte. Le bouton qu'elle contient est étiré dessus par un
+   ::before ; le lien de la carte ouverte passe devant, en z-index 1.
+   C'est ce qui permet d'avoir à la fois « toute la carte est
+   cliquable » et « le lien est un vrai lien ». */
+.ab{
+  position:relative;flex:1 1 0;min-width:0;
+  height:var(--h);min-height:88px;
+  display:flex;flex-direction:column;justify-content:flex-end;
+  padding:18px;border-radius:var(--r-card,24px);
+  background:var(--card-dark,#13241A);color:var(--paper);
+  border:1px solid rgba(255,255,255,.12);
+  transition:flex-grow .5s var(--ease),background .4s var(--ease),
+             border-color .4s var(--ease),height .5s var(--ease);
+}
+.ab:hover{border-color:rgba(255,255,255,.3)}
+.ab.est-ouverte{
+  flex-grow:2.3;height:100%;
+  background:var(--violet-btn);border-color:var(--violet-btn);
+}
+@media (prefers-reduced-motion:reduce){ .ab{transition:none} }
+
+.ab__b{
+  appearance:none;border:0;background:none;cursor:pointer;
+  padding:0;text-align:left;color:inherit;font:inherit;
+  display:flex;flex-direction:column;justify-content:flex-end;flex:1;
+  min-width:0;
+}
+.ab__b::before{content:"";position:absolute;inset:0;border-radius:inherit}
+.ab__b:focus-visible{outline:none}
+.ab__b:focus-visible::before{outline:2px solid #FFFFFF;outline-offset:3px}
+
+.ab__e{
+  font-family:var(--titre);font-size:12px;font-weight:700;
+  letter-spacing:.07em;text-transform:uppercase;
+  color:rgba(248,246,241,.6);
+  /* Écrite à la verticale tant que la barre est étroite : à 110 px de
+     large, un intitulé horizontal se coupe en deux lignes ou se rogne.
+     Quand la barre s'ouvre, elle redevient horizontale. */
+  writing-mode:vertical-rl;transform:rotate(180deg);
+  margin-bottom:12px;align-self:flex-start;
+}
+.ab.est-ouverte .ab__e{
+  writing-mode:horizontal-tb;transform:none;color:rgba(255,255,255,.72);
+  margin-bottom:8px;
+}
+.ab__q{display:none}
+.ab.est-ouverte .ab__q{
+  display:block;font-family:var(--titre);font-weight:700;
+  font-size:clamp(17px,1.5vw,21px);line-height:1.25;letter-spacing:-.015em;
+}
+.ab__x{display:none}
+.ab.est-ouverte .ab__x{display:block;position:relative;z-index:1}
+.ab__r{
+  margin:10px 0 0;max-width:46ch;
+  font-size:14.5px;line-height:1.5;color:rgba(255,255,255,.9);
+}
+.ab__f{
+  display:inline-flex;align-items:center;gap:6px;
+  margin-top:14px;cursor:pointer;
+  appearance:none;border:0;background:none;padding:0;
+  font-family:var(--font);font-size:14px;font-weight:600;color:#FFFFFF;
+  text-decoration:underline;text-underline-offset:4px;
+  text-decoration-color:rgba(255,255,255,.55);
+}
+.ab__f:hover{text-decoration-color:#FFFFFF}
+
+/* Sous 900 px, cinq colonnes de 60 px ne portent plus rien. Les barres
+   s'empilent et deviennent un accordéon — même contenu, même état,
+   même bouton. */
+@media (max-width:900px){
+  .assec__h{grid-template-columns:1fr}
+  .abl{flex-direction:column;align-items:stretch;min-height:0;gap:8px}
+  .ab{height:auto!important;min-height:0;padding:16px 18px}
+  .ab.est-ouverte{flex-grow:1}
+  .ab__e{writing-mode:horizontal-tb;transform:none;margin-bottom:6px}
+  .ab__q{display:block;font-family:var(--titre);font-weight:700;font-size:17px;line-height:1.3}
+}
+
+/* =========================================================
+   S12 · LES RESSOURCES
+
+   Trois guides. La charte en met cinq ou six et coupe la dernière au
+   bord de l'écran pour dire « il y en a d'autres ». Avec trois, cette
+   coupe mentirait sur la taille de la bibliothèque : la rangée tient
+   donc entière, et le bouton « Tous les guides » dit le reste.
+   ========================================================= */
+.ress{margin-block:var(--sec)}
+.rsl{
+  list-style:none;margin:var(--s4) 0 0;padding:0;
+  display:grid;gap:var(--s3);grid-template-columns:repeat(3,minmax(0,1fr));
+}
+.rs > a{
+  position:relative;display:flex;flex-direction:column;height:100%;
+  padding:24px 22px 22px;border-radius:var(--r-card,24px);
+  background:linear-gradient(158deg,#1A2E21 0%,#13241A 70%);
+  color:var(--paper);
+  transition:transform .3s var(--ease),box-shadow .3s var(--ease);
+}
+.rs > a:hover{transform:translateY(-5px);box-shadow:0 26px 52px -28px rgba(9,13,10,.65)}
+.rs__e{
+  font-family:var(--titre);font-size:11.5px;font-weight:700;
+  letter-spacing:.07em;text-transform:uppercase;color:var(--violet-clair);
+}
+.rs__t{
+  display:block;margin-top:12px;
+  font-family:var(--titre);font-weight:700;
+  font-size:19px;line-height:1.26;letter-spacing:-.015em;
+}
+.rs__d{
+  display:block;margin-top:10px;
+  font-size:14px;line-height:1.5;color:rgba(248,246,241,.72);
+}
+.rs__f{
+  position:absolute;top:20px;right:20px;
+  width:30px;height:30px;display:grid;place-items:center;
+  border-radius:50%;background:rgba(255,255,255,.12);font-size:14px;
+  transition:background .25s var(--ease),transform .25s var(--ease);
+}
+.rs > a:hover .rs__f{background:#FFFFFF;color:#16201A;transform:translate(2px,-2px)}
+
+@media (max-width:860px){
+  .rsl{grid-template-columns:1fr;gap:12px}
+}

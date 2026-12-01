@@ -1605,6 +1605,180 @@
     cibles.forEach(c => oeil.observe(c.el));
   })();
 
+  /* =========================================================
+     S10 · L'ASSISTANT
+
+     La pilule « Assistant » existait dans l'en-tête depuis le début de
+     ce chantier et ne faisait RIEN : aucun écouteur, et un
+     aria-controls="assistant" qui pointait vers un élément absent.
+     Un bouton visible qui ne répond pas est pire qu'un bouton en
+     moins, et l'aria cassé envoyait les lecteurs d'écran nulle part.
+
+     Le panneau est déjà écrit dans la page (contenu/chrome.js) : ce
+     script ne fait que l'ouvrir, le fermer et déplier les réponses.
+
+     Ce n'est pas une modale : aria-modal="false", on peut continuer à
+     lire la page derrière, et le défilement n'est pas bloqué. C'est
+     voulu — les réponses renvoient vers des pages du site, et
+     enfermer le visiteur serait le contraire de ce qu'on cherche.
+     ========================================================= */
+  (function assistant() {
+    const pan = document.getElementById('assistant');
+    if (!pan) return;
+    const pilules = [...document.querySelectorAll('[data-assistant]')];
+    const fermerB = pan.querySelector('.assist__x');
+    const reduit = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let avant = null;
+
+    function ouvert() { return !pan.hidden; }
+
+    function ouvrir(src) {
+      avant = src || document.activeElement;
+      pan.hidden = false;
+      requestAnimationFrame(() => pan.classList.add('vu'));
+      pilules.forEach(p => p.setAttribute('aria-expanded', 'true'));
+      const b = pan.querySelector('.asq');
+      if (b) b.focus({ preventScroll: true });
+    }
+
+    function fermer(rendreFocus) {
+      if (!ouvert()) return;
+      pan.classList.remove('vu');
+      pilules.forEach(p => p.setAttribute('aria-expanded', 'false'));
+      setTimeout(() => { pan.hidden = true; }, reduit ? 0 : 260);
+      if (rendreFocus && avant && avant.focus) avant.focus({ preventScroll: true });
+    }
+
+    pilules.forEach(p => p.addEventListener('click', ev => {
+      ev.preventDefault();
+      if (ouvert()) fermer(true); else ouvrir(p);
+    }));
+    fermerB.addEventListener('click', () => fermer(true));
+
+    /* Échap ferme, et un clic ailleurs aussi — mais pas un clic DANS
+       le panneau ni sur la pilule qui vient de l'ouvrir. */
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') fermer(true); });
+    document.addEventListener('click', e => {
+      if (!ouvert()) return;
+      if (pan.contains(e.target) || e.target.closest('[data-assistant]')) return;
+      fermer(false);
+    });
+
+    /* Les cinq réponses : un accordéon, une seule ouverte à la fois.
+       aria-expanded sur le bouton, hidden sur la réponse — les deux,
+       pas l'un ou l'autre : le premier annonce l'état, le second le
+       produit. */
+    pan.querySelectorAll('.asq').forEach(b => {
+      b.addEventListener('click', () => {
+        const r = document.getElementById(b.getAttribute('aria-controls'));
+        const ouvre = r.hidden;
+        pan.querySelectorAll('.asq').forEach(x => {
+          x.setAttribute('aria-expanded', 'false');
+          const y = document.getElementById(x.getAttribute('aria-controls'));
+          if (y) y.hidden = true;
+        });
+        if (ouvre) { b.setAttribute('aria-expanded', 'true'); r.hidden = false; }
+      });
+    });
+
+    /* La pilule flottante. Elle n'apparaît qu'une fois le premier écran
+       dépassé : posée dessus, elle recouvrirait les deux boutons qui
+       portent déjà l'appel. Sur téléphone elle n'existe pas du tout —
+       la barre d'appel du bas occupe déjà ce coin, et deux objets
+       flottants l'un sur l'autre, c'est un seul objet cassé. */
+    const flot = document.querySelector('.assist-f');
+    if (flot) {
+      /* Chaque sélecteur est essayé À SON TOUR, et non en une seule
+         liste. querySelector('.a, .b, main') ne renvoie pas « le
+         premier sélecteur qui trouve » mais « le premier élément de la
+         page qui correspond à l'un d'eux » : <main> vient avant le
+         premier écran dans le document, c'est donc lui qui gagnait.
+         Résultat mesuré : on observait une balise qui occupe toute la
+         page, donc toujours à l'écran, et la pilule n'apparaissait
+         jamais. */
+      let repere = null;
+      for (const sel of ['.hero-nuit', '.hero-bloc', '.hero', 'main']) {
+        repere = document.querySelector(sel);
+        if (repere) break;
+      }
+      if (repere && repere.tagName !== 'MAIN' && 'IntersectionObserver' in window) {
+        /* L'observateur est gardé dans une variable : un observateur
+           sans référence vivante a déjà été ramassé par le moteur sur
+           certains navigateurs, et l'effet est un bug qui n'arrive que
+           chez les autres. */
+        const oeilF = new IntersectionObserver(es => {
+          es.forEach(e => flot.classList.toggle('est-la', !e.isIntersecting));
+        }, { threshold: 0 });
+        oeilF.observe(repere);
+        flot._oeil = oeilF;
+      } else {
+        /* Pas de premier écran repérable (une page légale, par
+           exemple) : la pilule est là tout de suite. */
+        flot.classList.add('est-la');
+      }
+    }
+  })();
+
+  /* =========================================================
+     S10 · LES CINQ BARRES
+
+     Une seule ouverte à la fois, et une rotation automatique toutes
+     les 5 secondes — la charte en demande 4, c'est trop court pour
+     lire trois lignes et un lien avant que ça ne change.
+
+     La rotation s'arrête définitivement au premier clic : quelqu'un
+     qui a choisi sa question ne veut pas qu'on la lui retire. Elle se
+     met aussi en pause au survol, au focus clavier et dès que la
+     section quitte l'écran — animer ce que personne ne regarde est du
+     calcul jeté. Et sous prefers-reduced-motion, elle ne démarre
+     jamais : les barres restent des boutons, rien de plus.
+     ========================================================= */
+  (function barresAssistant() {
+    const liste = document.querySelector('.abl');
+    if (!liste) return;
+    const bs = [...liste.querySelectorAll('.ab')];
+    if (bs.length < 2) return;
+
+    function ouvre(b) {
+      bs.forEach(x => {
+        const o = x === b;
+        x.classList.toggle('est-ouverte', o);
+        const btn = x.querySelector('.ab__b');
+        if (btn) btn.setAttribute('aria-expanded', o ? 'true' : 'false');
+      });
+    }
+    bs.forEach(b => {
+      const btn = b.querySelector('.ab__b');
+      if (btn) btn.addEventListener('click', () => { ouvre(b); stop(); });
+    });
+
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    let t = 0, i = 0, mort = false, vue = false, suspendu = false;
+    function tic() {
+      if (mort) return;
+      if (vue && !suspendu) { i = (i + 1) % bs.length; ouvre(bs[i]); }
+      t = setTimeout(tic, 5000);
+    }
+    function stop() { mort = true; clearTimeout(t); }
+
+    liste.addEventListener('mouseenter', () => { suspendu = true; });
+    liste.addEventListener('mouseleave', () => { suspendu = false; });
+    liste.addEventListener('focusin',  () => { suspendu = true; });
+    liste.addEventListener('focusout', () => { suspendu = false; });
+
+    if ('IntersectionObserver' in window) {
+      const oeil = new IntersectionObserver(es => {
+        es.forEach(e => { vue = e.isIntersecting; });
+      }, { threshold: .3 });
+      oeil.observe(liste);
+      liste._oeil = oeil;
+    } else {
+      vue = true;
+    }
+    t = setTimeout(tic, 5000);
+  })();
+
   if (document.readyState === 'complete') boot();
   else addEventListener('load', boot);
 })();

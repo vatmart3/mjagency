@@ -12,6 +12,7 @@ const path = require('path');
 const G = require('./build-locales.js');
 const { MJFORM } = require('./contenu/chrome');
 const { ICONES } = require('./contenu/icones');
+const { ASSISTANT } = require('./contenu/assistant');
 const { METIERS } = require('./contenu/metiers');
 
 /* Les quatre étapes partagent les pictos de l'accueil. Ce n'est pas
@@ -1392,6 +1393,111 @@ ${carte(abo, true)}
 
 
 
+
+/* =========================================================
+   S10 · LA SECTION DE L'ASSISTANT
+
+   Cinq barres de hauteurs inégales, alignées en bas. Celle qui est
+   active s'élargit et montre sa réponse. La charte le fait avec GSAP
+   Flip ; ici c'est une transition de flex-grow, qui donne le même
+   glissement pour zéro dépendance — et qui reste un vrai bouton.
+
+   Les cinq questions sont celles de contenu/assistant.js, c'est-à-dire
+   exactement celles du panneau de l'en-tête. Une seule source : les
+   deux ne peuvent pas se contredire.
+
+   CE QUE CETTE SECTION NE DIT PAS
+   ------------------------------
+   La charte prévoyait ici un produit d'« agents IA » avec une carte
+   « activité de l'agent » et des tâches qui se cochent toutes seules
+   (S11). Il n'existe ni page, ni offre, ni prix d'agents IA dans ce
+   projet : la section aurait été une démonstration d'un produit qui
+   n'est pas à vendre. Elle n'est pas faite, et c'est délibéré.
+   ========================================================= */
+function blocAssistantAccueil() {
+  /* La barre n'est PAS un seul bouton. Elle en contient un, étiré sur
+     toute la carte par un ::before, et à côté un VRAI lien.
+
+     Première version : tout était dans le <button>, et le « Les
+     communes où l'on se déplace → » de la carte ouverte ressemblait à
+     un lien sans en être un — un <a> ne peut pas vivre dans un
+     <button>. Un texte souligné avec une flèche qui ne mène nulle
+     part, c'est exactement le genre de détail qui fait douter du
+     reste de la page. */
+  const barre = (a, i) => {
+    const action = a.lien[1] === '#audit'
+      ? `<button type="button" class="ab__f" data-audit>${a.lien[0]} <span class="arw" aria-hidden="true">&#8594;</span></button>`
+      : `<a class="ab__f" href="${a.lien[1]}">${a.lien[0]} <span class="arw" aria-hidden="true">&#8594;</span></a>`;
+    return `        <div class="ab${i === 0 ? ' est-ouverte' : ''}" style="--h:${a.h}%" data-ab="${a.cle}">
+          <button type="button" class="ab__b" aria-expanded="${i === 0}" aria-controls="abx-${a.cle}">
+            <span class="ab__e">${a.barre}</span>
+            <span class="ab__q">${a.q}</span>
+          </button>
+          <div class="ab__x" id="abx-${a.cle}">
+            <p class="ab__r">${a.r}</p>
+            ${action}
+          </div>
+        </div>`;
+  };
+
+  return `  <section class="sur-nuit mouv assec" aria-labelledby="assec-t">
+    <div class="container pad-y">
+      <div class="assec__h reveal">
+        <div>
+          <span class="eyebrow assec__e"><span class="assec__med" aria-hidden="true">${ICONES.eclair}</span>L’assistant</span>
+          <h2 class="h2" id="assec-t">Les cinq questions<br>qu’on nous pose en premier.</h2>
+        </div>
+        <div class="assec__d">
+          <p>Les réponses sont écrites, pas calculées. Elles sont là, en bas de chaque
+          page du site, et elles renvoient vers la page qui porte le détail.</p>
+          <button type="button" class="btn assec__b" data-assistant
+                  aria-expanded="false" aria-controls="assistant">Ouvrir l’assistant</button>
+        </div>
+      </div>
+
+      <div class="abl reveal">
+${ASSISTANT.map(barre).join('\n')}
+      </div>
+    </div>
+  </section>`;
+}
+
+/* =========================================================
+   S12 · LE CARROUSEL DES RESSOURCES
+
+   Trois guides, et trois seulement : ce sont ceux qui existent. La
+   charte en met cinq ou six, la dernière coupée par le bord de
+   l'écran pour montrer qu'il y en a d'autres. Avec trois cartes, cette
+   coupe mentirait sur la taille de la bibliothèque.
+
+   Le défilement est natif (scroll-snap) : pas de bibliothèque, pas de
+   hauteur calculée en JavaScript, et ça marche au doigt même si le
+   script ne se charge pas.
+   ========================================================= */
+function blocRessourcesAccueil() {
+  const carte = g => `        <li class="rs">
+          <a href="/guides/${g.slug}">
+            <span class="rs__e">Guide · ${g.lecture}</span>
+            <span class="rs__t">${g.titre}</span>
+            <span class="rs__d">${g.resume}</span>
+            <span class="rs__f" aria-hidden="true">&#8599;</span>
+          </a>
+        </li>`;
+
+  return `  <section class="container ress" aria-labelledby="ress-t">
+    <div class="sec-head sec-head--rang reveal">
+      <div>
+        <span class="eyebrow">À lire avant de choisir</span>
+        <h2 class="h2" id="ress-t">Ce qu’on aurait aimé<br>nous dire au début.</h2>
+      </div>
+      <a href="/guides" class="btn">Tous les guides <span class="arw" aria-hidden="true">&#8594;</span></a>
+    </div>
+    <ul class="rsl reveal">
+${GUIDES.map(carte).join('\n')}
+    </ul>
+  </section>`;
+}
+
 /* =========================================================
    S7 · « CE QUI S'AJOUTE À VOTRE SITE »
 
@@ -1757,7 +1863,7 @@ function recoller() {
 
     /* Deux sections de l'accueil sont remplies entre balises. */
     const balises = f === 'index.html'
-      ? [['PRIX', blocPrixAccueil()], ['QUIZ', blocQuestionnaire()], ['AUTRES', blocAutresAccueil()], ['ZONE', blocZoneAccueil()], ['LD', blocLdAccueil()]]
+      ? [['PRIX', blocPrixAccueil()], ['QUIZ', blocQuestionnaire()], ['AUTRES', blocAutresAccueil()], ['ASSIST', blocAssistantAccueil()], ['RESS', blocRessourcesAccueil()], ['ZONE', blocZoneAccueil()], ['LD', blocLdAccueil()]]
       : f === 'contact.html' ? [['CHAMPS', blocChamps()]] : [];
     if (balises.length) {
       for (const [balise, contenu] of balises) {

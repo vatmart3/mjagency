@@ -17,6 +17,7 @@ const { METIERS } = require('./metiers');
 const { SECTEURS } = require('./secteurs');
 const { GUIDES } = require('./guides');
 const { ICONES } = require('./icones');
+const { ASSISTANT } = require('./assistant');
 
 const MJFORM = 'https://mjformv2.vercel.app';
 const MAIL = 'mjagency.officiel@gmail.com';
@@ -103,7 +104,65 @@ function barreMobile({ legale = false } = {}) {
   </a>
   ${second}
 </div>
+${panneauAssistant()}
 <!-- /barre-m -->`;
+}
+
+/* ---------- Le panneau de l'assistant ----------
+   Il voyage avec la barre mobile parce que son marqueur de recollage
+   est le seul qui soit présent sur les 65 pages et qui se referme sur
+   un commentaire : tout ce qui est écrit avant <!-- /barre-m --> est
+   remplacé proprement au build suivant. Posé après </footer>, il
+   serait orphelin au premier rebuild et se dupliquerait.
+
+   Le panneau est écrit dans la page, pas construit par le script.
+   C'est ce qui permet à quelqu'un qui navigue au clavier ou au lecteur
+   d'écran de trouver cinq vraies questions, et pas un conteneur vide.
+
+   Il est marqué hidden : sans JavaScript, il ne s'affiche pas, et la
+   pilule de l'en-tête reste sans effet — c'est préférable à un
+   panneau ouvert en permanence au milieu de la page. */
+function panneauAssistant() {
+  const q = (a, i) => `    <li>
+      <button type="button" class="asq" id="asq-${a.cle}" aria-expanded="false" aria-controls="asr-${a.cle}">
+        <span>${a.q}</span><span class="asq__p" aria-hidden="true"></span>
+      </button>
+      <div class="asr" id="asr-${a.cle}" role="region" aria-labelledby="asq-${a.cle}" hidden>
+        <p>${a.r}</p>
+        <p class="asr__l">${a.lien[1] === '#audit'
+          ? `<button type="button" class="link-t" data-audit>${a.lien[0]} <span class="arw" aria-hidden="true">&#8594;</span></button>`
+          : `<a href="${a.lien[1]}" class="link-t">${a.lien[0]} <span class="arw" aria-hidden="true">&#8594;</span></a>`}</p>
+      </div>
+    </li>`;
+
+  /* La pilule flottante que la charte demande en bas d'écran. Elle est
+     hors du panneau et hors de la barre mobile : c'est un raccourci,
+     pas un contenu. Le script la montre une fois le premier écran
+     passé, et le CSS la retire sous 861 px — la barre d'appel du bas
+     occupe déjà ce coin sur téléphone. */
+  const flottante = `<button type="button" class="assist-f" data-assistant
+        aria-expanded="false" aria-controls="assistant">
+  <span class="assist-f__i" aria-hidden="true">${ICONES.eclair}</span>
+  <span class="assist-f__t">Une question&nbsp;?</span>
+</button>`;
+
+  return flottante + `
+<aside class="assist" id="assistant" hidden>
+  <div class="assist__b" role="dialog" aria-modal="false" aria-labelledby="assist-t">
+    <div class="assist__h">
+      <span class="assist__m" aria-hidden="true">${ICONES.eclair}</span>
+      <p class="assist__t" id="assist-t">Les questions qu’on nous pose</p>
+      <button type="button" class="assist__x" aria-label="Fermer l’assistant">&#10005;</button>
+    </div>
+    <ul class="assist__l">
+${ASSISTANT.map(q).join('\n')}
+    </ul>
+    <p class="assist__n">Ce ne sont pas des réponses d’une intelligence artificielle&nbsp;:
+    ce sont celles qu’on écrit nous-mêmes, reprises de la FAQ. Pour une question
+    qui n’est pas dans la liste&nbsp;: <a href="/contact.html">écrivez-nous</a>
+    ou appelez le <a href="tel:${TEL_URI}">${TEL_AFF}</a>.</p>
+  </div>
+</aside>`;
 }
 
 /* ---------- En-tête ----------

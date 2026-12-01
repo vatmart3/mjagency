@@ -550,6 +550,71 @@
   </a>
   <button type="button" class="barre-m__b" data-audit>Audit gratuit</button>
 </div>
+<button type="button" class="assist-f" data-assistant
+        aria-expanded="false" aria-controls="assistant">
+  <span class="assist-f__i" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13.4 2.8 4.6 13.4h6.2l-1.2 7.8 8.8-10.6h-6.2Z"/></svg></span>
+  <span class="assist-f__t">Une question&nbsp;?</span>
+</button>
+<aside class="assist" id="assistant" hidden>
+  <div class="assist__b" role="dialog" aria-modal="false" aria-labelledby="assist-t">
+    <div class="assist__h">
+      <span class="assist__m" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13.4 2.8 4.6 13.4h6.2l-1.2 7.8 8.8-10.6h-6.2Z"/></svg></span>
+      <p class="assist__t" id="assist-t">Les questions qu’on nous pose</p>
+      <button type="button" class="assist__x" aria-label="Fermer l’assistant">&#10005;</button>
+    </div>
+    <ul class="assist__l">
+    <li>
+      <button type="button" class="asq" id="asq-prix" aria-expanded="false" aria-controls="asr-prix">
+        <span>Combien coûte un site ?</span><span class="asq__p" aria-hidden="true"></span>
+      </button>
+      <div class="asr" id="asr-prix" role="region" aria-labelledby="asq-prix" hidden>
+        <p>Trois formules, de la page unique à la boutique en ligne. Le prix de chacune est écrit sur la page Tarifs — pas « sur demande », pas « à partir de » sans suite. Après le premier échange, vous recevez un chiffre ferme qui ne bouge plus.</p>
+        <p class="asr__l"><a href="/tarifs" class="link-t">Voir les tarifs <span class="arw" aria-hidden="true">&#8594;</span></a></p>
+      </div>
+    </li>
+    <li>
+      <button type="button" class="asq" id="asq-delai" aria-expanded="false" aria-controls="asr-delai">
+        <span>En combien de temps ?</span><span class="asq__p" aria-hidden="true"></span>
+      </button>
+      <div class="asr" id="asr-delai" role="region" aria-labelledby="asq-delai" hidden>
+        <p>Cela dépend de la formule, et le délai de chacune est annoncé sur sa fiche. Le retard vient presque toujours des contenus — vos textes, vos photos. On vous aide à les rassembler, c'est compris.</p>
+        <p class="asr__l"><a href="/tarifs" class="link-t">Voir les délais par formule <span class="arw" aria-hidden="true">&#8594;</span></a></p>
+      </div>
+    </li>
+    <li>
+      <button type="button" class="asq" id="asq-zone" aria-expanded="false" aria-controls="asr-zone">
+        <span>Vous vous déplacez ?</span><span class="asq__p" aria-hidden="true"></span>
+      </button>
+      <div class="asr" id="asr-zone" role="region" aria-labelledby="asq-zone" hidden>
+        <p>Oui, et sans frais, dans tout le bassin de Thau et l'Hérault. Voir votre local, vos produits et votre façon de travailler change tout au moment de concevoir le site. Ailleurs en France, on travaille entièrement à distance.</p>
+        <p class="asr__l"><a href="/zone-intervention" class="link-t">Les communes où l’on se déplace <span class="arw" aria-hidden="true">&#8594;</span></a></p>
+      </div>
+    </li>
+    <li>
+      <button type="button" class="asq" id="asq-refonte" aria-expanded="false" aria-controls="asr-refonte">
+        <span>J’ai déjà un site, je le perds ?</span><span class="asq__p" aria-hidden="true"></span>
+      </button>
+      <div class="asr" id="asr-refonte" role="region" aria-labelledby="asq-refonte" hidden>
+        <p>Non. Une refonte reprend ce que le site a mis des années à gagner : ses adresses, ses positions sur Google, ses contenus qui marchent. Les redirections sont comprises, et c'est précisément ce qui fait qu'une refonte ne vous coûte pas vos visiteurs.</p>
+        <p class="asr__l"><a href="/refonte-site-internet" class="link-t">Comment se passe une refonte <span class="arw" aria-hidden="true">&#8594;</span></a></p>
+      </div>
+    </li>
+    <li>
+      <button type="button" class="asq" id="asq-debut" aria-expanded="false" aria-controls="asr-debut">
+        <span>Par où on commence ?</span><span class="asq__p" aria-hidden="true"></span>
+      </button>
+      <div class="asr" id="asr-debut" role="region" aria-labelledby="asq-debut" hidden>
+        <p>Par un audit gratuit, ou par trente minutes au téléphone. On regarde ce que vous avez déjà, on dit ce qui manque, et vous décidez ensuite. Rien n'est engagé tant qu'un devis n'est pas signé.</p>
+        <p class="asr__l"><button type="button" class="link-t" data-audit>Demander l’audit gratuit <span class="arw" aria-hidden="true">&#8594;</span></button></p>
+      </div>
+    </li>
+    </ul>
+    <p class="assist__n">Ce ne sont pas des réponses d’une intelligence artificielle&nbsp;:
+    ce sont celles qu’on écrit nous-mêmes, reprises de la FAQ. Pour une question
+    qui n’est pas dans la liste&nbsp;: <a href="/contact">écrivez-nous</a>
+    ou appelez le <a href="tel:+33611718368">06 11 71 83 68</a>.</p>
+  </div>
+</aside>
 <!-- /barre-m -->
 
 <script src="/assets/js/main.js" defer></script>
