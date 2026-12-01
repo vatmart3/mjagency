@@ -144,7 +144,7 @@ ${carte('/outils-commercants.html#fidelite', 'fidelite', 'Carte de fidélité di
       <div class="mega mega--court" id="mega-ressources">
         <div class="mega__g mega__g--2">
 ${carte('/guides/index.html', 'guide', 'Guides', 'Ce qu’il faut savoir avant de signer, écrit sans jargon.')}
-${carte(MJFORM, 'formation', 'Formations IA — MJ FORM', 'Des ateliers IA à Sète, pour s’en servir vraiment.')}
+${carte('/mj-form.html', 'formation', 'Formations IA — MJ FORM', 'Des ateliers IA à Sète, pour s’en servir vraiment.')}
 ${carte('/zone-intervention.html', 'zone', 'Zone d’intervention', 'Les communes où l’on se déplace, et jusqu’où.')}
 ${carte('/index.html#carte-cadeau', 'cadeau', 'Carte cadeau', 'Offrir un audit, ou le site entier.')}
         </div>
@@ -206,7 +206,7 @@ ${services}
     <summary><small>04</small>Ressources <span class="mobile-menu__chev" aria-hidden="true"></span></summary>
     <div class="mobile-menu__sous">
       <a href="/guides/index.html">Guides</a>
-      <a href="${MJFORM}" target="_blank" rel="noopener">Formations IA — MJ FORM</a>
+      <a href="/mj-form.html">Formations IA — MJ FORM</a>
       <a href="/zone-intervention.html">Zone d’intervention</a>
       <a href="/index.html#carte-cadeau">Carte cadeau</a>
     </div>
@@ -262,7 +262,7 @@ ${col('Ressources', [
     ['/tarifs.html', 'Tarifs'],
     ['/outils-commercants.html', 'Outils commerçants'],
     ['/zone-intervention.html', 'Zone d’intervention'],
-    [MJFORM, 'Formations IA — MJ FORM']
+    ['/mj-form.html', 'Formations IA — MJ FORM']
   ])}
   </div>
 

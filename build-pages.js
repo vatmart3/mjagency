@@ -759,6 +759,116 @@ ${PIEDS_DE_PAGE}`;
 /* =========================================================
    404
    ========================================================= */
+/* =========================================================
+   LA PAGE MJ FORM
+
+   MJ FORM est un site à part, sur un autre domaine. Les liens y
+   partaient directement : le visiteur quittait mjagency.eu sans savoir
+   où il allait ni pourquoi, et se retrouvait sur une marque qu'il ne
+   connaissait pas. Cette page fait l'introduction, puis l'envoie.
+
+   Tout ce qui est écrit ici vient du site MJ FORM lui-même — titres,
+   intitulés d'ateliers, format. Rien n'est inventé : ce serait vendre à
+   la place de l'autre.
+
+   rel="noopener" et pas "nofollow" : c'est votre propre site, le lien
+   doit transmettre son autorité.
+   ========================================================= */
+function pageMjForm() {
+  const atelier = (titre, texte) =>
+    `        <li class="mjf__a">
+          <h3 class="mjf__a-t">${titre}</h3>
+          <p class="mjf__a-d">${texte}</p>
+        </li>`;
+
+  return tete({
+    url: `${SITE}/mj-form`,
+    titre: 'MJ FORM — ateliers et formations IA à Sète | MJ Agency',
+    desc: "MJ FORM, c'est notre branche formation : des ateliers IA à Sète et en ligne, en petit groupe, applicables dès le lendemain.",
+    ld: [crumbLd([['Accueil', '/'], ['MJ FORM', '/mj-form']])]
+  }) + `
+<main class="wrap">
+
+  <section class="sur-nuit bloc-rond--bas mjf-hero">
+    <div class="container mjf-hero__in">
+      <div>
+        <span class="eyebrow reveal">Notre branche formation</span>
+        <h1 class="display reveal">MJ FORM&nbsp;: l’IA,<br>expliquée à des commerçants.</h1>
+        <p class="lead reveal">Des ateliers à Sète et en ligne, en petit groupe, sans jargon. On y apprend à se servir de l’IA dans son activité — pas à en parler.</p>
+        <div class="hero__actions reveal">
+          <a href="${MJFORM}" target="_blank" rel="noopener" class="btn btn--glow">Voir les ateliers et les dates <span class="arw" aria-hidden="true">&#8599;</span></a>
+          <a href="${MJFORM}/espace" target="_blank" rel="noopener" class="btn">Espace stagiaire</a>
+        </div>
+        <p class="mjf-hero__n reveal">MJ FORM a son propre site&nbsp;: le lien ouvre un nouvel onglet.</p>
+      </div>
+      <div class="mjf-hero__viz reveal" aria-hidden="true">
+        <div class="mjf-carte">
+          <span class="mjf-carte__m"><i></i> MJ&nbsp;FORM</span>
+          <span class="mjf-carte__t">Atelier découverte</span>
+          <span class="mjf-carte__d">Sète &middot; en petit groupe</span>
+          <span class="mjf-carte__b"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="container pad-y sep">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Ce que c’est</span>
+      <h2 class="h2">Quatre ateliers,<br>du premier pas à vos propres agents.</h2>
+      <p class="lead">Le programme est tenu par MJ FORM et évolue&nbsp;; voici ce qu’il couvre aujourd’hui.</p>
+    </div>
+    <ul class="mjf__l reveal">
+${atelier('Atelier découverte', 'Le premier pas. À quoi sert vraiment l’IA dans un commerce, et à quoi elle ne sert pas.')}
+${atelier('Maîtriser Claude et les assistants IA', 'Se servir des assistants comme d’un outil de travail, pas comme d’un gadget.')}
+${atelier('Créer ses propres agents IA', 'Faire exécuter des tâches répétitives par un agent qu’on a réglé soi-même.')}
+${atelier('Concevoir ses propres solutions', 'Aller plus loin&nbsp;: bâtir un outil qui répond à son métier.')}
+    </ul>
+  </section>
+
+  <section class="container pad-y sep">
+    <div class="mjf__pour reveal">
+      <div>
+        <span class="eyebrow">Comment ça se passe</span>
+        <h2 class="h2">En petit groupe,<br>près de chez vous.</h2>
+      </div>
+      <ul class="ticks">
+        <li>En présentiel à Sète, ou en ligne à votre rythme</li>
+        <li>En petit groupe, pour pouvoir poser ses questions</li>
+        <li>Sans jargon, et applicable dès le lendemain</li>
+        <li>Un espace stagiaire qui garde tout votre parcours au même endroit</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sur-nuit bloc-rond appel" aria-labelledby="mjf-cta">
+    <div class="container appel__in reveal">
+      <div class="appel__txt">
+        <span class="eyebrow">Le site de MJ FORM</span>
+        <h2 class="h2" id="mjf-cta">Les dates,<br>les tarifs, l’inscription.</h2>
+        <p class="lead">Tout se passe sur le site de MJ FORM. C’est là que le calendrier est tenu à jour.</p>
+        <div class="hero__actions appel__btns">
+          <a href="${MJFORM}" target="_blank" rel="noopener" class="btn btn--glow">Aller sur MJ FORM <span class="arw" aria-hidden="true">&#8599;</span></a>
+          <a href="/contact.html" class="btn">Nous poser la question</a>
+        </div>
+      </div>
+      <ul class="appel__l">
+        <li>
+          <span class="appel__i">${ICONES.formation}</span>
+          <span><b>C’est la même maison</b>MJ FORM et MJ Agency, ce sont les mêmes personnes, à Sète.</span>
+        </li>
+        <li>
+          <span class="appel__i">${ICONES.maison}</span>
+          <span><b>À Sète, en vrai</b>Les ateliers se tiennent sur place, pas seulement derrière un écran.</span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+${PIEDS_DE_PAGE}`;
+}
+
 function page404() {
   return tete({
     url: `${SITE}/404`,
@@ -1072,10 +1182,11 @@ ecrire('zone-intervention.html', pageZone());
 console.log(`  — ${SERVICES.length} pages services`);
 SERVICES.forEach(s => ecrire(`${s.slug}.html`, pageService(s)));
 
-console.log('  — tarifs.html, outils-commercants.html, 404.html');
+console.log('  — tarifs.html, outils-commercants.html, 404.html, mj-form.html');
 ecrire('tarifs.html', pageTarifs());
 ecrire('outils-commercants.html', pageOutils());
 ecrire('404.html', page404());
+ecrire('mj-form.html', pageMjForm());
 
 console.log('  — realisation-couvreur-proximite-34.html');
 ecrire('realisation-couvreur-proximite-34.html', pageCouvreur());
@@ -1094,6 +1205,7 @@ const urls = [
   ['/contact', 'monthly', '0.8'],
   ['/realisation-couvreur-proximite-34', 'monthly', '0.8'],
   ['/outils-commercants', 'monthly', '0.7'],
+  ['/mj-form', 'monthly', '0.6'],
   ['/guides/', 'monthly', '0.7'],
   ...GUIDES.map(g => [`/guides/${g.slug}`, 'yearly', '0.6']),
   ...SERVICES.map(s => [`/${s.slug}`, 'monthly', '0.8']),

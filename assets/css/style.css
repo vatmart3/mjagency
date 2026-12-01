@@ -3614,3 +3614,54 @@ main > section:first-of-type .rs > *{
 }
 .sur-nuit .btn:not(.btn--glow):hover{border-color:#FFFFFF;background:rgba(220,211,190,.10)}
 .sur-nuit .link-t{color:#FFFFFF}
+
+/* =========================================================
+   LA PAGE MJ FORM
+   ========================================================= */
+.mjf-hero{padding-top:calc(118px + var(--bandeau-h));padding-bottom:clamp(48px,6vw,88px)}
+.mjf-hero__in{
+  display:grid;grid-template-columns:1.1fr .9fr;
+  gap:clamp(32px,5vw,72px);align-items:center;
+}
+.mjf-hero__in .display{font-size:clamp(32px,4.2vw,52px);line-height:1.05;color:#FFFFFF;margin-top:10px}
+.mjf-hero__in .lead{margin-top:var(--s3);max-width:42ch}
+.mjf-hero__n{margin-top:var(--s3);font-size:14px;color:var(--gris-muet)}
+
+/* La carte d'atelier, dessinée — pas une photo de salle de formation
+   prise ailleurs. */
+.mjf-hero__viz{display:grid;place-items:center;perspective:900px}
+.mjf-carte{
+  width:min(100%,360px);aspect-ratio:1.5;
+  background:linear-gradient(140deg,#2C5540 0%,#1F3D2B 60%,#15301F 100%);
+  border:1px solid rgba(220,211,190,.18);
+  border-radius:var(--radius);
+  padding:clamp(20px,2.6vw,28px);
+  display:flex;flex-direction:column;gap:9px;
+  box-shadow:var(--shadow-l);
+  transform:rotateY(-9deg) rotateX(4deg);
+}
+.mjf-carte__m{display:inline-flex;align-items:center;gap:8px;font-family:var(--titre);font-weight:700;font-size:14px;color:#FFFFFF}
+.mjf-carte__m i{width:8px;height:8px;border-radius:50%;background:var(--violet-clair)}
+.mjf-carte__t{font-family:var(--titre);font-size:clamp(20px,2.4vw,26px);font-weight:700;color:#FFFFFF;margin-top:auto}
+.mjf-carte__d{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--sable)}
+.mjf-carte__b{height:34px;border-radius:var(--pilule);background:var(--violet-clair);margin-top:10px}
+
+.mjf__l{list-style:none;display:grid;grid-template-columns:repeat(2,1fr);gap:var(--s3);margin-top:var(--s4)}
+.mjf__a{
+  padding:clamp(22px,2.6vw,30px);
+  background:var(--white);border-radius:var(--radius);box-shadow:var(--shadow-s);
+}
+.mjf__a-t{font-family:var(--titre);font-size:var(--t-h3);font-weight:700;color:var(--black);margin-bottom:7px}
+.mjf__a-d{font-size:var(--t-corps);line-height:1.5;color:var(--gray)}
+
+.mjf__pour{
+  display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,4vw,64px);
+  align-items:center;
+  padding:clamp(28px,4vw,52px);
+  background:var(--sable-clair);border-radius:var(--radius-l);
+}
+@media (max-width:900px){
+  .mjf-hero__in,.mjf__pour{grid-template-columns:1fr}
+  .mjf__l{grid-template-columns:1fr}
+  .mjf-carte{transform:none}
+}
