@@ -974,6 +974,28 @@
   })();
 
   /* =========================================================
+     LA BARRE D'APPEL COLLANTE
+
+     Elle n'arrive qu'après le premier écran. Posée tout de suite, elle
+     recouvrirait le bouton du hero avec exactement le même appel — on
+     demanderait deux fois la même chose au même moment.
+
+     Un IntersectionObserver sur le hero plutôt qu'un écouteur de
+     défilement : le navigateur fait le calcul, pas nous.
+     ========================================================= */
+  (function barreCollante() {
+    const barre = document.getElementById('barre-m');
+    if (!barre) return;
+    const hero = document.querySelector('.hero') || document.querySelector('main section');
+    barre.hidden = false;
+    if (!hero) { barre.classList.add('is-la'); return; }
+
+    new IntersectionObserver(([e]) => {
+      barre.classList.toggle('is-la', !e.isIntersecting);
+    }, { rootMargin: '-40% 0px 0px 0px' }).observe(hero);
+  })();
+
+  /* =========================================================
      LES FLÈCHES DU CARROUSEL
 
      Le glissement, l'arrêt sur chaque carte et le clavier sont déjà

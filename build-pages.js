@@ -14,7 +14,7 @@ const { MJFORM } = require('./contenu/chrome');
 const { ICONES } = require('./contenu/icones');
 
 const {
-  ANNONCE, VILLES, SECTEURS, SERVICES, GUIDES, OFFRES, OPTIONS, SUR_MESURE, REASSURANCE,
+  ANNONCE, BARRE_M, VILLES, SECTEURS, SERVICES, GUIDES, OFFRES, OPTIONS, SUR_MESURE, REASSURANCE,
   ETAPES_BASE, carteOffre, parSlug, serviceParSlug, offreParCle, optionParCle,
   NAV, MENU, PIED, SITE, TEL_AFF, TEL_URI, MAIL,
   tete, PIEDS_DE_PAGE, faqLd, crumbLd, blocFaq, bandeAppel, blocOffres, blocPreuve, filAriane,
@@ -985,6 +985,11 @@ function recoller() {
     /* Le bandeau d'annonce n'existe pas encore dans ces quatre pages :
        on l'insère la première fois, juste après <body>, puis on le
        remplace comme les autres blocs. */
+    /* La barre mobile s'insère juste avant </body> la première fois. */
+    if (h.indexOf('<div class="barre-m"') === -1) {
+      h = h.replace('</body>', BARRE_M + '\n</body>');
+    }
+
     if (h.indexOf('<div class="annonce"') === -1) {
       /* <body> porte parfois une classe de page (p-home) : on insère
          après la balise ouvrante, quelle que soit sa forme. */
@@ -996,7 +1001,8 @@ function recoller() {
       ['<div class="annonce"', '<!-- /annonce -->', ANNONCE],
       ['<header class="nav"', '</header>', NAV],
       ['<nav class="mobile-menu"', '</nav>', MENU],
-      ['<footer class="footer container">', '</footer>', PIED]
+      ['<footer class="footer container">', '</footer>', PIED],
+      ['<div class="barre-m"', '<!-- /barre-m -->', BARRE_M]
     ];
     for (const [d, fi, neuf] of blocs) {
       const bornes = tranche(h, d, fi);

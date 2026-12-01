@@ -55,6 +55,7 @@ const ANNONCE = chrome.annonce();
 const NAV = chrome.nav();
 const MENU = chrome.menuMobile();
 const PIED = chrome.pied(VILLES);
+const BARRE_M = chrome.barreMobile();
 
 const nom = v => v.villeCourt || v.ville;
 const brut = t => String(t).replace(/&nbsp;/g, ' ').replace(/<[^>]+>/g, '').replace(/&amp;/g, '&');
@@ -248,6 +249,8 @@ ${MENU}
 
 const PIEDS_DE_PAGE = `
 ${PIED}
+
+${BARRE_M}
 
 <script src="/assets/js/main.js" defer></script>
 </body>
@@ -551,7 +554,7 @@ module.exports = {};
 Object.assign(module.exports, {
   VILLES, SECTEURS, SERVICES, GUIDES, OFFRES, OPTIONS, SUR_MESURE, REASSURANCE,
   ETAPES_BASE, MARQUES, carteOffre, parSlug, secteurParCle, serviceParSlug, offreParCle, optionParCle,
-  ANNONCE, NAV, MENU, PIED, SITE, TEL_AFF, TEL_URI, MAIL, FAVICON, SANS_SCRIPT,
+  ANNONCE, NAV, MENU, PIED, BARRE_M, SITE, TEL_AFF, TEL_URI, MAIL, FAVICON, SANS_SCRIPT,
   tete, PIEDS_DE_PAGE, faqLd, crumbLd, blocFaq, bandeAppel, blocOffres, blocPreuve, filAriane,
   pageVille, pageSecteur, nom, brut, prixTexte, prixConnu, euros, legal, chrome
 });

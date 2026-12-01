@@ -2992,3 +2992,188 @@ main > section:first-of-type .rs > *{
    espace, et pas quand ils se suivent directement. */
 .confiance__txt .lead,.appel__in .lead{margin-top:var(--s2)}
 .confiance__txt .h2{margin-top:10px}
+
+/* =========================================================
+   LES BLOCS ALTERNÉS
+   ========================================================= */
+.feature{border-radius:var(--radius-l);padding:clamp(28px,4vw,56px)}
+.feature .eyebrow{margin-bottom:10px}
+.feature__t{font-family:var(--titre);line-height:1.08}
+.feature .btn{margin-top:var(--s3)}
+
+/* ---------- Le bloc local de Google, dessiné ----------
+   Trois résultats, une épingle, des étoiles. Aucune marque reproduite :
+   ni le logo, ni la typographie, ni les couleurs de Google. C'est la
+   FORME du bloc local qu'on montre, celle que tout le monde reconnaît,
+   parce que c'est elle qui explique l'enjeu en une seconde. */
+.feature__viz--local{display:grid;place-items:center}
+.pack{
+  width:min(100%,360px);background:var(--white);
+  border-radius:var(--radius);box-shadow:var(--shadow-m);
+  padding:14px;display:flex;flex-direction:column;gap:11px;
+}
+.pack__recherche{
+  display:flex;align-items:center;gap:9px;
+  background:var(--sable-clair);border-radius:980px;
+  padding:9px 14px;font-size:13px;color:var(--gray);
+}
+.pack__recherche span{
+  width:12px;height:12px;flex:none;border-radius:50%;
+  border:1.6px solid var(--gris-muet);position:relative;
+}
+.pack__recherche span::after{
+  content:"";position:absolute;right:-4px;bottom:-3px;
+  width:6px;height:1.6px;background:var(--gris-muet);
+  transform:rotate(45deg);border-radius:2px;
+}
+.pack__carte{
+  height:74px;border-radius:12px;position:relative;overflow:hidden;
+  background:
+    linear-gradient(var(--sable) 0 0) 0 38%/100% 2px no-repeat,
+    linear-gradient(var(--sable) 0 0) 0 72%/100% 2px no-repeat,
+    linear-gradient(var(--sable) 0 0) 30% 0/2px 100% no-repeat,
+    linear-gradient(var(--sable) 0 0) 68% 0/2px 100% no-repeat,
+    var(--sable-clair);
+}
+.pack__pin{
+  position:absolute;left:50%;top:46%;translate:-50% -100%;
+  width:17px;height:17px;border-radius:50% 50% 50% 0;
+  background:var(--violet);rotate:-45deg;
+}
+.pack__pin::after{
+  content:"";position:absolute;inset:4.5px;border-radius:50%;background:var(--white);
+}
+.pack__l{list-style:none;display:flex;flex-direction:column;gap:7px}
+.pack__l li{
+  display:grid;grid-template-columns:1fr auto;gap:3px 10px;align-items:center;
+  padding:9px 11px;border-radius:10px;background:var(--sable-clair);
+}
+.pack__l li > b{
+  grid-column:1;height:8px;border-radius:3px;background:var(--rule-2);
+  font-size:13px;font-weight:600;color:var(--black);
+}
+.pack__vous{background:var(--violet-pale)!important;outline:1.6px solid var(--violet)}
+.pack__vous > b{height:auto;background:none}
+.pack__l em{grid-column:1/-1;font-style:normal;font-size:11px;color:var(--gris-muet);height:7px;border-radius:3px;background:var(--rule)}
+.pack__vous em{height:auto;background:none;color:var(--violet-fonce);font-weight:500}
+.pack__eto{grid-column:2;grid-row:1;font-size:11px;color:#9A6A0A;letter-spacing:.06em}
+.pack__eto--pale{color:var(--gris-muet)}
+
+/* ---------- La rangée de pastilles ---------- */
+.pastilles{
+  display:flex;flex-wrap:wrap;align-items:center;gap:9px;
+  margin-top:var(--s6);
+}
+.pastilles__t{
+  font-family:var(--titre);font-weight:600;font-size:14px;
+  color:var(--gray);margin-right:6px;
+}
+.pastilles a{
+  font-size:14px;font-weight:500;color:var(--black);
+  padding:9px 16px;border-radius:var(--pilule);
+  background:var(--white);border:1px solid var(--rule);
+  transition:background .2s var(--ease),color .2s var(--ease),border-color .2s var(--ease);
+}
+.pastilles a:hover{background:var(--foret);border-color:var(--foret);color:#FFFFFF}
+
+/* .feature__viz impose un 16/10 avec overflow:hidden : le bloc local,
+   plus haut que large, s'y faisait couper son troisième résultat. Il
+   reçoit donc son propre ratio, et un fond sable qui le pose. */
+.feature__viz--local{
+  aspect-ratio:1/.84;
+  background:var(--sable-clair);
+  padding:clamp(16px,2.4vw,26px);
+}
+.feature__viz--local .pack{width:min(100%,330px)}
+@media (max-width:860px){ .feature__viz--local{aspect-ratio:1/.95} }
+
+/* =========================================================
+   LES ÉTUDES DE CAS
+   ========================================================= */
+.cas{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s3);margin-top:var(--s4)}
+.cas__c{
+  display:flex;flex-direction:column;align-items:flex-start;gap:7px;
+  background:var(--white);border-radius:var(--radius-l);
+  padding:14px 14px 24px;box-shadow:var(--shadow-s);
+  transition:transform .3s var(--ease),box-shadow .3s var(--ease);
+}
+.cas__c:hover{transform:translateY(-4px);box-shadow:var(--shadow-m)}
+.cas__viz{
+  width:100%;aspect-ratio:16/10;border-radius:var(--radius-s);overflow:hidden;
+  background:var(--sable-clair);display:grid;place-items:center;margin-bottom:10px;
+}
+.cas__viz img{width:100%;height:100%;object-fit:cover}
+.cas__viz--plus{color:var(--foret)}
+.cas__viz--plus svg{width:30%;max-width:92px;height:auto;stroke-width:1.1}
+.cas__e{
+  font-family:var(--titre);font-size:11.5px;font-weight:700;
+  letter-spacing:.09em;text-transform:uppercase;
+  padding:4px 11px;border-radius:var(--pilule);
+  background:var(--violet-pale);color:var(--violet-fonce);
+  margin-left:6px;
+}
+.cas__t{font-family:var(--titre);font-size:var(--t-h3);font-weight:700;letter-spacing:-.018em;color:var(--black);margin-left:6px}
+.cas__d{font-size:15px;line-height:1.5;color:var(--gray);margin-left:6px}
+.cas__c .link-t{margin-left:6px;margin-top:4px}
+
+/* Le chiffre manquant se VOIT, en jaune d'avertissement, et seulement
+   pour vous : il part à la première livraison. Un emplacement vide se
+   remplit ; un emplacement invisible s'oublie. */
+.cas__todo{
+  font-size:12px;font-weight:600;letter-spacing:.03em;
+  padding:3px 9px;border-radius:6px;margin-left:6px;
+  background:#FFF4D6;color:#6B4E00;border:1px dashed #C9A227;
+}
+
+/* La carte de fidélité, en miniature */
+.fid-mini{
+  width:78%;background:var(--foret);border-radius:10px;padding:12px;
+  display:flex;flex-direction:column;gap:9px;
+}
+.fid-mini__t{font-size:11px;font-weight:600;color:var(--sable)}
+.fid-mini__p{display:grid;grid-template-columns:repeat(10,1fr);gap:3px}
+.fid-mini__p i,.fid-mini__p u{display:block;aspect-ratio:1;border-radius:50%}
+.fid-mini__p i{background:var(--violet-vif)}
+.fid-mini__p u{border:1px solid rgba(232,220,196,.4)}
+.fid-mini__b{display:block;height:5px;border-radius:3px;background:rgba(232,220,196,.25);overflow:hidden}
+.fid-mini__b em{display:block;height:100%;width:70%;background:var(--violet-vif);border-radius:3px}
+
+@media (max-width:980px){ .cas{grid-template-columns:repeat(2,1fr)} }
+@media (max-width:620px){ .cas{grid-template-columns:1fr} }
+
+/* =========================================================
+   LA BARRE D'APPEL COLLANTE, SUR MOBILE SEULEMENT
+
+   Sur ordinateur, la barre du haut porte déjà le téléphone et l'audit :
+   une seconde barre en bas serait du bruit. Sur téléphone, la barre du
+   haut s'efface au défilement, et le bouton part avec elle.
+   ========================================================= */
+.barre-m{display:none}
+@media (max-width:860px){
+  .barre-m{
+    position:fixed;left:0;right:0;bottom:0;z-index:480;
+    display:flex;gap:9px;
+    padding:10px 12px calc(10px + env(safe-area-inset-bottom));
+    background:rgba(250,247,240,.92);
+    backdrop-filter:saturate(180%) blur(16px);
+    border-top:1px solid var(--rule);
+    transform:translateY(110%);
+    transition:transform .3s var(--ease);
+  }
+  .barre-m[hidden]{display:flex}          /* hidden est géré par le script */
+  .barre-m.is-la{transform:translateY(0)}
+  .barre-m__a,.barre-m__b{
+    flex:1;min-height:48px;border-radius:var(--pilule);
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    font-family:var(--titre);font-weight:600;font-size:15px;
+  }
+  .barre-m__a{border:1px solid var(--rule-2);color:var(--black);background:var(--white)}
+  .barre-m__b{background:var(--violet);color:#FFFFFF}
+  .barre-m__i{width:18px;height:18px;flex:none}
+  .barre-m__i svg{width:100%;height:100%;display:block}
+
+  /* Le pied de page se dégage de la barre, sinon ses derniers liens
+     passent dessous et deviennent intouchables. */
+  .footer{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+}
+@media (prefers-reduced-motion:reduce){ .barre-m{transition:none} }

@@ -43,6 +43,27 @@ function annonce() {
 <!-- /annonce -->`;
 }
 
+/* ---------- La barre d'appel collante, sur mobile ----------
+   Sur un téléphone, la barre du haut s'efface dès qu'on descend et le
+   bouton d'appel disparaît avec elle. Celle-ci reste en bas, à portée
+   de pouce, pendant toute la page.
+
+   Deux actions seulement, et les deux sont des raccourcis vers une
+   personne : appeler, ou demander l'audit. Pas de troisième bouton —
+   une barre qui propose trois choses ne fait plus choisir.
+
+   Elle n'apparaît qu'après le premier écran : posée tout de suite, elle
+   recouvrirait le bouton du hero avec le même appel. */
+function barreMobile() {
+  return `<div class="barre-m" id="barre-m" hidden>
+  <a href="tel:${TEL_URI}" class="barre-m__a">
+    <span class="barre-m__i">${ICONES.tel}</span>Appeler
+  </a>
+  <button type="button" class="barre-m__b" data-audit>Audit gratuit</button>
+</div>
+<!-- /barre-m -->`;
+}
+
 /* ---------- En-tête ----------
    Les sous-menus sont de vrais boutons avec aria-expanded, pas un survol
    seul : au clavier et au doigt, le survol n'existe pas. Le CSS les
@@ -243,4 +264,4 @@ ${col('Ressources', [
 </footer>`;
 }
 
-module.exports = { nav, annonce, menuMobile, pied, MJFORM, MAIL, TEL_AFF, TEL_URI };
+module.exports = { nav, annonce, barreMobile, menuMobile, pied, MJFORM, MAIL, TEL_AFF, TEL_URI };
