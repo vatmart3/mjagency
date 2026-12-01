@@ -1779,6 +1779,269 @@
     t = setTimeout(tic, 5000);
   })();
 
+  /* =========================================================
+     LE PANIER
+
+     Tout tient dans localStorage, sous une seule clé. Il n'y a ni
+     compte, ni session, ni serveur qui garde quoi que ce soit : le
+     panier appartient au navigateur qui l'a composé, et il disparaît
+     avec lui. C'est dit sur la page du panier.
+
+     Le montant n'est JAMAIS lu depuis le stockage pour être affiché
+     tel quel comme une vérité : chaque ligne porte son prix, le total
+     est recalculé à chaque affichage, et le serveur ne reçoit que du
+     texte qu'il relit. Un panier bricolé dans la console ne peut donc
+     obtenir qu'un devis bizarre, pas une remise.
+
+     Tous les accès au stockage sont enveloppés : en navigation privée,
+     avec les cookies bloqués ou le quota plein, lire ou écrire LÈVE
+     une exception. Sans try/catch, la pastille du panier ferait
+     tomber tout le script de la page — y compris le menu.
+     ========================================================= */
+  const PANIER = (function panier() {
+    const CLE = 'mj-panier';
+
+    function lire() {
+      try {
+        const v = JSON.parse(localStorage.getItem(CLE) || '[]');
+        return Array.isArray(v) ? v.filter(l => l && l.nom && typeof l.prix === 'number') : [];
+      } catch (e) { return []; }
+    }
+    function ecrire(l) {
+      try { localStorage.setItem(CLE, JSON.stringify(l)); } catch (e) { /* tant pis */ }
+      pastille();
+      document.dispatchEvent(new CustomEvent('panier:change'));
+    }
+    const euros = n => n.toLocaleString('fr-FR') + ' €';
+
+    function total(l) {
+      const u = l.filter(x => !x.unite).reduce((a, x) => a + x.prix * (x.qte || 1), 0);
+      const m = l.filter(x => x.unite).reduce((a, x) => a + x.prix * (x.qte || 1), 0);
+      return { unique: u, mensuel: m };
+    }
+
+    function ajouter(ligne) {
+      const l = lire();
+      /* Une prestation déjà au panier n'y entre pas deux fois : elle
+         compte une fois de plus. Sauf la carte cadeau, dont deux
+         exemplaires ne sont pas le même objet — montants et
+         destinataires différents. */
+      const i = ligne.cle === 'cadeau' ? -1 : l.findIndex(x => x.cle === ligne.cle);
+      if (i >= 0) l[i].qte = (l[i].qte || 1) + 1;
+      else l.push(Object.assign({ qte: 1 }, ligne));
+      ecrire(l);
+    }
+    function retirer(idx) { const l = lire(); l.splice(idx, 1); ecrire(l); }
+    function quantite(idx, q) {
+      const l = lire();
+      if (!l[idx]) return;
+      l[idx].qte = Math.max(1, Math.min(20, q));
+      ecrire(l);
+    }
+
+    /* La pastille de l'en-tête. Elle n'existe que s'il y a quelque
+       chose dedans : un panier vide n'a pas à être annoncé. */
+    function pastille() {
+      const n = lire().reduce((a, x) => a + (x.qte || 1), 0);
+      document.querySelectorAll('[data-panier-nb]').forEach(e => {
+        e.textContent = n ? String(n) : '';
+        e.hidden = !n;
+      });
+      document.querySelectorAll('.nav__pan').forEach(a => {
+        a.setAttribute('aria-label', n
+          ? `Votre panier — ${n} ${n > 1 ? 'articles' : 'article'}`
+          : 'Votre panier, vide');
+      });
+    }
+
+    pastille();
+    /* Un autre onglet qui modifie le panier doit mettre celui-ci à
+       jour : sinon on ajoute deux fois la même chose sans le voir. */
+    addEventListener('storage', e => { if (e.key === CLE) { pastille();
+      document.dispatchEvent(new CustomEvent('panier:change')); } });
+
+    return { lire, ajouter, retirer, quantite, total, euros, ecrire };
+  })();
+
+  /* ---------- Les boutons « Ajouter au panier » de la boutique ---------- */
+  document.addEventListener('click', ev => {
+    const b = ev.target.closest('[data-ajout]');
+    if (!b) return;
+    ev.preventDefault();
+    PANIER.ajouter({
+      cle: b.dataset.ajout, nom: b.dataset.nom,
+      prix: Number(b.dataset.prix), unite: b.dataset.unite || ''
+    });
+    /* Confirmation sur le bouton lui-même. Une fenêtre qui s'ouvre
+       pour dire « ajouté » oblige à la fermer pour continuer ses
+       courses ; le bouton, lui, est déjà sous le doigt. */
+    const avant = b.textContent;
+    b.textContent = 'Ajouté ✓';
+    b.classList.add('est-ajoute');
+    setTimeout(() => { b.textContent = avant; b.classList.remove('est-ajoute'); }, 1600);
+  });
+
+  /* ---------- La page du panier ---------- */
+  (function pagePanier() {
+    const liste = document.querySelector('[data-panier-liste]');
+    if (!liste) return;
+    const vide  = document.querySelector('[data-panier-vide]');
+    const recap = document.querySelector('[data-panier-recap]');
+    const tot   = document.querySelector('[data-panier-total]');
+    const mens  = document.querySelector('[data-panier-mensuel]');
+    const form  = document.querySelector('[data-panier-form]');
+
+    function rendre() {
+      const l = PANIER.lire();
+      liste.innerHTML = '';
+      vide.hidden = l.length > 0;
+      recap.hidden = l.length === 0;
+
+      l.forEach((x, i) => {
+        const li = document.createElement('li');
+        li.className = 'pni';
+        li.innerHTML = `
+          <div class="pni__x">
+            <p class="pni__t"></p>
+            <p class="pni__d"></p>
+          </div>
+          <div class="pni__q">
+            <button type="button" class="pni__b" data-moins aria-label="Retirer un exemplaire">&#8722;</button>
+            <span class="pni__n"></span>
+            <button type="button" class="pni__b" data-plus aria-label="Ajouter un exemplaire">+</button>
+          </div>
+          <p class="pni__p"></p>
+          <button type="button" class="pni__x2" data-sup aria-label="Retirer du panier">&#10005;</button>`;
+        /* textContent et non innerHTML pour tout ce qui vient du
+           stockage : une ligne fabriquée à la main dans la console ne
+           doit pas pouvoir écrire de balise dans la page. */
+        li.querySelector('.pni__t').textContent = x.nom;
+        li.querySelector('.pni__d').textContent =
+          x.detail || (x.unite ? 'Abonnement mensuel, résiliable' : 'Prestation ponctuelle');
+        li.querySelector('.pni__n').textContent = String(x.qte || 1);
+        li.querySelector('.pni__p').textContent =
+          PANIER.euros(x.prix * (x.qte || 1)) + (x.unite || '');
+        li.querySelector('[data-moins]').addEventListener('click', () => PANIER.quantite(i, (x.qte || 1) - 1));
+        li.querySelector('[data-plus]').addEventListener('click',  () => PANIER.quantite(i, (x.qte || 1) + 1));
+        li.querySelector('[data-sup]').addEventListener('click',   () => PANIER.retirer(i));
+        if (x.cle === 'cadeau') {
+          li.querySelector('.pni__q').remove();   // une carte cadeau ne se multiplie pas
+        }
+        liste.appendChild(li);
+      });
+
+      const t = PANIER.total(l);
+      tot.textContent = PANIER.euros(t.unique);
+      mens.hidden = t.mensuel === 0;
+      if (t.mensuel) mens.textContent = 'Puis ' + PANIER.euros(t.mensuel) + ' par mois.';
+    }
+
+    rendre();
+    document.addEventListener('panier:change', rendre);
+
+    /* L'envoi. Le panier part en texte, relu côté serveur : le montant
+       affiché ici n'engage personne, c'est le devis qui fait foi — et
+       c'est écrit sur la page. */
+    form.addEventListener('submit', async ev => {
+      ev.preventDefault();
+      const l = PANIER.lire();
+      if (!l.length) return;
+      const msg = form.querySelector('.form-msg');
+      const btn = form.querySelector('button[type="submit"]');
+      const avant = btn.innerHTML;
+      const t = PANIER.total(l);
+      const texte = l.map(x =>
+        `- ${x.nom}${x.qte > 1 ? ` × ${x.qte}` : ''} : ${PANIER.euros(x.prix * (x.qte || 1))}${x.unite || ''}` +
+        (x.detail ? `\n  (${x.detail})` : '')
+      ).join('\n') + `\n\nTotal affiché : ${PANIER.euros(t.unique)}` +
+        (t.mensuel ? ` puis ${PANIER.euros(t.mensuel)} par mois` : '');
+
+      const d = new FormData(form);
+      btn.disabled = true; btn.textContent = 'Envoi…';
+      if (msg) { msg.classList.remove('form-msg--erreur'); msg.textContent = ''; }
+      try {
+        const r = await fetch('/api/contact', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            type: 'panier', panier: texte,
+            nom: d.get('nom'), email: d.get('email'), telephone: d.get('telephone'),
+            societe: d.get('societe'), message: d.get('message'), site: d.get('site')
+          })
+        });
+        const j = await r.json().catch(() => ({}));
+        if (!r.ok || !j.ok) throw new Error(j.error || 'Envoi impossible');
+        form.hidden = true;
+        if (msg) {
+          msg.hidden = false;
+          msg.classList.add('show');
+          msg.textContent = 'Reçu. Nous vous envoyons un devis ferme sous 24 h ouvrées. ' +
+                            'Votre panier reste là si vous voulez le modifier.';
+        }
+      } catch (e) {
+        btn.disabled = false; btn.innerHTML = avant;
+        if (msg) {
+          msg.classList.add('show', 'form-msg--erreur');
+          msg.textContent = 'L’envoi n’a pas abouti. Appelez-nous au 06 11 71 83 68, ' +
+                            'ou écrivez à mjagency.officiel@gmail.com.';
+        }
+      }
+    });
+  })();
+
+  /* ---------- La carte cadeau ---------- */
+  (function carteCadeau() {
+    const form = document.querySelector('form[data-cadeau]');
+    if (!form) return;
+    const champ = form.querySelector('#cc-montant');
+    const apMontant = document.querySelector('[data-cc-montant]');
+    const apPour = document.querySelector('[data-cc-pour]');
+    const apMot  = document.querySelector('[data-cc-mot]');
+    const msg = form.querySelector('.form-msg');
+
+    function majAperçu() {
+      const v = Number(champ.value);
+      apMontant.textContent = v > 0 ? v.toLocaleString('fr-FR') + ' €' : '—';
+      const d = (form.querySelector('#cc-dest').value || '').trim();
+      apPour.textContent = d ? 'Pour ' + d : 'Pour quelqu’un';
+      apMot.textContent = (form.querySelector('#cc-mot').value || '').trim();
+      form.querySelectorAll('.cc__mb').forEach(b =>
+        b.classList.toggle('est-pris', Number(b.dataset.montant) === v));
+    }
+    form.addEventListener('input', majAperçu);
+    form.querySelectorAll('.cc__mb').forEach(b => b.addEventListener('click', () => {
+      champ.value = b.dataset.montant;
+      majAperçu();
+    }));
+    majAperçu();
+
+    form.addEventListener('submit', ev => {
+      ev.preventDefault();
+      const v = Number(champ.value);
+      const dest = (form.querySelector('#cc-dest').value || '').trim();
+      if (!(v >= 20 && v <= 5000)) {
+        msg.classList.add('show', 'form-msg--erreur');
+        msg.textContent = 'Choisissez un montant entre 20 et 5 000 €.';
+        champ.focus();
+        return;
+      }
+      if (!dest) {
+        msg.classList.add('show', 'form-msg--erreur');
+        msg.textContent = 'Indiquez à qui la carte est destinée.';
+        form.querySelector('#cc-dest').focus();
+        return;
+      }
+      const de = (form.querySelector('#cc-de').value || '').trim();
+      const mot = (form.querySelector('#cc-mot').value || '').trim();
+      PANIER.ajouter({
+        cle: 'cadeau', nom: 'Carte cadeau', prix: v, unite: '',
+        detail: 'Pour ' + dest + (de ? ', de la part de ' + de : '') + (mot ? ' — « ' + mot + ' »' : '')
+      });
+      msg.classList.remove('form-msg--erreur');
+      msg.classList.add('show');
+      msg.innerHTML = 'Carte ajoutée au panier. <a href="/panier">Voir le panier →</a>';
+    });
+  })();
+
   if (document.readyState === 'complete') boot();
   else addEventListener('load', boot);
 })();

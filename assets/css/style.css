@@ -2684,7 +2684,7 @@ main > section:first-of-type .rs > *{
 .nav__tel-i{width:16px;height:16px;flex:none}
 .nav__tel-i svg{width:100%;height:100%;display:block}
 .nav__tel:hover{border-color:var(--violet);color:var(--violet)}
-@media (max-width:1400px){ .nav__tel-n{display:none} .nav__tel{padding:8px} }
+@media (max-width:1340px){ .nav__tel-n{display:none} .nav__tel{padding:8px} }
 
 .nav__cta{
   font-family:var(--titre);font-weight:600;
@@ -4747,7 +4747,7 @@ main > section:first-of-type .rs > *{
    les intitulés dans l'ordre inverse de leur importance : d'abord la
    langue, puis le mot « Connexion » — son picto de clé suffit, et le
    lien garde son aria-label. L'audit, lui, ne bouge jamais. */
-@media (max-width:1400px){ .nav__lang{display:none} }
+@media (max-width:1460px){ .nav__lang{display:none} }
 /* Sans son mot, la clé flottait entre deux pilules sans rien pour dire
    qu'on peut cliquer dessus. Elle prend alors la forme du téléphone :
    même rond, même contour, même taille de cible. */
@@ -4790,7 +4790,10 @@ main > section:first-of-type .rs > *{
 
    Le bouton « Audit gratuit » ne disparaît à aucun palier : c'est le
    seul élément de la barre qui fait vendre. */
-@media (max-width:1400px){
+/* Palier remonté de 1 400 à 1 460 px : l'icône du panier a ajouté
+   48 px à la barre, et elle débordait entre 1 402 et 1 408 — huit
+   pixels, invisibles à l'œil, trouvés en balayant par pas de deux. */
+@media (max-width:1460px){
   .nav__links{gap:18px}
   .nav__droite{gap:8px}
   .nav__cta{white-space:nowrap}
@@ -5828,3 +5831,162 @@ main > section:first-of-type .rs > *{
    toutes les ancres du site d'un coup — y compris celles qui seront
    ajoutées demain. */
 :target{scroll-margin-top:calc(110px + var(--bandeau-h, 0px))}
+
+/* =========================================================
+   LE PANIER DANS L'EN-TÊTE
+   ========================================================= */
+.nav__pan{
+  position:relative;display:inline-grid;place-items:center;
+  width:38px;height:38px;border-radius:var(--pilule);
+  border:1px solid rgba(220,211,190,.38);color:#E6DECB;
+  transition:border-color .2s var(--ease),color .2s var(--ease);
+}
+.nav__pan:hover{border-color:#FFFFFF;color:#FFFFFF}
+.nav__pan-i{display:inline-flex}
+.nav__pan-i svg{width:17px;height:17px}
+/* La pastille. Elle ne s'affiche que s'il y a quelque chose dedans :
+   un « 0 » collé sur une icône de panier n'apprend rien. */
+.nav__pan-n{
+  position:absolute;top:-5px;right:-5px;
+  min-width:18px;height:18px;padding:0 5px;
+  display:grid;place-items:center;border-radius:999px;
+  background:var(--violet-btn);color:#FFFFFF;
+  font-family:var(--titre);font-size:11px;font-weight:700;line-height:1;
+}
+.nav__pan-n--m{position:static;display:inline-grid;margin-left:8px}
+
+/* =========================================================
+   LA BOUTIQUE
+   ========================================================= */
+.bq-hero{padding-top:clamp(130px,18vh,200px);padding-bottom:var(--s6)}
+.bq-hero .lead{max-width:62ch}
+.bq-sec{margin-bottom:var(--sec)}
+.bq-sec .lead{max-width:66ch;margin-top:var(--s2)}
+.bql{
+  list-style:none;margin:var(--s4) 0 0;padding:0;
+  display:grid;gap:var(--s3);grid-template-columns:repeat(auto-fit,minmax(270px,1fr));
+}
+.bq{
+  display:flex;flex-direction:column;
+  padding:26px 24px 24px;border-radius:var(--r-card,24px);
+  background:#FFFFFF;border:1px solid rgba(22,32,26,.12);
+}
+.bq--cadeau{background:linear-gradient(160deg,#F3EFFF 0%,#FFFFFF 62%);border-color:rgba(124,58,237,.26)}
+.bq__i{
+  display:inline-grid;place-items:center;width:42px;height:42px;
+  border-radius:12px;background:rgba(124,58,237,.10);color:var(--violet-btn);
+}
+.bq__i svg{width:22px;height:22px}
+.bq__t{margin:16px 0 0;font-family:var(--titre);font-size:19px;font-weight:700;letter-spacing:-.012em}
+.bq__d{margin:8px 0 0;font-size:14.5px;line-height:1.5;color:#4A534D}
+.bq__p{margin:18px 0 0;display:flex;align-items:baseline;gap:4px}
+.bq__p b{font-family:var(--titre);font-size:30px;font-weight:700;letter-spacing:-.025em;color:#16201A}
+.bq__p span{font-size:15px;color:#5B635D}
+.bq__p--devis,.bq__p--libre{font-size:15px;font-weight:600;color:var(--violet-btn)}
+.bq__b{margin-top:auto;width:100%;justify-content:center;margin-top:20px}
+/* La confirmation se fait sur le bouton : une fenêtre « ajouté »
+   oblige à la fermer pour continuer ses courses. */
+.bq__b.est-ajoute{background:var(--check,#3DDC84);border-color:var(--check,#3DDC84);color:#0E1A13}
+
+/* =========================================================
+   LA CARTE CADEAU
+   ========================================================= */
+.cc{
+  padding-top:clamp(130px,18vh,200px);padding-bottom:var(--sec);
+  display:grid;gap:var(--s4) var(--s6);
+  grid-template-columns:minmax(0,1fr) minmax(0,.85fr);
+  align-items:start;
+}
+.cc__x{grid-column:1 / -1;max-width:60ch}
+.cc__g{border:0;margin:0 0 var(--s4);padding:0}
+.cc__l{padding:0;margin:0 0 12px;font-family:var(--titre);font-size:16px;font-weight:700}
+.cc__m{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.cc__mb{
+  appearance:none;cursor:pointer;min-height:44px;padding:0 18px;
+  border-radius:var(--pilule);border:1px solid rgba(22,32,26,.2);
+  background:#FFFFFF;color:#16201A;
+  font-family:var(--titre);font-size:15px;font-weight:600;
+  transition:border-color .18s var(--ease),background .18s var(--ease),color .18s var(--ease);
+}
+.cc__mb:hover{border-color:var(--violet-btn)}
+.cc__mb.est-pris{background:var(--violet-btn);border-color:var(--violet-btn);color:#FFFFFF}
+.cc__n{margin:0;font-size:13px;line-height:1.5;color:#5B635D}
+.cc__ok{width:100%;justify-content:center}
+
+.cc__ap{position:sticky;top:calc(118px + var(--bandeau-h,0px))}
+.cc__carte{
+  display:grid;gap:10px;align-content:start;
+  min-height:240px;padding:28px 26px;
+  border-radius:20px;color:#FFFFFF;
+  background:linear-gradient(142deg,#1F3D2B 0%,#2B2E63 56%,var(--violet-btn) 100%);
+  box-shadow:0 30px 60px -30px rgba(9,13,10,.6);
+}
+.cc__marque{display:inline-flex;align-items:center;gap:8px;font-family:var(--titre);font-weight:700;font-size:17px}
+.cc__marque em{font-style:normal;font-weight:400;opacity:.86}
+.cc__val{font-family:var(--titre);font-size:clamp(34px,4vw,52px);font-weight:700;letter-spacing:-.03em;line-height:1}
+.cc__pour{font-size:15px;color:rgba(255,255,255,.9)}
+.cc__mot{font-size:14px;line-height:1.5;color:rgba(255,255,255,.78);font-style:italic}
+.cc__pied{margin-top:auto;font-size:12px;color:rgba(255,255,255,.66)}
+
+/* =========================================================
+   LE PANIER
+   ========================================================= */
+.pn{padding-top:clamp(130px,18vh,200px);padding-bottom:var(--sec)}
+.pn__g{display:grid;gap:var(--s4) var(--s6);grid-template-columns:minmax(0,1.35fr) minmax(0,.85fr);
+  align-items:start;margin-top:var(--s4)}
+.pn__items{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.pni{
+  position:relative;display:grid;align-items:center;gap:8px 16px;
+  grid-template-columns:minmax(0,1fr) auto auto;
+  padding:20px 46px 20px 22px;border-radius:16px;
+  background:#FFFFFF;border:1px solid rgba(22,32,26,.12);
+}
+.pni__t{margin:0;font-family:var(--titre);font-size:16.5px;font-weight:700}
+.pni__d{margin:4px 0 0;font-size:13.5px;line-height:1.45;color:#5B635D}
+.pni__q{display:flex;align-items:center;gap:4px}
+.pni__b{
+  appearance:none;cursor:pointer;width:32px;height:32px;
+  border-radius:9px;border:1px solid rgba(22,32,26,.18);
+  background:#FFFFFF;color:#16201A;font-size:15px;line-height:1;
+}
+.pni__b:hover{border-color:var(--violet-btn);color:var(--violet-btn)}
+.pni__n{min-width:22px;text-align:center;font-family:var(--titre);font-weight:700}
+.pni__p{margin:0;font-family:var(--titre);font-size:17px;font-weight:700;white-space:nowrap}
+.pni__x2{
+  position:absolute;top:12px;right:12px;
+  appearance:none;cursor:pointer;width:28px;height:28px;border:0;border-radius:50%;
+  background:none;color:#8A918B;font-size:13px;line-height:1;
+}
+.pni__x2:hover{background:rgba(22,32,26,.07);color:#16201A}
+.pn__vide{margin:0;padding:34px 22px;border-radius:16px;background:#FFFFFF;
+  border:1px dashed rgba(22,32,26,.22);color:#5B635D;text-align:center}
+
+.pn__r{
+  position:sticky;top:calc(118px + var(--bandeau-h,0px));
+  padding:26px 24px;border-radius:20px;
+  background:#FFFFFF;border:1px solid rgba(22,32,26,.12);
+}
+.pn__rt{margin:0;font-family:var(--titre);font-size:18px;font-weight:700}
+.pn__tot{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:16px 0 0}
+.pn__tot b{font-family:var(--titre);font-size:28px;font-weight:700;letter-spacing:-.02em}
+.pn__tn{margin:6px 0 0;font-size:14px;color:#5B635D}
+/* Le point honnête de la page : dit à l'endroit où on s'attend à
+   payer, pas en petits caractères sous le bouton. */
+.pn__dit{
+  margin:18px 0 0;padding:14px 16px;border-radius:12px;
+  background:rgba(124,58,237,.08);
+  font-size:13.5px;line-height:1.55;color:#3F2C78;
+}
+.pn__f{margin-top:18px;display:grid;gap:12px}
+.pn__ok{width:100%;justify-content:center}
+.pn__note{margin:0;font-size:12.5px;line-height:1.5;color:#5B635D}
+
+@media (max-width:900px){
+  .cc,.pn__g{grid-template-columns:1fr}
+  .cc__ap,.pn__r{position:static}
+  .cc__x{max-width:none}
+}
+@media (max-width:560px){
+  .pni{grid-template-columns:1fr;padding:18px 44px 18px 18px}
+  .pni__p{font-size:16px}
+}

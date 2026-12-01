@@ -287,6 +287,16 @@ ${carte('/index.html#carte-cadeau', 'cadeau', 'Carte cadeau', 'Offrir un audit, 
          sélecteur. L'afficher comme un menu déroulant promettrait un
          anglais qui n'existe pas. -->
     <span class="nav__lang" aria-label="Site en français">FR</span>
+    <!-- Le panier. Il n'existait pas, et le commentaire plus haut disait
+         pourquoi : « il n'y a ni espace connecté ni boutique sur ce
+         site — un menu qui promet une porte fermée coûte plus cher
+         qu'un menu plus court ». La boutique existe maintenant, donc
+         le panier aussi. Sa pastille ne s'affiche que s'il contient
+         quelque chose : un panier vide n'a rien à annoncer. -->
+    <a href="/panier.html" class="nav__pan" aria-label="Votre panier, vide">
+      <span class="nav__pan-i" aria-hidden="true">${ICONES.boutique}</span>
+      <span class="nav__pan-n" data-panier-nb hidden></span>
+    </a>
     <a href="/espace-client.html" class="nav__co" aria-label="Espace client">
       <span class="nav__co-i" aria-hidden="true">${ICONES.cle}</span>
       <span class="nav__co-t">Connexion</span>
@@ -347,6 +357,8 @@ ${services}
   <a href="/espace-client.html" class="mobile-menu__l"><small>07</small>Espace client</a>
 
   <a href="tel:${TEL_URI}" class="mobile-menu__tel">${TEL_AFF}</a>
+  <a href="/boutique.html" class="mobile-menu__a">Boutique</a>
+  <a href="/panier.html" class="mobile-menu__a">Panier <span class="nav__pan-n nav__pan-n--m" data-panier-nb hidden></span></a>
   <button type="button" class="btn btn--glow mobile-menu__cta" data-audit>Demander mon audit gratuit</button>
 </nav>`;
 }
@@ -407,6 +419,8 @@ ${col('Secteurs', SECTEURS.map(s => [`/${s.slug}.html`, s.lienPied]))}
 ${col('Ressources', [
     ['/guides/index.html', 'Guides'],
     ['/tarifs.html', 'Tarifs'],
+    ['/boutique.html', 'Boutique'],
+    ['/carte-cadeau.html', 'Carte cadeau'],
     ['/outils-commercants.html', 'Outils commerçants'],
     ['/mj-form.html', 'Formations IA — MJ FORM'],
     ['/zone-intervention.html', 'Zone d’intervention']

@@ -195,13 +195,14 @@ module.exports = async (req, res) => {
   // pour ne pas lui apprendre qu'il a été repéré.
   if (coupe(b.site, 50)) return res.status(200).json({ ok: true });
 
-  // Trois formulaires arrivent ici : la demande de rendez-vous, la
-  // demande d'audit offert de la fenêtre d'accueil, et la demande d'accès
-  // à l'espace projet. Aucun n'a les mêmes champs obligatoires ni le même
-  // objet d'email.
+  // Quatre formulaires arrivent ici : la demande de rendez-vous, la
+  // demande d'audit offert, la demande d'accès à l'espace projet, et la
+  // commande du panier. Aucun n'a les mêmes champs obligatoires ni le
+  // même objet d'email.
   const type  = coupe(b.type, 20);
   const audit = type === 'audit';
   const acces = type === 'acces';
+  const panier = type === 'panier';
 
   const c = {
     nom:     coupe(b.nom, MAX.nom),
@@ -219,7 +220,12 @@ module.exports = async (req, res) => {
     /* Le SIRET arrive souvent copié depuis un document, avec des espaces
        ou des points. On ne garde que les chiffres avant de le vérifier :
        sinon un numéro parfaitement valide est refusé pour un espace. */
-    siret:   coupe(b.siret, MAX.siret).replace(/[^0-9]/g, '')
+    siret:   coupe(b.siret, MAX.siret).replace(/[^0-9]/g, ''),
+    /* Le panier arrive en texte déjà mis en forme par le navigateur.
+       On ne lui fait AUCUNE confiance pour le montant : il est
+       recalculé à l'affichage de l'email côté agence, à partir des
+       lignes. Ce champ ne sert qu'à dire ce que le visiteur a vu. */
+    panier:  coupe(b.panier, 4000)
   };
 
   if (!estEmail(c.email)) return res.status(400).json({ ok: false, error: 'Email invalide', code: 'EMAIL' });
@@ -243,6 +249,9 @@ module.exports = async (req, res) => {
     if (c.siret.length !== 14) {
       return res.status(400).json({ ok: false, error: 'SIRET invalide', code: 'SIRET' });
     }
+  } else if (panier) {
+    if (!c.nom) return res.status(400).json({ ok: false, error: 'Nom manquant', code: 'NOM' });
+    if (!c.panier) return res.status(400).json({ ok: false, error: 'Panier vide', code: 'PANIER' });
   } else if (!c.nom) {
     return res.status(400).json({ ok: false, error: 'Nom manquant', code: 'NOM' });
   }
@@ -256,6 +265,7 @@ module.exports = async (req, res) => {
   const sujet = uneLigne(
     audit ? `Audit offert — ${c.lien.replace(/^https?:\/\//, '').replace(/\/$/, '')}`
   : acces ? `Accès espace projet — ${c.societe || c.nom}`
+  : panier ? `Commande à chiffrer — ${c.societe || c.nom}`
   :         `Demande de rendez-vous — ${c.nom}${c.date ? ` (${c.date} ${c.heure})` : ''}`
   );
 
@@ -263,15 +273,20 @@ module.exports = async (req, res) => {
     audit ? [['Email', c.email], ['Site à auditer', c.lien]]
   : acces ? [['Nom', c.nom], ['Société', c.societe], ['SIRET', c.siret],
              ['Email', c.email], ['Téléphone', c.telephone]]
+  : panier ? [['Nom', c.nom], ['Société', c.societe], ['Email', c.email],
+              ['Téléphone', c.telephone], ['Commune', c.ville]]
   :         [['Nom', c.nom], ['Email', c.email], ['Société', c.societe],
              ['Budget', c.budget], ['Rendez-vous', c.date ? `${c.date} à ${c.heure}` : '']]
   ).filter(([, v]) => v);
 
   const titre = audit ? 'Demande d\'audit offert'
               : acces ? 'Demande d\'accès à l\'espace projet'
+              : panier ? 'Commande composée sur le site — à chiffrer'
               : 'Nouvelle demande depuis le site';
-  const blocLabel = audit ? 'À faire' : acces ? 'Message' : 'Projet';
-  const blocTexte = acces ? (c.message || '(aucun message)') : audit
+  const blocLabel = audit ? 'À faire' : acces ? 'Message' : panier ? 'Panier' : 'Projet';
+  const blocTexte = panier
+    ? c.panier + (c.message ? '\n\nMessage :\n' + c.message : '')
+    : acces ? (c.message || '(aucun message)') : audit
     ? ['Relire le site en 5 points :',
        '  1. vitesse de chargement',
        '  2. rendu sur téléphone',

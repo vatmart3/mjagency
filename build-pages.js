@@ -1174,6 +1174,247 @@ ${pt('cle', 'Vos accès et vos fichiers', 'Le nom de domaine, les identifiants, 
 ${PIEDS_DE_PAGE}`;
 }
 
+
+/* =========================================================
+   LA BOUTIQUE, LA CARTE CADEAU ET LE PANIER
+
+   CE QUI EST VENDABLE, ET CE QUI NE L'EST PAS
+   -------------------------------------------
+   Six prestations complémentaires existent dans contenu/offres.js.
+   TROIS ont un prix ferme (identité de marque, page supplémentaire,
+   référencement local mensuel). Les trois autres ont `prix: null` —
+   personne n'a encore arrêté leur tarif.
+
+   Seules celles qui ont un prix peuvent entrer dans un panier : un
+   panier dont on ne connaît pas le total n'est pas un panier. Les
+   autres portent « Demander un prix » et mènent au formulaire de
+   contact, pré-rempli. Le jour où leur prix est fixé dans offres.js,
+   elles basculent toutes seules du second groupe vers le premier.
+
+   Les trois formules de site ne sont pas dans la boutique non plus :
+   elles sont « à partir de », et un « à partir de » ne se met pas au
+   panier. Elles passent par le devis, comme avant.
+
+   CE QUE LE BOUTON FINAL FAIT VRAIMENT
+   ------------------------------------
+   Il n'encaisse rien. Le paiement en ligne n'est pas branché, et la
+   page le dit à l'endroit où on s'attend à payer, pas en petits
+   caractères. Le panier part à l'agence comme une commande à chiffrer,
+   et le visiteur reçoit un devis. C'est la vérité du moment ; le jour
+   où un prestataire de paiement est en place, c'est ce bouton qui
+   change, pas le reste de la page.
+   ========================================================= */
+
+/* Prix fermes d'un côté, prix à établir de l'autre. La frontière est
+   la donnée elle-même, pas une liste écrite à la main ici. */
+const BOUTIQUE_FERMES = OPTIONS.filter(o => typeof o.prix === 'number');
+const BOUTIQUE_DEVIS  = OPTIONS.filter(o => typeof o.prix !== 'number');
+
+const PICTOS_OPTIONS = {
+  entretien: 'bouclier', 'nfc-avis': 'nfc', fidelite: 'fidelite',
+  identite: 'marque', 'page-sup': 'vitrine', 'seo-local': 'local'
+};
+
+function pageBoutique() {
+  const url = `${SITE}/boutique`;
+
+  const carteF = o => {
+    const prix = o.prix.toLocaleString('fr-FR').replace(/ | /g, '&nbsp;');
+    return `        <li class="bq">
+          <span class="bq__i" aria-hidden="true">${ICONES[PICTOS_OPTIONS[o.cle] || 'tarif']}</span>
+          <h3 class="bq__t">${o.nom}</h3>
+          <p class="bq__d">${o.desc}</p>
+          <p class="bq__p"><b>${prix}&nbsp;€</b>${o.unite ? `<span>${o.unite}</span>` : ''}</p>
+          <button type="button" class="btn btn--glow bq__b"
+                  data-ajout="${o.cle}" data-nom="${o.nom}" data-prix="${o.prix}"
+                  data-unite="${o.unite || ''}">Ajouter au panier</button>
+        </li>`;
+  };
+
+  const carteD = o => `        <li class="bq bq--devis">
+          <span class="bq__i" aria-hidden="true">${ICONES[PICTOS_OPTIONS[o.cle] || 'tarif']}</span>
+          <h3 class="bq__t">${o.nom}</h3>
+          <p class="bq__d">${o.desc}</p>
+          <p class="bq__p bq__p--devis">Prix à établir ensemble</p>
+          <a href="/contact?offre=${encodeURIComponent(o.nom)}" class="btn bq__b">Demander un prix</a>
+        </li>`;
+
+  return tete({
+    url,
+    titre: 'Boutique — prestations à prix fixe | MJ Agency',
+    desc: "Les prestations MJ Agency à prix affiché : identité de marque, page supplémentaire, référencement local mensuel, carte cadeau. Prix fermes, sans abonnement caché.",
+    ld: [crumbLd([['Accueil', '/'], ['Boutique', '/boutique']])]
+  }) + `
+<main class="wrap">
+
+  <section class="container bq-hero">
+    <span class="eyebrow reveal">Boutique</span>
+    <h1 class="display reveal">Ce qui a déjà<br>son prix.</h1>
+    <p class="lead reveal">Les prestations ci-dessous se commandent telles quelles. Les sites,
+    eux, sont annoncés « à partir de » — ils passent par un devis, parce que leur prix dépend
+    de ce qu'il y a dedans. <a href="/tarifs.html" class="link-t">Voir les formules de site
+    <span class="arw" aria-hidden="true">&#8594;</span></a></p>
+  </section>
+
+  <section class="container bq-sec" aria-labelledby="bq-f">
+    <h2 class="h2 reveal" id="bq-f">À commander directement</h2>
+    <ul class="bql reveal">
+${BOUTIQUE_FERMES.map(carteF).join('\n')}
+        <li class="bq bq--cadeau">
+          <span class="bq__i" aria-hidden="true">${ICONES.cadeau}</span>
+          <h3 class="bq__t">Carte cadeau</h3>
+          <p class="bq__d">Le montant que vous voulez, valable sur n'importe quelle prestation.
+          Elle est envoyée par email au nom de la personne de votre choix.</p>
+          <p class="bq__p bq__p--libre">Montant libre</p>
+          <a href="/carte-cadeau" class="btn btn--glow bq__b">Composer la carte</a>
+        </li>
+    </ul>
+  </section>
+
+  <section class="container bq-sec" aria-labelledby="bq-d">
+    <h2 class="h2 reveal" id="bq-d">À chiffrer ensemble</h2>
+    <p class="lead reveal">Ces trois-là dépendent trop de votre situation pour avoir un prix
+    unique — le nombre de cartes, la taille du catalogue, le rythme du suivi. On le fixe
+    après vous avoir écouté, et il ne bouge plus ensuite.</p>
+    <ul class="bql reveal">
+${BOUTIQUE_DEVIS.map(carteD).join('\n')}
+    </ul>
+  </section>
+
+${bandeAppel()}
+</main>
+${PIEDS_DE_PAGE}`;
+}
+
+function pageCarteCadeau() {
+  const url = `${SITE}/carte-cadeau`;
+  const montants = [50, 100, 250, 500];
+
+  return tete({
+    url,
+    titre: 'Carte cadeau MJ Agency — montant libre',
+    desc: "Offrir une carte cadeau MJ Agency : montant libre, valable sur toutes nos prestations, envoyée par email au nom de votre choix.",
+    ld: [crumbLd([['Accueil', '/'], ['Boutique', '/boutique'], ['Carte cadeau', '/carte-cadeau']])]
+  }) + `
+<main class="wrap">
+
+  <section class="container cc">
+    <div class="cc__x">
+      <span class="eyebrow reveal">Carte cadeau</span>
+      <h1 class="display reveal">Offrir un site,<br>ou juste un coup de main.</h1>
+      <p class="lead reveal">Le montant est libre et se déduit de n'importe quelle prestation :
+      un site, une carte NFC, une séance de formation. Elle ne se périme pas en un an —
+      la durée de validité est écrite sur la carte, et elle est d'un an minimum.</p>
+    </div>
+
+    <!-- La carte se compose à gauche et se met à jour à droite. Aucun
+         chiffre n'est écrit dans ce formulaire : le montant est celui
+         que le visiteur choisit, et le récapitulatif le recopie. -->
+    <form class="cc__f reveal" data-cadeau novalidate>
+      <fieldset class="cc__g">
+        <legend class="cc__l">Le montant</legend>
+        <div class="cc__m">
+${montants.map(m => `          <button type="button" class="cc__mb" data-montant="${m}">${m}&nbsp;€</button>`).join('\n')}
+        </div>
+        <div class="field cc__libre">
+          <input type="number" id="cc-montant" name="montant" min="20" max="5000" step="10"
+                 inputmode="numeric" placeholder=" " required>
+          <label for="cc-montant">Ou un autre montant, en euros</label>
+        </div>
+        <p class="cc__n">De 20 à 5 000 €. Au-delà, écrivez-nous&nbsp;: une carte de ce montant
+        se prépare avec vous.</p>
+      </fieldset>
+
+      <fieldset class="cc__g">
+        <legend class="cc__l">Pour qui</legend>
+        <div class="field"><input type="text" id="cc-dest" name="destinataire" placeholder=" " required><label for="cc-dest">Prénom et nom du destinataire</label></div>
+        <div class="field"><input type="text" id="cc-de" name="de" placeholder=" "><label for="cc-de">De la part de (optionnel)</label></div>
+        <div class="field"><textarea id="cc-mot" name="mot" placeholder="" maxlength="240"></textarea><label for="cc-mot">Un mot à glisser (optionnel)</label></div>
+      </fieldset>
+
+      <button type="submit" class="btn btn--glow cc__ok">Ajouter au panier</button>
+      <p class="form-msg" role="status"></p>
+    </form>
+
+    <!-- L'aperçu. aria-live pour que le montant choisi soit annoncé :
+         sans ça, quelqu'un qui n'a pas l'écran ne saurait jamais ce que
+         son clic a changé. -->
+    <div class="cc__ap reveal" aria-live="polite">
+      <div class="cc__carte">
+        <span class="cc__marque"><span class="dot" aria-hidden="true"></span>MJ <em>Agency</em></span>
+        <span class="cc__val" data-cc-montant>—</span>
+        <span class="cc__pour" data-cc-pour>Pour quelqu'un</span>
+        <span class="cc__mot" data-cc-mot></span>
+        <span class="cc__pied">Valable un an · Déductible de toute prestation</span>
+      </div>
+    </div>
+  </section>
+
+${bandeAppel()}
+</main>
+${PIEDS_DE_PAGE}`;
+}
+
+function pagePanier() {
+  const url = `${SITE}/panier`;
+  return tete({
+    url,
+    titre: 'Votre panier | MJ Agency',
+    desc: "Le récapitulatif de ce que vous avez choisi chez MJ Agency.",
+    ld: [crumbLd([['Accueil', '/'], ['Panier', '/panier']])]
+  }).replace('<meta name="robots" content="index, follow, max-image-preview:large">',
+             '<meta name="robots" content="noindex, follow">') + `
+<main class="wrap">
+
+  <section class="container pn">
+    <span class="eyebrow reveal">Panier</span>
+    <h1 class="display reveal">Ce que vous<br>avez choisi.</h1>
+
+    <div class="pn__g">
+      <div class="pn__l">
+        <ul class="pn__items" data-panier-liste></ul>
+        <p class="pn__vide" data-panier-vide hidden>
+          Votre panier est vide pour l'instant.
+          <a href="/boutique" class="link-t">Voir la boutique <span class="arw" aria-hidden="true">&#8594;</span></a>
+        </p>
+      </div>
+
+      <aside class="pn__r" data-panier-recap hidden>
+        <h2 class="pn__rt">Récapitulatif</h2>
+        <p class="pn__tot"><span>Total</span><b data-panier-total>—</b></p>
+        <p class="pn__tn" data-panier-mensuel hidden></p>
+
+        <!-- LE POINT HONNÊTE DE CETTE PAGE.
+             La charte prévoit ici un bouton qui part vers un
+             prestataire de paiement. Il n'y en a pas : aucun compte
+             n'est ouvert, aucune clé n'est posée. Le dire ici, en
+             clair, à l'endroit exact où on s'attend à payer — pas en
+             petits caractères sous le bouton. -->
+        <p class="pn__dit">Le paiement en ligne n'est pas encore en place sur ce site.
+        Votre panier nous arrive comme une commande à chiffrer&nbsp;: nous vous renvoyons
+        un devis ferme, et vous réglez par virement, chèque ou carte, en une à trois fois.</p>
+
+        <form class="pn__f" data-panier-form novalidate>
+          <div class="field"><input type="text" id="pn-nom" name="nom" placeholder=" " required><label for="pn-nom">Nom complet</label></div>
+          <div class="field"><input type="email" id="pn-email" name="email" placeholder=" " autocomplete="email" required><label for="pn-email">Email</label></div>
+          <div class="field"><input type="tel" id="pn-tel" name="telephone" placeholder=" " autocomplete="tel"><label for="pn-tel">Téléphone (optionnel)</label></div>
+          <div class="field"><input type="text" id="pn-soc" name="societe" placeholder=" "><label for="pn-soc">Société (optionnel)</label></div>
+          <div class="field"><textarea id="pn-msg" name="message" placeholder=" "></textarea><label for="pn-msg">Une précision ? (optionnel)</label></div>
+          <input type="text" name="site" tabindex="-1" autocomplete="off" aria-hidden="true"
+                 style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+          <div class="form-msg" role="status"></div>
+          <button type="submit" class="btn btn--glow pn__ok">Envoyer ma commande à chiffrer</button>
+          <p class="pn__note">Aucun paiement n'est demandé à cette étape. Réponse sous 24&nbsp;h
+          ouvrées. <a href="/confidentialite.html">Politique de confidentialité</a></p>
+        </form>
+      </aside>
+    </div>
+  </section>
+
+</main>
+${PIEDS_DE_PAGE}`;
+}
+
 /* =========================================================
    LES PAGES MÉTIER
 
@@ -1926,6 +2167,9 @@ SERVICES.forEach(s => ecrire(`${s.slug}.html`, pageService(s)));
 
 console.log('  — tarifs, outils-commercants, 404, mj-form, espace-client');
 ecrire('tarifs.html', pageTarifs());
+ecrire('boutique.html', pageBoutique());
+ecrire('carte-cadeau.html', pageCarteCadeau());
+ecrire('panier.html', pagePanier());
 ecrire('outils-commercants.html', pageOutils());
 ecrire('404.html', page404());
 ecrire('mj-form.html', pageMjForm());
@@ -1953,6 +2197,8 @@ const urls = [
   ['/contact', 'monthly', '0.8'],
   ['/realisation-couvreur-proximite-34', 'monthly', '0.8'],
   ['/outils-commercants', 'monthly', '0.7'],
+  ['/boutique', 'monthly', '0.8'],
+  ['/carte-cadeau', 'monthly', '0.6'],
   ['/mj-form', 'monthly', '0.6'],
   ['/guides/', 'monthly', '0.7'],
   ...GUIDES.map(g => [`/guides/${g.slug}`, 'yearly', '0.6']),
@@ -1995,6 +2241,7 @@ Allow: /
 Disallow: /onepage
 Disallow: /onepage.html
 Disallow: /espace-client
+Disallow: /panier
 
 Sitemap: ${SITE}/sitemap.xml
 `);

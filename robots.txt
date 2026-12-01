@@ -3,5 +3,6 @@ Allow: /
 Disallow: /onepage
 Disallow: /onepage.html
 Disallow: /espace-client
+Disallow: /panier
 
 Sitemap: https://www.mjagency.eu/sitemap.xml
