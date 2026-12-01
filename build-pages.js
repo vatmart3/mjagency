@@ -1978,8 +1978,17 @@ ${urls.map(([u, f, p]) => `  <url>
 </urlset>
 `);
 
+/* onepage.html n'est pas une page du site : c'est l'export en fichier
+   unique produit par build.js, un fragment destiné à être injecté dans
+   le <head> d'un hôte. Il se trouve qu'il est déployé, qu'il répond
+   200 et qu'il contient une copie de l'accueil — donc un doublon
+   parfait de la page la mieux référencée du site. Il est écarté ici,
+   et l'espace client l'est aussi : il n'a rien à faire dans un index. */
 ecrire('robots.txt', `User-agent: *
 Allow: /
+Disallow: /onepage
+Disallow: /onepage.html
+Disallow: /espace-client
 
 Sitemap: ${SITE}/sitemap.xml
 `);

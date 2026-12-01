@@ -2817,13 +2817,18 @@ main > section:first-of-type .rs > *{
 .footer__marque em{font-style:normal;font-weight:400;color:var(--sable);font-size:.42em}
 .footer__sig{font-size:var(--t-corps);line-height:1.55;color:var(--sable);max-width:48ch}
 
-.footer__cols{grid-template-columns:1.5fr 1fr 1fr 1fr 1fr}
+/* Sept colonnes : le bloc de coordonnées, puis les six de la charte
+   (Services, Solutions, Villes, Secteurs, Ressources, L'agence). Le
+   premier est plus large parce qu'il porte une adresse et un horaire,
+   pas une liste de liens courts. */
+.footer__cols{grid-template-columns:1.5fr repeat(6, minmax(0,1fr))}
 .footer__col h2{font-family:var(--titre);color:#FFFFFF}
 .footer__col a{color:#E8DCC4;transition:color .2s var(--ease)}
 .footer__col a:hover{color:#FFFFFF;text-decoration:underline;text-underline-offset:3px}
 .footer .nap a{color:#FFFFFF}
 .footer__bottom{border-top:1px solid rgba(232,220,196,.20)}
-@media (max-width:1080px){ .footer__cols{grid-template-columns:1fr 1fr 1fr} }
+@media (max-width:1240px){ .footer__cols{grid-template-columns:1.4fr repeat(3, minmax(0,1fr))} }
+@media (max-width:1080px){ .footer__cols{grid-template-columns:repeat(3, minmax(0,1fr))} }
 @media (max-width:700px){
   /* Plus de coins arrondis : le pied touche les deux bords, sur
      téléphone comme ailleurs. Cette règle en remettait 28 px et laissait
@@ -5796,4 +5801,22 @@ main > section:first-of-type .rs > *{
 
 @media (max-width:860px){
   .rsl{grid-template-columns:1fr;gap:12px}
+}
+
+/* ---------- S16 · Moyens de paiement et bas de pied ----------
+   Écrits, pas en logos. Les marques de cartes ne s'affichent pas sans
+   accord d'acceptation, et un logo Stripe laisserait croire à un
+   paiement en ligne qui n'existe pas encore ici. */
+.footer__pay{
+  display:flex;flex-wrap:wrap;gap:8px 10px;margin:0 0 var(--s4);
+  font-size:13px;line-height:1.4;
+}
+.footer__pay span{
+  padding:6px 13px;border-radius:var(--pilule);
+  border:1px solid rgba(232,220,196,.26);color:#E8DCC4;
+}
+.footer__tva{opacity:.74}
+@media (max-width:620px){
+  .footer__pay{font-size:12.5px}
+  .footer__pay span{padding:5px 11px}
 }

@@ -1,4 +1,7 @@
 User-agent: *
 Allow: /
+Disallow: /onepage
+Disallow: /onepage.html
+Disallow: /espace-client
 
 Sitemap: https://www.mjagency.eu/sitemap.xml

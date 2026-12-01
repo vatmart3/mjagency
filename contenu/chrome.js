@@ -401,16 +401,37 @@ ${liens.map(([h, t]) => h.startsWith('http')
       </address>
     </div>
 ${col('Services', SERVICES.map(s => [`/${s.slug}.html`, s.lienNav]))}
-${col('Secteurs', SECTEURS.map(s => [`/${s.slug}.html`, s.lienPied]))}
+${col('Solutions', METIERS.map(m => [`/${m.slug}.html`, m.lienNav]))}
 ${col('Villes', n1.map(v => [`/${v.slug}.html`, v.villeCourt || v.ville]))}
+${col('Secteurs', SECTEURS.map(s => [`/${s.slug}.html`, s.lienPied]))}
 ${col('Ressources', [
     ['/guides/index.html', 'Guides'],
     ['/tarifs.html', 'Tarifs'],
     ['/outils-commercants.html', 'Outils commerçants'],
-    ['/zone-intervention.html', 'Zone d’intervention'],
-    ['/mj-form.html', 'Formations IA — MJ FORM']
+    ['/mj-form.html', 'Formations IA — MJ FORM'],
+    ['/zone-intervention.html', 'Zone d’intervention']
+  ])}
+${col('L’agence', [
+    ['/studio.html', 'Le studio'],
+    ['/work.html', 'Réalisations'],
+    ['/contact.html', 'Contact'],
+    ['/espace-client.html', 'Espace client'],
+    ['/index.html#questions', 'Questions fréquentes']
   ])}
   </div>
+
+  <!-- MOYENS DE PAIEMENT
+       En toutes lettres, pas en logos. Les logos de CB, Visa ou
+       Mastercard sont des marques déposées dont l'usage suppose un
+       accord d'acceptation ; et surtout, afficher un logo Stripe
+       laisserait croire à un paiement en ligne qui n'existe pas encore
+       sur ce site. Ce qui est écrit ici est ce qui se pratique
+       vraiment, et c'est repris de la FAQ. -->
+  <p class="footer__pay">
+    <span>Virement, chèque ou carte</span>
+    <span>Paiement en 2 ou 3 fois, une facture à chaque versement</span>
+    <span>Aucun prélèvement automatique</span>
+  </p>
 
   <!-- RÉSEAUX SOCIAUX — en attente des adresses réelles.
        La charte demande une rangée de liens sociaux ici. Aucun compte
@@ -422,10 +443,11 @@ ${col('Ressources', [
        TODO: <div class="footer__soc">…</div> -->
 
   <div class="footer__bottom">
-    <span>© 2026 MJ Agency — Sète, Hérault</span>
+    <span>© 2026 MJ Agency — 54 rue Marceau, 34200 Sète — SIRET 104&nbsp;629&nbsp;019&nbsp;00019</span>
     <span class="footer__legal">
       <a href="/mentions-legales.html">Mentions légales</a>
       <a href="/confidentialite.html">Confidentialité</a>
+      <span class="footer__tva">TVA non applicable, art.&nbsp;293&nbsp;B du CGI</span>
     </span>
   </div>
   </div>
