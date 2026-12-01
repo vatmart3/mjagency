@@ -15,65 +15,170 @@
 const { SERVICES } = require('./services');
 const { SECTEURS } = require('./secteurs');
 const { GUIDES } = require('./guides');
+const { ICONES } = require('./icones');
 
-const MJFORM = 'https://mjform-zeta.vercel.app';
+const MJFORM = 'https://mjformv2.vercel.app';
 const MAIL = 'mjagency.officiel@gmail.com';
 const TEL_AFF = '06 11 71 83 68';
 const TEL_URI = '+33611718368';
 
+/* ---------- Le bandeau d'annonce ----------
+   Il porte une offre réelle et datée de rien : l'audit existe, il a sa
+   fenêtre et son formulaire. Pas de compte à rebours, pas de compteur de
+   places — une urgence inventée se repère, et elle coûte la confiance
+   qu'on cherche justement à gagner.
+
+   Fermable, et le choix est retenu : un bandeau qui revient à chaque
+   page est une publicité, pas une information. */
+function annonce() {
+  return `<div class="annonce" id="annonce" hidden>
+  <div class="annonce__in">
+    <span class="annonce__t">Audit gratuit<span class="annonce__long"> de votre présence en ligne</span> — réponse sous 48&nbsp;h</span>
+    <button type="button" class="annonce__go" data-audit>Je le demande<span class="arw" aria-hidden="true">&#8594;</span></button>
+  </div>
+  <button type="button" class="annonce__x" aria-label="Fermer l’annonce">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+  </button>
+</div>`;
+}
+
 /* ---------- En-tête ----------
-   Le sous-menu « Services » est un vrai bouton avec aria-expanded, pas
-   un survol seul : au clavier et au doigt, le survol n'existe pas. Le
-   CSS l'ouvre aussi au survol sur les appareils qui en ont un. */
+   Les sous-menus sont de vrais boutons avec aria-expanded, pas un survol
+   seul : au clavier et au doigt, le survol n'existe pas. Le CSS les
+   ouvre aussi au survol sur les appareils qui en ont un.
+
+   Ce que ce menu NE contient pas, et pourquoi : pas de lien « Espace
+   client » ni d'icône panier. Il n'y a ni espace connecté ni boutique
+   sur ce site — un menu qui promet une porte fermée coûte plus cher
+   qu'un menu plus court. À la place, le numéro de téléphone : pour un
+   commerçant qui hésite, c'est le raccourci le plus court vers une
+   conversation. */
 function nav(actif = '') {
   const lien = (href, texte, cle) =>
     `<a href="${href}"${actif === cle ? ' class="active" aria-current="page"' : ''}>${texte}</a>`;
 
-  const sousServices = SERVICES
-    .map(s => `      <li><a href="/${s.slug}.html">${s.lienNav}</a></li>`)
+  /* Une carte de méga-menu : picto, intitulé, une ligne. La ligne n'est
+     pas décorative — c'est elle qui permet de choisir sans ouvrir. */
+  const carte = (href, ico, titre, ligne, neuf = false) =>
+    `        <a href="${href}" class="mega__c">
+          <span class="mega__i">${ICONES[ico]}</span>
+          <span class="mega__x">
+            <span class="mega__t">${titre}${neuf ? ' <span class="badge-neuf">Nouveau</span>' : ''}</span>
+            <span class="mega__d">${ligne}</span>
+          </span>
+        </a>`;
+
+  const LIGNES = {
+    'creation-site-vitrine':    'Trois à six pages, en ligne en trois semaines.',
+    'creation-boutique-en-ligne':'Vendre en ligne sans commission sur chaque colis.',
+    'refonte-site-internet':    'Garder vos adresses et votre référencement.',
+    'referencement-local':      'Apparaître quand on vous cherche à côté de chez vous.',
+    'fiche-google-business':    'La fiche que Google montre avant votre site.',
+    'identite-de-marque':       'Un logo, des couleurs, et de quoi tenir dans le temps.'
+  };
+  const ICO = {
+    'creation-site-vitrine': 'vitrine', 'creation-boutique-en-ligne': 'boutique',
+    'refonte-site-internet': 'refonte', 'referencement-local': 'local',
+    'fiche-google-business': 'fiche', 'identite-de-marque': 'marque'
+  };
+
+  const cartesServices = SERVICES
+    .map(s => carte(`/${s.slug}.html`, ICO[s.slug], s.lienNav, LIGNES[s.slug]))
     .join('\n');
 
   return `<header class="nav">
   <a href="/index.html" class="nav__logo"><span class="dot"></span> MJ <em>Agency</em></a>
+
   <nav class="nav__links" aria-label="Navigation principale">
-    ${lien('/work.html', 'Réalisations', 'work')}
-    <div class="nav__sous">
-      <button type="button" class="nav__sous-b" aria-expanded="false" aria-controls="menu-services">
+
+    <div class="nav__sous nav__sous--mega">
+      <button type="button" class="nav__sous-b" aria-expanded="false" aria-controls="mega-services">
         Services <span class="nav__chev" aria-hidden="true"></span>
       </button>
-      <ul class="nav__sous-l" id="menu-services">
-${sousServices}
-        <li class="nav__sous-sep"><a href="/zone-intervention.html">Zone d’intervention</a></li>
-      </ul>
+      <div class="mega" id="mega-services">
+        <div class="mega__g">
+${cartesServices}
+        </div>
+        <div class="mega__pied">
+${carte('/outils-commercants.html#nfc', 'nfc', 'Carte NFC d’avis Google', 'Le client approche son téléphone, l’avis s’ouvre.')}
+${carte('/outils-commercants.html#fidelite', 'fidelite', 'Carte de fidélité digitale', 'Dix tampons, sans carton qui se perd.', true)}
+        </div>
+      </div>
     </div>
+
+    ${lien('/work.html', 'Réalisations', 'work')}
     ${lien('/tarifs.html', 'Tarifs', 'tarifs')}
+
+    <div class="nav__sous nav__sous--mega">
+      <button type="button" class="nav__sous-b" aria-expanded="false" aria-controls="mega-ressources">
+        Ressources <span class="nav__chev" aria-hidden="true"></span>
+      </button>
+      <div class="mega mega--court" id="mega-ressources">
+        <div class="mega__g mega__g--2">
+${carte('/guides/index.html', 'guide', 'Guides', 'Ce qu’il faut savoir avant de signer, écrit sans jargon.')}
+${carte(MJFORM, 'formation', 'Formations IA — MJ FORM', 'Des ateliers IA à Sète, pour s’en servir vraiment.')}
+${carte('/zone-intervention.html', 'zone', 'Zone d’intervention', 'Les communes où l’on se déplace, et jusqu’où.')}
+${carte('/index.html#carte-cadeau', 'cadeau', 'Carte cadeau', 'Offrir un audit, ou le site entier.')}
+        </div>
+      </div>
+    </div>
+
     ${lien('/studio.html', 'Le studio', 'studio')}
-    ${lien('/contact.html', 'Contact', 'contact')}
   </nav>
-  <a href="/contact.html" class="nav__cta" data-magnetic="0.3">Parlons de votre projet <span aria-hidden="true">↗</span></a>
+
+  <div class="nav__droite">
+    <a href="tel:${TEL_URI}" class="nav__tel">
+      <span class="nav__tel-i">${ICONES.tel}</span>
+      <span class="nav__tel-n">${TEL_AFF}</span>
+    </a>
+    <button type="button" class="nav__cta" data-audit data-magnetic="0.3">Audit gratuit</button>
+  </div>
+
   <button class="nav__burger" aria-label="Ouvrir le menu" aria-expanded="false"><span></span><span></span><span></span></button>
 </header>`;
 }
 
 /* ---------- Menu mobile ----------
-   Pas de déroulant ici : sur un écran étroit, une liste à plat demande
-   un geste de moins qu'un sous-menu à ouvrir. */
+   En accordéon : sur un écran étroit, les quatorze liens du menu complet
+   font une liste qu'on fait défiler sans la lire. Repliés par section,
+   ils tiennent en un écran et on choisit d'abord où l'on va.
+
+   <details>/<summary> plutôt qu'un bouton et du JavaScript : le pliage
+   fonctionne alors sans script, au clavier comme au doigt, et le
+   navigateur gère lui-même aria-expanded. */
 function menuMobile() {
   const services = SERVICES
-    .map(s => `    <a href="/${s.slug}.html" class="mobile-menu__s">${s.lienNav}</a>`)
+    .map(s => `      <a href="/${s.slug}.html">${s.lienNav}</a>`)
     .join('\n');
 
   return `<nav class="mobile-menu" aria-label="Menu mobile">
-  <a href="/work.html"><small>01</small>Réalisations</a>
-  <a href="/tarifs.html"><small>02</small>Tarifs</a>
-  <div class="mobile-menu__groupe">
-    <span class="mobile-menu__t"><small>03</small>Services</span>
+  <a href="/work.html" class="mobile-menu__l"><small>01</small>Réalisations</a>
+  <a href="/tarifs.html" class="mobile-menu__l"><small>02</small>Tarifs</a>
+
+  <details class="mobile-menu__pli">
+    <summary><small>03</small>Services <span class="mobile-menu__chev" aria-hidden="true"></span></summary>
+    <div class="mobile-menu__sous">
 ${services}
-  </div>
-  <a href="/zone-intervention.html"><small>04</small>Zone d’intervention</a>
-  <a href="/studio.html"><small>05</small>Le studio</a>
-  <a href="/contact.html"><small>06</small>Contact</a>
-  <a href="/contact.html" class="btn btn--glow mobile-menu__cta">Parlons de votre projet <span class="arw" aria-hidden="true">↗</span></a>
+      <a href="/outils-commercants.html#nfc">Carte NFC d’avis Google</a>
+      <a href="/outils-commercants.html#fidelite">Carte de fidélité digitale</a>
+    </div>
+  </details>
+
+  <details class="mobile-menu__pli">
+    <summary><small>04</small>Ressources <span class="mobile-menu__chev" aria-hidden="true"></span></summary>
+    <div class="mobile-menu__sous">
+      <a href="/guides/index.html">Guides</a>
+      <a href="${MJFORM}" target="_blank" rel="noopener">Formations IA — MJ FORM</a>
+      <a href="/zone-intervention.html">Zone d’intervention</a>
+      <a href="/index.html#carte-cadeau">Carte cadeau</a>
+    </div>
+  </details>
+
+  <a href="/studio.html" class="mobile-menu__l"><small>05</small>Le studio</a>
+  <a href="/contact.html" class="mobile-menu__l"><small>06</small>Contact</a>
+
+  <a href="tel:${TEL_URI}" class="mobile-menu__tel">${TEL_AFF}</a>
+  <button type="button" class="btn btn--glow mobile-menu__cta" data-audit>Demander mon audit gratuit</button>
 </nav>`;
 }
 
@@ -100,7 +205,7 @@ ${liens.map(([h, t]) => h.startsWith('http')
       <h2>MJ Agency</h2>
       <p>Agence web et studio créatif à Sète. Sites internet sur mesure, identité de marque et design pour les commerçants et artisans de l’Hérault.</p>
       <address class="nap">
-        <span class="nap__line">34200 Sète, Hérault</span>
+        <span class="nap__line">54 rue Marceau, 34200 Sète</span>
         <a href="tel:${TEL_URI}">${TEL_AFF}</a>
         <a href="mailto:${MAIL}">${MAIL}</a>
         <span class="nap__line">Lun — Ven · 9 h à 18 h</span>
@@ -118,6 +223,15 @@ ${col('Ressources', [
   ])}
   </div>
 
+  <!-- RÉSEAUX SOCIAUX — en attente des adresses réelles.
+       La charte demande une rangée de liens sociaux ici. Aucun compte
+       n'est renseigné dans le projet, et une icône qui ne mène nulle
+       part est pire que pas d'icône : elle donne l'impression d'une
+       page morte. Dès que les adresses sont fournies, elles vont ici
+       ET dans le champ sameAs des données structurées de l'accueil,
+       qui porte le même TODO.
+       TODO: <div class="footer__soc">…</div> -->
+
   <div class="footer__bottom">
     <span>© 2026 MJ Agency — Sète, Hérault</span>
     <span class="footer__legal">
@@ -128,4 +242,4 @@ ${col('Ressources', [
 </footer>`;
 }
 
-module.exports = { nav, menuMobile, pied, MJFORM, MAIL, TEL_AFF, TEL_URI };
+module.exports = { nav, annonce, menuMobile, pied, MJFORM, MAIL, TEL_AFF, TEL_URI };

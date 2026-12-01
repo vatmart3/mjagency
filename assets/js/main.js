@@ -23,16 +23,65 @@
      site fait à la chaîne. Les valeurs sont maintenant écrites dans le
      HTML, et c'est l'apparition en fondu du bloc qui les amène. */
 
-  /* ---------------- Nav hide on scroll down ---------------- */
+  /* ---------------- La barre au défilement ----------------
+     Deux comportements sur le même écouteur : elle s'efface quand on
+     descend, et elle passe en vert dès qu'on a quitté le haut de la
+     page. Le vert n'arrive pas tout de suite — en haut, la barre doit
+     se fondre dans le hero ; dès qu'un contenu passe dessous, elle doit
+     au contraire s'en détacher.
+
+     Un seul écouteur, passif, et rien d'autre qu'une classe : pas de
+     mesure de mise en page dans le défilement, donc pas de saccade. */
   const nav = document.querySelector('.nav');
   let lastY = 0;
   addEventListener('scroll', () => {
     const y = scrollY;
     if (nav && !nav.classList.contains('open')) {
-      nav.style.transform = (y > lastY && y > 400) ? 'translateY(-120%)' : 'translateY(0)';
+      const cache = (y > lastY && y > 400);
+      nav.style.transform = cache ? 'translateY(-120%)' : 'translateY(0)';
+      nav.classList.toggle('nav--descendu', y > 60);
+      /* Un méga-menu laissé ouvert pendant que la barre s'efface se
+         retrouve à flotter tout seul en haut de l'écran, rattaché à
+         rien. On le referme avec elle. */
+      if (cache) {
+        nav.querySelectorAll('.nav__sous-b[aria-expanded="true"]')
+           .forEach(b => b.setAttribute('aria-expanded', 'false'));
+      }
     }
     lastY = y;
   }, { passive: true });
+
+  /* ---------------- Le bandeau d'annonce ----------------
+     Il arrive masqué et c'est le script qui l'ouvre, après avoir vérifié
+     qu'on ne l'a pas déjà fermé. L'inverse — le peindre puis le retirer —
+     ferait sauter toute la page d'un cran au chargement.
+
+     Sa hauteur réelle est écrite dans --bandeau-h : la barre de
+     navigation et le hero s'en servent pour se décaler. Mesurée plutôt
+     que devinée, parce qu'elle change avec la largeur de l'écran. */
+  (function bandeauAnnonce() {
+    const b = document.getElementById('annonce');
+    if (!b) return;
+    const CLE = 'mj-annonce-fermee';
+
+    let ferme = false;
+    try { ferme = localStorage.getItem(CLE) === '1'; } catch (e) { /* navigation privée */ }
+    if (ferme) return;
+
+    b.hidden = false;
+
+    const mesurer = () => {
+      document.documentElement.style.setProperty('--bandeau-h', b.offsetHeight + 'px');
+    };
+    mesurer();
+    addEventListener('resize', mesurer, { passive: true });
+
+    b.querySelector('.annonce__x').addEventListener('click', () => {
+      b.hidden = true;
+      document.documentElement.style.setProperty('--bandeau-h', '0px');
+      try { localStorage.setItem(CLE, '1'); } catch (e) { /* tant pis */ }
+    });
+  })();
 
   /* ---------------- Mobile menu ---------------- */
   const burger = document.querySelector('.nav__burger');
@@ -733,11 +782,14 @@
     }
 
     /* ---------------- La fenêtre d'audit ---------------- */
-    function audit() {
-      // Pas de fenêtre promotionnelle par-dessus une page légale : c'est là
-      // qu'on vient lire ce que le site fait de ses données.
+    /* `force` vaut vrai quand le visiteur a CLIQUÉ sur « Audit gratuit ».
+       La mémoire du « déjà vu » n'a alors plus à s'appliquer : elle sert
+       à ne pas imposer deux fois la même fenêtre, pas à refuser une
+       demande explicite. La page légale, elle, reste protégée dans tous
+       les cas — on n'y colle pas une offre par-dessus. */
+    function audit(force) {
       if (document.querySelector('.legal')) return;
-      if (lire(CLE_A)) return;
+      if (!force && lire(CLE_A)) return;
 
       const p = noeud('div', 'pop', `
         <div class="pop__boite" role="dialog" aria-modal="true" aria-labelledby="pop-t">
@@ -905,6 +957,19 @@
       // 900 ms laisse le bandeau finir de s'effacer (400 ms) avant que la
       // fenêtre n'arrive ; 4,5 s laissent le temps de commencer à lire.
       setTimeout(ouvrir, vientDeRepondre ? 900 : 4500);
+    });
+
+    /* Tout élément marqué data-audit ouvre la même fenêtre : le bouton de
+       la barre, celui du bandeau d'annonce, ceux semés dans la page et
+       celui du menu mobile. Un seul écouteur délégué sur le document,
+       plutôt qu'un par bouton — les boutons de l'accueil n'existent pas
+       encore au moment où ce script s'exécute. */
+    document.addEventListener('click', ev => {
+      const b = ev.target.closest('[data-audit]');
+      if (!b) return;
+      ev.preventDefault();
+      const ouvrir = audit(true);
+      if (ouvrir) ouvrir();
     });
   })();
 

@@ -13,7 +13,7 @@ const G = require('./build-locales.js');
 const { MJFORM } = require('./contenu/chrome');
 
 const {
-  VILLES, SECTEURS, SERVICES, GUIDES, OFFRES, OPTIONS, SUR_MESURE, REASSURANCE,
+  ANNONCE, VILLES, SECTEURS, SERVICES, GUIDES, OFFRES, OPTIONS, SUR_MESURE, REASSURANCE,
   ETAPES_BASE, carteOffre, parSlug, serviceParSlug, offreParCle, optionParCle,
   NAV, MENU, PIED, SITE, TEL_AFF, TEL_URI, MAIL,
   tete, PIEDS_DE_PAGE, faqLd, crumbLd, blocFaq, bandeAppel, blocOffres, blocPreuve, filAriane,
@@ -981,7 +981,18 @@ function recoller() {
     let h = fs.readFileSync(p, 'utf8');
     const avant = h;
 
+    /* Le bandeau d'annonce n'existe pas encore dans ces quatre pages :
+       on l'insère la première fois, juste après <body>, puis on le
+       remplace comme les autres blocs. */
+    if (h.indexOf('<div class="annonce"') === -1) {
+      /* <body> porte parfois une classe de page (p-home) : on insère
+         après la balise ouvrante, quelle que soit sa forme. */
+      h = h.replace(/<body([^>]*)>\n/, (m, attrs) =>
+        `<body${attrs}>\n${ANNONCE}\n\n`);
+    }
+
     const blocs = [
+      ['<div class="annonce"', '</div>\n</div>', ANNONCE],
       ['<header class="nav"', '</header>', NAV],
       ['<nav class="mobile-menu"', '</nav>', MENU],
       ['<footer class="footer container">', '</footer>', PIED]

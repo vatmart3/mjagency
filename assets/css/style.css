@@ -2402,3 +2402,262 @@ main > section:first-of-type .rs > *{
   background:var(--violet-pale);color:var(--violet-fonce);
 }
 .sur-foret .badge-neuf{background:rgba(139,92,246,.26);color:#FFFFFF}
+
+/* =========================================================
+   LE BANDEAU D'ANNONCE, L'EN-TÊTE ET LES MÉGA-MENUS
+   ========================================================= */
+
+/* ---------- Le bandeau ----------
+   hidden tant que le script ne l'a pas ouvert : un bandeau peint puis
+   retiré parce qu'on l'avait déjà fermé fait sauter toute la page. Il
+   vaut mieux qu'il arrive après qu'il ne clignote. */
+.annonce{
+  position:fixed;top:0;left:0;right:0;z-index:600;
+  display:flex;align-items:center;gap:10px;
+  padding:9px clamp(14px,3vw,24px);
+  background:var(--foret);color:var(--sable);
+  font-size:var(--t-petit);line-height:1.35;
+}
+.annonce[hidden]{display:none}
+.annonce__in{
+  flex:1;display:flex;align-items:center;justify-content:center;
+  gap:6px 14px;flex-wrap:wrap;text-align:center;
+}
+.annonce__t{color:var(--sable)}
+/* Souligné, pas seulement coloré : sur un fond vert, une différence de
+   teinte seule ne dit pas « ceci se clique ». */
+.annonce__go{
+  color:#FFFFFF;font-weight:600;
+  text-decoration:underline;text-underline-offset:3px;
+  display:inline-flex;align-items:center;gap:5px;
+  padding:2px 4px;border-radius:6px;
+}
+.annonce__go .arw{transition:transform .25s var(--ease)}
+.annonce__go:hover .arw{transform:translateX(3px)}
+.annonce__x{
+  flex:none;width:30px;height:30px;border-radius:50%;
+  display:grid;place-items:center;color:var(--sable);
+  transition:background .2s var(--ease);
+}
+.annonce__x svg{width:16px;height:16px}
+.annonce__x:hover{background:rgba(232,220,196,.16)}
+@media (max-width:620px){
+  .annonce{padding:8px 10px;font-size:13px}
+  .annonce__in{justify-content:flex-start;text-align:left}
+}
+
+/* ---------- L'en-tête ----------
+   Clair en haut de page, vert forêt dès qu'on défile. Le changement se
+   fait sur une classe posée par le script, pas sur un calcul en continu. */
+.nav{
+  height:64px;
+  background:rgba(250,247,240,.78);
+  transition:transform .4s var(--ease),background .3s var(--ease),
+             border-color .3s var(--ease),backdrop-filter .3s var(--ease);
+}
+.nav--descendu{
+  background:rgba(31,61,43,.86);
+  backdrop-filter:saturate(160%) blur(18px);
+  border-bottom-color:rgba(232,220,196,.18);
+  --black:#FFFFFF; --dark-gray:#E8DCC4; --gray:#E8DCC4;
+}
+.nav--descendu .nav__logo{color:#FFFFFF}
+.nav--descendu .nav__logo em{color:var(--sable)}
+.nav--descendu .nav__links a,
+.nav--descendu .nav__sous-b{color:var(--sable)}
+.nav--descendu .nav__tel{color:var(--sable);border-color:rgba(232,220,196,.28)}
+.nav--descendu .nav__logo .dot{background:var(--violet-vif)}
+
+.nav__logo{font-family:var(--titre);font-weight:700;letter-spacing:-.02em}
+.nav__links{gap:var(--s3)}
+.nav__links a,.nav__sous-b{
+  font-size:15px;color:var(--encre);opacity:1;font-weight:500;
+  transition:color .2s var(--ease);
+}
+.nav__links a:hover,.nav__sous-b:hover{color:var(--violet)}
+.nav--descendu .nav__links a:hover,
+.nav--descendu .nav__sous-b:hover{color:#FFFFFF}
+
+.nav__droite{display:flex;align-items:center;gap:12px}
+.nav__tel{
+  display:inline-flex;align-items:center;gap:7px;
+  font-size:14px;font-weight:500;color:var(--encre);
+  padding:7px 14px;border-radius:var(--pilule);
+  border:1px solid var(--rule-2);
+  transition:border-color .2s var(--ease),color .2s var(--ease);
+}
+.nav__tel-i{width:16px;height:16px;flex:none}
+.nav__tel-i svg{width:100%;height:100%;display:block}
+.nav__tel:hover{border-color:var(--violet);color:var(--violet)}
+@media (max-width:1180px){ .nav__tel-n{display:none} .nav__tel{padding:8px} }
+
+.nav__cta{
+  font-family:var(--titre);font-weight:600;
+  font-size:15px;padding:9px 20px;
+  background:var(--violet);color:#fff;
+}
+.nav__cta:hover{background:var(--violet-fonce)}
+
+/* ---------- Les méga-menus ----------
+   Une grille de cartes, pas une liste : chaque entrée porte un picto et
+   une ligne d'explication, ce qui permet de choisir sans ouvrir.
+
+   Le panneau reste dans le flux au-dessus de tout le reste et se ferme
+   au survol comme au clavier. visibility, et non display:none, pour que
+   la transition existe et que le focus puisse y entrer. */
+.nav__sous--mega{position:static}
+/* Le panneau garde SON fond blanc, il doit donc reprendre les jetons
+   clairs. Sans ça, .nav--descendu les repeint en sable pour toute sa
+   descendance — panneau compris — et les intitulés deviennent sable sur
+   blanc, c'est-à-dire illisibles. Mesuré à 1,27:1 avant correction.
+
+   C'est la contrepartie des jetons contextuels : tout élément qui porte
+   un fond à lui doit redéclarer ses couleurs, sinon il hérite de celles
+   du fond de son parent. */
+.mega{
+  --black:      #1F3D2B;
+  --dark-gray:  #2B2B24;
+  --gray:       #2B2B24;
+  --encre:      #2B2B24;
+  --white:      #FFFFFF;
+  --rule:       rgba(31,61,43,.12);
+  color:var(--encre);
+
+  position:absolute;top:calc(100% + 1px);left:50%;translate:-50% 0;
+  width:min(960px,calc(100vw - 32px));
+  background:var(--white);
+  border:1px solid var(--rule);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow-l);
+  padding:18px;
+  opacity:0;visibility:hidden;transform:translateY(-6px);
+  transition:opacity .2s var(--ease),transform .2s var(--ease),visibility .2s;
+}
+.mega--court{width:min(680px,calc(100vw - 32px))}
+.nav__sous--mega:hover .mega,
+.nav__sous--mega:focus-within .mega,
+.nav__sous-b[aria-expanded="true"] + .mega{
+  opacity:1;visibility:visible;transform:translateY(0);
+}
+.mega__g{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+.mega__g--2{grid-template-columns:repeat(2,1fr)}
+.mega__c{
+  display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start;
+  padding:12px;border-radius:var(--radius-s);
+  transition:background .18s var(--ease);
+}
+.mega__c:hover{background:var(--sable-clair)}
+.mega__i{
+  width:34px;height:34px;flex:none;border-radius:10px;
+  display:grid;place-items:center;
+  background:var(--violet-pale);color:var(--violet-fonce);
+}
+.mega__i svg{width:19px;height:19px}
+.mega__x{display:block;min-width:0}
+.mega__t{
+  display:block;font-family:var(--titre);font-weight:600;font-size:15px;
+  color:var(--black);margin-bottom:2px;
+}
+.mega__t .badge-neuf{margin-left:6px;vertical-align:1px}
+.mega__d{display:block;font-size:13.5px;line-height:1.4;color:var(--gray)}
+.mega__pied{
+  margin-top:10px;padding-top:12px;border-top:1px solid var(--rule);
+  display:grid;grid-template-columns:repeat(2,1fr);gap:4px;
+}
+@media (max-width:980px){ .mega{display:none} }
+
+/* =========================================================
+   LE PIED DE PAGE, EN VERT FORÊT
+   Il reprend la classe .sur-foret par le CSS plutôt que par le balisage :
+   le pied est généré en un seul endroit, et il n'a pas à connaître la
+   charte pour la porter.
+   ========================================================= */
+.footer{
+  background:var(--foret);
+  backdrop-filter:none;
+  border-top-left-radius:var(--radius-xl);
+  border-top-right-radius:var(--radius-xl);
+  margin-top:var(--sec);
+  padding-top:var(--s8);
+
+  --black:      #FFFFFF;
+  --dark-gray:  #E8DCC4;
+  --gray:       #E8DCC4;
+  --encre:      #E8DCC4;
+  --gris-muet:  #BFB49C;
+  --blue:       #E8DCC4;
+  --white:      #1F3D2B;
+  --off-white:  #2C5540;
+  --light-gray: #2C5540;
+  --rule:       rgba(232,220,196,.20);
+  --rule-2:     rgba(232,220,196,.34);
+  color:#E8DCC4;
+}
+.footer__big{font-family:var(--titre);color:#FFFFFF}
+.footer__big .arw{color:var(--violet-vif)}
+.footer__cols{grid-template-columns:1.5fr 1fr 1fr 1fr 1fr}
+.footer__col h2{font-family:var(--titre);color:#FFFFFF}
+.footer__col a{color:#E8DCC4;transition:color .2s var(--ease)}
+.footer__col a:hover{color:#FFFFFF;text-decoration:underline;text-underline-offset:3px}
+.footer .nap a{color:#FFFFFF}
+.footer__bottom{border-top:1px solid rgba(232,220,196,.20)}
+@media (max-width:1080px){ .footer__cols{grid-template-columns:1fr 1fr 1fr} }
+@media (max-width:700px){
+  .footer{border-top-left-radius:28px;border-top-right-radius:28px}
+  .footer__cols{grid-template-columns:1fr 1fr}
+}
+
+/* =========================================================
+   LE MENU MOBILE, EN ACCORDÉON
+   <details> fait le pliage sans JavaScript : au clavier comme au doigt,
+   et le navigateur tient aria-expanded à jour tout seul.
+   ========================================================= */
+.mobile-menu{
+  background:var(--creme);
+  justify-content:flex-start;
+  padding-top:calc(var(--bandeau-h) + 86px);
+  padding-bottom:var(--s6);
+}
+.mobile-menu__l,.mobile-menu__pli>summary{
+  display:flex;align-items:center;gap:14px;
+  font-family:var(--titre);font-weight:600;
+  font-size:clamp(22px,6vw,30px);letter-spacing:-.02em;
+  color:var(--black);
+  padding:13px 0;border-bottom:1px solid var(--rule);
+}
+.mobile-menu__l small,.mobile-menu__pli>summary small{
+  font-family:var(--font);font-size:12px;font-weight:500;
+  color:var(--gris-muet);min-width:24px;letter-spacing:.04em;
+}
+.mobile-menu__pli>summary{
+  cursor:pointer;list-style:none;
+  /* Le chevron du navigateur est remplacé par le nôtre : sur iOS il est
+     posé à gauche et déborde du gabarit. */
+}
+.mobile-menu__pli>summary::-webkit-details-marker{display:none}
+.mobile-menu__chev{
+  margin-left:auto;width:11px;height:11px;flex:none;
+  border-right:2px solid var(--violet);border-bottom:2px solid var(--violet);
+  transform:rotate(45deg);transition:transform .22s var(--ease);
+}
+.mobile-menu__pli[open] .mobile-menu__chev{transform:rotate(-135deg)}
+.mobile-menu__sous{display:flex;flex-direction:column;padding:6px 0 14px 38px}
+.mobile-menu__sous a{
+  font-size:var(--t-corps);color:var(--gray);padding:9px 0;
+  border-bottom:1px solid var(--rule);
+}
+.mobile-menu__sous a:last-child{border-bottom:none}
+.mobile-menu__tel{
+  display:inline-flex;align-self:flex-start;margin-top:var(--s4);
+  font-family:var(--titre);font-weight:600;font-size:var(--t-h3);color:var(--violet);
+}
+.mobile-menu__cta{margin-top:var(--s3);width:100%}
+
+/* Sur un écran étroit, la phrase complète prenait trois lignes et
+   mangeait un sixième du premier écran. On retire le complément, pas
+   l'information : « Audit gratuit — réponse sous 48 h » dit déjà tout. */
+.annonce__go .arw{margin-left:5px}
+@media (max-width:620px){
+  .annonce__long{display:none}
+  .annonce__in{justify-content:center;text-align:center}
+}

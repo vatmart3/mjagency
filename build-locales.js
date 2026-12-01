@@ -51,6 +51,7 @@ const serviceParSlug = Object.fromEntries(SERVICES.map(s => [s.slug, s]));
 const offreParCle = Object.fromEntries(OFFRES.map(o => [o.cle, o]));
 const optionParCle = Object.fromEntries(OPTIONS.map(o => [o.cle, o]));
 
+const ANNONCE = chrome.annonce();
 const NAV = chrome.nav();
 const MENU = chrome.menuMobile();
 const PIED = chrome.pied(VILLES);
@@ -237,6 +238,7 @@ ${SANS_SCRIPT}
 ${ld.map(o => `<script type="application/ld+json">${JSON.stringify(o)}</script>`).join('\n')}
 </head>
 <body>
+${ANNONCE}
 
 ${NAV}
 
@@ -549,7 +551,7 @@ module.exports = {};
 Object.assign(module.exports, {
   VILLES, SECTEURS, SERVICES, GUIDES, OFFRES, OPTIONS, SUR_MESURE, REASSURANCE,
   ETAPES_BASE, MARQUES, carteOffre, parSlug, secteurParCle, serviceParSlug, offreParCle, optionParCle,
-  NAV, MENU, PIED, SITE, TEL_AFF, TEL_URI, MAIL, FAVICON, SANS_SCRIPT,
+  ANNONCE, NAV, MENU, PIED, SITE, TEL_AFF, TEL_URI, MAIL, FAVICON, SANS_SCRIPT,
   tete, PIEDS_DE_PAGE, faqLd, crumbLd, blocFaq, bandeAppel, blocOffres, blocPreuve, filAriane,
   pageVille, pageSecteur, nom, brut, prixTexte, prixConnu, euros, legal, chrome
 });
