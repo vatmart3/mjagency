@@ -167,7 +167,7 @@
          connecté de la maison : il n'y en a pas sur ce site, et un
          bouton de connexion qui ne connecte à rien coûte plus cher
          qu'un bouton en moins. -->
-    <a href="https://mjformv2.vercel.app/espace" target="_blank" rel="noopener" class="nav__co">Connexion</a>
+    <a href="/espace-client" class="nav__co">Connexion</a>
     <button type="button" class="nav__cta" data-audit data-magnetic="0.3">Audit gratuit</button>
     <!-- aria-label : sous 1180 px le numéro est masqué en CSS et il ne
          reste que le pictogramme, qui est aria-hidden. Le lien n'avait
@@ -212,7 +212,7 @@
   <a href="/studio" class="mobile-menu__l"><small>05</small>Le studio</a>
   <a href="/contact" class="mobile-menu__l"><small>06</small>Contact</a>
 
-  <a href="https://mjformv2.vercel.app/espace" target="_blank" rel="noopener" class="mobile-menu__l"><small>07</small>Connexion</a>
+  <a href="/espace-client" class="mobile-menu__l"><small>07</small>Espace client</a>
 
   <a href="tel:+33611718368" class="mobile-menu__tel">06 11 71 83 68</a>
   <button type="button" class="btn btn--glow mobile-menu__cta" data-audit>Demander mon audit gratuit</button>
@@ -259,10 +259,15 @@
       <span class="eyebrow">Ce dont on a besoin ici</span>
       <h2 class="h2">À Poussan,<br>concrètement.</h2>
     </div>
-    <div class="steps reveal">
-      <div class="step"><h3 class="step__name">Artisans &amp; bâtiment</h3><p class="step__desc">Dire votre zone d'intervention noir sur blanc. Un client de Gigean ou de Montbazin ne devinera pas que vous venez.</p></div>
-      <div class="step"><h3 class="step__name">Commerces de village</h3><p class="step__desc">Horaires exacts et fiche Google tenue. Une boulangerie dont les horaires sont faux en ligne perd des clients tous les jours.</p></div>
-      <div class="step"><h3 class="step__name">Producteurs &amp; marchés</h3><p class="step__desc">Un calendrier des marchés à jour, et un moyen simple de vous commander.</p></div>
+    <!-- Ce n'est pas une suite d'étapes, c'est une liste de besoins :
+         elle n'a donc plus la classe .steps, dont le trait de liaison se
+         cale sur le centre des pictogrammes. Sans pictogramme, ce trait
+         passait à hauteur des titres et les barrait d'un bout à l'autre.
+         Chaque colonne porte maintenant son propre filet, au-dessus. -->
+    <div class="besoins reveal">
+      <div class="besoin"><h3>Artisans &amp; bâtiment</h3><p>Dire votre zone d'intervention noir sur blanc. Un client de Gigean ou de Montbazin ne devinera pas que vous venez.</p></div>
+      <div class="besoin"><h3>Commerces de village</h3><p>Horaires exacts et fiche Google tenue. Une boulangerie dont les horaires sont faux en ligne perd des clients tous les jours.</p></div>
+      <div class="besoin"><h3>Producteurs &amp; marchés</h3><p>Un calendrier des marchés à jour, et un moyen simple de vous commander.</p></div>
     </div>
   </section>
 
@@ -435,7 +440,14 @@
 
 </main>
 
-<footer class="footer container">
+<footer class="footer fond-motif">
+  <div class="footer__in container">
+  <div class="footer__sceau">
+    <a href="/" class="footer__marque" aria-label="MJ Agency — retour à l’accueil">
+      <span class="dot" aria-hidden="true"></span>MJ <em>Agency</em>
+    </a>
+    <p class="footer__sig">Deux personnes, un atelier à Sète, et les commerçants de l’Hérault pour clients.</p>
+  </div>
   <div class="footer__cols">
     <div class="footer__col">
       <h2>MJ Agency</h2>
@@ -502,6 +514,7 @@
       <a href="/mentions-legales">Mentions légales</a>
       <a href="/confidentialite">Confidentialité</a>
     </span>
+  </div>
   </div>
 </footer>
 

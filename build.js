@@ -59,7 +59,7 @@ const index = read('index.html');
 
 const nav        = toRouterLinks(slice(index, '<header class="nav"', '</header>', { keepMarkers: true }));
 const mobileMenu = toRouterLinks(slice(index, '<nav class="mobile-menu"', '</nav>', { keepMarkers: true }));
-const footer     = toRouterLinks(slice(index, '<footer class="footer container">', '</footer>', { keepMarkers: true }));
+const footer     = toRouterLinks(slice(index, '<footer class="footer', '</footer>', { keepMarkers: true }));
 
 const bodies = PAGES.map(([file, name]) => {
   const inner = slice(read(file), '<main class="wrap">', '</main>');

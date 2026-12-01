@@ -223,7 +223,30 @@ body{
   /* Le fond était transparent : l'orbe se peignait derrière. Elle est
      partie, il faut donc une vraie couleur. Le crème plutôt que le blanc
      — c'est ce qui fait la différence entre chaleureux et clinique. */
-  background:var(--creme);
+  background-color:var(--creme);
+
+  /* Et, par-dessus la crème, trois couches peintes une seule fois :
+
+     — un halo violet très pâle en haut à droite, qui donne sa couleur au
+       premier écran de chaque page (celui du hero, souvent vide) ;
+     — un reflet vert en haut à gauche, pour que le halo ne soit pas seul
+       de son côté ;
+     — une trame de points fine, qui se répète sur toute la hauteur.
+
+     La trame ne se voit QUE sur la crème nue : les cartes blanches, les
+     photos et les grands blocs verts sont opaques et la recouvrent. Elle
+     remplit donc exactement les endroits qui paraissaient vides, et
+     nulle part ailleurs.
+
+     Sur le <body> plutôt que sur un élément décoratif : aucune balise en
+     plus, aucun contexte d'empilement créé, et rien à repeindre au
+     défilement. */
+  background-image:
+    radial-gradient(900px 560px at 86% -40px, rgba(124,58,237,.11), transparent 68%),
+    radial-gradient(680px 420px at 0% 60px,   rgba(31,61,43,.05),   transparent 70%),
+    radial-gradient(circle at 1px 1px,        rgba(31,61,43,.07) 1px, transparent 1.7px);
+  background-size:auto, auto, 26px 26px;
+  background-repeat:no-repeat, no-repeat, repeat;
   color:var(--dark-gray);
   font-family:var(--font);
   font-size:var(--t-lead);line-height:1.55;
@@ -2383,6 +2406,58 @@ main > section:first-of-type .rs > *{
   .bloc-rond--bas{border-top-left-radius:0;border-top-right-radius:0}
 }
 
+/* =========================================================
+   DE LA LUMIÈRE DERRIÈRE LES GRANDS BLOCS VERTS
+
+   Un aplat de 900 px de haut en une seule couleur se lit comme un trou
+   dans la page : rien n'y accroche l'œil, et le vert vire au terne
+   parce qu'aucune autre couleur ne vient le situer.
+
+   Deux couches, aucune image, aucun octet de plus :
+
+   ::before — deux halos très doux, un violet en haut à droite et un
+   sable en bas à gauche. Ce sont les deux autres couleurs de la charte ;
+   elles ne font rien d'autre que rappeler que le vert en fait partie.
+
+   ::after — une trame de points, masquée pour s'effacer vers le bas.
+   C'est elle qui donne la matière : on ne la lit pas, on la sent.
+
+   z-index:-1 avec isolation:isolate sur le parent : les deux couches se
+   posent au-dessus du fond du bloc et sous tout son contenu, sans qu'il
+   faille toucher un seul enfant. Sans isolation, elles passeraient
+   derrière le bloc lui-même et on ne verrait rien.
+
+   Tout est peint une fois, rien ne s'anime, rien ne se recalcule au
+   défilement : le coût sur la performance est nul.
+   ========================================================= */
+.fond-motif{position:relative;isolation:isolate}
+.fond-motif::before,
+.fond-motif::after{
+  content:'';position:absolute;inset:0;z-index:-1;
+  border-radius:inherit;pointer-events:none;
+}
+.fond-motif::before{
+  background:
+    radial-gradient(38% 42% at 88% 4%,  rgba(139,92,246,.24), transparent 72%),
+    radial-gradient(40% 44% at 4% 98%,  rgba(232,220,196,.11), transparent 72%);
+}
+.fond-motif::after{
+  background-image:radial-gradient(circle at 1px 1px, rgba(232,220,196,.10) 1px, transparent 1.7px);
+  background-size:26px 26px;
+  -webkit-mask-image:linear-gradient(160deg,#000 0,rgba(0,0,0,.35) 42%,transparent 72%);
+          mask-image:linear-gradient(160deg,#000 0,rgba(0,0,0,.35) 42%,transparent 72%);
+}
+/* Sur sable et sur crème la trame devient de l'encre : des points clairs
+   sur un fond clair ne se voient pas, ils salissent. */
+.sur-sable.fond-motif::before,.sur-creme.fond-motif::before{
+  background:
+    radial-gradient(44% 48% at 86% 6%, rgba(124,58,237,.10), transparent 70%),
+    radial-gradient(40% 44% at 4% 98%, rgba(31,61,43,.05), transparent 72%);
+}
+.sur-sable.fond-motif::after,.sur-creme.fond-motif::after{
+  background-image:radial-gradient(circle at 1px 1px, rgba(31,61,43,.07) 1px, transparent 1.7px);
+}
+
 /* Sur fond vert, un bouton violet ne se détache pas de son fond :
    2,08:1 entre les deux remplissages. Le bouton principal s'y inverse
    donc en sable sur forêt — 8,78:1, et la même valeur contre le fond,
@@ -2580,10 +2655,15 @@ main > section:first-of-type .rs > *{
 .footer{
   background:var(--foret);
   backdrop-filter:none;
-  border-top-left-radius:var(--radius-xl);
-  border-top-right-radius:var(--radius-xl);
+  /* Plus de coins arrondis et plus de .container sur le <footer> : le
+     vert touche les deux bords de l'écran. C'est .footer__in qui tient
+     la largeur de lecture. */
+  border-radius:0;
   margin-top:var(--sec);
   padding-top:var(--s8);
+  padding-inline:0;
+  max-width:none;
+  width:100%;
 
   --black:      #FFFFFF;
   --dark-gray:  #E8DCC4;
@@ -2604,6 +2684,24 @@ main > section:first-of-type .rs > *{
    même ici. À 31 px la flèche est du gros texte, il lui faut 3:1. Elle
    passe au sable : 8,78:1, et elle reste l'accent du bloc. */
 .footer__big .arw{color:var(--sable)}
+/* ---------- La marque, en haut du pied ----------
+   Le pied fait un écran entier et commençait par 200 px de vert vide.
+   La marque y tient maintenant la place qui lui revient, à la taille
+   d'un titre. Le point violet est le même qu'en en-tête : c'est le seul
+   signe graphique que ce site possède, autant s'en servir. */
+.footer__sceau{display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.footer__marque{
+  display:inline-flex;align-items:center;gap:14px;
+  font-family:var(--titre);font-weight:700;letter-spacing:-.03em;
+  font-size:clamp(34px,4.6vw,56px);line-height:1;color:#FFFFFF;
+}
+.footer__marque .dot{
+  width:.24em;height:.24em;border-radius:50%;
+  background:var(--violet-clair);flex:none;
+}
+.footer__marque em{font-style:normal;font-weight:400;color:var(--sable);font-size:.42em}
+.footer__sig{font-size:var(--t-corps);line-height:1.55;color:var(--sable);max-width:48ch}
+
 .footer__cols{grid-template-columns:1.5fr 1fr 1fr 1fr 1fr}
 .footer__col h2{font-family:var(--titre);color:#FFFFFF}
 .footer__col a{color:#E8DCC4;transition:color .2s var(--ease)}
@@ -2612,7 +2710,9 @@ main > section:first-of-type .rs > *{
 .footer__bottom{border-top:1px solid rgba(232,220,196,.20)}
 @media (max-width:1080px){ .footer__cols{grid-template-columns:1fr 1fr 1fr} }
 @media (max-width:700px){
-  .footer{border-top-left-radius:28px;border-top-right-radius:28px}
+  /* Plus de coins arrondis : le pied touche les deux bords, sur
+     téléphone comme ailleurs. Cette règle en remettait 28 px et laissait
+     deux triangles de crème en haut de l'écran. */
   .footer__cols{grid-template-columns:1fr 1fr}
 }
 
@@ -2995,6 +3095,37 @@ main > section:first-of-type .rs > *{
 }
 .eux__photos img + img{margin-left:-20px}
 .eux__d{font-size:var(--t-corps);line-height:1.55;color:var(--sable)}
+
+/* ---------- L'adresse, sous les deux visages ----------
+   La colonne de droite s'arrêtait là et laissait 250 px de vert nu
+   dessous. Elle porte maintenant la seule preuve qui compte pour une
+   section intitulée « une agence d'ici » : l'adresse, les horaires, le
+   numéro. Mêmes valeurs qu'au pied de page et que dans les données
+   structurées — une adresse qui change d'un endroit à l'autre d'un
+   site, Google le relève. */
+.confiance__eux{display:flex;flex-direction:column;gap:var(--s2)}
+.eux-ici{
+  font-style:normal;display:grid;gap:2px;
+  background:rgba(232,220,196,.07);
+  border:1px solid rgba(232,220,196,.16);
+  border-radius:var(--radius-l);
+  padding:clamp(18px,2.4vw,26px);
+}
+.eux-ici__t{
+  display:flex;align-items:center;gap:10px;margin-bottom:10px;
+  font-family:var(--titre);font-size:12px;font-weight:600;
+  text-transform:uppercase;letter-spacing:.1em;color:#FFFFFF;
+}
+.eux-ici__i{display:inline-flex;color:var(--violet-clair)}
+.eux-ici__i svg{width:18px;height:18px}
+.eux-ici__l{font-size:var(--t-corps);line-height:1.45;color:#FFFFFF}
+.eux-ici__h{font-size:var(--t-petit);color:var(--sable);margin-top:8px}
+.eux-ici__tel{
+  margin-top:12px;justify-self:start;
+  font-family:var(--titre);font-weight:700;font-size:var(--t-lead);color:#FFFFFF;
+}
+.eux-ici__tel:hover{text-decoration:underline;text-underline-offset:4px}
+
 @media (max-width:900px){ .confiance__in{grid-template-columns:1fr} }
 
 /* =========================================================
@@ -3428,6 +3559,10 @@ main > section:first-of-type .rs > *{
   display:flex;flex-direction:column;
   padding-block:var(--s8);
 }
+/* Le contenu est descendu d'un cran dans .footer__in quand le vert est
+   passé pleine largeur. C'est donc lui qui doit occuper la hauteur,
+   sinon le margin:auto des colonnes n'a plus rien à répartir. */
+.footer__in{display:flex;flex-direction:column;flex:1}
 /* margin-block:auto centre les colonnes dans la place qui RESTE une
    fois la ligne du bas posée. Avec justify-content:center et un
    margin-top:auto sur le bas, on obtenait l'inverse : les colonnes
@@ -3521,6 +3656,38 @@ main > section:first-of-type .rs > *{
 }
 .step__name{font-family:var(--titre);font-size:var(--t-h3);font-weight:700;margin-bottom:7px}
 .step__desc{font-size:15.5px}
+
+/* ---------- Les besoins, sur les pages villes ----------
+   Une liste, pas un parcours : aucun trait ne relie les colonnes, parce
+   qu'elles ne se suivent pas dans le temps. Chaque colonne porte son
+   propre filet au-dessus du titre — c'est ce qui donne le rythme que la
+   ligne donnait aux étapes, sans en raconter la même chose.
+
+   Les filets alternent violet et vert forêt : quatre colonnes de texte
+   sur crème n'avaient aucune couleur. Le sable serait invisible ici —
+   1,2:1 contre la crème, mesuré ; il est fait pour les fonds sombres. */
+.besoins{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:var(--s4);margin-top:var(--s6);
+}
+.besoin{display:flex;flex-direction:column;gap:9px}
+.besoin::before{
+  content:"";display:block;
+  width:44px;height:3px;border-radius:3px;background:var(--violet);
+}
+.besoin:nth-child(even)::before{background:var(--foret)}
+.besoin h3{
+  font-family:var(--titre);font-size:var(--t-h3);font-weight:700;
+  letter-spacing:-.018em;color:var(--black);
+}
+.besoin p{font-size:15.5px;line-height:1.55;color:var(--gray)}
+@media (prefers-reduced-motion:no-preference){
+  .besoin::before{transform:scaleX(0);transform-origin:left;transition:transform .7s var(--ease)}
+  .reveal.in .besoin::before{transform:scaleX(1)}
+  .besoin:nth-child(2)::before{transition-delay:.08s}
+  .besoin:nth-child(3)::before{transition-delay:.16s}
+  .besoin:nth-child(4)::before{transition-delay:.24s}
+}
 
 @media (max-width:860px){
   .steps{grid-template-columns:1fr;gap:var(--s4)}
@@ -3645,6 +3812,19 @@ main > section:first-of-type .rs > *{
 }
 .appel__l b{display:block;color:#FFFFFF;font-family:var(--titre);font-weight:600;margin-bottom:3px}
 .appel__l span > span,.appel__l li > span:last-child{font-size:15px;line-height:1.5}
+
+/* La ligne des communes, sous les boutons : elle remplit le bas de la
+   colonne de gauche et dit, au moment de décider, qu'on se déplace. */
+.appel__ou{
+  margin-top:var(--s3);
+  display:flex;align-items:center;flex-wrap:wrap;gap:4px 9px;
+  font-size:var(--t-petit);line-height:1.5;color:var(--sable);
+}
+.appel__pt{
+  width:7px;height:7px;border-radius:50%;flex:none;
+  background:var(--violet-clair);
+}
+.appel__ou a{color:#FFFFFF;text-decoration:underline;text-underline-offset:3px}
 .appel__i{
   width:34px;height:34px;border-radius:10px;flex:none;
   display:grid;place-items:center;
@@ -3684,6 +3864,68 @@ main > section:first-of-type .rs > *{
 .mjf-hero__in .display{font-size:clamp(32px,4.2vw,52px);line-height:1.05;color:#FFFFFF;margin-top:10px}
 .mjf-hero__in .lead{margin-top:var(--s3);max-width:42ch}
 .mjf-hero__n{margin-top:var(--s3);font-size:14px;color:var(--gris-muet)}
+
+/* =========================================================
+   L'ESPACE PROJET CLIENT
+
+   Même grammaire que la page MJ FORM : un hero sombre en deux colonnes,
+   puis la demande. La colonne de droite n'est pas une illustration mais
+   la liste de ce qu'on trouve derrière l'accès — à cet endroit, dire ce
+   qu'il y a dedans vaut mieux que dessiner un écran qui n'existe pas.
+   ========================================================= */
+.ec-hero{padding-top:calc(118px + var(--bandeau-h));padding-bottom:clamp(48px,6vw,88px)}
+.ec-hero__in{
+  display:grid;grid-template-columns:1.05fr .95fr;
+  gap:clamp(32px,5vw,72px);align-items:center;
+}
+.ec-hero__in .display{font-size:clamp(32px,4.2vw,52px);line-height:1.05;color:#FFFFFF;margin-top:10px}
+.ec-hero__in .lead{margin-top:var(--s3);max-width:42ch}
+.ec-hero__n{margin-top:var(--s3);font-size:14px;color:var(--gris-muet)}
+.ec-liste{list-style:none;display:flex;flex-direction:column;gap:14px;margin:0;padding:0}
+/* Même carte que les arguments de l'appel final. Le <b> doit passer en
+   display:block : inline, l'intitulé et sa phrase se collaient l'un à
+   l'autre — « Où en est le siteL'étape en cours… ». */
+.ec-liste li{
+  display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start;
+  padding:18px 20px;border-radius:var(--radius);
+  background:rgba(220,211,190,.08);
+  border:1px solid rgba(220,211,190,.16);
+}
+.ec-liste b{display:block;color:#FFFFFF;font-family:var(--titre);font-weight:600;margin-bottom:3px}
+.ec-liste li > span:last-child{font-size:15px;line-height:1.5}
+
+/* La demande : le texte à gauche, le formulaire dans une carte à droite.
+   Le formulaire est court exprès — cinq champs dont un seul inhabituel.
+   Un formulaire d'accès qui demande plus que ce qu'il faut pour
+   reconnaître quelqu'un donne l'impression de collecter, pas d'ouvrir. */
+.ec-demande{
+  display:grid;grid-template-columns:.9fr 1.1fr;
+  gap:clamp(32px,4.5vw,72px);align-items:start;
+}
+.ec-demande__txt .h2{margin-top:10px}
+.ec-demande__txt .lead{margin-top:var(--s2);max-width:40ch}
+.ec-demande__txt .ticks{margin-top:var(--s3)}
+.ec-demande__txt .ticks a{color:var(--violet);text-decoration:underline;text-underline-offset:3px}
+.ec-form{
+  background:var(--white);border:1px solid var(--rule);
+  border-radius:var(--radius-l);box-shadow:var(--shadow-s);
+  padding:clamp(24px,3vw,40px);
+}
+/* L'aide sous le champ SIRET : elle appartient au champ (aria-describedby),
+   donc elle se colle à lui plutôt que de flotter au milieu de la pile. */
+.field__aide{
+  margin:-10px 0 var(--s2);font-size:13px;line-height:1.5;color:var(--gray);
+}
+
+/* Le renvoi vers MJ FORM, pour celui qui s'est trompé de porte. */
+.ec-autre{
+  display:flex;align-items:center;justify-content:space-between;
+  flex-wrap:wrap;gap:var(--s3);
+  background:var(--sable-clair);border-radius:var(--radius-l);
+  padding:clamp(22px,2.8vw,32px);
+}
+.ec-autre .h3{font-family:var(--titre);font-weight:700;margin-bottom:6px}
+.ec-autre p{font-size:var(--t-corps);color:var(--gray);max-width:52ch}
 
 /* La carte d'atelier, dessinée — pas une photo de salle de formation
    prise ailleurs. */
@@ -4059,4 +4301,36 @@ main > section:first-of-type .rs > *{
      où elle finit. */
   .tz__prix{justify-self:start;margin-top:10px;font-size:23px}
   .tz__l .arw{align-self:end;padding-bottom:3px}
+}
+
+/* ---------- Les besoins, sur petit écran ----------
+   Quatre colonnes de 80 px ne contiennent pas « Restaurants & commerces
+   des quais ». Deux colonnes jusqu'à 760 px, une seule en dessous. */
+@media (max-width:860px){ .besoins{grid-template-columns:1fr 1fr;gap:var(--s4) var(--s3)} }
+@media (max-width:560px){ .besoins{grid-template-columns:1fr} }
+
+/* ---------- L'espace projet sur petit écran ----------
+   Écrit en dernier, comme tout ce qui doit se replier : une grille de
+   bureau définie plus bas dans le fichier gagnerait sinon sur une
+   @media écrite plus haut. */
+@media (max-width:900px){
+  .ec-hero__in,.ec-demande{grid-template-columns:1fr}
+  .ec-hero__in .lead,.ec-demande__txt .lead{max-width:none}
+}
+@media (max-width:560px){
+  .ec-autre{flex-direction:column;align-items:stretch}
+  .ec-autre .btn{width:100%;justify-content:center}
+}
+
+/* ---------- La marque du pied, sur petit écran ----------
+   margin-block:auto sur .footer__cols ne répartit que l'espace qui
+   RESTE. Sous 1080 px le pied est déjà plus haut qu'un écran : il n'en
+   reste aucun, la marge tombe à zéro et la signature venait coller le
+   premier intitulé de colonne. Il lui faut donc un écart écrit. */
+@media (max-width:1080px){
+  .footer__cols{margin-top:var(--s6)}
+}
+@media (max-width:560px){
+  .footer__marque{font-size:34px;gap:11px}
+  .footer__sig{font-size:15px}
 }

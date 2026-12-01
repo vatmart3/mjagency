@@ -205,7 +205,7 @@
          connecté de la maison : il n'y en a pas sur ce site, et un
          bouton de connexion qui ne connecte à rien coûte plus cher
          qu'un bouton en moins. -->
-    <a href="https://mjformv2.vercel.app/espace" target="_blank" rel="noopener" class="nav__co">Connexion</a>
+    <a href="/espace-client" class="nav__co">Connexion</a>
     <button type="button" class="nav__cta" data-audit data-magnetic="0.3">Audit gratuit</button>
     <!-- aria-label : sous 1180 px le numéro est masqué en CSS et il ne
          reste que le pictogramme, qui est aria-hidden. Le lien n'avait
@@ -250,7 +250,7 @@
   <a href="/studio" class="mobile-menu__l"><small>05</small>Le studio</a>
   <a href="/contact" class="mobile-menu__l"><small>06</small>Contact</a>
 
-  <a href="https://mjformv2.vercel.app/espace" target="_blank" rel="noopener" class="mobile-menu__l"><small>07</small>Connexion</a>
+  <a href="/espace-client" class="mobile-menu__l"><small>07</small>Espace client</a>
 
   <a href="tel:+33611718368" class="mobile-menu__tel">06 11 71 83 68</a>
   <button type="button" class="btn btn--glow mobile-menu__cta" data-audit>Demander mon audit gratuit</button>
@@ -263,7 +263,7 @@
        bas franchement arrondis. C'est la signature de la mise en page de
        référence : le premier écran est un aplat sombre qui s'arrête en
        courbe, et la page claire commence dessous. -->
-  <section class="hero-bloc sur-nuit bloc-rond--bas">
+  <section class="hero-bloc sur-nuit bloc-rond--bas fond-motif">
     <div class="hero container">
     <div class="hero__txt">
       <h1 class="hero__title display">
@@ -670,7 +670,7 @@
        Annoncer un hébergement européen serait une affirmation
        invérifiable sur un sujet — le RGPD — où elle se retourne contre
        vous. Dites-moi la région et je l'ajoute. -->
-  <section class="sur-foret bloc-rond confiance" aria-labelledby="confiance-t">
+  <section class="sur-foret bloc-rond confiance fond-motif" aria-labelledby="confiance-t">
     <div class="container confiance__in">
       <div class="confiance__txt reveal">
         <span class="eyebrow">D’ici, pour d’ici</span>
@@ -711,6 +711,24 @@
           <p class="eux__d">Matheis et Jérémy. Ce sont les deux personnes qui prendront votre appel, viendront vous voir et feront votre site.</p>
           <a href="/studio" class="link-t">Le studio <span class="arw" aria-hidden="true">&#8599;</span></a>
         </div>
+
+        <!-- L'adresse, et rien d'inventé autour. La colonne s'arrêtait
+             au-dessus d'un grand vide vert ; cette carte le remplit avec
+             la seule chose qui prouve vraiment « une agence d'ici » — où
+             elle se trouve, et quand on peut l'y joindre. Les mêmes
+             valeurs qu'au pied de page et que dans les données
+             structurées : une adresse qui varie d'un endroit à l'autre
+             du site, Google le voit. -->
+        <address class="eux-ici">
+          <span class="eux-ici__t">
+            <span class="eux-ici__i" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21.2s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z"/><circle cx="12" cy="10.1" r="2.6"/></svg></span>
+            Le studio
+          </span>
+          <span class="eux-ici__l">54 rue Marceau</span>
+          <span class="eux-ici__l">34200 Sète</span>
+          <span class="eux-ici__h">Lun — Ven · 9 h à 18 h</span>
+          <a href="tel:+33611718368" class="eux-ici__tel">06 11 71 83 68</a>
+        </address>
       </div>
     </div>
   </section>
@@ -986,7 +1004,7 @@
        droite les trois raisons de ne pas hésiter. Un appel centré ne
        laisse rien à lire pendant qu'on décide ; celui-ci répond aux
        objections au moment précis où elles arrivent. -->
-  <section class="sur-nuit bloc-rond appel" aria-labelledby="appel-t">
+  <section class="sur-nuit bloc-rond appel fond-motif" aria-labelledby="appel-t">
     <div class="container appel__in reveal">
       <div class="appel__txt">
         <span class="eyebrow">Gratuit et sans engagement</span>
@@ -996,6 +1014,14 @@
           <button type="button" class="btn btn--glow" data-audit>Demander mon audit gratuit</button>
           <a href="tel:+33611718368" class="btn">06 11 71 83 68</a>
         </div>
+        <!-- Les communes sont celles de niveau 1 du fichier des villes,
+             celles où l'on se déplace vraiment. Pas une liste élargie
+             pour faire nombre : chacune a sa page sur ce site. -->
+        <p class="appel__ou">
+          <span class="appel__pt" aria-hidden="true"></span>
+          Sète · Frontignan · Balaruc-les-Bains · Mèze · Marseillan · Montpellier —
+          <a href="/zone-intervention">et le reste de l’Hérault</a>
+        </p>
       </div>
 
       <ul class="appel__l">
@@ -1017,7 +1043,14 @@
 
 </main>
 
-<footer class="footer container">
+<footer class="footer fond-motif">
+  <div class="footer__in container">
+  <div class="footer__sceau">
+    <a href="/" class="footer__marque" aria-label="MJ Agency — retour à l’accueil">
+      <span class="dot" aria-hidden="true"></span>MJ <em>Agency</em>
+    </a>
+    <p class="footer__sig">Deux personnes, un atelier à Sète, et les commerçants de l’Hérault pour clients.</p>
+  </div>
   <div class="footer__cols">
     <div class="footer__col">
       <h2>MJ Agency</h2>
@@ -1084,6 +1117,7 @@
       <a href="/mentions-legales">Mentions légales</a>
       <a href="/confidentialite">Confidentialité</a>
     </span>
+  </div>
   </div>
 </footer>
 

@@ -161,7 +161,7 @@ ${carte('/index.html#carte-cadeau', 'cadeau', 'Carte cadeau', 'Offrir un audit, 
          connecté de la maison : il n'y en a pas sur ce site, et un
          bouton de connexion qui ne connecte à rien coûte plus cher
          qu'un bouton en moins. -->
-    <a href="${MJFORM}/espace" target="_blank" rel="noopener" class="nav__co">Connexion</a>
+    <a href="/espace-client.html" class="nav__co">Connexion</a>
     <button type="button" class="nav__cta" data-audit data-magnetic="0.3">Audit gratuit</button>
     <!-- aria-label : sous 1180 px le numéro est masqué en CSS et il ne
          reste que le pictogramme, qui est aria-hidden. Le lien n'avait
@@ -215,7 +215,7 @@ ${services}
   <a href="/studio.html" class="mobile-menu__l"><small>05</small>Le studio</a>
   <a href="/contact.html" class="mobile-menu__l"><small>06</small>Contact</a>
 
-  <a href="${MJFORM}/espace" target="_blank" rel="noopener" class="mobile-menu__l"><small>07</small>Connexion</a>
+  <a href="/espace-client.html" class="mobile-menu__l"><small>07</small>Espace client</a>
 
   <a href="tel:${TEL_URI}" class="mobile-menu__tel">${TEL_AFF}</a>
   <button type="button" class="btn btn--glow mobile-menu__cta" data-audit>Demander mon audit gratuit</button>
@@ -242,7 +242,24 @@ ${liens.map(([h, t]) => h.startsWith('http')
      la barre collante sur mobile. Un troisième, en 52 px, ne faisait
      que répéter. Le pied redevient ce qu'il doit être : un plan du
      site et des coordonnées, sur un écran entier. */
-  return `<footer class="footer container">
+  /* Le pied occupe un écran entier et n'avait, tout en haut, que du vide.
+     La marque y prend sa place en grand : c'est le seul logo que nous
+     ayons le droit d'afficher — le nôtre. Pas de logo de client, pas de
+     logo de collectivité, pas de logo d'outil tiers : aucun de ces
+     partenariats n'existe, et les afficher le laisserait croire. */
+  /* Le pied porte le fond vert d'un bord à l'autre de l'écran : c'est
+     .footer qui est pleine largeur, et .footer__in qui recentre le
+     contenu. Avant, .footer portait .container — le vert s'arrêtait donc
+     à 1200 px et flottait au milieu de la crème, coins arrondis compris.
+     Un pied de page est le socle de la page, pas une carte posée dessus. */
+  return `<footer class="footer fond-motif">
+  <div class="footer__in container">
+  <div class="footer__sceau">
+    <a href="/index.html" class="footer__marque" aria-label="MJ Agency — retour à l’accueil">
+      <span class="dot" aria-hidden="true"></span>MJ <em>Agency</em>
+    </a>
+    <p class="footer__sig">Deux personnes, un atelier à Sète, et les commerçants de l’Hérault pour clients.</p>
+  </div>
   <div class="footer__cols">
     <div class="footer__col">
       <h2>MJ Agency</h2>
@@ -281,6 +298,7 @@ ${col('Ressources', [
       <a href="/mentions-legales.html">Mentions légales</a>
       <a href="/confidentialite.html">Confidentialité</a>
     </span>
+  </div>
   </div>
 </footer>`;
 }

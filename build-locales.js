@@ -428,8 +428,13 @@ ${filAriane([
       <span class="eyebrow">Ce dont on a besoin ici</span>
       <h2 class="h2">À ${court},<br>concrètement.</h2>
     </div>
-    <div class="steps reveal">
-      ${v.besoins.map(([t, d]) => `<div class="step"><h3 class="step__name">${t}</h3><p class="step__desc">${d}</p></div>`).join('\n      ')}
+    <!-- Ce n'est pas une suite d'étapes, c'est une liste de besoins :
+         elle n'a donc plus la classe .steps, dont le trait de liaison se
+         cale sur le centre des pictogrammes. Sans pictogramme, ce trait
+         passait à hauteur des titres et les barrait d'un bout à l'autre.
+         Chaque colonne porte maintenant son propre filet, au-dessus. -->
+    <div class="besoins reveal">
+      ${v.besoins.map(([t, d]) => `<div class="besoin"><h3>${t}</h3><p>${d}</p></div>`).join('\n      ')}
     </div>
   </section>
 

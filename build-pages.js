@@ -13,6 +13,12 @@ const G = require('./build-locales.js');
 const { MJFORM } = require('./contenu/chrome');
 const { ICONES } = require('./contenu/icones');
 
+/* Les quatre étapes partagent les pictos de l'accueil. Ce n'est pas
+   décoratif : le trait qui relie les étapes est calé sur le centre des
+   pictos. Sans eux il passait à 17 px du haut de la colonne, c'est-à-dire
+   en plein milieu des titres, qui se lisaient barrés. */
+const PICTOS_ETAPES = ['echange', 'conception', 'code', 'envol'];
+
 const {
   ANNONCE, BARRE_M, VILLES, SECTEURS, SERVICES, GUIDES, OFFRES, OPTIONS, SUR_MESURE, REASSURANCE,
   ETAPES_BASE, carteOffre, parSlug, serviceParSlug, offreParCle, optionParCle,
@@ -328,7 +334,7 @@ function pageService(s) {
   }) + `
 <main class="wrap">
 
-  <section class="sur-nuit bloc-rond--bas sg-hero ${sg.classe}">
+  <section class="sur-nuit bloc-rond--bas fond-motif sg-hero ${sg.classe}">
     <div class="container">
 ${filAriane([['Accueil', '/'], ['Services', '/zone-intervention'], [s.nom, null]])}
       <div class="sg-hero__in">
@@ -397,7 +403,7 @@ ${offre.inclus.map(i => `        <div class="compare__l"><span>${i}</span><b>com
       <h2 class="h2">Quatre étapes,<br>zéro surprise.</h2>
     </div>
     <div class="steps reveal">
-${ETAPES_BASE.map(([t, d], i) => `      <div class="step"><div class="step__no">0${i + 1}</div><h3 class="step__name">${t}</h3><p class="step__desc">${d}</p></div>`).join('\n')}
+${ETAPES_BASE.map(([t, d], i) => `      <div class="step"><span class="step__ico" aria-hidden="true">${ICONES[PICTOS_ETAPES[i]]}</span><div class="step__no">0${i + 1}</div><h3 class="step__name">${t}</h3><p class="step__desc">${d}</p></div>`).join('\n')}
     </div>
   </section>
 
@@ -887,7 +893,7 @@ function pageMjForm() {
   }) + `
 <main class="wrap">
 
-  <section class="sur-nuit bloc-rond--bas mjf-hero">
+  <section class="sur-nuit bloc-rond--bas fond-motif mjf-hero">
     <div class="container mjf-hero__in">
       <div>
         <span class="eyebrow reveal">Notre branche formation</span>
@@ -939,7 +945,7 @@ ${atelier('Concevoir ses propres solutions', 'Aller plus loin&nbsp;: bâtir un o
     </div>
   </section>
 
-  <section class="sur-nuit bloc-rond appel" aria-labelledby="mjf-cta">
+  <section class="sur-nuit bloc-rond appel fond-motif" aria-labelledby="mjf-cta">
     <div class="container appel__in reveal">
       <div class="appel__txt">
         <span class="eyebrow">Le site de MJ FORM</span>
@@ -960,6 +966,115 @@ ${atelier('Concevoir ses propres solutions', 'Aller plus loin&nbsp;: bâtir un o
           <span><b>À Sète, en vrai</b>Les ateliers se tiennent sur place, pas seulement derrière un écran.</span>
         </li>
       </ul>
+    </div>
+  </section>
+
+</main>
+${PIEDS_DE_PAGE}`;
+}
+
+/* =========================================================
+   L'ESPACE PROJET — DEMANDE D'ACCÈS
+
+   « Connexion » menait jusqu'ici à l'espace stagiaire de MJ FORM, qui
+   est la branche formation : un client qui a commandé un site y arrivait
+   sur un portail qui ne le concerne pas.
+
+   Ce que cette page EST : le formulaire par lequel un client demande ses
+   accès, avec son SIRET, et par lequel nous vérifions qu'il est bien le
+   responsable de l'entreprise avant d'ouvrir quoi que ce soit.
+
+   Ce qu'elle N'EST PAS : un écran de connexion. Il n'y a pas de comptes,
+   pas de mots de passe et pas de base de données sur ce site — c'est un
+   site statique. Afficher un champ « mot de passe » qui n'authentifie
+   rien tromperait le visiteur. Les accès sont donc envoyés par email
+   après vérification, et la page le dit en toutes lettres.
+
+   Le jour où l'espace aura de vrais comptes, c'est ce formulaire qui
+   deviendra l'inscription, et le bouton « Connexion » du menu pointera
+   sur l'écran de connexion. Rien d'autre ne bouge.
+   ========================================================= */
+function pageEspaceClient() {
+  const url = `${SITE}/espace-client`;
+
+  const pt = (ico, t, d) =>
+    `        <li>
+          <span class="appel__i">${ICONES[ico]}</span>
+          <span><b>${t}</b>${d}</span>
+        </li>`;
+
+  return tete({
+    url,
+    titre: 'Espace projet client — suivre l’avancée de son site | MJ Agency',
+    desc: "Demandez vos accès à l'espace projet MJ Agency : suivez l'avancée de votre site, retrouvez vos maquettes, vos validations et vos documents au même endroit.",
+    ld: [crumbLd([['Accueil', '/'], ['Espace client', '/espace-client']])]
+  }).replace('<meta name="robots" content="index, follow, max-image-preview:large">',
+             '<meta name="robots" content="noindex, follow">') + `
+<main class="wrap">
+
+  <section class="sur-nuit bloc-rond--bas fond-motif ec-hero">
+    <div class="container ec-hero__in">
+      <div>
+        <span class="eyebrow reveal">Espace projet</span>
+        <h1 class="display reveal">Votre projet,<br>suivi au même endroit.</h1>
+        <p class="lead reveal">Les maquettes, ce qui est validé, ce qui reste à faire, et les documents du chantier. Vous n’avez plus à chercher dans vos emails.</p>
+        <p class="ec-hero__n reveal">Réservé aux clients MJ Agency. L’accès s’ouvre avec le SIRET de votre entreprise.</p>
+      </div>
+
+      <ul class="ec-liste reveal">
+${pt('travaux', 'Où en est le site', 'L’étape en cours, ce qui est terminé, et la date visée pour la suivante.')}
+${pt('conception', 'Vos maquettes à valider', 'Vous dites oui ou vous demandez une correction, sans rien réinstaller.')}
+${pt('cle', 'Vos accès et vos fichiers', 'Le nom de domaine, les identifiants, les factures. Ils sont à vous, ils restent disponibles.')}
+      </ul>
+    </div>
+  </section>
+
+  <section class="container pad-y sep" id="demande">
+    <div class="ec-demande">
+      <div class="ec-demande__txt reveal">
+        <span class="eyebrow">Demander mes accès</span>
+        <h2 class="h2">Le SIRET,<br>et c’est tout.</h2>
+        <p class="lead">Nous vérifions qu’il correspond bien à un projet en cours chez nous, puis nous vous envoyons vos accès par email. Comptez une journée ouvrée.</p>
+        <ul class="ticks">
+          <li>Aucun mot de passe à choisir maintenant</li>
+          <li>Le SIRET sert uniquement à vous reconnaître comme client</li>
+          <li>Pas encore client&nbsp;? <a href="/contact.html">Parlons de votre projet</a></li>
+        </ul>
+      </div>
+
+      <form class="form ec-form reveal" data-acces novalidate>
+        <div class="field"><input type="text" id="ec-nom" name="name" placeholder=" " autocomplete="name" required><label for="ec-nom">Votre nom</label></div>
+        <div class="field"><input type="text" id="ec-soc" name="company" placeholder=" " autocomplete="organization" required><label for="ec-soc">Nom de l’entreprise</label></div>
+        <div class="field">
+          <input type="text" id="ec-siret" name="siret" placeholder=" " inputmode="numeric"
+                 autocomplete="off" maxlength="20" required
+                 aria-describedby="ec-siret-aide">
+          <label for="ec-siret">Numéro SIRET</label>
+        </div>
+        <p class="field__aide" id="ec-siret-aide">14 chiffres. Il figure sur vos factures et sur votre avis de situation Insee.</p>
+        <div class="field"><input type="email" id="ec-mail" name="email" placeholder=" " autocomplete="email" required><label for="ec-mail">Email</label></div>
+        <div class="field"><input type="tel" id="ec-tel" name="telephone" placeholder=" " autocomplete="tel"><label for="ec-tel">Téléphone (optionnel)</label></div>
+        <div class="field"><textarea id="ec-msg" name="message" placeholder=" "></textarea><label for="ec-msg">Un mot, si besoin (optionnel)</label></div>
+
+        <!-- Piège à robots : invisible et hors du parcours clavier -->
+        <input type="text" name="site" tabindex="-1" autocomplete="off" aria-hidden="true"
+               style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+
+        <div class="form-msg" role="status"></div>
+
+        <button type="submit" class="btn btn--glow" data-magnetic="0.25">Demander mes accès <span class="arw" aria-hidden="true">&#8594;</span></button>
+        <p class="dim" style="font-size:13px">Votre SIRET et vos coordonnées servent uniquement à ouvrir votre accès&nbsp;: voir la <a href="/confidentialite.html" style="color:var(--blue);text-decoration:underline">politique de confidentialité</a>.</p>
+      </form>
+    </div>
+  </section>
+
+  <section class="container pad-y--serre sep">
+    <div class="ec-autre reveal">
+      <div>
+        <h2 class="h3">Vous cherchiez l’espace stagiaire&nbsp;?</h2>
+        <p>Les formations, c’est MJ FORM — notre branche formation, avec son propre espace et son propre site.</p>
+      </div>
+      <a href="/mj-form.html" class="btn">Aller vers MJ FORM</a>
     </div>
   </section>
 
@@ -1227,7 +1342,10 @@ function recoller() {
       ['<div class="annonce"', '<!-- /annonce -->', ANNONCE],
       ['<header class="nav"', '</header>', NAV],
       ['<nav class="mobile-menu"', '</nav>', MENU],
-      ['<footer class="footer container">', '</footer>', PIED],
+      /* Début de balise seulement : la liste des classes du pied a
+         changé une fois (ajout de fond-motif) et le marqueur complet a
+         cassé le build d'un coup. Le préfixe, lui, ne bouge pas. */
+      ['<footer class="footer', '</footer>', PIED],
       ['<div class="barre-m"', '<!-- /barre-m -->', BARRE_M]
     ];
     for (const [d, fi, neuf] of blocs) {
@@ -1293,11 +1411,14 @@ ecrire('zone-intervention.html', pageZone());
 console.log(`  — ${SERVICES.length} pages services`);
 SERVICES.forEach(s => ecrire(`${s.slug}.html`, pageService(s)));
 
-console.log('  — tarifs.html, outils-commercants.html, 404.html, mj-form.html');
+console.log('  — tarifs, outils-commercants, 404, mj-form, espace-client');
 ecrire('tarifs.html', pageTarifs());
 ecrire('outils-commercants.html', pageOutils());
 ecrire('404.html', page404());
 ecrire('mj-form.html', pageMjForm());
+/* Hors du plan du site : une page réservée aux clients n'a rien à faire
+   dans les résultats de recherche, et elle porte déjà noindex. */
+ecrire('espace-client.html', pageEspaceClient());
 
 console.log('  — realisation-couvreur-proximite-34.html');
 ecrire('realisation-couvreur-proximite-34.html', pageCouvreur());

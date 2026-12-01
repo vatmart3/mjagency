@@ -22,7 +22,7 @@ const EXPEDITEUR_PAR_DEFAUT   = 'MJ Agency <onboarding@resend.dev>';
 /* Bornes volontairement larges : elles n'existent que pour empêcher
    qu'un automate ne pousse mégaoctet sur mégaoctet dans la boîte. */
 const MAX = { nom: 120, email: 160, societe: 160, budget: 60, message: 4000, lien: 300,
-              telephone: 40, offre: 80, ville: 80, delai: 60 };
+              telephone: 40, offre: 80, ville: 80, delai: 60, siret: 20 };
 
 const coupe = (v, n) => String(v == null ? '' : v).trim().slice(0, n);
 const estEmail = v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
@@ -195,10 +195,13 @@ module.exports = async (req, res) => {
   // pour ne pas lui apprendre qu'il a été repéré.
   if (coupe(b.site, 50)) return res.status(200).json({ ok: true });
 
-  // Deux formulaires arrivent ici : la demande de rendez-vous, et la
-  // demande d'audit offert de la fenêtre d'accueil. Elles n'ont ni les mêmes
-  // champs obligatoires ni le même objet d'email.
-  const audit = coupe(b.type, 20) === 'audit';
+  // Trois formulaires arrivent ici : la demande de rendez-vous, la
+  // demande d'audit offert de la fenêtre d'accueil, et la demande d'accès
+  // à l'espace projet. Aucun n'a les mêmes champs obligatoires ni le même
+  // objet d'email.
+  const type  = coupe(b.type, 20);
+  const audit = type === 'audit';
+  const acces = type === 'acces';
 
   const c = {
     nom:     coupe(b.nom, MAX.nom),
@@ -212,7 +215,11 @@ module.exports = async (req, res) => {
     message: coupe(b.message, MAX.message),
     date:    coupe(b.date, 40),
     heure:   coupe(b.heure, 20),
-    lien:    coupe(b.lien, MAX.lien)
+    lien:    coupe(b.lien, MAX.lien),
+    /* Le SIRET arrive souvent copié depuis un document, avec des espaces
+       ou des points. On ne garde que les chiffres avant de le vérifier :
+       sinon un numéro parfaitement valide est refusé pour un espace. */
+    siret:   coupe(b.siret, MAX.siret).replace(/[^0-9]/g, '')
   };
 
   if (!estEmail(c.email)) return res.status(400).json({ ok: false, error: 'Email invalide', code: 'EMAIL' });
@@ -227,6 +234,15 @@ module.exports = async (req, res) => {
     }
     c.lien = u.href;
     c.nom = c.nom || u.hostname;   // sert d'intitulé dans l'objet de l'email
+  } else if (acces) {
+    if (!c.nom) return res.status(400).json({ ok: false, error: 'Nom manquant', code: 'NOM' });
+    /* 14 chiffres : 9 pour le SIREN, 5 pour le NIC de l'établissement.
+       On vérifie la longueur, pas la clé de Luhn — un numéro mal recopié
+       se voit à la lecture de l'email, et refuser un client pour un
+       chiffre faux serait pire que de recevoir la demande. */
+    if (c.siret.length !== 14) {
+      return res.status(400).json({ ok: false, error: 'SIRET invalide', code: 'SIRET' });
+    }
   } else if (!c.nom) {
     return res.status(400).json({ ok: false, error: 'Nom manquant', code: 'NOM' });
   }
@@ -237,20 +253,25 @@ module.exports = async (req, res) => {
     return res.status(500).json({ ok: false, error: 'Service indisponible', code: 'CLE-ABSENTE' });
   }
 
-  const sujet = uneLigne(audit
-    ? `Audit offert — ${c.lien.replace(/^https?:\/\//, '').replace(/\/$/, '')}`
-    : `Demande de rendez-vous — ${c.nom}${c.date ? ` (${c.date} ${c.heure})` : ''}`
+  const sujet = uneLigne(
+    audit ? `Audit offert — ${c.lien.replace(/^https?:\/\//, '').replace(/\/$/, '')}`
+  : acces ? `Accès espace projet — ${c.societe || c.nom}`
+  :         `Demande de rendez-vous — ${c.nom}${c.date ? ` (${c.date} ${c.heure})` : ''}`
   );
 
-  const lignes = audit
-    ? [['Email', c.email], ['Site à auditer', c.lien]]
-    : [['Nom', c.nom], ['Email', c.email], ['Société', c.societe],
-       ['Budget', c.budget], ['Rendez-vous', c.date ? `${c.date} à ${c.heure}` : '']
-      ].filter(([, v]) => v);
+  const lignes = (
+    audit ? [['Email', c.email], ['Site à auditer', c.lien]]
+  : acces ? [['Nom', c.nom], ['Société', c.societe], ['SIRET', c.siret],
+             ['Email', c.email], ['Téléphone', c.telephone]]
+  :         [['Nom', c.nom], ['Email', c.email], ['Société', c.societe],
+             ['Budget', c.budget], ['Rendez-vous', c.date ? `${c.date} à ${c.heure}` : '']]
+  ).filter(([, v]) => v);
 
-  const titre = audit ? 'Demande d\'audit offert' : 'Nouvelle demande depuis le site';
-  const blocLabel = audit ? 'À faire' : 'Projet';
-  const blocTexte = audit
+  const titre = audit ? 'Demande d\'audit offert'
+              : acces ? 'Demande d\'accès à l\'espace projet'
+              : 'Nouvelle demande depuis le site';
+  const blocLabel = audit ? 'À faire' : acces ? 'Message' : 'Projet';
+  const blocTexte = acces ? (c.message || '(aucun message)') : audit
     ? ['Relire le site en 5 points :',
        '  1. vitesse de chargement',
        '  2. rendu sur téléphone',

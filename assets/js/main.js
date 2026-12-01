@@ -344,6 +344,94 @@
     });
   });
 
+  /* ----------------------------------------------------------------
+     Demande d'accès à l'espace projet
+
+     Le formulaire de rendez-vous exige un créneau choisi dans le
+     calendrier ; celui-ci n'en a pas. Il lui faut donc son propre
+     gestionnaire, et non une rustine dans l'autre.
+
+     Il poste le même point d'entrée avec type:'acces'. En cas de panne,
+     la même porte de sortie : un mailto déjà rédigé, pour que personne
+     n'ait à ressaisir son SIRET.
+     ---------------------------------------------------------------- */
+  document.querySelectorAll('form[data-acces]').forEach(form => {
+    const msg = form.querySelector('.form-msg');
+    const btn = form.querySelector('button[type="submit"]');
+    const btnTexte = btn ? btn.innerHTML : '';
+    const val = n => ((form.querySelector('[name="' + n + '"]') || {}).value || '').trim();
+
+    const dire = (texte, etat, html) => {
+      if (!msg) return;
+      msg.classList.add('show');
+      msg.classList.toggle('form-msg--erreur', etat === 'erreur');
+      if (html) msg.innerHTML = html; else msg.textContent = texte;
+    };
+
+    form.addEventListener('submit', async e => {
+      e.preventDefault();
+      const piege = form.querySelector('[name="site"]');
+      if (piege && piege.value) return;
+
+      const c = {
+        nom: val('name'), societe: val('company'),
+        siret: val('siret').replace(/[^0-9]/g, ''),
+        email: val('email'), telephone: val('telephone'), message: val('message')
+      };
+
+      if (!c.nom)    { dire('Indiquez votre nom.', 'erreur'); return; }
+      if (!c.societe){ dire('Indiquez le nom de votre entreprise.', 'erreur'); return; }
+      if (c.siret.length !== 14) {
+        dire('Le SIRET compte 14 chiffres — celui-ci en a ' + c.siret.length + '.', 'erreur');
+        return;
+      }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(c.email)) {
+        dire('Vérifiez votre adresse email.', 'erreur'); return;
+      }
+
+      const sujet = 'Acces espace projet — ' + c.societe;
+      const corps = [
+        'Nom : ' + c.nom,
+        'Société : ' + c.societe,
+        'SIRET : ' + c.siret,
+        'Email : ' + c.email,
+        c.telephone ? 'Téléphone : ' + c.telephone : null,
+        '', 'Message :', c.message || '(aucun)'
+      ].filter(Boolean).join('\n');
+
+      if (btn) { btn.disabled = true; btn.textContent = 'Envoi…'; }
+      dire('Envoi en cours…', 'info');
+
+      try {
+        const rep = await fetch(POINT_ENVOI, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify(Object.assign({ type: 'acces', site: '' }, c))
+        });
+        const data = await rep.json().catch(() => ({}));
+        if (!rep.ok || !data.ok) {
+          const err = new Error(data.error || 'HTTP ' + rep.status);
+          err.code = data.code || (rep.status === 404 ? 'ROUTE-ABSENTE' : 'HTTP-' + rep.status);
+          throw err;
+        }
+        dire('Demande reçue. Nous vérifions le SIRET et vous envoyons vos accès par email sous 24 h ouvrées.', 'ok');
+        form.reset();
+      } catch (err) {
+        const lien = 'mailto:' + DESTINATAIRE
+          + '?subject=' + encodeURIComponent(sujet)
+          + '&body=' + encodeURIComponent(corps);
+        const code = err.code || 'RESEAU';
+        dire(null, 'erreur',
+          "L'envoi a échoué. <a href=\"" + lien + "\">Envoyez-la depuis votre messagerie</a> "
+          + '— tout est déjà rempli — ou appelez le <a href="tel:+33611718368">06 11 71 83 68</a>. '
+          + '<small class="form-msg__ref">réf. ' + code + '</small>');
+        console.warn('Accès espace projet :', code, err);
+      } finally {
+        if (btn) { btn.disabled = false; btn.innerHTML = btnTexte; }
+      }
+    });
+  });
+
   /* ---------------- Hero intro ---------------- */
   function revealHero(scope) {
     (scope || document).querySelectorAll('.hero__title .line > span').forEach((el, i) => {
