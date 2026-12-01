@@ -57,7 +57,7 @@ const IDENTITE = {
 const aRemplir = (v, quoi) =>
   v ? v : `<mark class="aremplir" title="Information obligatoire, à renseigner dans build-locales.js">${quoi} à compléter</mark>`;
 
-function pageLegale({ slug, titre, desc, h1, chapo, corps }, NAV, MENU, PIED) {
+function pageLegale({ slug, titre, desc, h1, chapo, corps }, NAV, MENU, PIED, BARRE_M_LEGALE) {
   return `<!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -97,6 +97,13 @@ ${corps}
 </main>
 
 ${PIED}
+
+<!-- Pas de bandeau d'annonce sur une page légale : c'est ici qu'on
+     vient lire ce que le site fait de ses données, pas recevoir une
+     offre. La barre d'appel, elle, reste — ce n'est pas une promotion,
+     c'est un moyen de joindre quelqu'un, et son second bouton pointe
+     vers le contact plutôt que vers l'audit. -->
+${BARRE_M_LEGALE}
 
 <script src="/assets/js/main.js" defer></script>
 </body>

@@ -54,12 +54,21 @@ function annonce() {
 
    Elle n'apparaît qu'après le premier écran : posée tout de suite, elle
    recouvrirait le bouton du hero avec le même appel. */
-function barreMobile() {
+function barreMobile({ legale = false } = {}) {
+  /* Sur une page légale, le second bouton n'ouvre pas l'audit : la
+     fenêtre d'audit s'y refuse déjà d'elle-même — on ne colle pas une
+     offre par-dessus le texte qui explique ce qu'on fait des données —
+     et un bouton qui ne fait rien est pire que pas de bouton. Il
+     devient un lien de contact, qui lui marche partout. */
+  const second = legale
+    ? `<a href="/contact.html" class="barre-m__b">Nous écrire</a>`
+    : `<button type="button" class="barre-m__b" data-audit>Audit gratuit</button>`;
+
   return `<div class="barre-m" id="barre-m" hidden>
   <a href="tel:${TEL_URI}" class="barre-m__a">
     <span class="barre-m__i">${ICONES.tel}</span>Appeler
   </a>
-  <button type="button" class="barre-m__b" data-audit>Audit gratuit</button>
+  ${second}
 </div>
 <!-- /barre-m -->`;
 }

@@ -1050,8 +1050,9 @@ function recoller() {
    ÉCRITURE
    ========================================================= */
 console.log('  — pages légales');
+const BARRE_M_LEGALE = G.chrome.barreMobile({ legale: true });
 legal.PAGES_LEGALES.forEach(o => {
-  ecrire(`${o.slug}.html`, legal.pageLegale(o, NAV, MENU, PIED));
+  ecrire(`${o.slug}.html`, legal.pageLegale(o, NAV, MENU, PIED, BARRE_M_LEGALE));
 });
 
 console.log(`  — ${VILLES.length} pages villes`);
