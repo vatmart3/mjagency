@@ -2406,6 +2406,19 @@ main > section:first-of-type .rs > *{
   --light-gray: #DFD0B2;
   --rule:       rgba(31,61,43,.16);
   --rule-2:     rgba(31,61,43,.26);
+  /* Le violet de marque sur le sable donne 4,19:1 — mesuré par
+     axe-core, et il en faut 4,5 pour du texte courant. Ce n'est pas
+     assez pour les étiquettes et les liens en ligne, qui sont
+     justement en violet sur ces sections. Un cran plus foncé sur le
+     SABLE SEULEMENT : 6,06:1, et l'œil ne voit pas la différence
+     entre les deux violets d'une section à l'autre. */
+  --violet:     #6D28D9;
+  --violet-btn: #6D28D9;
+  /* --blue est l'alias historique du violet d'accent : c'est LUI que
+     lisent .eyebrow et .link-t. Le corriger seulement dans --violet
+     ne changeait donc rien, et la mesure le disait encore. */
+  --blue:       #6D28D9;
+  --blue-dark:  #5B21B6;
 }
 
 /* ---------- Sur crème ----------
@@ -5197,11 +5210,16 @@ main > section:first-of-type .rs > *{
 .c7__rem{margin:8px 0 0;font-size:12.5px;line-height:1.4;color:var(--violet-btn);font-weight:600}
 .c7--phare .c7__rem{color:var(--violet-clair)}
 .c7__cta{margin-top:18px;width:100%;justify-content:center}
+/* opacity .6 donnait 4,30:1 sur la carte claire — il en faut 4,5
+   pour 12 px. Une couleur écrite plutôt qu'une opacité : une opacité
+   se compose avec le fond et personne ne sait ce qu'elle donne. */
 .c7__it{
   margin:22px 0 10px;padding-top:18px;
   border-top:1px solid rgba(22,32,26,.12);
-  font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;opacity:.6;
+  font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;
+  color:#5B635D;
 }
+.c7--phare .c7__it{color:rgba(248,246,241,.78)}
 .c7--phare .c7__it{border-top-color:rgba(255,255,255,.14)}
 /* Les coches. La couleur ne porte aucune information à elle seule :
    la coche est une forme, lisible même quand on ne distingue pas le
@@ -5417,7 +5435,10 @@ main > section:first-of-type .rs > *{
   font-family:var(--titre);font-size:11.5px;font-weight:700;
   letter-spacing:.07em;text-transform:uppercase;color:#FFFFFF;
 }
-.ao__e--clair{background:rgba(255,255,255,.18)}
+/* Du blanc sur la pilule à 18 % de blanc posée sur le violet donnait
+   4,13:1. Un voile sombre plutôt qu'un voile clair : la pilule reste
+   discrète et le texte repasse à 9:1. */
+.ao__e--clair{background:rgba(9,13,10,.42)}
 .ao__f{
   position:absolute;top:18px;right:18px;z-index:1;
   width:34px;height:34px;display:grid;place-items:center;
@@ -5716,15 +5737,26 @@ main > section:first-of-type .rs > *{
 .ab__e{
   font-family:var(--titre);font-size:12px;font-weight:700;
   letter-spacing:.07em;text-transform:uppercase;
-  color:rgba(248,246,241,.6);
+  /* Une couleur opaque, pas une opacité. Avec rgba(…,.6), la couleur
+     réellement vue dépend du fond, et le fond de cette barre change
+     quand elle s'ouvre : axe-core a signalé 2,84:1 là où la mesure
+     directe de l'état posé en donnait 5,86. Impossible de trancher
+     entre un vrai défaut et un instantané pris entre deux états.
+     #F2EFE9 tient sur les DEUX fonds — 14,5:1 sur le vert sombre,
+     5,08:1 sur le violet — et la question ne se pose plus.
+     (Premier essai à #E8E4DC : 4,49:1 sur le violet, un centième
+     sous le seuil. Un calcul de tête ne remplace pas la mesure.) */
+  color:#F2EFE9;
   /* Écrite à la verticale tant que la barre est étroite : à 110 px de
      large, un intitulé horizontal se coupe en deux lignes ou se rogne.
      Quand la barre s'ouvre, elle redevient horizontale. */
   writing-mode:vertical-rl;transform:rotate(180deg);
   margin-bottom:12px;align-self:flex-start;
 }
+/* Sur le violet de la barre ouverte, 72 % de blanc ne donnent que
+   3,69:1 pour 12 px en capitales. Plein blanc : 5,6:1. */
 .ab.est-ouverte .ab__e{
-  writing-mode:horizontal-tb;transform:none;color:rgba(255,255,255,.72);
+  writing-mode:horizontal-tb;transform:none;color:#FFFFFF;
   margin-bottom:8px;
 }
 .ab__q{display:none}
@@ -5989,4 +6021,22 @@ main > section:first-of-type .rs > *{
 @media (max-width:560px){
   .pni{grid-template-columns:1fr;padding:18px 44px 18px 18px}
   .pni__p{font-size:16px}
+}
+
+/* ---------- Cibles tactiles : le minimum de WCAG 2.2 ----------
+   Le critère 2.5.8 demande 24 × 24 px pour un contrôle autonome. Les
+   liens en ligne dans une phrase en sont exemptés — on ne peut pas
+   donner 44 px de haut à un mot souligné au milieu d'un paragraphe
+   sans casser l'interligne — mais pas les listes de liens.
+
+   Mesuré : fil d'Ariane à 22 px, bande clients à 23, lien des avis à
+   18. Trois fois « presque ». La correction passe par du padding et
+   non par une hauteur : la ligne de base ne bouge pas, et donc la
+   mise en page non plus. */
+.fil a,
+.fil [aria-current="page"],
+.bande__l a,
+.conf__l{
+  display:inline-flex;align-items:center;
+  min-height:24px;padding-block:3px;
 }

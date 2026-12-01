@@ -62,7 +62,7 @@ const OFFRE = {
 
 function annonce() {
   if (!OFFRE.actif) return '<!-- /annonce -->';
-  return `<div class="promo" id="annonce" data-fin="${OFFRE.fin}" hidden>
+  return `<aside class="promo" id="annonce" aria-label="Offre en cours" data-fin="${OFFRE.fin}" hidden>
   <div class="promo__in">
     <span class="promo__i" aria-hidden="true">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0l-7.2-7.2A2 2 0 0 1 2.8 12V4.8A2 2 0 0 1 4.8 2.8H12a2 2 0 0 1 1.4.6l7.2 7.2a2 2 0 0 1 0 2.8Z"/><circle cx="7.6" cy="7.6" r="1.2" fill="currentColor"/></svg>
@@ -76,7 +76,7 @@ function annonce() {
   <button type="button" class="promo__x" aria-label="Fermer l’annonce">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
   </button>
-</div>
+</aside>
 <!-- /annonce -->`;
 }
 
@@ -98,12 +98,15 @@ function barreMobile({ legale = false } = {}) {
     ? `<a href="/contact.html" class="barre-m__b">Nous écrire</a>`
     : `<button type="button" class="barre-m__b" data-audit>Audit gratuit</button>`;
 
-  return `<div class="barre-m" id="barre-m" hidden>
+  /* <nav> et non <div> : axe signalait que son contenu n'appartenait à
+     aucun repère de page. Une barre qui ne contient que deux raccourcis
+     vers une personne EST une navigation. */
+  return `<nav class="barre-m" id="barre-m" aria-label="Nous joindre" hidden>
   <a href="tel:${TEL_URI}" class="barre-m__a">
     <span class="barre-m__i">${ICONES.tel}</span>Appeler
   </a>
   ${second}
-</div>
+</nav>
 ${panneauAssistant()}
 <!-- /barre-m -->`;
 }
@@ -297,7 +300,13 @@ ${carte('/index.html#carte-cadeau', 'cadeau', 'Carte cadeau', 'Offrir un audit, 
       <span class="nav__pan-i" aria-hidden="true">${ICONES.boutique}</span>
       <span class="nav__pan-n" data-panier-nb hidden></span>
     </a>
-    <a href="/espace-client.html" class="nav__co" aria-label="Espace client">
+    <!-- L'aria-label disait « Espace client » quand le texte visible
+         dit « Connexion ». C'est la règle 2.5.3 de WCAG : le nom
+         accessible doit CONTENIR le texte visible, sinon quelqu'un qui
+         pilote son navigateur à la voix dit « cliquer Connexion » et
+         rien ne se passe. Le label reprend donc le mot affiché, et le
+         complète pour ceux qui n'ont que le picto de clé sous 1 280 px. -->
+    <a href="/espace-client.html" class="nav__co" aria-label="Connexion à l’espace client">
       <span class="nav__co-i" aria-hidden="true">${ICONES.cle}</span>
       <span class="nav__co-t">Connexion</span>
     </a>

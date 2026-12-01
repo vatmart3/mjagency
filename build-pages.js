@@ -2077,7 +2077,7 @@ function recoller() {
        on l'insère la première fois, juste après <body>, puis on le
        remplace comme les autres blocs. */
     /* La barre mobile s'insère juste avant </body> la première fois. */
-    if (h.indexOf('<div class="barre-m"') === -1) {
+    if (h.indexOf('id="barre-m"') === -1) {
       h = h.replace('</body>', BARRE_M + '\n</body>');
     }
 
@@ -2100,7 +2100,11 @@ function recoller() {
          changé une fois (ajout de fond-motif) et le marqueur complet a
          cassé le build d'un coup. Le préfixe, lui, ne bouge pas. */
       ['<footer class="footer', '</footer>', PIED],
-      ['<div class="barre-m"', '<!-- /barre-m -->', BARRE_M]
+      /* L'id, pas la balise. La barre est passée de <div> à <nav> pour
+         entrer dans un repère de page, et un marqueur écrit sur le nom
+         de balise aurait cessé de la reconnaître d'un coup — le même
+         piège que .annonce devenue .promo. */
+      ['id="barre-m"', '<!-- /barre-m -->', BARRE_M]
     ];
     for (const [d, fi, neuf] of blocs) {
       const bornes = tranche(h, d, fi);
