@@ -955,8 +955,8 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 .feature__viz .ph{width:100%;height:100%}
 
 /* ---------- Maquette de navigateur ----------
-   Illustration du livrable « site internet ». Comme la planche de charte
-   et le gyroscope, elle est construite en HTML plutôt qu'en image : nette
+   Illustration du livrable « site internet ». Comme la planche de charte,
+   elle est construite en HTML plutôt qu'en image : nette
    à toutes les définitions, elle suit le design system et pèse trois fois
    rien. Le téléphone à côté dit la seule chose qui compte vraiment ici —
    le site est pensé pour le mobile d'abord. */
@@ -1126,64 +1126,6 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
   .board__grid{gap:12px}
   .board__swatches i{width:20px;height:20px}
   .board__type{flex-direction:column;align-items:flex-start;gap:2px}
-}
-
-/* ---------- Gyroscope ----------
-   Illustration du livrable « motion & 3D ». Volume réel : les anneaux
-   sont des cercles à plat, inclinés dans l'espace, et la scène tourne
-   autour de l'axe Y. Le navigateur les compose en perspective, donc les
-   croisements avant/arrière sont justes — aucune image, aucun script. */
-.feature__viz--3d{
-  aspect-ratio:16/10;overflow:hidden;position:relative;
-  display:grid;place-items:center;
-  background:
-    radial-gradient(120% 90% at 50% 8%, #FFFFFF 0%, rgba(255,255,255,0) 62%),
-    linear-gradient(160deg, #EEF3FB 0%, #F5F5F7 52%, #ECEEF3 100%);
-}
-.gyro{position:relative;width:min(62%,260px);aspect-ratio:1;perspective:820px}
-.gyro__scene{
-  position:absolute;inset:0;transform-style:preserve-3d;
-  animation:gyro-tour 22s linear infinite;
-}
-@keyframes gyro-tour{
-  from{ transform:rotateX(-16deg) rotateY(0deg) }
-  to  { transform:rotateX(-16deg) rotateY(360deg) }
-}
-.gyro__ring{
-  position:absolute;inset:0;border-radius:50%;
-  border:2px solid rgba(0,113,227,.55);
-  box-shadow:0 0 0 1px rgba(255,255,255,.6) inset;
-}
-.gyro__ring--a{ transform:rotateY(  0deg) rotateX(64deg) }
-.gyro__ring--b{ transform:rotateY( 60deg) rotateX(64deg); border-color:rgba(13,13,15,.30) }
-.gyro__ring--c{ transform:rotateY(120deg) rotateX(64deg); border-color:rgba(0,113,227,.30) }
-/* Un quatrième anneau, debout, ferme la cage */
-.gyro__ring--d{ inset:11%; transform:rotateX(6deg); border-color:rgba(13,13,15,.14) }
-/* Le noyau est volontairement hors de la scène en profondeur : dans un
-   contexte preserve-3d, deux plans qui se croisent se découpent l'un
-   l'autre, et la sphère se retrouvait tranchée par les anneaux. */
-.gyro__core{
-  position:absolute;left:50%;top:50%;width:33%;aspect-ratio:1;
-  translate:-50% -50%;border-radius:50%;
-  background:radial-gradient(circle at 34% 30%, #FFFFFF 0%, #C9D8F2 44%, #0071E3 100%);
-  box-shadow:0 10px 24px rgba(0,84,168,.28);
-}
-/* Ombre au sol : elle donne au volume son assise */
-.gyro__sol{
-  position:absolute;left:50%;bottom:-13%;width:78%;height:12%;
-  translate:-50% 0;border-radius:50%;
-  background:radial-gradient(closest-side, rgba(13,13,15,.20), rgba(13,13,15,0) 70%);
-  animation:gyro-sol 22s linear infinite;
-}
-@keyframes gyro-sol{ 0%,100%{ opacity:.85; scale:1 1 } 50%{ opacity:.6; scale:.88 1 } }
-
-@media (prefers-reduced-motion: reduce){
-  .gyro__scene{ animation:none;transform:rotateX(-16deg) rotateY(24deg) }
-  .gyro__sol{ animation:none }
-}
-@media (max-width:860px){
-  .feature__viz--3d{aspect-ratio:4/3}
-  .gyro{width:min(58%,210px)}
 }
 
 .ticks{list-style:none;margin-top:var(--s3);display:flex;flex-direction:column;gap:10px}
@@ -1753,7 +1695,6 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
   @media (prefers-reduced-motion: no-preference){
     .feature__viz--nav .nave,
     .feature__viz--board .board,
-    .feature__viz--3d .gyro,
     .card--large .fid,
     .membre__photo img,
     .coherence{
@@ -2422,13 +2363,67 @@ main > section:first-of-type .rs > *{
 
    Le nom .bande était déjà pris par la bande de clients de l'accueil.
    ========================================================= */
-.mouv{position:relative}
+/* Un mouvement est un PANNEAU, pas une bande collée aux bords. Mêmes
+   retrait et même rayon que les quatre blocs verts : la page devient
+   une pile de panneaux posés sur la crème, et la coupure entre deux
+   sujets se voit sans avoir à lire. C'est le découpage demandé.
+
+   Le retrait est en clamp pour qu'il se resserre sur téléphone, où
+   28 px de marge de chaque côté mangeraient la ligne de texte. */
+.mouv{
+  position:relative;
+  border-radius:var(--radius-xl);
+  margin-inline:clamp(12px,2.4vw,28px);
+  margin-block:var(--sec);
+}
+/* Deux mouvements de même couleur qui se suivent redeviennent un seul
+   panneau : on supprime l'écart et les rayons entre les deux, sinon la
+   page se met à clignoter de panneau en panneau. */
+.mouv + .mouv{
+  margin-top:calc(-1 * var(--sec));
+  border-top-left-radius:0;border-top-right-radius:0;
+}
+.mouv:has(+ .mouv){
+  border-bottom-left-radius:0;border-bottom-right-radius:0;
+}
+
+/* =========================================================
+   LES PANNEAUX MONTENT QUAND ON ARRIVE DESSUS
+
+   Jusqu'ici tout apparaissait d'un coup, une fois, à 12 % de
+   visibilité : on ne voyait rien bouger, on voyait un état changer.
+   Un panneau se déplace maintenant PENDANT qu'on défile — c'est ce qui
+   fait qu'une page donne envie d'aller voir la suite.
+
+   animation-timeline:view() lie l'animation à la position du panneau
+   dans la fenêtre, sans une ligne de JavaScript et sans écouteur de
+   défilement : le navigateur la joue sur le compositeur, au même titre
+   qu'un défilement normal. C'est la seule façon d'avoir ce mouvement
+   sans payer en fluidité sur un téléphone.
+
+   @supports parce que Firefox ne la gère pas encore : là-bas les
+   panneaux ne bougent pas, et le reste de la page est identique.
+   Rien ne dépend de cette animation pour être lisible.
+   ========================================================= */
+@media (prefers-reduced-motion:no-preference){
+  @supports (animation-timeline:view()){
+    .mouv,.confiance,.appel{
+      animation:panneau-monte linear both;
+      animation-timeline:view();
+      animation-range:entry 0% entry 58%;
+    }
+    @keyframes panneau-monte{
+      from{transform:translateY(42px) scale(.975)}
+      to  {transform:none}
+    }
+  }
+}
 
 .bloc-rond{border-radius:var(--radius-xl)}
 .bloc-rond--haut{border-top-left-radius:var(--radius-xl);border-top-right-radius:var(--radius-xl)}
 .bloc-rond--bas{border-bottom-left-radius:var(--radius-xl);border-bottom-right-radius:var(--radius-xl)}
 @media (max-width:700px){
-  .bloc-rond,.bloc-rond--haut,.bloc-rond--bas{border-radius:28px}
+  .bloc-rond,.bloc-rond--haut,.bloc-rond--bas,.mouv{border-radius:28px}
   .bloc-rond--haut{border-bottom-left-radius:0;border-bottom-right-radius:0}
   .bloc-rond--bas{border-top-left-radius:0;border-top-right-radius:0}
 }
@@ -4213,6 +4208,71 @@ main > section:first-of-type .rs > *{
    les sort de l'ordre de tabulation ; inert ferait pareil mais n'est
    pas encore partout. */
 .ruban-o__p[aria-hidden="true"] a{pointer-events:none}
+
+/* =========================================================
+   LE CONTENU SUIT LE DÉFILEMENT, IL NE S'ALLUME PLUS
+
+   .reveal apparaissait une fois, d'un coup, quand l'élément passait
+   12 % visible. On ne voyait donc rien bouger : on voyait un état
+   changer, et la page restait immobile entre deux déclics.
+
+   Lié à la position dans la fenêtre, le même mouvement se joue PENDANT
+   le défilement. Plus on avance, plus l'élément se met en place. C'est
+   ce qui donne envie de continuer à descendre, et c'est exactement ce
+   que fait la page dont nous reprenons le rythme.
+
+   La plage commence à 6 % d'entrée et finit à 50 % : le bloc est en
+   place bien avant d'arriver au milieu de l'écran, donc on ne lit
+   jamais un texte qui bouge encore.
+
+   Écrit après la règle d'origine : à spécificité égale, c'est la
+   dernière qui gagne, et il faut annuler opacity:0 et la transition.
+
+   Le JavaScript continue d'ajouter .in — plusieurs animations s'y
+   accrochent (les traits des étapes, les titres masqués). Il n'est pas
+   retiré, il n'a simplement plus la charge de l'apparition.
+
+   @supports : Firefox ne gère pas encore ces animations. Là-bas, la
+   règle d'origine s'applique et tout fonctionne comme avant.
+   ========================================================= */
+@media (prefers-reduced-motion:no-preference){
+  @supports (animation-timeline:view()){
+    .reveal{
+      opacity:1;transform:none;transition:none;
+      animation:revele-au-defile linear both;
+      animation-timeline:view();
+      animation-range:entry 6% entry 50%;
+    }
+    @keyframes revele-au-defile{
+      from{opacity:0;transform:translateY(38px) scale(.985)}
+      to  {opacity:1;transform:none}
+    }
+
+    /* Le décalage en cascade dans une grille.
+
+       Première idée : donner à chaque enfant sa propre horloge et
+       laisser la géométrie faire le reste. Mesuré : elle ne fait rien.
+       Trois cartes côte à côte sont à la MÊME hauteur, donc au même
+       point de leur entrée — les trois opacités relevées étaient
+       identiques à la décimale près. Le décalage doit être écrit.
+
+       Il l'est en décalant la PLAGE de chaque carte, pas par un délai :
+       sur une horloge de défilement, un délai en secondes n'a pas de
+       sens. La carte n se met en place 5 % d'entrée après la n-1. */
+    .prix > *,.cas > *,.connect > li,.steps > .step,.besoins > .besoin,
+    .mjf__l > li,.ec-liste > li,.rassure > *,.tz__l > li{
+      --i:0;
+      animation:revele-au-defile linear both;
+      animation-timeline:view();
+      animation-range:entry calc(4% + var(--i) * 5%) entry calc(44% + var(--i) * 5%);
+    }
+    :is(.prix,.cas,.connect,.steps,.besoins,.mjf__l,.ec-liste,.rassure,.tz__l) > :nth-child(2){--i:1}
+    :is(.prix,.cas,.connect,.steps,.besoins,.mjf__l,.ec-liste,.rassure,.tz__l) > :nth-child(3){--i:2}
+    :is(.prix,.cas,.connect,.steps,.besoins,.mjf__l,.ec-liste,.rassure,.tz__l) > :nth-child(4){--i:3}
+    :is(.prix,.cas,.connect,.steps,.besoins,.mjf__l,.ec-liste,.rassure,.tz__l) > :nth-child(5){--i:4}
+    :is(.prix,.cas,.connect,.steps,.besoins,.mjf__l,.ec-liste,.rassure,.tz__l) > :nth-child(n+6){--i:5}
+  }
+}
 
 /* =========================================================
    CORRECTIONS TÉLÉPHONE — ÉCRIT EN DERNIER, EXPRÈS

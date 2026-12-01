@@ -116,12 +116,19 @@ ${points}
 </div>`;
 })();
 
-/* Badge maison, dessiné dans notre charte. */
+/* Badge maison, dessiné dans notre charte.
+
+   Les trois traits étaient codés en dur en #0071E3 et #0D0D0F — le bleu
+   et le noir de la charte précédente, oubliés là quand la palette est
+   passée au vert, au sable et au violet. Ce picto était donc le seul
+   élément bleu du site. Ils passent aux variables : le trait porteur
+   suit la couleur du texte, les deux accents prennent le violet, et le
+   badge suivra la prochaine palette sans qu'on ait à y penser. */
 const BADGE_SETE = `<span class="badge-sete">
   <svg viewBox="0 0 24 24" aria-hidden="true" fill="none">
-    <path d="M3 17.5h18" stroke="#0071E3" stroke-width="1.7" stroke-linecap="round"/>
-    <path d="M5 17.5V11l7-5.5 7 5.5v6.5" stroke="#0D0D0F" stroke-width="1.7" stroke-linejoin="round"/>
-    <path d="M9.5 17.5v-4h5v4" stroke="#0071E3" stroke-width="1.7" stroke-linejoin="round"/>
+    <path d="M3 17.5h18" stroke="var(--violet)" stroke-width="1.7" stroke-linecap="round"/>
+    <path d="M5 17.5V11l7-5.5 7 5.5v6.5" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+    <path d="M9.5 17.5v-4h5v4" stroke="var(--violet)" stroke-width="1.7" stroke-linejoin="round"/>
   </svg>
   <span><b>Studio sétois</b> · Hérault</span>
 </span>`;

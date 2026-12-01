@@ -526,7 +526,7 @@
     if (window.CSS && CSS.supports && CSS.supports('animation-timeline', 'view()')) return;
 
     const cibles = [...document.querySelectorAll(
-      '.feature__viz--nav .nave, .feature__viz--board .board, .feature__viz--3d .gyro,'
+      '.feature__viz--nav .nave, .feature__viz--board .board,'
       + '.card--large .fid, .membre__photo img, .coherence'
     )];
     if (!cibles.length) return;
