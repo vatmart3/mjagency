@@ -1064,6 +1064,106 @@
   </section>
   <!-- /PRIX -->
 
+  <!-- QUIZ — bloc généré par build-pages.js, ne pas éditer à la main -->
+  <section class="container quest" aria-labelledby="quest-t">
+    <div class="quest__b reveal">
+      <div class="quest__x">
+        <h2 class="quest__t" id="quest-t">Vous hésitez entre plusieurs formules&nbsp;?</h2>
+        <p class="quest__d">Quatre questions, trente secondes, et une réponse argumentée.
+        Sans adresse e-mail à donner.</p>
+      </div>
+      <button type="button" class="btn quest__cta" data-quiz>Répondre au questionnaire</button>
+    </div>
+  </section>
+
+  <!-- Le questionnaire lui-même : caché, sorti par le script au clic.
+       Il vit dans la page et non dans le script pour que ses prix
+       viennent de contenu/offres.js comme partout ailleurs. -->
+  <div class="pop quiz" id="quiz" hidden>
+    <div class="pop__boite quiz__boite" role="dialog" aria-modal="true" aria-labelledby="quiz-t">
+      <button type="button" class="pop__fermer" aria-label="Fermer le questionnaire">&#10005;</button>
+      <h2 class="pop__t" id="quiz-t">Quelle formule pour vous&nbsp;?</h2>
+
+      <div class="quiz__barre" role="progressbar" aria-valuemin="1" aria-valuemax="4" aria-valuenow="1" aria-label="Avancement">
+        <span class="quiz__jauge" style="width:25%"></span>
+      </div>
+      <p class="quiz__n"><span data-no>1</span> sur 4</p>
+
+      <form class="quiz__f" novalidate>
+        <fieldset class="quiz__e" data-etape="0">
+          <legend class="quiz__q">Votre activité</legend>
+          <div class="quiz__c">
+            <button type="button" class="quiz__ch" data-cle="activite" data-val="commerce">Commerce de proximité</button>
+            <button type="button" class="quiz__ch" data-cle="activite" data-val="artisan">Artisan du bâtiment</button>
+            <button type="button" class="quiz__ch" data-cle="activite" data-val="restaurant">Restaurant ou café</button>
+            <button type="button" class="quiz__ch" data-cle="activite" data-val="independant">Indépendant ou profession libérale</button>
+            <button type="button" class="quiz__ch" data-cle="activite" data-val="autre">Autre chose</button>
+          </div>
+        </fieldset>
+        <fieldset class="quiz__e" hidden data-etape="1">
+          <legend class="quiz__q">Avez-vous déjà un site ?</legend>
+          <div class="quiz__c">
+            <button type="button" class="quiz__ch" data-cle="site" data-val="non">Non, rien en ligne</button>
+            <button type="button" class="quiz__ch" data-cle="site" data-val="vieux">Oui, mais il date</button>
+            <button type="button" class="quiz__ch" data-cle="site" data-val="refonte">Oui, et il est à refaire entièrement</button>
+          </div>
+        </fieldset>
+        <fieldset class="quiz__e" hidden data-etape="2">
+          <legend class="quiz__q">Que doit faire votre site, d’abord ?</legend>
+          <div class="quiz__c">
+            <button type="button" class="quiz__ch" data-cle="but" data-val="trouve">Qu’on me trouve quand on me cherche</button>
+            <button type="button" class="quiz__ch" data-cle="but" data-val="presenter">Présenter plusieurs prestations ou communes</button>
+            <button type="button" class="quiz__ch" data-cle="but" data-val="vendre">Vendre en ligne</button>
+            <button type="button" class="quiz__ch" data-cle="but" data-val="fideliser">Faire revenir mes clients</button>
+          </div>
+        </fieldset>
+        <fieldset class="quiz__e" hidden data-etape="3">
+          <legend class="quiz__q">Comment préférez-vous payer ?</legend>
+          <div class="quiz__c">
+            <button type="button" class="quiz__ch" data-cle="paiement" data-val="unique">En une fois</button>
+            <button type="button" class="quiz__ch" data-cle="paiement" data-val="mensuel">Mensuellement, sans frais au démarrage</button>
+          </div>
+        </fieldset>
+      </form>
+
+      <div class="quiz__res" hidden>
+        <div class="quiz__r" data-offre="essentiel" hidden>
+          <p class="quiz__rt">Ce qui vous correspond&nbsp;:</p>
+          <h3 class="quiz__rn">Essentiel</h3>
+          <p class="quiz__rp"><span>à partir de</span> <b>690&nbsp;€</b></p>
+          <p class="quiz__rd">Une page, mais une vraie : tout ce qu'un client cherche avant d'appeler.</p>
+          <p class="quiz__rm" data-mensuel hidden>En abonnement&nbsp;: aucun frais au démarrage,
+          à partir de 99&nbsp;€/mois selon la formule, et le site est à vous au bout de 24&nbsp;mois.</p>
+          <a href="/contact?offre=Essentiel" class="btn btn--glow quiz__rb">Demander un devis pour cette formule</a>
+        </div>
+        <div class="quiz__r" data-offre="vitrine" hidden>
+          <p class="quiz__rt">Ce qui vous correspond&nbsp;:</p>
+          <h3 class="quiz__rn">Vitrine</h3>
+          <p class="quiz__rp"><span>à partir de</span> <b>1 490&nbsp;€</b></p>
+          <p class="quiz__rd">Cinq à huit pages, une par chose que vous vendez. C'est ce qui vous fait sortir sur Google.</p>
+          <p class="quiz__rm" data-mensuel hidden>En abonnement&nbsp;: aucun frais au démarrage,
+          à partir de 99&nbsp;€/mois selon la formule, et le site est à vous au bout de 24&nbsp;mois.</p>
+          <a href="/contact?offre=Vitrine" class="btn btn--glow quiz__rb">Demander un devis pour cette formule</a>
+        </div>
+        <div class="quiz__r" data-offre="boutique" hidden>
+          <p class="quiz__rt">Ce qui vous correspond&nbsp;:</p>
+          <h3 class="quiz__rn">Boutique</h3>
+          <p class="quiz__rp"><span>à partir de</span> <b>2 990&nbsp;€</b></p>
+          <p class="quiz__rd">Une boutique qui vous appartient, sans commission sur vos ventes.</p>
+          <p class="quiz__rm" data-mensuel hidden>En abonnement&nbsp;: aucun frais au démarrage,
+          à partir de 99&nbsp;€/mois selon la formule, et le site est à vous au bout de 24&nbsp;mois.</p>
+          <a href="/contact?offre=Boutique" class="btn btn--glow quiz__rb">Demander un devis pour cette formule</a>
+        </div>
+        <p class="quiz__note">Une recommandation, pas un devis. Le prix définitif est
+        écrit après le premier échange, et il ne bouge plus ensuite.</p>
+        <button type="button" class="link-t quiz__rec">Recommencer</button>
+      </div>
+
+      <button type="button" class="link-t quiz__prec" hidden>&#8592; Question précédente</button>
+    </div>
+  </div>
+  <!-- /QUIZ -->
+
   <!-- OUTILS CONNECTÉS — bande défilante
        Deux pistes identiques côte à côte, translatées de -50 % en
        boucle : quand la première a fini de passer, la seconde est

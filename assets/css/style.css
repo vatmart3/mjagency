@@ -5245,3 +5245,113 @@ main > section:first-of-type .rs > *{
   background:#16201A;color:#F8F6F1;border-color:#16201A;
 }
 .c7:not(.c7--phare) .c7__plus{text-decoration-color:rgba(124,58,237,.55)}
+
+/* =========================================================
+   S6 · LA BANNIÈRE QUESTIONNAIRE ET SON QUIZ
+
+   Une carte pleine largeur en dégradé forêt → violet, posée entre les
+   formules et la suite. Elle sert de respiration autant que d'appel :
+   après trois cartes denses, l'œil a besoin d'un bloc simple.
+   ========================================================= */
+.quest{margin-block:var(--sec)}
+.quest__b{
+  display:flex;flex-wrap:wrap;align-items:center;
+  justify-content:space-between;gap:var(--s4);
+  padding:clamp(26px,3.4vw,42px) clamp(24px,3.4vw,48px);
+  border-radius:var(--r-card,24px);
+  background:linear-gradient(104deg, var(--forest,#1F3D2B) 0%, #2C3C62 52%, var(--violet-btn) 100%);
+  color:#FFFFFF;
+}
+.quest__x{flex:1 1 30rem;min-width:0}
+.quest__t{
+  margin:0;font-family:var(--titre);font-weight:600;
+  font-size:clamp(21px,2.3vw,30px);line-height:1.2;letter-spacing:-.018em;
+}
+.quest__d{margin:8px 0 0;font-size:15.5px;line-height:1.5;color:rgba(255,255,255,.86);max-width:48ch}
+.quest__cta{
+  flex:none;background:#FFFFFF;color:#16201A;border-color:#FFFFFF;font-weight:700;
+}
+.quest__cta:hover{background:#F0ECFF;border-color:#F0ECFF;color:#16201A}
+
+/* ---------- La fenêtre du questionnaire ---------- */
+.quiz__boite{max-width:34rem}
+.quiz__barre{
+  height:5px;border-radius:999px;overflow:hidden;
+  background:rgba(22,32,26,.12);margin-top:var(--s3);
+}
+.quiz__jauge{
+  display:block;height:100%;border-radius:999px;
+  background:var(--violet-btn);
+  transition:width .34s var(--ease);
+}
+@media (prefers-reduced-motion:reduce){ .quiz__jauge{transition:none} }
+.quiz__n{margin:8px 0 0;font-size:12.5px;letter-spacing:.04em;text-transform:uppercase;opacity:.6}
+
+.quiz__f{margin:0}
+.quiz__e{border:0;margin:0;padding:var(--s3) 0 0}
+.quiz__q{
+  padding:0;margin:0 0 14px;
+  font-family:var(--titre);font-size:18px;font-weight:600;line-height:1.3;
+}
+.quiz__c{display:grid;gap:8px}
+/* Chaque réponse est un bouton pleine largeur de 52 px : au doigt,
+   une liste de choix se tape sans viser. */
+.quiz__ch{
+  appearance:none;cursor:pointer;text-align:left;
+  min-height:52px;padding:13px 16px;
+  border:1px solid rgba(22,32,26,.16);border-radius:var(--r-btn,12px);
+  background:#FFFFFF;color:#16201A;
+  font-family:var(--font);font-size:15px;line-height:1.35;
+  transition:border-color .18s var(--ease),background .18s var(--ease),transform .18s var(--ease);
+}
+.quiz__ch:hover{border-color:var(--violet-btn);background:#FAF7FF}
+.quiz__ch:active{transform:scale(.99)}
+.quiz__ch.est-pris{border-color:var(--violet-btn);background:var(--violet-btn);color:#FFFFFF}
+
+.quiz__res{padding-top:var(--s3)}
+.quiz__rt{margin:0;font-size:12.5px;letter-spacing:.05em;text-transform:uppercase;opacity:.6}
+.quiz__rn{
+  margin:6px 0 0;font-family:var(--titre);font-size:30px;font-weight:700;letter-spacing:-.02em;
+}
+.quiz__rn:focus-visible{outline:2px solid var(--violet-btn);outline-offset:4px;border-radius:4px}
+.quiz__rp{margin:4px 0 0;font-size:15px}
+.quiz__rp b{font-family:var(--titre);font-size:22px;font-weight:700}
+.quiz__rd{margin:12px 0 0;font-size:15px;line-height:1.5}
+.quiz__rm{
+  margin:12px 0 0;padding:12px 14px;border-radius:var(--r-btn,12px);
+  background:rgba(124,58,237,.09);
+  font-size:14px;line-height:1.5;color:#3F2C78;
+}
+.quiz__rb{margin-top:var(--s3);width:100%;justify-content:center}
+.quiz__note{margin:14px 0 0;font-size:12.5px;line-height:1.5;opacity:.66}
+.quiz__rec{margin-top:12px}
+.quiz__prec{margin-top:var(--s3)}
+
+@media (max-width:620px){
+  .quest__b{flex-direction:column;align-items:stretch;text-align:left}
+  .quest__cta{width:100%;justify-content:center}
+}
+
+/* =========================================================
+   [hidden] DOIT CACHER
+
+   Trouvé à la mesure sur le questionnaire : le script posait
+   prec.hidden = true et le bouton « Question précédente » restait à
+   l'écran. La raison est connue mais invisible dans le code — la
+   feuille de style du navigateur pose display:none sur [hidden] à la
+   spécificité zéro, et n'importe quelle classe qui déclare un display
+   la bat. Ici .link-t, en display inline-flex, gagnait.
+
+   (Pas d'accolade dans ce commentaire : le garde-fou de build-css.js
+   compte les accolades avant et après minification pour refuser une
+   feuille cassée, et il compte aussi celles des commentaires.)
+
+   Trois endroits du site s'étaient déjà fait avoir et portent chacun
+   leur rustine (.annonce[hidden], .onglets__p[hidden]). La règle
+   ci-dessous les rend inutiles et protège tout ce qui viendra.
+
+   L'exception : .barre-m garde volontairement son hidden en flex —
+   son script s'en sert comme d'un drapeau pendant que la barre
+   s'escamote en transform. :not() la laisse tranquille et suffit à
+   passer devant une classe simple, sans recourir à !important. */
+[hidden]:not(.barre-m){display:none}

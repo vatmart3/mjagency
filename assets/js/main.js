@@ -300,6 +300,25 @@
         const trouve = [...sel.options].find(o => o.value === v || o.textContent.trim() === v);
         if (trouve) sel.value = trouve.value || trouve.textContent.trim();
       });
+
+      /* ?profil= vient du questionnaire de l'accueil. Il n'a pas de
+         champ à lui — en créer un pour quatre mots serait un champ de
+         plus à remplir. Il ouvre donc le message, et seulement s'il
+         est vide : on n'écrase jamais ce que quelqu'un a déjà tapé. */
+      const profils = {
+        commerce:     'Je tiens un commerce de proximité.',
+        artisan:      'Je suis artisan du bâtiment.',
+        restaurant:   'Je tiens un restaurant ou un café.',
+        independant:  'Je suis indépendant / en profession libérale.',
+        autre:        ''
+      };
+      const p = q.get('profil');
+      const phrase = p && Object.prototype.hasOwnProperty.call(profils, p) ? profils[p] : '';
+      if (!phrase) return;
+      const zone = form.querySelector('textarea[name="message"]');
+      if (!zone || zone.value.trim()) return;
+      const offre = q.get('offre');
+      zone.value = phrase + (offre ? ' Le questionnaire m\u2019a orienté vers la formule ' + offre + '.' : '');
     })();
 
     const msg = form.querySelector('.form-msg');
@@ -1395,6 +1414,146 @@
         montre(bs[j]);
         bs[j].focus();
       });
+    });
+  })();
+
+  /* =========================================================
+     S6 · LE QUESTIONNAIRE
+
+     Quatre questions, une formule recommandée. Tout le contenu est
+     déjà dans la page : ce script ne fait que montrer, cacher et
+     décider. Rien n'est construit ici, donc rien ne peut diverger des
+     prix de contenu/offres.js.
+
+     LA RÈGLE DE RECOMMANDATION, écrite une fois :
+       vendre en ligne              → Boutique
+       plusieurs prestations/villes → Vitrine
+       faire revenir les clients    → Vitrine
+       être trouvé                  → Essentiel, sauf si le site
+                                      existant est à refaire entièrement,
+                                      auquel cas Vitrine
+     Le mode de paiement n'change pas la formule : il ajoute une ligne.
+
+     Le piège d'accessibilité de ce genre de fenêtre est toujours le
+     même — le focus reste derrière le voile. Ici il entre dans la
+     fenêtre à l'ouverture, Tab y tourne en rond, Échap ferme, et le
+     focus revient sur le bouton d'origine.
+     ========================================================= */
+  (function questionnaire() {
+    const pop = document.getElementById('quiz');
+    if (!pop) return;
+
+    const boite   = pop.querySelector('.quiz__boite');
+    const form    = pop.querySelector('.quiz__f');
+    const etapes  = [...pop.querySelectorAll('.quiz__e')];
+    const jauge   = pop.querySelector('.quiz__jauge');
+    const barre   = pop.querySelector('.quiz__barre');
+    const numero  = pop.querySelector('[data-no]');
+    const res     = pop.querySelector('.quiz__res');
+    const prec    = pop.querySelector('.quiz__prec');
+    const rec     = pop.querySelector('.quiz__rec');
+    const fermerB = pop.querySelector('.pop__fermer');
+    const reduit  = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    let i = 0, rep = {}, avant = null;
+
+    function montre(n) {
+      i = Math.max(0, Math.min(n, etapes.length - 1));
+      etapes.forEach((e, k) => { e.hidden = k !== i; });
+      form.hidden = false;
+      res.hidden = true;
+      barre.hidden = false;
+      numero.parentElement.hidden = false;
+      jauge.style.width = Math.round((i + 1) / etapes.length * 100) + '%';
+      barre.setAttribute('aria-valuenow', String(i + 1));
+      numero.textContent = String(i + 1);
+      prec.hidden = i === 0;
+      const b = etapes[i].querySelector('.quiz__ch');
+      if (b) b.focus({ preventScroll: true });
+    }
+
+    function conclut() {
+      let cle = 'essentiel';
+      if (rep.but === 'vendre') cle = 'boutique';
+      else if (rep.but === 'presenter' || rep.but === 'fideliser') cle = 'vitrine';
+      else if (rep.site === 'refonte') cle = 'vitrine';
+
+      form.hidden = true;
+      prec.hidden = true;
+      barre.hidden = true;
+      numero.parentElement.hidden = true;   /* « 4 sur 4 » n'a plus de sens */
+      jauge.style.width = '100%';
+      res.hidden = false;
+      res.querySelectorAll('.quiz__r').forEach(r => {
+        const ok = r.dataset.offre === cle;
+        r.hidden = !ok;
+        const m = r.querySelector('[data-mensuel]');
+        if (m) m.hidden = rep.paiement !== 'mensuel';
+      });
+      /* L'activité choisie part avec le lien du devis : le formulaire
+         de contact arrive pré-rempli, et personne ne retape ce qu'il
+         vient de répondre. */
+      const lien = res.querySelector('.quiz__r:not([hidden]) .quiz__rb');
+      if (lien && rep.activite) {
+        const u = new URL(lien.getAttribute('href'), location.origin);
+        u.searchParams.set('profil', rep.activite);
+        lien.setAttribute('href', u.pathname + u.search);
+      }
+      const t = res.querySelector('.quiz__r:not([hidden]) .quiz__rn');
+      if (t) { t.setAttribute('tabindex', '-1'); t.focus({ preventScroll: true }); }
+    }
+
+    form.addEventListener('click', ev => {
+      const b = ev.target.closest('.quiz__ch');
+      if (!b) return;
+      rep[b.dataset.cle] = b.dataset.val;
+      etapes[i].querySelectorAll('.quiz__ch').forEach(x => x.classList.remove('est-pris'));
+      b.classList.add('est-pris');
+      if (i === etapes.length - 1) setTimeout(conclut, reduit ? 0 : 180);
+      else setTimeout(() => montre(i + 1), reduit ? 0 : 180);
+    });
+
+    prec.addEventListener('click', () => montre(i - 1));
+    rec.addEventListener('click', () => { rep = {};
+      pop.querySelectorAll('.quiz__ch').forEach(x => x.classList.remove('est-pris'));
+      montre(0); });
+
+    function ouvrir(src) {
+      avant = src || document.activeElement;
+      rep = {};
+      pop.querySelectorAll('.quiz__ch').forEach(x => x.classList.remove('est-pris'));
+      pop.hidden = false;
+      pop.classList.add('montre');
+      requestAnimationFrame(() => pop.classList.add('vu'));
+      document.body.style.overflow = 'hidden';
+      montre(0);
+    }
+    function fermer() {
+      if (pop.hidden) return;
+      pop.classList.remove('vu');
+      document.body.style.overflow = '';
+      setTimeout(() => { pop.classList.remove('montre'); pop.hidden = true; }, reduit ? 0 : 320);
+      if (avant && avant.focus) avant.focus({ preventScroll: true });
+    }
+
+    fermerB.addEventListener('click', fermer);
+    pop.addEventListener('click', e => { if (e.target === pop) fermer(); });
+    pop.addEventListener('keydown', e => {
+      if (e.key === 'Escape') { fermer(); return; }
+      if (e.key !== 'Tab') return;
+      const f = [...boite.querySelectorAll('button, a[href], [tabindex="-1"].quiz__rn')]
+        .filter(n => n.offsetParent !== null);
+      if (!f.length) return;
+      const premier = f[0], dernier = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === premier) { e.preventDefault(); dernier.focus(); }
+      else if (!e.shiftKey && document.activeElement === dernier) { e.preventDefault(); premier.focus(); }
+    });
+
+    document.addEventListener('click', ev => {
+      const b = ev.target.closest('[data-quiz]');
+      if (!b) return;
+      ev.preventDefault();
+      ouvrir(b);
     });
   })();
 

@@ -1390,6 +1390,114 @@ ${carte(abo, true)}
   </section>`;
 }
 
+
+/* =========================================================
+   S6 · LA BANNIÈRE QUESTIONNAIRE ET SON QUIZ
+
+   Quatre questions, puis une formule recommandée. Le levier est
+   l'engagement progressif : répondre à quatre questions coûte moins
+   qu'écrire un message, et qui a répondu demande ensuite un devis
+   beaucoup plus souvent.
+
+   TOUT LE QUESTIONNAIRE EST DANS LE HTML, caché, pas construit en
+   JavaScript. Deux raisons : les prix viennent de contenu/offres.js au
+   moment de la construction, donc ils ne peuvent pas diverger ; et un
+   lecteur d'écran trouve des boutons et des titres réels plutôt qu'un
+   conteneur vide que le script remplira peut-être.
+
+   La recommandation est une règle écrite, pas une devinette : elle
+   dépend de la réponse à « que devez-vous faire en ligne », et
+   l'abonnement n'est qu'un mode de paiement ajouté par-dessus. Aucune
+   formule n'est recommandée par hasard, et aucune n'est inventée.
+   ========================================================= */
+function blocQuestionnaire() {
+  const etapes = [
+    ['Votre activité', 'activite', [
+      ['commerce', 'Commerce de proximité'],
+      ['artisan', 'Artisan du bâtiment'],
+      ['restaurant', 'Restaurant ou café'],
+      ['independant', 'Indépendant ou profession libérale'],
+      ['autre', 'Autre chose']
+    ]],
+    ['Avez-vous déjà un site ?', 'site', [
+      ['non', 'Non, rien en ligne'],
+      ['vieux', 'Oui, mais il date'],
+      ['refonte', 'Oui, et il est à refaire entièrement']
+    ]],
+    ['Que doit faire votre site, d’abord ?', 'but', [
+      ['trouve', 'Qu’on me trouve quand on me cherche'],
+      ['presenter', 'Présenter plusieurs prestations ou communes'],
+      ['vendre', 'Vendre en ligne'],
+      ['fideliser', 'Faire revenir mes clients']
+    ]],
+    ['Comment préférez-vous payer ?', 'paiement', [
+      ['unique', 'En une fois'],
+      ['mensuel', 'Mensuellement, sans frais au démarrage']
+    ]]
+  ];
+
+  const etape = ([titre, cle, choix], i) => `        <fieldset class="quiz__e"${i ? ' hidden' : ''} data-etape="${i}">
+          <legend class="quiz__q">${titre}</legend>
+          <div class="quiz__c">
+${choix.map(([v, l]) => `            <button type="button" class="quiz__ch" data-cle="${cle}" data-val="${v}">${l}</button>`).join('\n')}
+          </div>
+        </fieldset>`;
+
+  const resultat = o => {
+    const prix = o.prix.toLocaleString('fr-FR').replace(/ | /g, '&nbsp;');
+    return `        <div class="quiz__r" data-offre="${o.cle}" hidden>
+          <p class="quiz__rt">Ce qui vous correspond&nbsp;:</p>
+          <h3 class="quiz__rn">${o.nom}</h3>
+          <p class="quiz__rp"><span>à partir de</span> <b>${prix}&nbsp;€</b></p>
+          <p class="quiz__rd">${o.resume}</p>
+          <p class="quiz__rm" data-mensuel hidden>En abonnement&nbsp;: aucun frais au démarrage,
+          à partir de ${abo()}&nbsp;€/mois selon la formule, et le site est à vous au bout de 24&nbsp;mois.</p>
+          <a href="/contact?offre=${encodeURIComponent(o.nom)}" class="btn btn--glow quiz__rb">Demander un devis pour cette formule</a>
+        </div>`;
+  };
+  const abo = () => (OFFRES.find(o => o.cle === 'abonnement') || { prix: 0 }).prix;
+  const avecPrix = OFFRES.filter(o => o.cle !== 'abonnement');
+
+  return `  <section class="container quest" aria-labelledby="quest-t">
+    <div class="quest__b reveal">
+      <div class="quest__x">
+        <h2 class="quest__t" id="quest-t">Vous hésitez entre plusieurs formules&nbsp;?</h2>
+        <p class="quest__d">Quatre questions, trente secondes, et une réponse argumentée.
+        Sans adresse e-mail à donner.</p>
+      </div>
+      <button type="button" class="btn quest__cta" data-quiz>Répondre au questionnaire</button>
+    </div>
+  </section>
+
+  <!-- Le questionnaire lui-même : caché, sorti par le script au clic.
+       Il vit dans la page et non dans le script pour que ses prix
+       viennent de contenu/offres.js comme partout ailleurs. -->
+  <div class="pop quiz" id="quiz" hidden>
+    <div class="pop__boite quiz__boite" role="dialog" aria-modal="true" aria-labelledby="quiz-t">
+      <button type="button" class="pop__fermer" aria-label="Fermer le questionnaire">&#10005;</button>
+      <h2 class="pop__t" id="quiz-t">Quelle formule pour vous&nbsp;?</h2>
+
+      <div class="quiz__barre" role="progressbar" aria-valuemin="1" aria-valuemax="${etapes.length}" aria-valuenow="1" aria-label="Avancement">
+        <span class="quiz__jauge" style="width:${(100 / etapes.length).toFixed(0)}%"></span>
+      </div>
+      <p class="quiz__n"><span data-no>1</span> sur ${etapes.length}</p>
+
+      <form class="quiz__f" novalidate>
+${etapes.map(etape).join('\n')}
+      </form>
+
+      <div class="quiz__res" hidden>
+${avecPrix.map(resultat).join('\n')}
+        <p class="quiz__note">Une recommandation, pas un devis. Le prix définitif est
+        écrit après le premier échange, et il ne bouge plus ensuite.</p>
+        <button type="button" class="link-t quiz__rec">Recommencer</button>
+      </div>
+
+      <button type="button" class="link-t quiz__prec" hidden>&#8592; Question précédente</button>
+    </div>
+  </div>`;
+}
+
 /* Les champs du formulaire : l'offre et la ville viennent des données,
    donc la liste des communes ne peut pas se désynchroniser du site.
    Les tranches de budget suivent les vrais prix — elles annonçaient
@@ -1574,7 +1682,7 @@ function recoller() {
 
     /* Deux sections de l'accueil sont remplies entre balises. */
     const balises = f === 'index.html'
-      ? [['PRIX', blocPrixAccueil()], ['ZONE', blocZoneAccueil()], ['LD', blocLdAccueil()]]
+      ? [['PRIX', blocPrixAccueil()], ['QUIZ', blocQuestionnaire()], ['ZONE', blocZoneAccueil()], ['LD', blocLdAccueil()]]
       : f === 'contact.html' ? [['CHAMPS', blocChamps()]] : [];
     if (balises.length) {
       for (const [balise, contenu] of balises) {
