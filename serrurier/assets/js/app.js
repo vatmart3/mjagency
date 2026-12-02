@@ -622,7 +622,15 @@
   });
 
   /* ============================================================
-     Réalisations : filtres (Flip), apparition, fiche détaillée
+     Réalisations : filtres (Flip), apparition, fiche détaillée,
+     et l'espace photos où l'atelier publie ses propres chantiers.
+
+     Les photos viennent de deux sources :
+     - sur le site en ligne, l'attribut data-photos de chaque carte
+       (chemins vers assets/img/chantiers/…, séparés par « | ») ;
+     - dans l'aperçu claude.ai, l'espace photos : chaque chantier est
+       un document « chantiers/<id> » (db), ses photos des fichiers
+       envoyés (assets). Sans ces capacités, rien de tout cela n'apparaît.
      ============================================================ */
   function initPortfolio() {
     var grid = $('.pf-grid');
@@ -633,19 +641,93 @@
     var Flip = window.Flip;
     var animated = motion && !!Flip;
     if (animated) gsap.registerPlugin(Flip);
+    var currentFilter = 'tous';
+    var RYTHME = ['l', 's', 's', 'l', 'm', 'm', 's', 'l', 'l', 's'];
+    var LABEL = { metallerie: 'Métallerie', serrurerie: 'Serrurerie' };
+    var admin = null; // { col, assets } une fois l'espace photos ouvert
 
-    function applyFilter(cat) {
+    function splitPhotos(s) { return s ? s.split('|').filter(Boolean) : []; }
+    // un identifiant d'asset sert sous /_blob/<id> ; un chemin reste un chemin
+    function photoSrc(p) { return /[\/.]/.test(p) ? p : '/_blob/' + encodeURIComponent(p); }
+    function idOf(c) { return c.getAttribute('data-id'); }
+    function cardById(id) { return cards.filter(function (c) { return idOf(c) === id; })[0] || null; }
+
+    function readCard(c) {
+      var meta = $('.pf-card__meta', c).textContent.split(' · ');
+      return {
+        titre: $('h3', c).textContent,
+        lieu: meta[0] || '', annee: meta[1] || '',
+        cat: c.getAttribute('data-cat'),
+        texte: ($('.pf-card__more p', c) || { textContent: '' }).textContent,
+        specs: $$('.pf-specs div', c).map(function (d) { return [$('dt', d).textContent, $('dd', d).textContent]; }),
+        photos: splitPhotos(c.getAttribute('data-photos')),
+      };
+    }
+    // ce que dit chaque carte d'exemple d'origine, pour pouvoir y revenir
+    var originals = {};
+    cards.forEach(function (c) { originals[idOf(c)] = readCard(c); });
+    var proto = cards[0].cloneNode(true);
+
+    function el(tag, cls, text) {
+      var e = d.createElement(tag);
+      if (cls) e.className = cls;
+      if (text != null) e.textContent = text;
+      return e;
+    }
+
+    // Tout ce qui vient des données passe par textContent, jamais par du HTML
+    function writeCard(c, data) {
+      var cat = data.cat === 'serrurerie' ? 'serrurerie' : 'metallerie';
+      c.setAttribute('data-cat', cat);
+      $('h3', c).textContent = data.titre || 'Chantier sans titre';
+      $('.pf-card__meta', c).textContent = [data.lieu, data.annee].filter(Boolean).join(' · ');
+      $('.pf-card__tag', c).textContent = LABEL[cat];
+      var more = $('.pf-card__more', c);
+      more.textContent = '';
+      if (data.texte) more.appendChild(el('p', '', data.texte));
+      if (data.specs && data.specs.length) {
+        var dl = el('dl', 'pf-specs');
+        data.specs.forEach(function (s) { var r = el('div'); r.appendChild(el('dt', '', s[0])); r.appendChild(el('dd', '', s[1])); dl.appendChild(r); });
+        more.appendChild(dl);
+      }
+      var photos = (data.photos || []).filter(function (p) { return typeof p === 'string' && p; }).slice(0, 30);
+      c.setAttribute('data-photos', photos.join('|'));
+      var art = $('.pf-card__art', c), img = $('.pf-card__photo', art), badge = $('.pf-card__count', art);
+      if (photos.length) {
+        if (!img) { img = el('img', 'pf-card__photo'); img.alt = ''; img.loading = 'lazy'; img.decoding = 'async'; art.insertBefore(img, art.firstChild); }
+        img.src = photoSrc(photos[0]);
+        if (!badge) { badge = el('span', 'pf-card__count'); art.appendChild(badge); }
+        badge.textContent = photos.length + (photos.length > 1 ? ' photos' : ' photo');
+      } else {
+        if (img) img.remove();
+        if (badge) badge.remove();
+      }
+      c.classList.toggle('has-photo', photos.length > 0);
+    }
+    cards.forEach(function (c) { if (c.getAttribute('data-photos')) writeCard(c, originals[idOf(c)]); });
+
+    function renumber() {
+      cards.forEach(function (c, i) { $('.pf-card__no', c).textContent = 'N° ' + (i < 9 ? '0' : '') + (i + 1); });
+    }
+    function updateCounts() {
+      var live = cards.filter(function (c) { return !c.classList.contains('is-removed'); });
+      var by = { tous: live.length, metallerie: 0, serrurerie: 0 };
+      live.forEach(function (c) { by[c.getAttribute('data-cat')]++; });
+      filters.forEach(function (f) { var s = $('span', f); if (s) s.textContent = by[f.getAttribute('data-filter')]; });
+    }
+
+    function applyFilter(cat, instant) {
+      currentFilter = cat;
       filters.forEach(function (f) {
         var on = f.getAttribute('data-filter') === cat;
         f.classList.toggle('is-on', on);
         f.setAttribute('aria-pressed', String(on));
       });
-      var state = animated ? Flip.getState(cards) : null;
+      var state = animated && !instant ? Flip.getState(cards) : null;
       var n = 0;
       // les cartes visibles reprennent le rythme de la grille (larges et étroites alternées)
-      var RYTHME = ['l', 's', 's', 'l', 'm', 'm', 's', 'l', 'l', 's'];
       cards.forEach(function (c) {
-        var show = cat === 'tous' || c.getAttribute('data-cat') === cat;
+        var show = !c.classList.contains('is-removed') && (cat === 'tous' || c.getAttribute('data-cat') === cat);
         c.hidden = !show;
         if (!show) return;
         c.classList.remove('pf-card--l', 'pf-card--s', 'pf-card--m');
@@ -653,7 +735,7 @@
         n++;
       });
       if (countEl) countEl.textContent = n + (n > 1 ? ' chantiers affichés' : ' chantier affiché');
-      if (!state) return;
+      if (!state) { if (motion) ST.refresh(); return; }
       Flip.from(state, {
         duration: .85, ease: 'power3.inOut', absolute: true, scale: true, nested: true,
         onEnter: function (els) { return gsap.fromTo(els, { autoAlpha: 0, scale: .92 }, { autoAlpha: 1, scale: 1, duration: .6, ease: 'power3.out' }); },
@@ -685,56 +767,350 @@
 
     /* ---------- fiche détaillée ---------- */
     var dlg = $('.pf-dialog');
-    if (!dlg || typeof dlg.showModal !== 'function') return;
+    var hasDialog = !!(dlg && typeof dlg.showModal === 'function');
     var current = null, lastFocus = null;
     function visibleCards() { return cards.filter(function (c) { return !c.hidden; }); }
+    function showPhoto(src) {
+      var ph = $('.pf-dialog__photo', dlg);
+      ph.src = src;
+      $$('.pf-dialog__thumbs button', dlg).forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-src') === src)); });
+    }
     function fill(card) {
       current = card;
-      $('.pf-dialog__art use', dlg).setAttribute('href', card.getAttribute('data-art'));
+      var photos = splitPhotos(card.getAttribute('data-photos'));
+      var art = $('.pf-dialog__art', dlg), svg = $('svg', art), ph = $('.pf-dialog__photo', dlg), thumbs = $('.pf-dialog__thumbs', dlg);
+      $('use', svg).setAttribute('href', card.getAttribute('data-art') || '#d-portail');
+      art.classList.toggle('has-photo', photos.length > 0);
+      svg.style.display = photos.length ? 'none' : '';
+      ph.hidden = !photos.length;
+      thumbs.textContent = '';
+      thumbs.hidden = photos.length < 2;
+      if (photos.length) {
+        ph.alt = 'Photo du chantier : ' + $('h3', card).textContent;
+        photos.forEach(function (p, i) {
+          var b = el('button', 'pf-thumb');
+          b.type = 'button';
+          b.setAttribute('data-src', photoSrc(p));
+          b.setAttribute('aria-label', 'Photo ' + (i + 1));
+          var im = el('img'); im.src = photoSrc(p); im.alt = ''; im.loading = 'lazy';
+          b.appendChild(im);
+          b.addEventListener('click', function () { showPhoto(photoSrc(p)); });
+          thumbs.appendChild(b);
+        });
+        showPhoto(photoSrc(photos[0]));
+      }
       $('.pf-dialog__title', dlg).textContent = $('h3', card).textContent;
       $('.pf-dialog__meta', dlg).textContent = $('.pf-card__meta', card).textContent;
-      $('.pf-dialog__more', dlg).innerHTML = $('.pf-card__more', card).innerHTML;
+      var more = $('.pf-dialog__more', dlg);
+      more.textContent = '';
+      Array.prototype.forEach.call($('.pf-card__more', card).childNodes, function (n) { more.appendChild(n.cloneNode(true)); });
       var list = visibleCards();
       $('.pf-dialog__pos', dlg).textContent = (list.indexOf(card) + 1) + ' / ' + list.length;
       if (motion) {
-        gsap.fromTo($('.pf-dialog__art svg', dlg), { '--d': 1 }, { '--d': 0, duration: 1.8, ease: 'power2.inOut' });
+        if (!photos.length) gsap.fromTo(svg, { '--d': 1 }, { '--d': 0, duration: 1.8, ease: 'power2.inOut' });
+        else gsap.fromTo(ph, { scale: 1.06, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: .9, ease: 'power3.out' });
         gsap.fromTo($$('.pf-dialog__body > *', dlg), { y: 24, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: .7, stagger: .05, ease: 'power3.out' });
       }
     }
+    function lockPage() { html.classList.add('is-locked'); if (lenis) lenis.stop(); }
+    function unlockPage() { html.classList.remove('is-locked'); if (lenis) lenis.start(); }
     function openCard(card) {
-      lastFocus = document.activeElement;
+      if (!hasDialog) return;
+      lastFocus = d.activeElement;
       fill(card);
       dlg.showModal();
-      html.classList.add('is-locked');
-      if (lenis) lenis.stop();
+      lockPage();
       if (motion) gsap.fromTo($('.pf-dialog__inner', dlg), { y: 60, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: .7, ease: 'power4.out' });
     }
     function closeDialog() {
       var done = function () {
         if (dlg.open) dlg.close();
-        html.classList.remove('is-locked');
-        if (lenis) lenis.start();
+        unlockPage();
         if (lastFocus) lastFocus.focus({ preventScroll: true });
       };
       if (motion) gsap.to($('.pf-dialog__inner', dlg), { y: 40, autoAlpha: 0, duration: .35, ease: 'power2.in', onComplete: done });
       else done();
     }
-    cards.forEach(function (c) { $('.pf-card__open', c).addEventListener('click', function () { openCard(c); }); });
-    $('.pf-dialog__close', dlg).addEventListener('click', closeDialog);
-    dlg.addEventListener('cancel', function (e) { e.preventDefault(); closeDialog(); });
-    dlg.addEventListener('click', function (e) { if (e.target === dlg) closeDialog(); });
-    $$('[data-step]', dlg).forEach(function (b) {
-      b.addEventListener('click', function () {
-        var list = visibleCards(), i = list.indexOf(current);
-        fill(list[(i + Number(b.getAttribute('data-step')) + list.length) % list.length]);
+    function step(delta) {
+      var list = visibleCards(), i = list.indexOf(current);
+      if (list.length) fill(list[(i + delta + list.length) % list.length]);
+    }
+    function bindCard(c) {
+      $('.pf-card__open', c).addEventListener('click', function () { openCard(c); });
+    }
+    cards.forEach(bindCard);
+    if (hasDialog) {
+      $('.pf-dialog__close', dlg).addEventListener('click', closeDialog);
+      dlg.addEventListener('cancel', function (e) { e.preventDefault(); closeDialog(); });
+      dlg.addEventListener('click', function (e) { if (e.target === dlg) closeDialog(); });
+      $$('[data-step]', dlg).forEach(function (b) { b.addEventListener('click', function () { step(Number(b.getAttribute('data-step'))); }); });
+      dlg.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowRight') step(1);
+        if (e.key === 'ArrowLeft') step(-1);
       });
-    });
-    dlg.addEventListener('keydown', function (e) {
-      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
-        var list = visibleCards(), i = list.indexOf(current);
-        fill(list[(i + (e.key === 'ArrowRight' ? 1 : -1) + list.length) % list.length]);
+      $$('a', dlg).forEach(function (a) { a.addEventListener('click', function () { if (dlg.open) dlg.close(); unlockPage(); }); });
+    }
+
+    /* ---------- les chantiers enregistrés (espace photos) ---------- */
+    var saved = {}; // id -> données enregistrées
+    function newCard(id) {
+      var c = proto.cloneNode(true);
+      c.id = 'chantier-' + id;
+      c.setAttribute('data-id', id);
+      c.setAttribute('data-art', '#d-portail');
+      c.hidden = false;
+      bindCard(c);
+      if (admin) addEditButton(c);
+      cards.push(c);
+      grid.appendChild(c);
+      return c;
+    }
+    function merged(id) {
+      var base = originals[id] || { titre: '', lieu: '', annee: '', cat: 'metallerie', texte: '', specs: [], photos: [] };
+      var s = saved[id] || {};
+      var out = {};
+      Object.keys(base).forEach(function (k) { out[k] = base[k]; });
+      Object.keys(s).forEach(function (k) { out[k] = s[k]; });
+      return out;
+    }
+    function applySaved(snap) {
+      var seen = {};
+      snap.docs.forEach(function (doc) {
+        var data = doc.data() || {};
+        seen[doc.id] = true;
+        saved[doc.id] = data;
+        var c = cardById(doc.id) || newCard(doc.id);
+        writeCard(c, merged(doc.id));
+        c.classList.toggle('is-removed', !!data.masque);
+      });
+      cards.slice().forEach(function (c) {
+        var id = idOf(c);
+        if (seen[id] || !saved[id]) return;
+        delete saved[id];
+        if (originals[id]) { writeCard(c, originals[id]); c.classList.remove('is-removed'); }
+        else { c.remove(); cards.splice(cards.indexOf(c), 1); }
+      });
+      // les chantiers ajoutés passent devant, du plus récent au plus ancien
+      var added = cards.filter(function (c) { return !originals[idOf(c)]; })
+        .sort(function (a, b) { return (Number((saved[idOf(b)] || {}).cree) || 0) - (Number((saved[idOf(a)] || {}).cree) || 0); });
+      var examples = cards.filter(function (c) { return originals[idOf(c)]; });
+      cards = added.concat(examples);
+      cards.forEach(function (c) { grid.appendChild(c); });
+      renumber();
+      updateCounts();
+      applyFilter(currentFilter, true);
+      if (admin) refreshAdminBar();
+    }
+
+    var cl = window.claude;
+    if (!cl || typeof cl.use !== 'function') return;
+    cl.use('db').then(function (db) {
+      if (!db) return null;
+      var col = db.collection('chantiers');
+      col.onSnapshot(applySaved, function () { /* lecture refusée : les exemples restent affichés */ });
+      return cl.use('assets').then(function (assets) { if (assets) enableAdmin(col, assets); });
+    }).catch(function () { /* espace photos indisponible : la page reste telle quelle */ });
+
+    /* ---------- l'espace photos (personnes qui peuvent modifier la page) ---------- */
+    var bar = $('.pf-admin');
+    var edit = $('.pf-edit');
+    function addEditButton(c) {
+      if ($('.pf-card__edit', c)) return;
+      var b = el('button', 'pf-card__edit', 'Photos');
+      b.type = 'button';
+      b.setAttribute('aria-label', 'Modifier ce chantier et ses photos');
+      b.addEventListener('click', function () { openEditor(c); });
+      c.appendChild(b);
+    }
+    function refreshAdminBar() {
+      var removed = cards.filter(function (c) { return c.classList.contains('is-removed'); });
+      var btn = $('.pf-admin__restore', bar);
+      if (!removed.length) { if (btn) btn.remove(); return; }
+      if (!btn) {
+        btn = el('button', 'pf-admin__restore');
+        btn.type = 'button';
+        btn.addEventListener('click', function () {
+          var ids = cards.filter(function (c) { return c.classList.contains('is-removed'); }).map(idOf);
+          // un document à la fois
+          ids.reduce(function (p, id) { return p.then(function () { return admin.col.doc(id).delete(); }); }, Promise.resolve()).catch(function () {});
+        });
+        bar.appendChild(btn);
       }
-    });
-    $$('a', dlg).forEach(function (a) { a.addEventListener('click', function () { if (dlg.open) dlg.close(); html.classList.remove('is-locked'); if (lenis) lenis.start(); }); });
+      btn.textContent = removed.length > 1 ? 'Réafficher les ' + removed.length + ' exemples retirés' : 'Réafficher l\'exemple retiré';
+    }
+
+    // une photo de téléphone pèse vite 5 Mo : on la ramène à 2 000 px en JPEG
+    function prepare(file) {
+      var simple = /^image\/(jpeg|png|webp|gif)$/.test(file.type);
+      if (!window.createImageBitmap || file.type === 'image/gif') return Promise.resolve(file);
+      return createImageBitmap(file).then(function (bmp) {
+        var k = Math.min(1, 2000 / Math.max(bmp.width, bmp.height));
+        if (simple && k === 1 && file.size < 2.5e6) return file;
+        var cv = d.createElement('canvas');
+        cv.width = Math.round(bmp.width * k);
+        cv.height = Math.round(bmp.height * k);
+        cv.getContext('2d').drawImage(bmp, 0, 0, cv.width, cv.height);
+        return new Promise(function (res) { cv.toBlob(function (b) { res(b || file); }, 'image/jpeg', .86); });
+      }).catch(function () { return file; });
+    }
+
+    var ed = { id: null, items: [], removed: [], busy: false, confirmDelete: false };
+    function renderThumbs() {
+      var ul = $('.pf-thumbs', edit);
+      ul.textContent = '';
+      ed.items.forEach(function (it, i) {
+        var li = el('li', 'pf-thumbs__item' + (i === 0 ? ' is-cover' : ''));
+        var im = el('img'); im.alt = ''; im.src = it.preview || photoSrc(it.ref);
+        li.appendChild(im);
+        if (i === 0) li.appendChild(el('span', 'pf-thumbs__cover', 'Couverture'));
+        var acts = el('span', 'pf-thumbs__acts');
+        if (i > 0) {
+          var up = el('button', '', 'Couverture'); up.type = 'button';
+          up.addEventListener('click', function () { ed.items.unshift(ed.items.splice(i, 1)[0]); renderThumbs(); });
+          acts.appendChild(up);
+        }
+        var rm = el('button', '', 'Retirer'); rm.type = 'button';
+        rm.addEventListener('click', function () {
+          var gone = ed.items.splice(i, 1)[0];
+          if (gone.ref) ed.removed.push(gone.ref);
+          if (gone.preview) URL.revokeObjectURL(gone.preview);
+          renderThumbs();
+        });
+        acts.appendChild(rm);
+        li.appendChild(acts);
+        ul.appendChild(li);
+      });
+    }
+    function addFiles(list) {
+      var refused = 0;
+      Array.prototype.forEach.call(list, function (f) {
+        if (!/^image\//.test(f.type)) { refused++; return; }
+        ed.items.push({ file: f, preview: URL.createObjectURL(f) });
+      });
+      setStatus(refused ? refused + ' fichier(s) ignoré(s) : seules les images sont acceptées.' : '');
+      renderThumbs();
+    }
+    function setStatus(t) { $('.pf-edit__status', edit).textContent = t; }
+
+    function openEditor(card) {
+      var id = card ? idOf(card) : null;
+      var data = card ? merged(id) : { titre: '', lieu: '', annee: String(new Date().getFullYear()), cat: currentFilter === 'serrurerie' ? 'serrurerie' : 'metallerie', texte: '', photos: [] };
+      ed = { id: id, items: (data.photos || []).map(function (p) { return { ref: p }; }), removed: [], busy: false, confirmDelete: false };
+      var f = $('form', edit);
+      f.titre.value = data.titre || '';
+      f.lieu.value = data.lieu || '';
+      f.annee.value = data.annee || '';
+      f.texte.value = data.texte || '';
+      $$('input[name="cat"]', f).forEach(function (r) { r.checked = r.value === (data.cat || 'metallerie'); });
+      $('.pf-edit__heading', edit).textContent = card ? 'Modifier le chantier' : 'Nouveau chantier';
+      var del = $('.pf-edit__delete', edit);
+      del.hidden = !card;
+      del.textContent = 'Retirer ce chantier';
+      setStatus('');
+      renderThumbs();
+      lastFocus = d.activeElement;
+      edit.showModal();
+      lockPage();
+      f.titre.focus();
+      if (motion) gsap.fromTo($('.pf-edit__form', edit), { y: 50, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: .6, ease: 'power4.out' });
+    }
+    function closeEditor() {
+      if (ed.busy) return;
+      ed.items.forEach(function (it) { if (it.preview) URL.revokeObjectURL(it.preview); });
+      if (edit.open) edit.close();
+      unlockPage();
+      if (lastFocus) lastFocus.focus({ preventScroll: true });
+    }
+    function setBusy(on) {
+      ed.busy = on;
+      $$('button, input, textarea', edit).forEach(function (b) { b.disabled = on; });
+    }
+    function uploadError(e) {
+      var c = e && e.code;
+      if (c === 'unsupported_type') return 'Format refusé : enregistrez la photo en JPEG ou PNG puis réessayez.';
+      if (c === 'too_large') return 'Photo trop lourde (20 Mo au plus).';
+      if (c === 'quota_exceeded') return 'L\'espace de stockage est plein : retirez d\'anciennes photos.';
+      if (c === 'not_granted' || c === 'forbidden') return 'Vous n\'avez pas le droit d\'ajouter des photos sur cette page.';
+      return 'L\'envoi a échoué. Vérifiez la connexion et réessayez.';
+    }
+
+    function enableAdmin(col, assets) {
+      admin = { col: col, assets: assets };
+      if (!bar || !edit || typeof edit.showModal !== 'function') return;
+      bar.hidden = false;
+      cards.forEach(addEditButton);
+      refreshAdminBar();
+      $('.pf-admin__add', bar).addEventListener('click', function () { openEditor(null); });
+      $$('[data-close]', edit).forEach(function (b) { b.addEventListener('click', closeEditor); });
+      edit.addEventListener('cancel', function (e) { e.preventDefault(); closeEditor(); });
+      var input = $('input[type="file"]', edit), drop = $('.pf-drop', edit);
+      input.addEventListener('change', function () { addFiles(input.files); input.value = ''; });
+      ['dragenter', 'dragover'].forEach(function (t) { drop.addEventListener(t, function (e) { e.preventDefault(); drop.classList.add('is-over'); }); });
+      ['dragleave', 'drop'].forEach(function (t) { drop.addEventListener(t, function () { drop.classList.remove('is-over'); }); });
+      drop.addEventListener('drop', function (e) { e.preventDefault(); if (e.dataTransfer) addFiles(e.dataTransfer.files); });
+
+      $('form', edit).addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (ed.busy) return;
+        var f = e.target;
+        var titre = f.titre.value.trim();
+        if (!titre) { setStatus('Donnez un titre au chantier.'); f.titre.focus(); return; }
+        var id = ed.id || ('c' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6));
+        var before = saved[id] || {};
+        setBusy(true);
+        var refs = [];
+        var total = ed.items.filter(function (it) { return it.file; }).length, sent = 0;
+        // les photos partent une à une, dans l'ordre choisi
+        ed.items.reduce(function (p, it) {
+          return p.then(function () {
+            if (!it.file) { refs.push(it.ref); return null; }
+            setStatus('Envoi des photos… ' + (sent + 1) + ' / ' + total);
+            return prepare(it.file).then(function (blob) { return assets.upload(blob); }).then(function (r) { sent++; refs.push(r.id); });
+          });
+        }, Promise.resolve()).then(function () {
+          setStatus('Enregistrement…');
+          var doc = {
+            titre: titre.slice(0, 80),
+            lieu: f.lieu.value.trim().slice(0, 60),
+            annee: f.annee.value.trim().slice(0, 4),
+            cat: (f.querySelector('input[name="cat"]:checked') || { value: 'metallerie' }).value,
+            texte: f.texte.value.trim().slice(0, 600),
+            photos: refs,
+            cree: before.cree || Date.now(),
+          };
+          if (originals[id]) doc.specs = (saved[id] && saved[id].specs) || originals[id].specs;
+          return col.doc(id).set(doc);
+        }).then(function () {
+          // les photos retirées sont supprimées pour de bon, une fois l'enregistrement fait
+          return ed.removed.filter(function (r) { return !/[\/.]/.test(r); })
+            .reduce(function (p, r) { return p.then(function () { return assets.delete(r).catch(function () {}); }); }, Promise.resolve());
+        }).then(function () {
+          setBusy(false);
+          setStatus('Enregistré.');
+          closeEditor();
+        }).catch(function (err) {
+          setBusy(false);
+          setStatus(err && err.code && /upload|type|large|quota|granted/.test(err.code + '') ? uploadError(err) : (err && err.code === 'permission_denied' ? 'Vous n\'avez pas le droit de modifier ces chantiers.' : uploadError(err)));
+        });
+      });
+
+      // retirer : un second clic confirme (les boîtes de confirmation sont bloquées ici)
+      $('.pf-edit__delete', edit).addEventListener('click', function () {
+        var del = this;
+        if (!ed.id || ed.busy) return;
+        if (!ed.confirmDelete) { ed.confirmDelete = true; del.textContent = 'Confirmer : retirer ce chantier'; return; }
+        var id = ed.id, data = merged(id);
+        setBusy(true);
+        setStatus('Retrait…');
+        var op = originals[id]
+          ? col.doc(id).set({ masque: true, cree: (saved[id] || {}).cree || Date.now() })
+          : col.doc(id).delete();
+        op.then(function () {
+          return (data.photos || []).filter(function (r) { return !/[\/.]/.test(r); })
+            .reduce(function (p, r) { return p.then(function () { return assets.delete(r).catch(function () {}); }); }, Promise.resolve());
+        }).then(function () { setBusy(false); closeEditor(); })
+          .catch(function () { setBusy(false); setStatus('Le retrait a échoué. Réessayez.'); });
+      });
+    }
   }
 })();

@@ -93,9 +93,30 @@ CTA d'action à la fin de chaque section.
   cartes restantes reprennent le rythme de la grille.
 - **Fiche** — un clic ouvre une fiche (`<dialog>`) : grand dessin, description, caractéristiques,
   CTA devis, précédent/suivant (flèches du clavier aussi), Échap pour fermer.
-- Les dix chantiers et leurs planches au trait sont **des exemples** (mentionné sous la grille) :
-  chaque carte attend une vraie photo — remplacer le `<svg>` de `.pf-card__art` par une `<img>`,
-  et le texte de `.pf-card__more` par la vraie fiche.
+- **Photos** — une carte qui a des photos les montre à la place du dessin (la première en
+  couverture, un badge « N photos »), et sa fiche devient une galerie.
+
+### Mettre ses propres photos
+
+Deux façons, selon l'endroit :
+
+1. **Sur le site en ligne (Vercel)** — déposer les fichiers dans `assets/img/chantiers/` et les
+   déclarer sur la carte : `data-photos="assets/img/chantiers/a.jpg|assets/img/chantiers/b.jpg"`
+   (mode d'emploi dans `assets/img/chantiers/LISEZMOI.md`). Les dix chantiers d'origine sont des
+   exemples : les remplacer, ou en ajouter en copiant une carte.
+2. **Dans l'aperçu claude.ai** — un **espace photos** apparaît sur la page Réalisations pour les
+   personnes qui peuvent modifier l'aperçu (et pour elles seules) : « Ajouter un chantier »
+   (titre, ville, année, métier, description, photos par glisser-déposer), « Photos » sur chaque
+   carte pour modifier, changer la couverture ou retirer une photo, et « Retirer ce chantier »
+   (un exemple retiré peut être réaffiché). Les photos sont réduites à 2 000 px en JPEG avant
+   l'envoi. Les chantiers sont des documents `chantiers/<id>` (capacité `db`, écriture réservée
+   aux éditeurs), les photos des fichiers de l'aperçu (capacité `assets`). Le code est le même
+   que celui du site : sans ces capacités, il ne fait simplement rien.
+
+   Dans cet aperçu, seule la page principale reçoit ces capacités : la copie publiée sur
+   claude.ai range donc la vue Réalisations dans un `<template>` de la page d'accueil et
+   l'affiche à l'adresse `#realisations`. Le site en ligne, lui, garde ses deux pages.
+
 
 ## Mobile d'abord
 

@@ -125,7 +125,7 @@
 <main id="contenu">
 
   <!-- ============ EN-TÊTE ============ -->
-  <section class="pf-hero" aria-labelledby="pf-titre" data-rail="realisations">
+  <section class="pf-hero" id="realisations" aria-labelledby="pf-titre" data-rail="realisations">
     <div class="wrap pf-hero__grid">
       <div class="pf-hero__text">
         <nav class="crumbs" aria-label="Fil d'Ariane"><a href="index.html">Accueil</a><span aria-hidden="true">/</span><span aria-current="page">Réalisations</span></nav>
@@ -160,9 +160,17 @@
           <button class="pf-filter" type="button" data-filter="serrurerie" aria-pressed="false">Serrurerie <span>4</span></button>
         </div>
       </header>
+      <!-- Espace photos : n'apparaît que pour les personnes qui peuvent modifier la page -->
+      <div class="pf-admin" hidden>
+        <div>
+          <p class="pf-admin__title">Espace photos</p>
+          <p class="pf-admin__text">Ajoutez un chantier ou touchez « Photos » sur une carte : vos photos remplacent le dessin, la première sert de couverture.</p>
+        </div>
+        <button class="btn btn--sapin pf-admin__add" type="button"><span class="btn__key"><svg><use href="#i-cle"/></svg></span><span>Ajouter un chantier</span></button>
+      </div>
       <p class="pf-count" role="status" aria-live="polite">10 chantiers affichés</p>
       <div class="pf-grid">
-        <article class="pf-card pf-card--l" data-cat="metallerie" data-art="#d-portail">
+        <article class="pf-card pf-card--l" id="chantier-01" data-id="ex-01" data-cat="metallerie" data-art="#d-portail" data-photos="">
           <button class="pf-card__open" type="button" aria-haspopup="dialog">
             <span class="pf-card__art"><svg viewBox="0 0 400 300" aria-hidden="true"><use href="#d-portail"/></svg><span class="pf-card__no">N° 01</span></span>
             <span class="pf-card__body">
@@ -174,7 +182,7 @@
           </button>
           <div class="pf-card__more" hidden><p>Portail coulissant de 4,20 m en acier, barreaudage à pointes et frise de volutes forgées à l'atelier, préparé pour la motorisation.</p><dl class="pf-specs"><div><dt>Ouvrage</dt><dd>Portail coulissant, 4,20 m</dd></div><div><dt>Matière</dt><dd>Acier S235, thermolaquage noir sablé</dd></div><div><dt>Délai</dt><dd>3 semaines d'atelier, 1 jour de pose</dd></div></dl></div>
         </article>
-        <article class="pf-card pf-card--s" data-cat="metallerie" data-art="#d-garde-corps">
+        <article class="pf-card pf-card--s" id="chantier-02" data-id="ex-02" data-cat="metallerie" data-art="#d-garde-corps" data-photos="">
           <button class="pf-card__open" type="button" aria-haspopup="dialog">
             <span class="pf-card__art"><svg viewBox="0 0 400 300" aria-hidden="true"><use href="#d-garde-corps"/></svg><span class="pf-card__no">N° 02</span></span>
             <span class="pf-card__body">
@@ -186,7 +194,7 @@
           </button>
           <div class="pf-card__more" hidden><p>Garde-corps à barreaudage droit sur limon existant, main courante continue, fixations à l'anglaise pour libérer les marches.</p><dl class="pf-specs"><div><dt>Ouvrage</dt><dd>Garde-corps rampant, 6,5 ml</dd></div><div><dt>Matière</dt><dd>Acier brut verni</dd></div><div><dt>Délai</dt><dd>2 jours de pose</dd></div></dl></div>
         </article>
-        <article class="pf-card pf-card--s" data-cat="serrurerie" data-art="#d-porte">
+        <article class="pf-card pf-card--s" id="chantier-03" data-id="ex-03" data-cat="serrurerie" data-art="#d-porte" data-photos="">
           <button class="pf-card__open" type="button" aria-haspopup="dialog">
             <span class="pf-card__art"><svg viewBox="0 0 400 300" aria-hidden="true"><use href="#d-porte"/></svg><span class="pf-card__no">N° 03</span></span>
             <span class="pf-card__body">
@@ -198,7 +206,7 @@
           </button>
           <div class="pf-card__more" hidden><p>Blindage sur porte bois existante, serrure 5 points certifiée A2P, cornières anti-pinces ; moulures refaites à l'identique.</p><dl class="pf-specs"><div><dt>Ouvrage</dt><dd>Blindage + serrure 5 points</dd></div><div><dt>Niveau</dt><dd>A2P ★★</dd></div><div><dt>Délai</dt><dd>Une journée sur place</dd></div></dl></div>
         </article>
-        <article class="pf-card pf-card--l" data-cat="metallerie" data-art="#d-escalier">
+        <article class="pf-card pf-card--l" id="chantier-04" data-id="ex-04" data-cat="metallerie" data-art="#d-escalier" data-photos="">
           <button class="pf-card__open" type="button" aria-haspopup="dialog">
             <span class="pf-card__art"><svg viewBox="0 0 400 300" aria-hidden="true"><use href="#d-escalier"/></svg><span class="pf-card__no">N° 04</span></span>
             <span class="pf-card__body">
@@ -210,7 +218,7 @@
           </button>
           <div class="pf-card__more" hidden><p>Escalier hélicoïdal de 14 marches vers le toit-terrasse, fût central et marches en tôle larmée galvanisée.</p><dl class="pf-specs"><div><dt>Ouvrage</dt><dd>Escalier Ø 1,60 m, 14 marches</dd></div><div><dt>Matière</dt><dd>Acier galvanisé à chaud</dd></div><div><dt>Délai</dt><dd>4 semaines</dd></div></dl></div>
         </article>
-        <article class="pf-card pf-card--m" data-cat="metallerie" data-art="#d-grille">
+        <article class="pf-card pf-card--m" id="chantier-05" data-id="ex-05" data-cat="metallerie" data-art="#d-grille" data-photos="">
           <button class="pf-card__open" type="button" aria-haspopup="dialog">
             <span class="pf-card__art"><svg viewBox="0 0 400 300" aria-hidden="true"><use href="#d-grille"/></svg><span class="pf-card__no">N° 05</span></span>
             <span class="pf-card__body">
@@ -222,7 +230,7 @@
           </button>
           <div class="pf-card__more" hidden><p>Quatre grilles de défense scellées, barreaux et volutes assortis au portail existant.</p><dl class="pf-specs"><div><dt>Ouvrage</dt><dd>4 grilles de fenêtre</dd></div><div><dt>Matière</dt><dd>Acier plein Ø 16 mm</dd></div><div><dt>Pose</dt><dd>Scellement chimique</dd></div></dl></div>
         </article>
-        <article class="pf-card pf-card--m" data-cat="serrurerie" data-art="#d-serrure">
+        <article class="pf-card pf-card--m" id="chantier-06" data-id="ex-06" data-cat="serrurerie" data-art="#d-serrure" data-photos="">
           <button class="pf-card__open" type="button" aria-haspopup="dialog">
             <span class="pf-card__art"><svg viewBox="0 0 400 300" aria-hidden="true"><use href="#d-serrure"/></svg><span class="pf-card__no">N° 06</span></span>
             <span class="pf-card__body">
@@ -234,7 +242,7 @@
           </button>
           <div class="pf-card__more" hidden><p>Une serrure à un point remplacée par une multipoints en applique, cylindre haute sûreté et carte de propriété.</p><dl class="pf-specs"><div><dt>Ouvrage</dt><dd>Serrure 3 points en applique</dd></div><div><dt>Cylindre</dt><dd>Anti-crochetage, carte de propriété</dd></div><div><dt>Délai</dt><dd>3 heures</dd></div></dl></div>
         </article>
-        <article class="pf-card pf-card--s" data-cat="metallerie" data-art="#d-marquise">
+        <article class="pf-card pf-card--s" id="chantier-07" data-id="ex-07" data-cat="metallerie" data-art="#d-marquise" data-photos="">
           <button class="pf-card__open" type="button" aria-haspopup="dialog">
             <span class="pf-card__art"><svg viewBox="0 0 400 300" aria-hidden="true"><use href="#d-marquise"/></svg><span class="pf-card__no">N° 07</span></span>
             <span class="pf-card__body">
@@ -246,7 +254,7 @@
           </button>
           <div class="pf-card__more" hidden><p>Marquise en acier et verre feuilleté, consoles cintrées à la main, eaux de pluie renvoyées en façade.</p><dl class="pf-specs"><div><dt>Ouvrage</dt><dd>Marquise 2,40 × 1,10 m</dd></div><div><dt>Matière</dt><dd>Acier, verre feuilleté 44.2</dd></div><div><dt>Délai</dt><dd>2 semaines</dd></div></dl></div>
         </article>
-        <article class="pf-card pf-card--l" data-cat="metallerie" data-art="#d-verriere">
+        <article class="pf-card pf-card--l" id="chantier-08" data-id="ex-08" data-cat="metallerie" data-art="#d-verriere" data-photos="">
           <button class="pf-card__open" type="button" aria-haspopup="dialog">
             <span class="pf-card__art"><svg viewBox="0 0 400 300" aria-hidden="true"><use href="#d-verriere"/></svg><span class="pf-card__no">N° 08</span></span>
             <span class="pf-card__body">
@@ -258,7 +266,7 @@
           </button>
           <div class="pf-card__more" hidden><p>Verrière intérieure à douze carreaux entre cuisine et séjour, porte battante intégrée, profilés en T soudés.</p><dl class="pf-specs"><div><dt>Ouvrage</dt><dd>Verrière 3,00 × 2,20 m</dd></div><div><dt>Matière</dt><dd>Acier noir mat, verre feuilleté</dd></div><div><dt>Délai</dt><dd>3 semaines</dd></div></dl></div>
         </article>
-        <article class="pf-card pf-card--l" data-cat="serrurerie" data-art="#d-securite">
+        <article class="pf-card pf-card--l" id="chantier-09" data-id="ex-09" data-cat="serrurerie" data-art="#d-securite" data-photos="">
           <button class="pf-card__open" type="button" aria-haspopup="dialog">
             <span class="pf-card__art"><svg viewBox="0 0 400 300" aria-hidden="true"><use href="#d-securite"/></svg><span class="pf-card__no">N° 09</span></span>
             <span class="pf-card__body">
@@ -270,7 +278,7 @@
           </button>
           <div class="pf-card__more" hidden><p>Fermeture provisoire dans l'heure, puis serrure remplacée et dormant renforcé ; rapport transmis à l'assurance.</p><dl class="pf-specs"><div><dt>Intervention</dt><dd>De nuit, arrivée en 50 min</dd></div><div><dt>Travaux</dt><dd>Serrure, renfort de dormant</dd></div><div><dt>Remise en état</dt><dd>Sous 48 h</dd></div></dl></div>
         </article>
-        <article class="pf-card pf-card--s" data-cat="serrurerie" data-art="#d-coffre">
+        <article class="pf-card pf-card--s" id="chantier-10" data-id="ex-10" data-cat="serrurerie" data-art="#d-coffre" data-photos="">
           <button class="pf-card__open" type="button" aria-haspopup="dialog">
             <span class="pf-card__art"><svg viewBox="0 0 400 300" aria-hidden="true"><use href="#d-coffre"/></svg><span class="pf-card__no">N° 10</span></span>
             <span class="pf-card__body">
@@ -302,11 +310,46 @@
 
 </main>
 
+<!-- Espace photos : ajout et modification d'un chantier -->
+<dialog class="pf-edit" aria-labelledby="pf-e-titre">
+  <form class="pf-edit__form" method="dialog" novalidate>
+    <button class="pf-dialog__close" type="button" data-close aria-label="Fermer"><span aria-hidden="true"></span></button>
+    <p class="eyebrow">Espace photos</p>
+    <h2 class="pf-edit__heading" id="pf-e-titre">Nouveau chantier</h2>
+    <div class="pf-edit__grid">
+      <div class="field field--wide"><label for="e-titre">Titre du chantier</label><input id="e-titre" name="titre" required maxlength="80" placeholder="Portail coulissant à volutes"></div>
+      <div class="field"><label for="e-lieu">Ville</label><input id="e-lieu" name="lieu" maxlength="60" placeholder="Sète"></div>
+      <div class="field"><label for="e-annee">Année</label><input id="e-annee" name="annee" inputmode="numeric" maxlength="4" placeholder="2025"></div>
+      <fieldset class="field field--choices field--wide">
+        <legend>Métier</legend>
+        <label><input type="radio" name="cat" value="metallerie" checked><span>Métallerie</span></label>
+        <label><input type="radio" name="cat" value="serrurerie"><span>Serrurerie</span></label>
+      </fieldset>
+      <div class="field field--wide"><label for="e-texte">Description <small>(facultatif)</small></label><textarea id="e-texte" name="texte" rows="3" maxlength="600"></textarea></div>
+    </div>
+    <div class="pf-edit__photos">
+      <p class="pf-edit__label">Photos <small>— la première est la couverture</small></p>
+      <ul class="pf-thumbs"></ul>
+      <label class="pf-drop">
+        <input type="file" name="photos" accept="image/*" multiple>
+        <span class="pf-drop__icon" aria-hidden="true">+</span>
+        <span><strong>Choisir des photos</strong> ou les glisser ici</span>
+      </label>
+    </div>
+    <p class="pf-edit__status" role="status" aria-live="polite"></p>
+    <div class="pf-edit__actions">
+      <button class="btn btn--gold" type="submit"><span class="btn__key"><svg><use href="#i-cle"/></svg></span><span>Enregistrer</span></button>
+      <button class="btn btn--line" type="button" data-close><span>Annuler</span></button>
+      <button class="pf-edit__delete" type="button">Retirer ce chantier</button>
+    </div>
+  </form>
+</dialog>
+
 <!-- Fiche détaillée d'un chantier -->
 <dialog class="pf-dialog" aria-labelledby="pf-d-titre">
   <div class="pf-dialog__inner">
     <button class="pf-dialog__close" type="button" aria-label="Fermer la fiche"><span aria-hidden="true"></span></button>
-    <figure class="pf-dialog__art"><svg viewBox="0 0 400 300" aria-hidden="true"><use href="#d-portail"/></svg></figure>
+    <figure class="pf-dialog__art"><svg viewBox="0 0 400 300" aria-hidden="true"><use href="#d-portail"/></svg><img class="pf-dialog__photo" alt="" hidden><div class="pf-dialog__thumbs" hidden></div></figure>
     <div class="pf-dialog__body">
       <p class="pf-dialog__meta eyebrow"></p>
       <h2 class="pf-dialog__title" id="pf-d-titre"></h2>
