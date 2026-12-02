@@ -1,4 +1,4 @@
-/* Maison Pêne — design system
+/* Atelier Farrieux — design system
    Sapin #183630 domine, Pierre #E3DAC9 respire, Or sablé #E5C690 n'est
    qu'un accent : filets, chiffres, appels. Jamais en grand aplat. */
 
@@ -381,6 +381,11 @@ main { padding-left: var(--rail); }
 .js .sheet { position: sticky; }
 .sheet--pierre { background: var(--pierre); color: var(--ink); }
 .sheet--sapin { background: var(--sapin); color: var(--on-sapin); }
+.sheet--forge { background: radial-gradient(90% 60% at 20% 0%, rgba(229, 198, 144, .06), transparent 60%), var(--sapin-deep); color: var(--on-sapin); }
+.sheet--forge .eyebrow { color: var(--or); }
+.sheet--forge .title { color: var(--on-sapin); }
+.sheet--forge .title em { color: var(--or); }
+.sheet--forge .fineprint { color: var(--on-sapin-soft); }
 .garanties { margin-top: 0; padding-top: clamp(80px, 11vw, 150px); box-shadow: none; border-radius: 0 !important; }
 .sheet-mark { height: 0; }
 .is-measuring .sheet { position: relative !important; }
@@ -440,6 +445,7 @@ main { padding-left: var(--rail); }
 .facts > div + div { padding-left: 16px; border-left: 1px solid var(--line-sapin); }
 .facts dd { font: 500 clamp(2.6rem, 5vw, 4rem)/.9 var(--serif); color: var(--or); display: flex; align-items: baseline; }
 .facts dd small { font-size: .45em; margin-left: 4px; }
+.facts dd .plus { margin: 0 2px 0 0; font-size: .6em; }
 .facts dt { font: 600 10px/1.45 var(--sans); letter-spacing: .2em; text-transform: uppercase; color: var(--on-sapin-soft); }
 
 .plate { position: relative; }
@@ -521,6 +527,25 @@ main { padding-left: var(--rail); }
   .pin__body p { color: var(--on-sapin); font-size: 15px; }
   .pin__head:hover .pin__num, .pin.is-open .pin__num { color: var(--pierre); }
 }
+
+/* ---------- métallerie ---------- */
+.metal .vertical--right { position: absolute; right: calc(var(--pad) * .4); top: calc(var(--r) + 60px); color: rgba(229, 198, 144, .5); display: none; writing-mode: vertical-rl; transform: none; }
+@media (min-width: 1200px) { .metal .vertical--right { display: block; } }
+.metal__grid { display: grid; gap: 56px; }
+@media (min-width: 1024px) { .metal__grid { grid-template-columns: .85fr 1.35fr; gap: 72px; align-items: start; } }
+@media (max-width: 1023.98px) { .plate--metal { order: 2; max-width: 460px; } }
+.plate--metal .plate__frame { border-radius: 6px var(--r) 6px 6px; background: linear-gradient(180deg, #1a3a33, #0b1c17); }
+.metal .lead { margin-top: 22px; color: var(--on-sapin-soft); }
+.works { margin-top: 40px; border-top: 1px solid var(--line-sapin); }
+.work { --weld: 1; position: relative; display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: 8px 16px; align-items: baseline; padding: 20px 0; border-bottom: 1px solid var(--line-sapin); }
+.work::after { content: ""; position: absolute; left: 0; bottom: -1px; height: 1px; width: 100%; background: var(--or); transform: scaleX(var(--weld)); transform-origin: left; box-shadow: 0 0 10px rgba(229, 198, 144, .6); opacity: calc(1 - var(--weld) * .75); }
+.work__num { font: 600 11px/1 var(--sans); letter-spacing: .2em; color: var(--or); }
+.work h3 { font: 500 1.5rem/1.1 var(--serif); color: var(--pierre); }
+.work div p { margin-top: 6px; font-size: 14px; color: var(--on-sapin-soft); max-width: 48ch; }
+.work__price { font: 500 1.45rem/1 var(--serif); color: var(--or); white-space: nowrap; text-align: right; }
+.work__price small { font: 600 9.5px/1 var(--sans); letter-spacing: .18em; text-transform: uppercase; opacity: .8; margin: 0 3px; }
+.work:hover h3 { color: var(--or); }
+@media (max-width: 520px) { .work { grid-template-columns: 34px minmax(0, 1fr); } .work__price { grid-column: 2; text-align: left; } }
 
 /* ---------- méthode : engrenages à cliquet ---------- */
 .methode__grid { display: grid; gap: 40px; }

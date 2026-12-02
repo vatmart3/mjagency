@@ -14,7 +14,7 @@ serverless, pour l'envoi du formulaire.
 | `contact.html` | Calendrier de réservation + formulaire |
 | `creation-site-internet-sete.html` *et 3 autres* | Pages locales, générées |
 | `au-bon-pain/` | Site client, servi depuis `/au-bon-pain` |
-| `serrurier/` | Gabarit client (serrurier artisan, 3D + GSAP), servi depuis `/serrurier` |
+| `serrurier/` | Site client Atelier Farrieux (serrurerie & métallerie, 3D + GSAP), servi depuis `/serrurier` |
 
 ## Direction artistique
 

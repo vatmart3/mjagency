@@ -1,6 +1,8 @@
-# Maison Pêne — serrurier artisan (gabarit)
+# Atelier Farrieux — serrurerie & métallerie
 
-Page d'accueil d'un serrurier artisan haut de gamme. HTML / CSS / JS purs, sans build pour
+Page d'accueil de l'Atelier Farrieux, serrurier et métallier artisan : dépannage, serrures,
+blindage, et métallerie sur mesure (portails, garde-corps, grilles, escaliers), appuyés sur plus de
+30 ans de métier et plus de 500 chantiers. HTML / CSS / JS purs, sans build pour
 servir le site. Elle est servie sur `/serrurier/` (`cleanUrls` est déjà actif dans `vercel.json`).
 
 ```
@@ -15,22 +17,25 @@ serrurier/
   build-3d.js                → régénère cylindre.min.js
 ```
 
-## ⚠️ Données d'exemple à remplacer avant mise en ligne
+## ⚠️ Données encore à fournir avant mise en ligne
 
-Le brief laissait l'entreprise en blanc : **tout ce qui suit est fictif** et la page porte
-`<meta name="robots" content="noindex">` tant que ce n'est pas remplacé.
+Confirmé par le client : le **nom** (Atelier Farrieux), les deux métiers (**serrurerie /
+dépannage** et **métallerie**), **plus de 30 ans de métier** et **plus de 500 chantiers**.
+
+Tout le reste est encore un exemple, et la page porte `<meta name="robots" content="noindex">`
+tant que ce n'est pas remplacé :
 
 | Donnée | Valeur d'exemple | Où |
 |---|---|---|
-| Nom | Maison Pêne | `index.html` (titre, textes, JSON-LD), favicon |
 | Téléphone | 04 65 71 20 40 (`+33465712040`), numéro fictif | tous les `tel:`, la FAB, le JSON-LD |
-| Email | contact@maison-pene.fr | `index.html`, `app.js` (formulaire) |
-| Adresse | 14 rue des Serruriers, 34200 Sète | contact, pied de page, JSON-LD |
+| Email | contact@atelier-farrieux.fr | `index.html`, `app.js` (formulaire) |
+| Adresse, ville | 14 rue des Serruriers, 34200 Sète | Hero, contact, pied de page, JSON-LD |
+| Zone d'intervention | Sète, Bassin de Thau, Montpellier | section Zone (cadran et listes) |
 | Note Google | 4,9 / 214 avis | Hero, section Avis |
 | **Avis clients** | six avis rédigés pour la maquette | section Avis — **à remplacer par de vrais avis**, jamais publiés tels quels |
-| Prix « dès » | 89 € à 1 290 € | section Services |
-| Délais, garantie | 30 min, 2 ans | Garanties, zone |
-| Atelier | fondé en 1998, 3 compagnons, A2P | section Atelier |
+| Prix « dès » serrurerie | 89 € à 1 290 € | section Serrurerie |
+| Prix « dès » métallerie | 250 €/ml à 3 500 € | section Métallerie |
+| Délais, garantie | 30 min, 2 ans | Engagements, zone |
 | SIRET | à compléter | pied de page |
 
 Une fois remplacées : retirer `noindex`, et ajouter un `aggregateRating` au JSON-LD seulement
@@ -60,10 +65,14 @@ au bureau (le fût du monogramme), avec sept goupilles qui montent à mesure qu'
   recule. Puis la page s'ouvre en deux battants : « Ouvert, sans casse. »
 - **Engagements** — quatre casiers verrouillés : l'entrée de clé tourne, les deux battants
   s'écartent, le chiffre roule comme un compteur mécanique.
-- **Atelier** — le manifeste s'allume mot à mot ; une planche technique (vue éclatée du cylindre)
+- **Atelier** — le manifeste (dépanner au quotidien, bien faire par métier) s'allume mot à mot ;
+  les compteurs roulent jusqu'à +30 ans et +500 chantiers ; une planche technique (vue éclatée du cylindre)
   se dessine au défilement.
-- **Services** — six colonnes décalées comme des goupilles ; au défilement elles s'alignent sur
+- **Serrurerie & dépannage** — six colonnes décalées comme des goupilles ; au défilement elles s'alignent sur
   une ligne de coupe dorée qui traverse les prix. Survol (ou toucher) : la colonne s'ouvre.
+- **Métallerie** — une planche technique (élévation d'un portillon ferronné, dont les volutes
+  reprennent celles du monogramme) se dessine au défilement ; à côté, six ouvrages avec prix « dès »,
+  chacun « soudé » d'un trait d'or à son apparition. Fond plus sombre, comme la forge.
 - **Méthode** — un engrenage à cliquet avance d'un cran par étape, le pignon suit au bon rapport.
 - **Avis** — note qui roule, étoiles qui se remplissent, deux colonnes d'avis en parallaxe inverse.
 - **Zone** — un cadran généré depuis la liste des villes ; l'aiguille pointe la ville survolée.
@@ -111,6 +120,7 @@ Atelier, à côté de la planche technique.
 ## Reste à faire
 
 - Remplacer les données d'exemple (tableau ci-dessus).
-- Pages À propos, Services, Contact : la navigation pointe pour l'instant vers les sections de
-  l'accueil.
+- Pages À propos, Serrurerie, Métallerie, Contact : la navigation pointe pour l'instant vers les
+  sections de l'accueil.
+- Photos de chantiers de métallerie : elles prendront place à côté de la planche du portillon.
 - Brancher le formulaire sur un envoi serveur.

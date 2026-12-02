@@ -1,4 +1,4 @@
-/* Maison Pêne — interactions.
+/* Atelier Farrieux — interactions.
    GSAP + ScrollTrigger pour tout ce qui bouge, Lenis pour le défilement,
    Cylindre (Three.js, assets/src/cylindre.js) pour la Hero.
 
@@ -256,7 +256,7 @@
     if (!ok) { status.textContent = 'Indiquez au moins votre nom et un numéro où vous rappeler.'; return; }
     var besoin = (form.querySelector('input[name="besoin"]:checked') || {}).value || '';
     var body = 'Nom : ' + nom + '\nTéléphone : ' + tel + '\nVille : ' + form.ville.value.trim() + '\nBesoin : ' + besoin + '\n\n' + form.message.value.trim();
-    window.location.href = 'mailto:contact@maison-pene.fr?subject=' + encodeURIComponent('Demande de devis — ' + besoin) + '&body=' + encodeURIComponent(body);
+    window.location.href = 'mailto:contact@atelier-farrieux.fr?subject=' + encodeURIComponent('Demande de devis — ' + besoin) + '&body=' + encodeURIComponent(body);
     status.textContent = 'Votre messagerie s\'ouvre avec la demande pré-remplie. Nous rappelons sous une heure.';
     if (motion) gsap.fromTo($('.btn__key', form), { rotation: 0 }, { rotation: 90, duration: .5, ease: 'back.out(3)' });
   });
@@ -500,15 +500,21 @@
   $$('.facts .odo, .score .odo').forEach(function (o) {
     ST.create({ trigger: o, start: 'top 88%', once: true, onEnter: function () { rollOdo(o); } });
   });
-  var plate = $('.plate');
-  if (plate) {
+  $$('.plate').forEach(function (plate) {
     gsap.to($$('.plate__draw path, .plate__draw circle', plate), {
       strokeDashoffset: 0, stagger: .06, ease: 'none',
       scrollTrigger: { trigger: plate, start: 'top 85%', end: 'bottom 35%', scrub: 1 },
     });
-    gsap.from('.plate__labels text', { autoAlpha: 0, x: -8, stagger: .1, duration: .8, scrollTrigger: { trigger: plate, start: 'top 55%', once: true } });
-    gsap.fromTo('.plate__svg', { yPercent: 6 }, { yPercent: -4, ease: 'none', scrollTrigger: { trigger: plate, start: 'top bottom', end: 'bottom top', scrub: true } });
-  }
+    gsap.from($$('.plate__labels text', plate), { autoAlpha: 0, x: -8, stagger: .1, duration: .8, scrollTrigger: { trigger: plate, start: 'top 55%', once: true } });
+    gsap.fromTo($('.plate__svg', plate), { yPercent: 6 }, { yPercent: -4, ease: 'none', scrollTrigger: { trigger: plate, start: 'top bottom', end: 'bottom top', scrub: true } });
+  });
+
+  /* ---------- métallerie : chaque ligne est « soudée » d'un trait d'or ---------- */
+  $$('.work').forEach(function (w, i) {
+    gsap.timeline({ scrollTrigger: { trigger: w, start: 'top 88%', once: true } })
+      .fromTo(w, { '--weld': 0 }, { '--weld': 1, duration: .9, ease: 'power3.inOut', delay: (i % 2) * .08 })
+      .from(w.children, { y: 18, autoAlpha: 0, duration: .7, stagger: .06, ease: 'power3.out' }, .25);
+  });
 
   /* ---------- services : les goupilles s'alignent ---------- */
   var bitting = $('.bitting');
@@ -571,8 +577,8 @@
 
   /* ---------- rail, barre mobile ---------- */
   var rail = $('.rail'), railLinks = $$('.rail__nav a'), railPins = $$('.rail__pins i');
-  var navFor = ['accueil', 'garanties', 'atelier', 'services', 'methode', 'avis', 'zone', 'contact'];
-  var navMap = { accueil: 'accueil', garanties: 'accueil', atelier: 'atelier', services: 'services', methode: 'services', avis: 'avis', zone: 'zone', contact: 'contact' };
+  var navFor = ['accueil', 'garanties', 'atelier', 'services', 'metallerie', 'methode', 'avis', 'zone', 'contact'];
+  var navMap = { accueil: 'accueil', garanties: 'accueil', atelier: 'atelier', services: 'services', metallerie: 'metallerie', methode: 'metallerie', avis: 'avis', zone: 'zone', contact: 'contact' };
   function setSection(i) {
     var id = navFor[i];
     railLinks.forEach(function (a) { a.classList.toggle('is-active', a.getAttribute('data-nav') === navMap[id]); });
