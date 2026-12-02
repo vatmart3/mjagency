@@ -78,12 +78,7 @@ if (scene && new URLSearchParams(location.search).has('debug')) window.nacre = {
 if (!scene) {
   doc.classList.add('sans-webgl');
   $('.gl').remove();
-  // l'ongle dessiné rejoint aussi le nuancier
-  const copie = $('.hero__repli').cloneNode(true);
-  copie.innerHTML = copie.innerHTML.replaceAll('Repli', 'Nuancier'); // ses propres dégradés
-  copie.classList.add('nuancier__repli');
-  $('.nuancier__scene').append(copie);
-  Object.assign(copie.style, { position: 'relative', left: 'auto', top: 'auto', transform: 'rotate(-8deg)', margin: '0 auto', display: 'block' });
+  // sans 3D, la liste des couleurs du nuancier suffit
 }
 
 /* ==========================================================================
@@ -137,37 +132,37 @@ function revelerAmande(el, opts = {}) {
 }
 
 /* ==========================================================================
-   L'ongle suit le défilement : positions et vernis par section
+   L'éventail suit le défilement : il se déplie sous le titre du hero, se
+   referme en traversant le manifeste, puis se rouvre d'un coup en arrivant
+   sur « Nos couleurs disponibles ».
    ========================================================================== */
-const POSES = {
-  large: {
-    hero: { x: .44, y: -.04, s: .7, rz: -.34 },
-    manifeste: { x: -.66, y: -.04, s: .54, rz: .34 },
-  },
-  etroit: {
-    hero: { x: .66, y: .3, s: .38, rz: -.3 },
-    manifeste: { x: .66, y: .62, s: .26, rz: .45 },
-  },
-};
-const poses = () => POSES[etroit() ? 'etroit' : 'large'];
+const eventailHero = $('.hero__eventail');
+const eventailSlot = $('.nuancier__eventail');
 
-/* Au nuancier, l'ongle vit dans l'emplacement que lui réserve la mise en page
-   (.nuancier__scene) : il en suit la position à chaque image, et repart avec
-   la section quand elle s'en va. */
-const emplacement = $('.nuancier__scene');
-function poseNuancier() {
-  const r = emplacement.getBoundingClientRect();
-  return {
-    x: ((r.left + r.width / 2) / innerWidth) * 2 - 1,
-    y: 1 - ((r.top + r.height / 2) / innerHeight) * 2,
-    s: Math.min(r.height * .92, r.width * 1.5) / innerHeight,
-    rz: -.06,
+/* Pose d'un éventail posé dans un emplacement : pivot (l'anneau) en haut à
+   gauche, baguettes de l'horizontale à la verticale. Encombrement, en rayons :
+   1,04 de large, 1,16 de haut, pivot à 0,05 du bord gauche et 0,16 du haut. */
+function poseDans(el) {
+  return () => {
+    const r = el.getBoundingClientRect();
+    const R = Math.min(r.width / 1.1, r.height / 1.3); // marge pour l'inclinaison 3D
+    return {
+      x: ((r.left + (r.width - 1.04 * R) / 2 + .05 * R) / innerWidth) * 2 - 1,
+      y: 1 - ((r.top + (r.height - 1.16 * R) / 2 + .16 * R) / innerHeight) * 2,
+      s: R / innerHeight, rz: 0, ouverture: 1,
+    };
   };
 }
+// en traversant le manifeste : refermé, dans la marge
+const TRAVERSEE = {
+  large: { x: -.86, y: .5, s: .36, rz: -.5, ouverture: .08 },
+  etroit: { x: .5, y: .78, s: .2, rz: -.5, ouverture: .08 },
+};
+const CLES = ['x', 'y', 's', 'rz', 'ouverture'];
 
 let reperes = [];            // [{ y, pose }] — positions de défilement clés
-let seuils = {};             // changements de vernis
-let suiviActif = false;      // le défilement pilote l'ongle (après l'intro)
+let finEventail = Infinity;  // au-delà, la 3D s'arrête
+let suiviActif = false;      // le défilement pilote l'éventail
 let choixNuancier = memoire.lire('nacre:teinte');
 
 function mesurer() {
@@ -175,33 +170,15 @@ function mesurer() {
   const vh = innerHeight;
   const hero = haut($('.hero')), mani = haut($('.manifeste')), nuan = haut($('.nuancier'));
   const maniFin = Math.max(mani, mani + $('.manifeste').offsetHeight - vh);
-  const arrivee = Math.max(maniFin + 1, nuan - vh * .1);
-  const p = poses();
+  const arrivee = Math.max(maniFin + 1, nuan - vh * .05);
+  const traversee = TRAVERSEE[etroit() ? 'etroit' : 'large'];
   reperes = [
-    { y: hero, pose: p.hero },
-    { y: mani, pose: p.manifeste },
-    { y: maniFin, pose: p.manifeste },
-    { y: arrivee, pose: poseNuancier },
+    { y: hero, pose: poseDans(eventailHero) },
+    { y: hero + (mani - hero) * .85, pose: traversee },
+    { y: maniFin, pose: traversee },
+    { y: arrivee, pose: poseDans(eventailSlot) },
   ];
-  seuils = {
-    bordeaux: hero + (mani - hero) * .55,
-    chrome: mani + (maniFin - mani) * .62,
-    french: maniFin + (arrivee - maniFin) * .45,
-    fin: Math.max(haut(emplacement) + emplacement.offsetHeight, haut(eventailSlot) + eventailSlot.offsetHeight),
-  };
-}
-
-/* L'éventail occupe son emplacement : pivot (l'anneau) en haut à gauche,
-   baguettes de l'horizontale à la verticale. Son encombrement, en rayons :
-   1,04 de large, 1,16 de haut, le pivot à 0,05 du bord gauche et 0,16 du haut. */
-function placerEventail() {
-  const r = eventailSlot.getBoundingClientRect();
-  const ev = scene.eventail;
-  ev.visible = r.bottom > -120 && r.top < innerHeight + 120;
-  const R = Math.min(r.width / 1.1, r.height / 1.22);
-  ev.x = ((r.left + (r.width - 1.04 * R) / 2 + .05 * R) / innerWidth) * 2 - 1;
-  ev.y = 1 - ((r.top + (r.height - 1.16 * R) / 2 + .16 * R) / innerHeight) * 2;
-  ev.s = R / innerHeight;
+  finEventail = haut(eventailSlot) + eventailSlot.offsetHeight;
 }
 
 const adoucir = gsap.parseEase('sine.inOut');
@@ -212,34 +189,22 @@ function suivre() {
   const der = reperes[reperes.length - 1];
   let pose = lirePose(reperes[0].pose);
   if (y >= der.y) pose = lirePose(der.pose);
-  else {
+  else if (y > reperes[0].y) {
     for (let i = 0; i < reperes.length - 1; i++) {
       if (y >= reperes[i].y && y < reperes[i + 1].y) {
         const a = lirePose(reperes[i].pose), b = lirePose(reperes[i + 1].pose);
         const e = adoucir((y - reperes[i].y) / Math.max(1, reperes[i + 1].y - reperes[i].y));
         pose = {};
-        for (const k of ['x', 'y', 's', 'rz']) pose[k] = a[k] + (b[k] - a[k]) * e;
+        for (const k of CLES) pose[k] = a[k] + (b[k] - a[k]) * e;
         break;
       }
     }
   }
-  Object.assign(scene.pose, pose);
-  placerEventail();
-
-  let cle = 'nude';
-  if (y >= seuils.bordeaux) cle = 'bordeaux';
-  if (y >= seuils.chrome) cle = 'chrome';
-  if (y >= seuils.french) cle = choixNuancier || 'french';
-  vernirOngle(cle);
-
-  scene.activer(y < seuils.fin + 60);
+  Object.assign(scene.eventail, pose, { visible: true });
+  scene.activer(y < finEventail + 60);
 }
 
-let vernisCourant = 'nude';
-function vernirOngle(cle, opts) {
-  if (cle === vernisCourant && !opts?.force) return;
-  vernisCourant = cle;
-  scene?.vernir(cle, opts);
+function afficherTeinteHero(cle) {
   const t = trouverTeinte(cle);
   if (t) $('.hero__teinte').textContent = t.nom;
 }
@@ -249,13 +214,13 @@ function vernirOngle(cle, opts) {
    l'effet de dotation
    ========================================================================== */
 const couleurs = $('.couleurs');
-const eventailSlot = $('.nuancier__eventail');
 function luminance(hex) {
   const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((v) => (v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4));
   return .2126 * r + .7152 * g + .0722 * b;
 }
 
 $('.nuancier__compte').textContent = `${TEINTES.length} teintes`;
+$('.hero__compte').textContent = TEINTES.length;
 couleurs.innerHTML = TEINTES.map((t) => `
   <button type="button" class="couleur" role="radio" aria-checked="false" data-teinte="${t.cle}" aria-label="${t.nom}, ${t.fini}, référence ${t.ref}">
     <span class="couleur__pastille${t.paillettes ? ' couleur__pastille--paillettes' : ''}" style="--c:${t.flacon}"></span>
@@ -277,13 +242,6 @@ function afficherChoix(cle, { annoncer = true } = {}) {
   };
   if (annoncer && !reduit) gsap.timeline().to(res, { opacity: 0, y: -10, duration: .25, ease: 'power2.in', onComplete: maj }).to(res, { opacity: 1, y: 0, duration: .6 });
   else maj();
-  // repli dessiné : l'ongle du nuancier prend la teinte, en dégradé
-  const stops = $$('#vernisNuancier stop');
-  if (stops.length) {
-    const base = gsap.utils.splitColor(t.flacon);
-    const nuance = (k) => `rgb(${base.map((c) => Math.round(Math.min(255, c * k))).join(',')})`;
-    [1.08, 1, .82].forEach((k, i) => stops[i]?.setAttribute('stop-color', nuance(k)));
-  }
 }
 
 function memoriserTeinte(cle) {
@@ -304,7 +262,7 @@ function memoriserTeinte(cle) {
 function choisir(cle) {
   afficherChoix(cle);
   memoriserTeinte(cle);
-  vernirOngle(cle, { force: true });
+  afficherTeinteHero(cle);
 }
 
 couleurs.addEventListener('click', (e) => {
@@ -318,34 +276,22 @@ couleurs.addEventListener('keydown', (e) => {
   n.focus(); n.click(); e.preventDefault();
 });
 
-/* L'éventail : survol (la baguette sort, le curseur dit le nom), clic (on vernit) */
+/* L'éventail : un clic (ou un toucher) sur une capsule choisit la teinte.
+   Aucune animation au survol, seulement la main qui indique que c'est cliquable. */
 if (scene) {
-  const curseur = $('.curseur'), mot = $('.curseur__mot');
-  eventailSlot.addEventListener('pointermove', (e) => {
-    const i = scene.toucher(e.clientX, e.clientY);
-    scene.eventail.survol = i;
-    eventailSlot.style.cursor = i >= 0 ? 'pointer' : 'default';
-    if (curseur) {
-      curseur.classList.toggle('est-cta', i >= 0);
-      if (i >= 0) mot.textContent = TEINTES[i].nom;
-    }
-  });
-  eventailSlot.addEventListener('pointerleave', () => { scene.eventail.survol = -1; curseur?.classList.remove('est-cta'); });
-  eventailSlot.addEventListener('click', (e) => {
-    const i = scene.toucher(e.clientX, e.clientY);
-    if (i < 0) return;
-    choisir(TEINTES[i].cle);
-    if (!reduit) gsap.fromTo(scene.eventail, { ouverture: .92 }, { ouverture: 1, duration: .9, ease: 'elastic.out(1, .5)' });
-  });
-  // l'éventail se déplie quand on arrive sur la section
-  gsap.fromTo(scene.eventail, { ouverture: 0 }, {
-    ouverture: 1, ease: 'none',
-    scrollTrigger: { trigger: eventailSlot, start: 'top 92%', end: 'center 58%', scrub: .9 },
+  [eventailHero, eventailSlot].forEach((zone) => {
+    zone.addEventListener('pointermove', (e) => {
+      zone.style.cursor = scene.toucher(e.clientX, e.clientY) >= 0 ? 'pointer' : 'default';
+    });
+    zone.addEventListener('click', (e) => {
+      const i = scene.toucher(e.clientX, e.clientY);
+      if (i >= 0) choisir(TEINTES[i].cle);
+    });
   });
 }
 
-if (choixNuancier && trouverTeinte(choixNuancier)) { afficherChoix(choixNuancier, { annoncer: false }); memoriserTeinte(choixNuancier); }
-else { choixNuancier = null; afficherChoix('french', { annoncer: false }); }
+if (choixNuancier && trouverTeinte(choixNuancier)) { afficherChoix(choixNuancier, { annoncer: false }); memoriserTeinte(choixNuancier); afficherTeinteHero(choixNuancier); }
+else { choixNuancier = null; afficherChoix('bordeaux', { annoncer: false }); }
 
 /* ==========================================================================
    Manifeste : la phrase se révèle mot à mot
@@ -406,157 +352,69 @@ function gradientRepli(cle) {
 }
 
 /* ==========================================================================
-   Lookbook : défilement horizontal épinglé, filtres
+   Les prestations en images : deux rangs de vignettes qui défilent,
+   construits à partir de la carte (une seule source pour noms et prix)
    ========================================================================== */
-const lookbook = $('.lookbook');
-const piste = $('.lookbook__piste');
-let pisteAnim = null;
-const mm = gsap.matchMedia();
-
-mm.add({ large: '(min-width: 900px)', reduit: '(prefers-reduced-motion: reduce)' }, (ctx) => {
-  const { large } = ctx.conditions;
-  if (ctx.conditions.reduit) return;
-  const images = $$('.piece__img', piste);
-
-  if (large) {
-    lookbook.classList.add('est-epingle');
-    const distance = () => Math.max(0, piste.scrollWidth - innerWidth);
-    pisteAnim = gsap.to(piste, {
-      x: () => -distance(), ease: 'none',
-      scrollTrigger: { trigger: lookbook, start: 'top top', end: () => `+=${distance()}`, pin: true, scrub: .8, invalidateOnRefresh: true, anticipatePin: 1 },
-    });
-    images.forEach((boite) => {
-      const img = $('img', boite);
-      ScrollTrigger.create({
-        trigger: boite, containerAnimation: pisteAnim, start: 'left 92%', once: true,
-        onEnter: () => revelerAmande(boite),
-      });
-      gsap.fromTo(img, { xPercent: -5 }, { xPercent: 5, ease: 'none', scrollTrigger: { trigger: boite, containerAnimation: pisteAnim, start: 'left right', end: 'right left', scrub: true } });
-    });
-  } else {
-    images.forEach((boite) => ScrollTrigger.create({ trigger: lookbook, start: 'top 70%', once: true, onEnter: () => revelerAmande(boite, { delay: .1 }) }));
-  }
-  return () => { lookbook.classList.remove('est-epingle'); pisteAnim = null; images.forEach((b) => { b.style.clipPath = ''; }); };
-});
-
-$$('.filtre').forEach((btn) => btn.addEventListener('click', () => {
-  const f = btn.dataset.filtre;
-  $$('.filtre').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
-  const pieces = $$('.piece:not(.piece--fin)');
-  const montrer = pieces.filter((p) => f === 'tous' || p.dataset.styles.split(' ').includes(f));
-  const changer = () => {
-    pieces.forEach((p) => p.classList.toggle('est-masquee', !montrer.includes(p)));
-    $('.lookbook__vide').hidden = montrer.length > 0;
-    montrer.forEach((p) => { $('.piece__img', p).style.clipPath = 'none'; });
-    ScrollTrigger.refresh();
-    if (pisteAnim) allerA(pisteAnim.scrollTrigger.start, { immediate: true });
-    else piste.scrollTo({ left: 0 });
-    if (!reduit) gsap.fromTo(montrer, { opacity: 0, y: 40 }, { opacity: 1, y: 0, stagger: .06, duration: .9 });
+{
+  const lignes = $$('.carte__ligne');
+  const vignette = (li) => {
+    const a = $('a', li);
+    const nom = $('.carte__nom', li);
+    const photo = li.dataset.photo
+      ? `<img src="${li.dataset.photo}" alt="${nom.textContent.trim()}, réalisation Maison Nacre" loading="lazy">`
+      : `<img data-rendu="${li.dataset.rendu}" alt="${nom.textContent.trim()}, visuel provisoire">`;
+    return `<a class="vignette" href="${a.getAttribute('href')}">
+      <span class="vignette__img">${photo}</span>
+      <span class="vignette__fiche mono"><span>N°${$('.carte__num', li).textContent} — ${li.dataset.duree}</span><span>${li.dataset.prix}</span></span>
+      <span class="vignette__nom">${nom.innerHTML}</span>
+    </a>`;
   };
-  if (reduit) changer();
-  else gsap.to(pieces, { opacity: 0, y: -20, duration: .3, stagger: .02, ease: 'power2.in', onComplete: changer });
-}));
-
-/* ==========================================================================
-   Protocole : quatre étapes, quatre gestes
-   ========================================================================== */
-const labo = $('.labo');
-const gestes = [];
-if (labo) {
-  const vernisRect = $('.labo__vernis', labo);
-  const sel = (s) => $(s, labo);
-  gsap.set(vernisRect, { attr: { y: 440, height: 0 } });
-  gsap.set(sel('.labo__loupe'), { x: 160, y: 200 });
-  gsap.set(sel('.labo__lime'), { x: 200, y: 84, rotation: -6, svgOrigin: '0 0' });
-  gsap.set(sel('.labo__pinceau'), { x: 200, y: 440 });
-
-  // 01 · la loupe balaie l'ongle
-  gestes.push(gsap.timeline({ paused: true, repeat: -1, defaults: { ease: 'sine.inOut' } })
-    .set(vernisRect, { attr: { y: 440, height: 0 } })
-    .to(sel('.labo__loupe'), { opacity: 1, duration: .4 })
-    .to(sel('.labo__loupe'), { x: 240, y: 160, duration: 1.4 })
-    .to(sel('.labo__loupe'), { x: 230, y: 330, duration: 1.4 })
-    .to(sel('.labo__loupe'), { x: 165, y: 280, duration: 1.4 })
-    .to(sel('.labo__loupe'), { x: 160, y: 200, duration: 1.2 }));
-
-  // 02 · la lime va-et-vient, la poussière tombe
-  gestes.push(gsap.timeline({ paused: true, repeat: -1 })
-    .set(vernisRect, { attr: { y: 440, height: 0 } })
-    .to(sel('.labo__lime'), { opacity: 1, duration: .3 })
-    .to(sel('.labo__lime'), { x: 236, duration: .22, ease: 'sine.inOut', yoyo: true, repeat: 9 })
-    .fromTo(sel('.labo__poussiere'), { opacity: 0, y: -260 }, { opacity: .6, y: -230, duration: .5 }, '<.3')
-    .to(sel('.labo__poussiere'), { opacity: 0, y: -140, duration: 1.4, ease: 'power1.in' }, '>')
-    .to({}, { duration: .4 }));
-
-  // 03 · le pinceau monte, le bordeaux le suit
-  gestes.push(gsap.timeline({ paused: true, repeat: -1, repeatDelay: .6 })
-    .set(vernisRect, { attr: { y: 440, height: 0 } })
-    .set(sel('.labo__pinceau'), { x: 200, y: 440 })
-    .to(sel('.labo__pinceau'), { opacity: 1, duration: .3 })
-    .to(sel('.labo__pinceau'), { y: 78, x: 196, duration: 2.2, ease: 'power1.inOut' })
-    .to(vernisRect, { attr: { y: 70, height: 370 }, duration: 2.2, ease: 'power1.inOut' }, '<')
-    .to(sel('.labo__pinceau'), { opacity: 0, y: 40, duration: .4 }));
-
-  // 04 · la lampe s'allume, le top coat brille
-  gestes.push(gsap.timeline({ paused: true, repeat: -1, repeatDelay: .4 })
-    .set(vernisRect, { attr: { y: 70, height: 370 } })
-    .to(sel('.labo__lampe'), { opacity: 1, duration: .4 })
-    .to(sel('.labo__led'), { opacity: 1, duration: .08, repeat: 3, yoyo: true })
-    .to(sel('.labo__led'), { opacity: 1, duration: .1 })
-    .to(sel('.labo__halo'), { opacity: 1, duration: .8, ease: 'power2.out' }, '<')
-    .to({}, { duration: 1.4 })
-    .to([sel('.labo__led'), sel('.labo__halo')], { opacity: 0, duration: .5 })
-    .set(sel('.labo__led'), { opacity: .25 })
-    .fromTo(sel('.labo__reflet'), { opacity: .9, x: -60 }, { x: 320, duration: 1.1, ease: 'power2.inOut' })
-    .set(sel('.labo__reflet'), { opacity: 0 }));
-
-  let courant = -1;
-  const activerEtape = (i) => {
-    if (i === courant) return;
-    courant = i;
-    $$('.etape').forEach((e, j) => e.classList.toggle('est-active', j === i));
-    $('.labo__etape').textContent = `0${i + 1} / 04`;
-    gestes.forEach((g, j) => { if (j !== i) g.pause(0); });
-    gsap.set($$('.labo__outil', labo), { opacity: 0 });
-    gsap.set([sel('.labo__halo'), sel('.labo__poussiere'), sel('.labo__reflet')], { opacity: 0 });
-    if (reduit) {
-      // état final de chaque étape, sans boucle
-      gsap.set(vernisRect, { attr: i >= 2 ? { y: 70, height: 370 } : { y: 440, height: 0 } });
-      gsap.set($$('.labo__outil', labo)[i], { opacity: 1 });
-    } else gestes[i].restart();
-  };
-  // l'étape active se déduit de la position : juste, même après un saut d'ancre
-  const etapes = $$('.etape');
-  ScrollTrigger.create({
-    trigger: '.etapes', start: 'top bottom', end: 'bottom top',
-    onUpdate: () => {
-      let i = 0;
-      etapes.forEach((e, j) => { if (e.getBoundingClientRect().top < innerHeight * .62) i = j; });
-      activerEtape(i);
-    },
-  });
-  activerEtape(0);
+  const moitie = Math.ceil(lignes.length / 2);
+  const [rang1, rang2] = $$('.galerie .defile__piste');
+  rang1.innerHTML = lignes.slice(0, moitie).map(vignette).join('');
+  rang2.innerHTML = lignes.slice(moitie).map(vignette).join('');
 }
 
 /* ==========================================================================
-   Avis : citations qui défilent, accélérées par le défilement
+   Bandes qui défilent (prestations en images, avis) : en boucle,
+   accélérées par le défilement, en pause au survol
    ========================================================================== */
 const defiles = [];
 $$('.defile').forEach((d) => {
   const p = $('.defile__piste', d);
-  p.innerHTML += p.innerHTML.replace(/<blockquote/g, '<blockquote aria-hidden="true"');
+  // une copie pour boucler sans couture, invisible des lecteurs d'écran et du clavier
+  [...p.children].forEach((el) => {
+    const c = el.cloneNode(true);
+    c.setAttribute('aria-hidden', 'true');
+    if (c.matches('a')) c.tabIndex = -1;
+    p.append(c);
+  });
   if (reduit) return;
   const sens = Number(d.dataset.sens);
-  const tw = gsap.fromTo(p, { xPercent: sens > 0 ? 0 : -50 }, { xPercent: sens > 0 ? -50 : 0, duration: 70, ease: 'none', repeat: -1 });
-  defiles.push(tw);
+  const tw = gsap.fromTo(p, { xPercent: sens > 0 ? 0 : -50 }, {
+    xPercent: sens > 0 ? -50 : 0, ease: 'none', repeat: -1,
+    duration: () => Math.max(30, p.scrollWidth / 2 / 55), // ~55 px par seconde
+  });
+  const etat = { tw, pause: false };
+  if (d.classList.contains('galerie__rang')) {
+    d.addEventListener('pointerenter', () => { etat.pause = true; });
+    d.addEventListener('pointerleave', () => { etat.pause = false; });
+  }
+  defiles.push(etat);
 });
-if (lenis && defiles.length) {
+if (defiles.length) {
   let vitesse = 1;
-  lenis.on('scroll', ({ velocity }) => { vitesse = 1 + Math.min(6, Math.abs(velocity) * .25); });
+  lenis?.on('scroll', ({ velocity }) => { vitesse = 1 + Math.min(6, Math.abs(velocity) * .25); });
   gsap.ticker.add(() => {
     vitesse += (1 - vitesse) * .05;
-    defiles.forEach((t) => t.timeScale(vitesse));
+    defiles.forEach((d) => {
+      const cible = d.pause ? 0 : vitesse;
+      d.tw.timeScale(d.tw.timeScale() + (cible - d.tw.timeScale()) * .1);
+    });
   });
+}
+if (!reduit) {
+  gsap.from('.galerie__rang', { opacity: 0, y: 60, stagger: .15, duration: 1.4, scrollTrigger: { trigger: '.galerie', start: 'top 75%', once: true } });
 }
 
 /* ==========================================================================
@@ -730,7 +588,8 @@ document.addEventListener('click', (e) => {
 addEventListener('pageshow', (e) => { if (e.persisted) { trait.style.strokeDashoffset = 1; lenis?.start(); } });
 
 /* ==========================================================================
-   Visuels du lookbook et de la carte : calculés en 3D, ou dessinés en 2D
+   Visuels des prestations (bande d'images et aperçu de la carte) : calculés
+   en 3D, ou dessinés en 2D
    ========================================================================== */
 async function remplirVisuels() {
   const cibles = $$('img[data-rendu]:not([src])');
@@ -797,10 +656,14 @@ function heroEntree(tl, a = 0) {
     .fromTo(nav, { autoAlpha: 0, y: -20 }, { autoAlpha: 1, y: 0, duration: 1.2 }, a + .6);
 }
 
-function ongleEntree(tl, a = 0) {
+/* L'éventail se déplie sous le titre : les baguettes partent l'une après l'autre */
+function eventailEntree(tl, a = 0) {
   if (!scene) return;
-  const p = poses().hero;
-  tl.fromTo(scene.pose, { x: 0, y: 0, s: 0, rz: -1.6, tour: -Math.PI * 1.5 }, { x: p.x, y: p.y, s: p.s, rz: p.rz, tour: 0, duration: 2.2, ease: 'expo.out' }, a);
+  mesurer();
+  suiviActif = true;
+  scene.eventail.entree = 0;
+  suivre();
+  tl.fromTo(scene.eventail, { entree: 0 }, { entree: 1, duration: 2.6, ease: 'expo.out' }, a);
 }
 
 function finArrivee() {
@@ -877,7 +740,7 @@ async function introGoutte() {
     .set('.intro__fond', { autoAlpha: 0 }, impact + .75)
     .set('.gl', { zIndex: 4 }, impact + .75)
     .to(etat, { k: 2.8, duration: 1.5, ease: 'expo.inOut', onUpdate: dessinerAmande }, impact + .8);
-  ongleEntree(tl, impact + 1.05);
+  eventailEntree(tl, impact + 1.05);
   heroEntree(tl, impact + 1.25);
 }
 
@@ -885,13 +748,12 @@ function arriveeVoile() {
   lenis?.stop();
   const tl = gsap.timeline({ onComplete: finArrivee });
   voileSortie();
-  ongleEntree(tl, .3);
+  eventailEntree(tl, .3);
   heroEntree(tl, .35);
 }
 
 window.nacrePret = true; // le script a pris la main : le filet de sécurité de index.html se retire
 if (reduit) {
-  if (scene) { const p = poses().hero; Object.assign(scene.pose, p); }
   finArrivee();
 } else if (doc.classList.contains('arrivee-intro')) {
   introGoutte();

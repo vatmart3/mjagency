@@ -8,7 +8,7 @@ hébergées dans le dossier, aucun CDN.
 maison-nacre/
   index.html              → accueil (première page livrée)
   assets/css/style.css    → charte : couleurs, typographies, grille, composants
-  assets/js/app.js        → défilement, animations, nuancier, carte, lookbook, curseur…
+  assets/js/app.js        → défilement, animations, éventail, carte, bandes d'images, curseur…
   assets/js/scene.js      → la 3D : l'ongle, la goutte de l'intro, le « studio » de rendu
   assets/js/teintes.js    → la liste des vernis, partagée par tout le site
   assets/vendor/          → GSAP 3.15 (+ ScrollTrigger, SplitText), Lenis 1.3, Three.js r187
@@ -33,31 +33,27 @@ sont arrondis (forme amande), tout le reste est net.
 
 Tout est calculé dans le navigateur, sans modèle à télécharger :
 
-- **L'ongle** est une surface paramétrique : un contour amande, une section en lentille
-  (dessus bombé, bord fin), une légère courbe en C. Matériau physique avec vernis
-  (clearcoat) et irisation ; les reflets viennent d'un studio de boîtes à lumière.
-- **Le vernissage** : changer de teinte fait passer un pinceau de la cuticule à la pointe
-  (shader maison). Le métal et la brillance suivent le pinceau : le chrome n'apparaît que
-  là où il est passé.
-- **Le nuancier en éventail** (« Nos couleurs disponibles ») : 22 baguettes d'acrylique
-  transparent montées sur un anneau chromé, une capsule amande vernie au bout de chacune,
-  comme les nuanciers d'atelier. L'éventail se déplie au défilement ; la baguette survolée
-  sort du lot et le curseur affiche le nom de la teinte ; au clic, le grand ongle voisin se
-  vernit dans cette teinte. La liste de pastilles en dessous en est la version clavier et
-  lecteur d'écran (et le repli sans 3D).
-- **Au défilement**, l'ongle quitte le hero, passe dans la marge du manifeste, puis se pose
-  à côté du nuancier. Il se vernit en chemin : nude, bordeaux, chrome, french, ou la teinte
-  choisie par la visiteuse.
+- **Le nuancier en éventail** est la pièce maîtresse : 22 baguettes d'acrylique
+  transparent montées sur un anneau chromé, une capsule ovale vernie au bout de chacune,
+  comme les nuanciers d'atelier. Chaque capsule est une surface calculée (dessus bombé, bord
+  fin), avec un matériau physique : vernis (clearcoat), irisation, chrome, paillettes ; les
+  reflets viennent d'un studio de boîtes à lumière.
+- **Son voyage** : à l'arrivée, l'éventail se déplie sous le titre du hero, baguette après
+  baguette. Au défilement, il se referme et glisse dans la marge du manifeste, puis se
+  rouvre d'un coup en arrivant sur « Nos couleurs disponibles », où il se pose.
+- **Le choix d'une teinte** : un clic ou un toucher sur une capsule la choisit (la capsule
+  sort légèrement de l'éventail). Pas d'animation au survol. La liste de pastilles sous
+  l'éventail en est la version clavier et lecteur d'écran, et le repli sans 3D.
 - **L'intro** (première visite de la session) : une goutte transparente tombe, se teinte de
   bordeaux, s'écrase, s'étale ; la page apparaît dans une amande qui s'ouvre au centre.
   Ensuite, les arrivées d'une page à l'autre passent par le voile nacré.
-- **Les visuels du lookbook et de la carte** sont rendus par le même moteur (quatre
-  ongles en éventail sur fond photo), une fois la page chargée, dans un second contexte
-  WebGL aussitôt libéré.
+- **Les visuels des prestations** (bandes d'images qui défilent, aperçu au survol de la
+  carte) sont rendus par le même moteur, une fois la page chargée, dans un second contexte
+  WebGL aussitôt libéré. Ce sont des **visuels provisoires**, marqués comme tels.
 
 Sur téléphone et sur les petites machines, la 3D est allégée (moins de polygones, densité
-de pixels plafonnée). Sans WebGL, ou si la visiteuse a demandé moins d'animations, un ongle
-dessiné en SVG prend le relais, et les visuels sont dessinés en 2D.
+de pixels plafonnée). Sans WebGL, ou si la visiteuse a demandé moins d'animations, l'éventail
+laisse la place à la liste des couleurs, et les visuels sont dessinés en 2D.
 
 ## Ce que la page fait pour la réservation
 
@@ -66,7 +62,7 @@ dessiné en SVG prend le relais, et les visuels sont dessinés en 2D.
 | Rareté : « Plus que 3 créneaux cette semaine » | hero, réservation, barre mobile |
 | Preuve sociale : note Google, nombre de clientes, avis | hero, avis, juste avant le CTA final |
 | Réciprocité : −10 % sur la première pose, code à copier | section réservation |
-| Objections levées : abîme ? tenue ? casse → retouche offerte 7 jours | FAQ courte, protocole |
+| Objections levées : abîme ? tenue ? casse → retouche offerte 7 jours | FAQ courte |
 | Aversion à la perte : « Ne passez plus vos soirées à refaire votre vernis » | carte, CTA final |
 | Friction minimale : bouton Réserver collant + WhatsApp sur mobile | partout sur mobile |
 | Effet de dotation : la teinte choisie au nuancier est gardée (`localStorage`), affichée au CTA final et passée au lien de réservation (`reservation.html?teinte=bordeaux`) | nuancier → réservation |
@@ -84,7 +80,7 @@ const NACRE = {
 ```
 
 Les teintes (nom, finition, couleur de la pastille, matière, paillettes) se changent dans
-`assets/js/teintes.js`, dans l'ordre de l'éventail : les baguettes, la liste, l'ongle 3D
+`assets/js/teintes.js`, dans l'ordre de l'éventail : les baguettes, la liste
 et les références (01 à 22) suivent. **La liste des 22 teintes est une proposition** : à
 remplacer par les références réellement en stock à l'atelier.
 
@@ -108,9 +104,10 @@ note sera reprise.
 
 ## Les photos
 
-Le lookbook est prêt à recevoir les vraies réalisations : dans `index.html`, renseigner
-le `src` de l'image (et ajuster son `alt`). Une image qui a un `src` n'est plus calculée
-en 3D. Format conseillé : 4:5, 1200 px de large, WebP ou JPEG.
+La bande « Nos prestations en images » est construite à partir de la carte : pour
+remplacer un visuel provisoire par une vraie photo, ajouter `data-photo="assets/img/…"` sur
+la ligne de la carte correspondante (`.carte__ligne`). Format conseillé : 4:5, 1200 px de
+large, WebP ou JPEG. Le nom, la durée et le prix de la vignette viennent de la même ligne.
 Pour un salon d'onglerie, **la photo des vraies poses reste l'argument numéro un** : les
 rendus 3D posent l'univers en attendant, ils ne remplacent pas le travail réel.
 

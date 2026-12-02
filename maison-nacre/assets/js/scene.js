@@ -19,23 +19,24 @@ const BORDEAUX = new Color('#6E1F2B');
    v va de la cuticule (0) à la pointe (1) ; s fait le tour de la section.
    La section est une lentille : dessus bombé, dessous parallèle, bords
    qui se rejoignent — comme un vrai ongle, pas une pastille extrudée. */
-function demiLargeur(v) {
-  const c = .2, corps = .4;
+function demiLargeur(v, ronde = false) {
+  const c = .2, corps = ronde ? .5 : .4;
   let f;
   if (v < c) f = Math.sqrt(1 - ((c - v) / c) ** 2);
   else if (v < corps) f = 1;
+  else if (ronde) f = Math.sqrt(1 - ((v - corps) / (1 - corps)) ** 2); // bout ovale
   else f = Math.cos(((v - corps) / (1 - corps)) * Math.PI / 2) ** .85;
   return f * (1 + .04 * Math.sin(v * Math.PI));
 }
 
-function geometrieOngle({ segV = 150, segS = 96 } = {}) {
+function geometrieOngle({ segV = 150, segS = 96, ronde = false } = {}) {
   const L = 1, W = .27, bombe = .1, epaisseur = .03, courbe = .05;
   const nb = (segV + 1) * (segS + 1);
   const pos = new Float32Array(nb * 3), uv = new Float32Array(nb * 2);
   let p = 0, q = 0;
   for (let i = 0; i <= segV; i++) {
     const v = i / segV;
-    const hw = W * demiLargeur(v);
+    const hw = W * demiLargeur(v, ronde);
     const relatif = hw / W;
     const y = v * L - L / 2;
     const zLong = -courbe * ((v - .3) / .7) ** 2;
@@ -234,7 +235,7 @@ export function creerScene(canvas, { leger = false } = {}) {
   eventail.visible = false;
   scene.add(eventail);
   const geoBaguette = geometrieBaguette();
-  const geoCapsule = geometrieOngle({ segV: 64, segS: 40 });
+  const geoCapsule = geometrieOngle({ segV: 64, segS: 40, ronde: true });
   const matBaguette = new MeshPhysicalMaterial({
     color: 0xffffff, transparent: true, opacity: .13, roughness: .05, metalness: 0,
     clearcoat: 1, clearcoatRoughness: .04, envMap: env, envMapIntensity: 1.8,
@@ -264,7 +265,7 @@ export function creerScene(canvas, { leger = false } = {}) {
   const rayon = new Raycaster(), ndc = new Vector2();
   /* x, y : le pivot (l'anneau), en fraction de l'écran ; s : rayon en fraction de
      la hauteur d'écran ; ouverture : 0 fermé → 1 déployé ; survol / choix : index */
-  const etatEventail = { x: 0, y: 0, s: 0, ouverture: 0, survol: -1, choix: -1, visible: false };
+  const etatEventail = { x: 0, y: 0, s: 0, rz: 0, ouverture: 0, entree: 1, choix: -1, visible: false };
   const ANGLE_HAUT = .16, ANGLE_BAS = -1.62;
 
   /* État public — app.js le tweene avec GSAP, la boucle le lit.
@@ -322,20 +323,20 @@ export function creerScene(canvas, { leger = false } = {}) {
     }
 
     const ev = etatEventail;
-    eventail.visible = ev.visible && ev.s > 0;
+    eventail.visible = ev.visible && ev.s > 0 && ev.entree > .001;
     if (eventail.visible) {
       eventail.position.set(ev.x * lv / 2, ev.y * hv / 2, 0);
-      eventail.scale.setScalar(ev.s * hv / RAYON_EVENTAIL);
-      eventail.rotation.set(-.16 + souris.ly * .1, .2 + souris.lx * .16, Math.sin(t * .4) * .012);
+      eventail.scale.setScalar(ev.s * hv / RAYON_EVENTAIL * (.55 + .45 * ev.entree));
+      eventail.rotation.set(-.16 + souris.ly * .1, .2 + souris.lx * .16, ev.rz + Math.sin(t * .4) * .012);
       const n = baguettes.length - 1;
       baguettes.forEach((b, i) => {
         const k = i / n;
         // les baguettes partent l'une après l'autre, comme un éventail qu'on déplie
-        const cible = MathUtils.clamp(ev.ouverture * 1.35 - k * .35, 0, 1);
+        const cible = MathUtils.clamp(ev.ouverture * ev.entree * 1.35 - k * .35, 0, 1);
         b.ouv += (cible - b.ouv) * .12;
         const o = 1 - (1 - b.ouv) ** 3;
         b.bras.rotation.z = ANGLE_HAUT + (ANGLE_BAS - ANGLE_HAUT) * k * o + Math.sin(t * .7 + i * .5) * .004;
-        const lev = i === ev.survol ? .2 : i === ev.choix ? .12 : 0;
+        const lev = i === ev.choix ? .12 : 0; // seule la teinte choisie sort, pas de réaction au survol
         b.lev += (lev - b.lev) * .14;
         b.glisse.position.x = b.lev;
       });

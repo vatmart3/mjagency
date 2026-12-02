@@ -173,19 +173,9 @@
     <span class="hero__l hero__l--3" aria-hidden="true">remarque.</span>
   </h1>
 
-  <!-- Repli sans WebGL : l'ongle dessiné -->
-  <div class="hero__repli" aria-hidden="true">
-    <svg viewBox="0 0 200 360"><defs>
-      <linearGradient id="vernisRepli" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0" stop-color="#F0D7CB"/><stop offset=".5" stop-color="#E2BBA9"/><stop offset="1" stop-color="#C99682"/>
-      </linearGradient>
-      <linearGradient id="refletRepli" x1="0" y1="0" x2="1" y2="0">
-        <stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
-      </linearGradient></defs>
-      <path d="M100 6 C 150 70 188 150 186 250 C 184 318 150 354 100 354 C 50 354 16 318 14 250 C 12 150 50 70 100 6 Z" fill="url(#vernisRepli)"/>
-      <path d="M70 70 C 60 140 58 220 66 300" stroke="url(#refletRepli)" stroke-width="14" fill="none" stroke-linecap="round" opacity=".8"/>
-    </svg>
-  </div>
+  <!-- Le nuancier en éventail (3D) se déplie ici à l'arrivée, puis rejoint
+       la section « Nos couleurs disponibles » au défilement. -->
+  <div class="hero__eventail" aria-hidden="true"></div>
 
   <div class="hero__cote">
     <p class="hero__chapo">Pose gel, capsules américaines et nail art sur-mesure, au centre-ville de Sète. <em>Une cliente à la fois</em>, des ongles qui tiennent trois à quatre semaines sans abîmer les vôtres.</p>
@@ -204,7 +194,7 @@
   </a>
 
   <p class="hero__fiche mono" aria-hidden="true">
-    <span>Forme — Amande</span><span>Vernis — <b class="hero__teinte">Lait de Nacre</b></span><span>Tenue — 3 à 4 sem.</span>
+    <span>Nuancier — <span class="hero__compte">22</span> teintes</span><span>Teinte — <b class="hero__teinte">Bordeaux Nuit</b></span><span>Tenue — 3 à 4 sem.</span>
   </p>
   <a class="hero__defiler mono" href="#manifeste"><span>Défiler</span><i aria-hidden="true"></i></a>
 </section>
@@ -229,14 +219,12 @@
   <p class="marge mono">N°03 — Nuancier</p>
   <div class="nuancier__tete">
     <h2 class="titre" id="titre-nuancier" data-split>Nos couleurs <em>disponibles.</em></h2>
-    <p class="nuancier__aide"><b class="nuancier__compte">22 teintes</b> en gel et semi-permanent, toujours en stock à l'atelier. Touchez une capsule du nuancier : l'ongle se vernit sous vos yeux, et votre choix vous suit jusqu'à la réservation.</p>
+    <p class="nuancier__aide"><b class="nuancier__compte">22 teintes</b> en gel et semi-permanent, toujours en stock à l'atelier. Touchez une capsule du nuancier pour la choisir : votre teinte vous suit jusqu'à la réservation.</p>
   </div>
 
   <!-- L'éventail est dessiné en 3D par scene.js dans cet emplacement ; la liste
        .couleurs plus bas en est la version accessible (clavier, lecteur d'écran). -->
   <div class="nuancier__eventail" aria-hidden="true"></div>
-
-  <div class="nuancier__scene" aria-hidden="true"></div>
 
   <div class="nuancier__resultat" aria-live="polite">
     <p class="mono nuancier__ref"><span class="nuancier__code">Réf. 06</span> — <span class="nuancier__fini">French classique</span></p>
@@ -365,171 +353,28 @@
   </div>
 </section>
 
-<!-- ───────────── 05 · Lookbook ───────────── -->
-<section class="lookbook" id="lookbook" aria-labelledby="titre-lookbook">
-  <div class="lookbook__tete">
-    <p class="mono lookbook__num">N°05 — Lookbook</p>
-    <h2 class="titre" id="titre-lookbook" data-split>Le <em>lookbook.</em></h2>
-    <div class="filtres" role="group" aria-label="Filtrer par style">
-      <button type="button" class="filtre mono" aria-pressed="true" data-filtre="tous">Tous</button>
-      <button type="button" class="filtre mono" aria-pressed="false" data-filtre="nude">Nude</button>
-      <button type="button" class="filtre mono" aria-pressed="false" data-filtre="french">French</button>
-      <button type="button" class="filtre mono" aria-pressed="false" data-filtre="chrome">Chrome</button>
-      <button type="button" class="filtre mono" aria-pressed="false" data-filtre="art">Nail art</button>
-      <button type="button" class="filtre mono" aria-pressed="false" data-filtre="mariee">Mariée</button>
-    </div>
+<!-- ───────────── 05 · Les prestations en images ───────────── -->
+<section class="galerie" id="galerie" aria-labelledby="titre-galerie">
+  <div class="galerie__tete">
+    <p class="mono galerie__num">N°05 — En images</p>
+    <h2 class="titre" id="titre-galerie" data-split>Nos prestations <em>en images.</em></h2>
+    <p class="galerie__chapo">Du semi-permanent au forfait mariée, chaque prestation de la carte, en un coup d'œil. <span class="provisoire">Visuels provisoires</span></p>
   </div>
-
-  <div class="lookbook__piste">
-    <!-- Chaque réalisation : data-styles pour le filtre, data-rendu pour l'image
-         calculée en 3D tant qu'il n'y a pas de photo. Pour une vraie photo,
-         renseigner src (et garder alt) : le rendu 3D ne s'applique plus. -->
-    <figure class="piece" data-styles="nude">
-      <div class="piece__img"><img data-rendu="nude" alt="Ongles amande en gel nude laiteux, finition brillante"></div>
-      <figcaption><span class="mono">N°01 — Nude — Gainage gel</span><b><em>Lait</em> de Nacre</b></figcaption>
-    </figure>
-    <figure class="piece" data-styles="french mariee">
-      <div class="piece__img"><img data-rendu="babyboomer" alt="Baby boomer, dégradé du rose au blanc sur ongles amande"></div>
-      <figcaption><span class="mono">N°02 — French — Baby boomer</span><b>Brume <em>de Thau</em></b></figcaption>
-    </figure>
-    <figure class="piece" data-styles="chrome">
-      <div class="piece__img"><img data-rendu="chrome" alt="Ongles amande effet chrome argenté, reflets miroir"></div>
-      <figcaption><span class="mono">N°03 — Chrome — Capsules</span><b>Chrome <em>Lune</em></b></figcaption>
-    </figure>
-    <figure class="piece" data-styles="art">
-      <div class="piece__img"><img data-rendu="art-or" alt="Nail art : fines lignes dorées sur base nude"></div>
-      <figcaption><span class="mono">N°04 — Nail art — Lignes or</span><b>Fil <em>d'or</em></b></figcaption>
-    </figure>
-    <figure class="piece" data-styles="french">
-      <div class="piece__img"><img data-rendu="french-bordeaux" alt="French fine bordeaux sur ongles amande nude"></div>
-      <figcaption><span class="mono">N°05 — French — Micro bordeaux</span><b>French <em>Nuit</em></b></figcaption>
-    </figure>
-    <figure class="piece" data-styles="nude">
-      <div class="piece__img"><img data-rendu="rose" alt="Ongles amande rose thé, semi-permanent brillant"></div>
-      <figcaption><span class="mono">N°06 — Nude — Semi-permanent</span><b>Rose <em>Thé</em></b></figcaption>
-    </figure>
-    <figure class="piece" data-styles="chrome mariee">
-      <div class="piece__img"><img data-rendu="opale" alt="Ongles nacrés opalescents, reflets irisés"></div>
-      <figcaption><span class="mono">N°07 — Chrome — Effet perle</span><b>Nacre <em>Opale</em></b></figcaption>
-    </figure>
-    <figure class="piece" data-styles="art">
-      <div class="piece__img"><img data-rendu="art-points" alt="Nail art : constellation de points dorés sur fond encre"></div>
-      <figcaption><span class="mono">N°08 — Nail art — Constellation</span><b>Nuit <em>sur l'étang</em></b></figcaption>
-    </figure>
-    <figure class="piece" data-styles="mariee french">
-      <div class="piece__img"><img data-rendu="french" alt="French manucure classique blanche, ongles amande"></div>
-      <figcaption><span class="mono">N°09 — Mariée — French classique</span><b>Oui, <em>je le veux</em></b></figcaption>
-    </figure>
-    <figure class="piece" data-styles="art">
-      <div class="piece__img"><img data-rendu="art-marbre" alt="Nail art effet marbre blanc veiné de gris et d'or"></div>
-      <figcaption><span class="mono">N°10 — Nail art — Marbre</span><b>Marbre <em>Saint-Clair</em></b></figcaption>
-    </figure>
-    <div class="piece piece--fin">
-      <p class="mono">Un style vous plaît ?</p>
-      <p class="piece__appel">Montrez-le <em>au rendez-vous.</em></p>
-      <a class="bouton bouton--vernis" href="reservation.html" data-magnet data-cursor="Réserver"><span class="bouton__txt">Réserver ce style</span><span class="bouton__fleche" aria-hidden="true">→</span></a>
-      <a class="lien-fleche" href="lookbook.html">Tout le lookbook <span aria-hidden="true">→</span></a>
-    </div>
+  <!-- Les vignettes sont construites par app.js à partir de la carte (#prestations) :
+       nom, durée, prix et visuel ne s'écrivent qu'à un seul endroit. Pour mettre
+       une vraie photo, renseigner data-photo="assets/img/…" sur la ligne de la carte. -->
+  <div class="defile galerie__rang" data-sens="1"><div class="defile__piste"></div></div>
+  <div class="defile galerie__rang" data-sens="-1"><div class="defile__piste"></div></div>
+  <div class="galerie__pied">
+    <p>Une prestation vous tente ? <b>Ne passez plus vos soirées à refaire votre vernis.</b></p>
+    <a class="bouton bouton--vernis" href="reservation.html" data-magnet data-cursor="Réserver"><span class="bouton__txt">Réserver une prestation</span><span class="bouton__fleche" aria-hidden="true">→</span></a>
   </div>
-  <p class="lookbook__vide mono" hidden>Aucune réalisation dans ce style pour l'instant.</p>
 </section>
 
-<!-- ───────────── 06 · Protocole ───────────── -->
-<section class="protocole" id="protocole" aria-labelledby="titre-protocole">
-  <p class="marge mono">N°06 — Le protocole</p>
-  <div class="protocole__grille">
-    <div class="protocole__scene" aria-hidden="true">
-      <svg class="labo" viewBox="0 0 400 480">
-        <defs>
-          <linearGradient id="chromeLabo" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0" stop-color="#A8A8A8"/><stop offset=".5" stop-color="#FFFFFF"/><stop offset="1" stop-color="#A8A8A8"/>
-          </linearGradient>
-          <linearGradient id="ongleNu" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#F4E3DA"/><stop offset="1" stop-color="#E8CFC2"/>
-          </linearGradient>
-          <linearGradient id="brillance" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
-          </linearGradient>
-          <radialGradient id="halo" cx=".5" cy=".5" r=".5">
-            <stop offset="0" stop-color="#C9B7EC" stop-opacity=".75"/><stop offset="1" stop-color="#C9B7EC" stop-opacity="0"/>
-          </radialGradient>
-          <clipPath id="formeOngle"><path d="M200 70 C 262 140 292 220 290 320 C 288 392 252 432 200 432 C 148 432 112 392 110 320 C 108 220 138 140 200 70 Z"/></clipPath>
-        </defs>
-        <!-- grille de labo -->
-        <g class="labo__grille" stroke="#141212" stroke-opacity=".08">
-          <path d="M0 120H400M0 240H400M0 360H400M100 0V480M200 0V480M300 0V480"/>
-        </g>
-        <!-- halo UV -->
-        <circle class="labo__halo" cx="200" cy="260" r="200" fill="url(#halo)" opacity="0"/>
-        <!-- l'ongle -->
-        <path class="labo__ongle" d="M200 70 C 262 140 292 220 290 320 C 288 392 252 432 200 432 C 148 432 112 392 110 320 C 108 220 138 140 200 70 Z" fill="url(#ongleNu)" stroke="#141212" stroke-opacity=".15"/>
-        <g clip-path="url(#formeOngle)">
-          <rect class="labo__vernis" x="100" y="70" width="200" height="370" fill="#6E1F2B"/>
-          <rect class="labo__reflet" x="60" y="60" width="60" height="400" fill="url(#brillance)" transform="skewX(-14)" opacity="0"/>
-          <g class="labo__poussiere" fill="#141212" opacity="0">
-            <circle cx="150" cy="420" r="1.6"/><circle cx="170" cy="428" r="1.2"/><circle cx="230" cy="424" r="1.4"/><circle cx="252" cy="416" r="1"/><circle cx="200" cy="430" r="1.3"/>
-          </g>
-        </g>
-        <!-- 1 · diagnostic : loupe -->
-        <g class="labo__outil labo__loupe" opacity="0">
-          <circle cx="0" cy="0" r="46" fill="#fff" fill-opacity=".25" stroke="url(#chromeLabo)" stroke-width="6"/>
-          <path d="M33 33 L72 72" stroke="#141212" stroke-width="9" stroke-linecap="round"/>
-          <path d="M-20 -6 h40 M0 -26 v40" stroke="#6E1F2B" stroke-width="1.5"/>
-        </g>
-        <!-- 2 · préparation : lime -->
-        <g class="labo__outil labo__lime" opacity="0">
-          <rect x="-110" y="-9" width="220" height="18" fill="#EADCD3" stroke="#141212" stroke-opacity=".35"/>
-          <path d="M-100 -9 V9 M-80 -9 V9 M-60 -9 V9 M-40 -9 V9 M-20 -9 V9 M0 -9 V9 M20 -9 V9 M40 -9 V9 M60 -9 V9 M80 -9 V9 M100 -9 V9" stroke="#141212" stroke-opacity=".12"/>
-        </g>
-        <!-- 3 · pose : pinceau -->
-        <g class="labo__outil labo__pinceau" opacity="0">
-          <rect x="-7" y="-150" width="14" height="90" fill="#141212"/>
-          <rect x="-9" y="-66" width="18" height="30" fill="url(#chromeLabo)"/>
-          <path d="M-9 -36 C -10 -10 -4 4 0 10 C 4 4 10 -10 9 -36 Z" fill="#6E1F2B"/>
-        </g>
-        <!-- 4 · finition : lampe UV -->
-        <g class="labo__outil labo__lampe" opacity="0">
-          <path d="M40 40 C 60 -10 340 -10 360 40 L 360 58 L 40 58 Z" fill="#F5F0EA" stroke="#141212" stroke-opacity=".3"/>
-          <rect class="labo__led" x="70" y="52" width="260" height="5" fill="#B9A6E8" opacity=".25"/>
-        </g>
-      </svg>
-      <ul class="labo__mesures mono">
-        <li class="labo__mesure"><span>Forme</span><b>Amande</b></li>
-        <li class="labo__mesure"><span>Ongle naturel</span><b>Sain</b></li>
-        <li class="labo__mesure"><span>Étape</span><b class="labo__etape">01 / 04</b></li>
-      </ul>
-    </div>
-
-    <ol class="etapes">
-      <li class="etape" data-etape-proto="0">
-        <p class="etape__num mono">01 — Diagnostic · 5 min</p>
-        <h3 class="etape__titre">Diagnostic</h3>
-        <p>On regarde vos ongles avant de parler couleur : leur épaisseur, leur forme, votre rythme de vie. C'est là que se décide la technique juste, pas la plus chère.</p>
-      </li>
-      <li class="etape" data-etape-proto="1">
-        <p class="etape__num mono">02 — Préparation · 15 min</p>
-        <h3 class="etape__titre">Préparation</h3>
-        <p>Cuticules repoussées en douceur, surface matifiée sans creuser. Une lime neuve, ouverte devant vous, qui repart avec vous.</p>
-      </li>
-      <li class="etape" data-etape-proto="2">
-        <p class="etape__num mono">03 — Pose · 45 min</p>
-        <h3 class="etape__titre">Pose</h3>
-        <p>Gel HEMA-free posé en couches fines, construit pour suivre la courbe naturelle de l'ongle. Rien de massif, rien qui se voit à un mètre — sauf la couleur.</p>
-      </li>
-      <li class="etape" data-etape-proto="3">
-        <p class="etape__num mono">04 — Finition · 10 min</p>
-        <h3 class="etape__titre">Finition</h3>
-        <p>Catalyse sous lampe, top coat miroir, huile pour les cuticules. Vous repartez avec des mains impeccables, et rien à y penser pendant trois à quatre semaines.</p>
-      </li>
-    </ol>
-  </div>
-  <p class="protocole__pied">Un ongle casse dans les sept jours ? <b>La retouche est offerte.</b> <a class="lien-fleche" href="reservation.html" data-cursor="Réserver">Prendre rendez-vous <span aria-hidden="true">→</span></a></p>
-</section>
-
-<!-- ───────────── 07 · Avis ───────────── -->
+<!-- ───────────── 06 · Avis ───────────── -->
 <section class="avis" id="avis" aria-labelledby="titre-avis">
   <div class="avis__tete">
-    <p class="mono">N°07 — Elles en parlent</p>
+    <p class="mono">N°06 — Elles en parlent</p>
     <h2 class="titre" id="titre-avis" data-split><span data-nacre="note">4,9</span><em>/5</em> sur Google.</h2>
     <p class="avis__note mono">★★★★★ · <span data-nacre="clientes">600</span>+ clientes · Sète &amp; bassin de Thau</p>
   </div>
@@ -551,9 +396,9 @@
   <p class="avis__pied"><a class="lien-fleche" href="reservation.html" data-cursor="Réserver">À votre tour <span aria-hidden="true">→</span></a></p>
 </section>
 
-<!-- ───────────── 08 · La prothésiste ───────────── -->
+<!-- ───────────── 07 · La prothésiste ───────────── -->
 <section class="prothesiste" id="prothesiste" aria-labelledby="titre-prothesiste">
-  <p class="marge mono">N°08 — La prothésiste</p>
+  <p class="marge mono">N°07 — La prothésiste</p>
   <div class="prothesiste__grille">
     <figure class="portrait">
       <div class="portrait__cadre">
@@ -581,7 +426,7 @@
 
 <!-- ───────────── FAQ courte ───────────── -->
 <section class="faq" id="faq" aria-labelledby="titre-faq">
-  <p class="marge mono">N°09 — Questions</p>
+  <p class="marge mono">N°08 — Questions</p>
   <div class="faq__grille">
     <h2 class="titre titre--moyen" id="titre-faq" data-split>Vos <em>questions,</em> nos réponses.</h2>
     <div class="faq__liste">
@@ -616,7 +461,7 @@
   </svg>
 
   <div class="reserver__contenu">
-    <p class="mono reserver__num">N°10 — Réservation</p>
+    <p class="mono reserver__num">N°09 — Réservation</p>
     <h2 class="reserver__titre" id="titre-reserver" data-split>Ne passez plus vos soirées à <em>refaire</em> votre vernis.</h2>
 
     <div class="reserver__bas">
