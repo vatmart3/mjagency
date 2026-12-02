@@ -47,8 +47,7 @@ avec la vraie note Google.
 Sapin `#183630` domine (Hero, feuilles fortes, pied de page), Pierre `#E3DAC9` respire, Or sablé
 `#E5C690` n'est qu'un accent : filets, chiffres, appels — jamais en aplat, et jamais en texte sur
 la pierre (contraste insuffisant). Titres en Cormorant Garamond, texte en Manrope, petites
-capitales espacées, parfois verticales comme les codes couleur de la charte (repris dans le pied
-de page).
+capitales espacées, parfois verticales comme les codes couleur de la charte.
 
 Les sections sont des **feuilles** aux coins arrondis d'un seul côté : chacune reste collée en bas
 de l'écran pendant que la suivante glisse par-dessus, recule et s'assombrit. Les boutons sont
