@@ -6511,3 +6511,112 @@ main > section:first-of-type .rs > *{
      ferait descendre la bascule au milieu de la dernière carte. */
   .av5__l{margin-bottom:calc(-1 * clamp(36px,6vh,56px))}
 }
+
+/* =========================================================
+   LE BANDEAU FINAL A UN VISAGE
+
+   La page se terminait sur un bloc de texte. La mise en page de
+   référence finit sur un bandeau sombre à image pleine hauteur, et
+   c'est le dernier de ses dispositifs qui manquait ici.
+
+   L'image n'est pas une photographie d'illustration : ce sont les deux
+   portraits de l'agence. « Un seul interlocuteur » est l'argument que
+   ce site répète le plus souvent et il n'avait aucune preuve — les
+   portraits existaient dans le dépôt mais ne paraissaient sur l'accueil
+   qu'en pastilles de 74 px au milieu d'une autre section. Un argument
+   sur l'humain sans visage, c'est un argument qu'on ne croit pas.
+
+   POURQUOI LES PHOTOGRAPHIES TOUCHENT LE BORD BAS
+
+   Une image posée avec sa marge en bas d'une section se lit comme une
+   vignette ; la même image coupée par le bord se lit comme un décor.
+   C'est tout l'écart entre « on a mis une photo » et « la page est
+   composée autour ». Le padding du bas de la section est donc remis à
+   zéro, et c'est la colonne de texte qui porte sa propre respiration —
+   sinon le texte se collerait au pied de page.
+   ========================================================= */
+.appel{padding-bottom:0}
+.appel__in{align-items:end}
+/* La colonne de texte garde la respiration que la section a perdue. */
+.appel__txt{padding-bottom:var(--sec)}
+
+.appel__ph{align-self:end;min-width:0}
+.appel__ph-t{
+  margin:0 0 14px;
+  font-family:var(--titre);font-size:13px;font-weight:600;
+  letter-spacing:.09em;text-transform:uppercase;
+  color:#C4B5FD;
+}
+.appel__ph-d{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:clamp(10px,1.2vw,18px);
+  align-items:end;
+}
+.appel__ph-f{margin:0;position:relative;min-width:0}
+.appel__ph-f img{
+  display:block;width:100%;height:auto;
+  /* Arrondi en haut seulement : le bas est coupé par le bord de la
+     section, et un coin arrondi contre un bord droit laisse voir un
+     petit triangle de fond qui trahit le procédé. */
+  border-radius:var(--radius) var(--radius) 0 0;
+}
+/* Le prénom est posé SUR la photographie, en bas, sur un voile sombre :
+   sous l'image il aurait fallu de la place, et la place est justement
+   ce qu'on vient de retirer. */
+.appel__ph-f figcaption{
+  position:absolute;left:0;right:0;bottom:0;
+  padding:26px 14px 12px;
+  font-family:var(--titre);font-size:15px;font-weight:600;
+  color:#FFFFFF;
+  /* Le voile était à .82/.90. Relevé sur la photographie réelle : le
+     prénom de Mathéïs ressortait à 4,76:1 — au-dessus du seuil de
+     4,5:1, mais de si peu qu'une photographie un peu plus claire le
+     ferait passer dessous. Le fond de son portrait est plus lumineux
+     que celui de l'autre, qui est à 10,86:1.
+
+     On ne règle pas un contraste à la marge en espérant que la
+     prochaine photo sera sombre. Le voile monte, et il devient opaque
+     plus tôt : le texte est posé dans le tiers bas, c'est là qu'il doit
+     être couvert. Mesuré de nouveau après coup. */
+  background:linear-gradient(180deg, rgba(10,9,18,0) 0%, rgba(10,9,18,.55) 42%, rgba(10,9,18,.93) 72%, rgba(10,9,18,.97) 100%);
+}
+
+@media (max-width:1000px){
+  /* En dessous, la grille du bandeau passe sur une colonne : les
+     portraits se retrouveraient pleine largeur, soit deux visages de
+     500 px de haut juste avant le pied de page. On les borne. */
+  .appel__ph{max-width:34rem;margin-inline:auto;width:100%}
+  .appel__txt{padding-bottom:var(--s5)}
+}
+@media (max-width:560px){
+  .appel__ph-t{text-align:center}
+  .appel__ph-f figcaption{font-size:14px;padding:22px 11px 10px}
+}
+
+/* Deux retouches relevées sur capture.
+
+   1. La liste des engagements est passée dans la colonne de texte, et
+      elle est arrivée collée sous la ligne des communes — « et le reste
+      de l'Hérault », souligné, touchait la première carte. Elle avait
+      sa respiration quand elle était seule dans sa colonne ; elle ne
+      l'a plus. On la lui redonne.
+
+   2. Les portraits ne faisaient que 291 px de haut, alignés en bas d'une
+      colonne beaucoup plus haute : le dispositif marchait mais laissait
+      un grand vide au-dessus. On les allonge en les recadrant — le bas
+      de la veste est coupé, ce qui est sans conséquence sur un portrait
+      de buste, et object-position ancre le haut pour que les visages ne
+      bougent pas. L'image devient plus haute que large, ce qui est le
+      format du dispositif. */
+.appel__txt .appel__l{margin-top:var(--s5)}
+.appel__ph-f img{
+  aspect-ratio:3 / 4.6;
+  object-fit:cover;
+  object-position:50% 0%;
+}
+@media (max-width:1000px){
+  /* Sur une seule colonne, un portrait très allongé occuperait tout
+     l'écran juste avant le pied de page. On revient au cadrage natif. */
+  .appel__ph-f img{aspect-ratio:3 / 4}
+  .appel__txt .appel__l{margin-top:var(--s4)}
+}
