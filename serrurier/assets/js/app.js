@@ -76,80 +76,17 @@
   }
 
   /* ------------------------------------------------------------
-     Cadran de la zone d'intervention (généré depuis la liste)
+     Les villes du pied de page servent aussi au formulaire de devis
      ------------------------------------------------------------ */
   var NS = 'http://www.w3.org/2000/svg';
-  var dialSvg = $('.dial__svg');
-  var RINGS = [70, 114, 156];
-  var needle = null, needleAngle = { a: 0, r: 0 };
   function svgEl(tag, attrs, parent) {
     var e = d.createElementNS(NS, tag);
     for (var k in attrs) e.setAttribute(k, attrs[k]);
     if (parent) parent.appendChild(e);
     return e;
   }
-  if (dialSvg) {
-    var bezel = svgEl('g', { 'class': 'bezel-g' }, dialSvg);
-    svgEl('circle', { r: 178, 'class': 'bezel' }, bezel);
-    for (var t = 0; t < 72; t++) {
-      var a = t * 5 * Math.PI / 180, major = t % 6 === 0;
-      var r1 = 178, r2 = major ? 190 : 184;
-      svgEl('line', { x1: r1 * Math.sin(a), y1: -r1 * Math.cos(a), x2: r2 * Math.sin(a), y2: -r2 * Math.cos(a), 'class': 'tick' + (major ? ' tick--major' : '') }, bezel);
-    }
-    [['N', 0], ['E', 90], ['S', 180], ['O', 270]].forEach(function (c) {
-      var a = c[1] * Math.PI / 180;
-      var tx = svgEl('text', { x: 202 * Math.sin(a), y: -202 * Math.cos(a), 'class': 'cardinal' }, bezel);
-      tx.textContent = c[0];
-    });
-    RINGS.forEach(function (r, i) { svgEl('circle', { r: r, 'class': 'ring-c ring-c--' + i }, dialSvg); });
-    needle = svgEl('g', { 'class': 'needle-g' }, dialSvg);
-    var needleLine = svgEl('line', { x1: 0, y1: 0, x2: 0, y2: -RINGS[0], 'class': 'needle' }, needle);
-    var needleTip = svgEl('circle', { cx: 0, cy: -RINGS[0], r: 3, 'class': 'needle-tip' }, needle);
-    svgEl('circle', { r: 7, 'class': 'home' }, dialSvg);
-    svgEl('circle', { r: 13, fill: 'none', stroke: '#E5C690', 'stroke-opacity': .4 }, dialSvg);
-
-    var cityNodes = new Map();
-    $$('.cities li').forEach(function (li) {
-      var ring = Number(li.getAttribute('data-ring'));
-      if (ring < 0) { cityNodes.set(li, null); return; }
-      var b = Number(li.getAttribute('data-bearing')) * Math.PI / 180;
-      var r = RINGS[ring];
-      var x = r * Math.sin(b), y = -r * Math.cos(b);
-      var g = svgEl('g', { 'class': 'city' }, dialSvg);
-      svgEl('circle', { cx: x, cy: y, r: 4 }, g);
-      var right = x >= -2;
-      var tx = svgEl('text', { x: x + (right ? 9 : -9), y: y + 3, 'text-anchor': right ? 'start' : 'end' }, g);
-      tx.textContent = li.getAttribute('data-short') || li.textContent;
-      cityNodes.set(li, g);
-    });
-
-    var read = $('.dial__read');
-    var setCity = function (li) {
-      cityNodes.forEach(function (g, k) { k.classList.toggle('is-hot', k === li); if (g) g.classList.toggle('is-hot', k === li); });
-      var ring = Number(li.getAttribute('data-ring'));
-      var bearing = Number(li.getAttribute('data-bearing'));
-      var len = ring < 0 ? 0 : RINGS[ring];
-      var time = li.closest('.ring').querySelector('h3 span').textContent;
-      $('strong', read).textContent = time;
-      $('span', read).textContent = li.textContent;
-      var apply = function () {
-        needle.setAttribute('transform', 'rotate(' + needleAngle.a + ')');
-        needleLine.setAttribute('y2', -needleAngle.r);
-        needleTip.setAttribute('cy', -needleAngle.r);
-      };
-      if (motion) gsap.to(needleAngle, { a: bearing, r: len, duration: .9, ease: 'back.out(1.8)', onUpdate: apply });
-      else { needleAngle.a = bearing; needleAngle.r = len; apply(); }
-    };
-    $$('.cities li').forEach(function (li) {
-      li.addEventListener('mouseenter', function () { setCity(li); });
-      li.addEventListener('click', function () { setCity(li); });
-    });
-    setCity($('.cities li'));
-
-    // les villes servent aussi au formulaire
-    var dl = $('#villes');
-    if (dl) $$('.cities li').forEach(function (li) { var o = d.createElement('option'); o.value = li.textContent; dl.appendChild(o); });
-  }
+  var villes = $('#villes');
+  if (villes) $$('.footer__zone li').forEach(function (li) { var o = d.createElement('option'); o.value = li.textContent; villes.appendChild(o); });
 
   /* ------------------------------------------------------------
      Engrenages de la méthode
@@ -488,7 +425,7 @@
       scrollTrigger: { trigger: el, start: 'top 82%', end: 'bottom 42%', scrub: .6 },
     });
   });
-  $$('.head__aside, .atelier__cols, .cta-row, .fineprint, .rings, .coords, .bigtel, .zone .lead, .steps').forEach(function (el) {
+  $$('.head__aside, .atelier__cols, .cta-row, .fineprint, .coords, .bigtel, .apercu .lead, .steps').forEach(function (el) {
     gsap.from(el, { y: 36, autoAlpha: 0, duration: 1.1, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 90%', toggleActions: 'play none none none' } });
   });
 
@@ -577,10 +514,17 @@
   gsap.from('.review', { y: 40, autoAlpha: 0, duration: 1, stagger: .08, ease: 'power3.out', scrollTrigger: { trigger: '.reviews', start: 'top 85%', toggleActions: 'play none none none' } });
   gsap.from('.score__fill', { width: '0%', duration: 1.6, ease: 'power3.inOut', scrollTrigger: { trigger: '.score', start: 'top 85%', toggleActions: 'play none none none' } });
 
-  /* ---------- zone : le cadran tourne avec la page ---------- */
-  if (dialSvg) {
-    gsap.fromTo('.bezel-g', { rotation: 24 }, { rotation: -24, ease: 'none', svgOrigin: '0 0', scrollTrigger: { trigger: '.dial', start: 'top bottom', end: 'bottom top', scrub: true } });
-    gsap.from('.dial .city', { autoAlpha: 0, scale: .4, svgOrigin: '0 0', duration: .9, stagger: .04, ease: 'back.out(2)', scrollTrigger: { trigger: '.dial', start: 'top 75%', toggleActions: 'play none none none' } });
+  /* ---------- appel vers les réalisations : deux bandes de mots qui se croisent ---------- */
+  var bands = $$('.apercu__band');
+  if (bands.length) {
+    gsap.fromTo(bands[0], { xPercent: 0 }, { xPercent: -28, ease: 'none', scrollTrigger: { trigger: '.apercu', start: 'top bottom', end: 'bottom top', scrub: .6 } });
+    if (bands[1]) gsap.fromTo(bands[1], { xPercent: -28 }, { xPercent: 0, ease: 'none', scrollTrigger: { trigger: '.apercu', start: 'top bottom', end: 'bottom top', scrub: .6 } });
+    gsap.from('.bigbtn', { y: 50, scale: .92, autoAlpha: 0, duration: 1.1, ease: 'back.out(1.6)', scrollTrigger: { trigger: '.bigbtn', start: 'top 90%', toggleActions: 'play none none none' } });
+  }
+  var showcase = $('.showcase');
+  if (showcase) {
+    gsap.from(showcase, { y: 70, autoAlpha: 0, duration: 1.2, ease: 'power4.out', scrollTrigger: { trigger: showcase, start: 'top 88%', toggleActions: 'play none none none' } });
+    gsap.from($$('.showcase__list > span', showcase), { x: -24, autoAlpha: 0, duration: .8, stagger: .08, ease: 'power3.out', scrollTrigger: { trigger: showcase, start: 'top 75%', toggleActions: 'play none none none' } });
   }
 
   /* ---------- formulaire ---------- */

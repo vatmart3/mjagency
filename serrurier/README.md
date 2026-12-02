@@ -31,7 +31,7 @@ tant que ce n'est pas remplacé :
 | Téléphone | 04 65 71 20 40 (`+33465712040`), numéro fictif | tous les `tel:`, la FAB, le JSON-LD |
 | Email | contact@atelier-farrieux.fr | `index.html`, `app.js` (formulaire) |
 | Adresse, ville | 14 rue des Serruriers, 34200 Sète | Hero, contact, pied de page, JSON-LD |
-| Zone d'intervention | Sète, Bassin de Thau, Montpellier | section Zone (cadran et listes) |
+| Zone d'intervention | Sète, Bassin de Thau, Montpellier | liste des villes du pied de page |
 | Note Google | 4,9 / 214 avis | Hero, section Avis |
 | **Avis clients** | six avis rédigés pour la maquette | section Avis — **à remplacer par de vrais avis**, jamais publiés tels quels |
 | Prix « dès » serrurerie | 89 € à 1 290 € | section Serrurerie |
@@ -66,8 +66,8 @@ au bureau (le fût du monogramme), avec sept goupilles qui montent à mesure qu'
 - **Engagements** — quatre casiers verrouillés : l'entrée de clé tourne, les deux battants
   s'écartent, le chiffre roule comme un compteur mécanique.
 - **Atelier** — le manifeste (dépanner au quotidien, bien faire par métier) s'allume mot à mot ;
-  les compteurs roulent jusqu'à +30 ans et +500 chantiers ; une planche technique (vue éclatée du cylindre)
-  se dessine au défilement.
+  les compteurs roulent jusqu'à +30 ans et +500 chantiers ; à côté, une carte « Voyez ce que
+  l'atelier sait faire » mène aux réalisations.
 - **Serrurerie & dépannage** — six colonnes décalées comme des goupilles ; au défilement elles s'alignent sur
   une ligne de coupe dorée qui traverse les prix. Survol (ou toucher) : la colonne s'ouvre.
 - **Métallerie** — une planche technique (élévation d'un portillon ferronné, dont les volutes
@@ -75,7 +75,12 @@ au bureau (le fût du monogramme), avec sept goupilles qui montent à mesure qu'
   chacun « soudé » d'un trait d'or à son apparition. Fond plus sombre, comme la forge.
 - **Méthode** — un engrenage à cliquet avance d'un cran par étape, le pignon suit au bon rapport.
 - **Avis** — note qui roule, étoiles qui se remplissent, deux colonnes d'avis en parallaxe inverse.
-- **Zone** — un cadran généré depuis la liste des villes ; l'aiguille pointe la ville survolée.
+- **Réalisations (appel)** — deux bandes de mots en contour qui se croisent au défilement
+  (portails, garde-corps, escaliers…) et un très grand bouton « Voir les réalisations ». Le
+  portfolio est aussi rappelé dans la Hero, en pastille dorée dans le rail et dans la barre
+  mobile : c'est là que le visiteur voit ce que l'artisan propose.
+- **Zone d'intervention** — plus de section : les villes sont listées en petit dans le pied de
+  page (elles alimentent aussi le champ Ville du formulaire).
 - **Contact** — numéro géant, formulaire de devis.
 
 Toujours visibles : le **bouton d'appel flottant** en or (« Intervention rapide » + numéro), et un
