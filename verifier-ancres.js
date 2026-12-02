@@ -47,14 +47,15 @@ const RACINE = __dirname;
                    ignorée par git et absente du déploiement (elle
                    répond 404 en ligne). La vérifier doublait chaque
                    défaut et chaque correction.
-   au-bon-pain/  — ce n'est pas le site de l'agence, c'est le site d'un
-                   client hébergé dans le même dépôt. Ses ancres sont
-                   les siennes.
+   au-bon-pain/, serrurier/
+                 — ce ne sont pas des pages de l'agence, ce sont des
+                   sites clients hébergés dans le même dépôt. Leurs
+                   ancres sont les leurs.
 
    La liste vient de git plutôt que du disque : ce qui n'est pas suivi
    n'est pas déployé, et n'a donc pas à être vérifié. */
 const IGNORE = new Set(['onepage.html']);
-const DOSSIERS_HORS = ['apercu/', 'au-bon-pain/'];
+const DOSSIERS_HORS = ['apercu/', 'au-bon-pain/', 'serrurier/'];
 
 const fichiers = require('child_process')
   .execFileSync('git', ['ls-files', '*.html'], { cwd: RACINE, encoding: 'utf8' })

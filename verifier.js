@@ -15,7 +15,7 @@ const path = require('path');
 const racine = __dirname;
 /* apercu/ est une copie dérivée du site : la scanner ferait voir un
    doublon pour chaque page. */
-const IGNORE = new Set(['node_modules', '.git', 'au-bon-pain', 'contenu', 'apercu']);
+const IGNORE = new Set(['node_modules', '.git', 'au-bon-pain', 'serrurier', 'contenu', 'apercu']);
 
 function pages(dir = racine, acc = []) {
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {

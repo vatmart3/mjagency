@@ -1,0 +1,116 @@
+# Maison Pêne — serrurier artisan (gabarit)
+
+Page d'accueil d'un serrurier artisan haut de gamme. HTML / CSS / JS purs, sans build pour
+servir le site. Elle est servie sur `/serrurier/` (`cleanUrls` est déjà actif dans `vercel.json`).
+
+```
+serrurier/
+  index.html                 → page d'accueil
+  assets/css/style.css       → design system (variables en tête de fichier)
+  assets/js/app.js           → intro, Hero pilotée au défilement, feuilles empilées, interactions
+  assets/js/cylindre.min.js  → le cylindre 3D (Three.js assemblé, ~150 Ko gzip)
+  assets/js/vendor/          → GSAP 3.15 + ScrollTrigger, Lenis 1.3 (fichiers officiels, non modifiés)
+  assets/src/cylindre.js     → source lisible du cylindre
+  assets/fonts/              → Cormorant Garamond + Manrope, auto-hébergées (SIL OFL, licences incluses)
+  build-3d.js                → régénère cylindre.min.js
+```
+
+## ⚠️ Données d'exemple à remplacer avant mise en ligne
+
+Le brief laissait l'entreprise en blanc : **tout ce qui suit est fictif** et la page porte
+`<meta name="robots" content="noindex">` tant que ce n'est pas remplacé.
+
+| Donnée | Valeur d'exemple | Où |
+|---|---|---|
+| Nom | Maison Pêne | `index.html` (titre, textes, JSON-LD), favicon |
+| Téléphone | 04 65 71 20 40 (`+33465712040`), numéro fictif | tous les `tel:`, la FAB, le JSON-LD |
+| Email | contact@maison-pene.fr | `index.html`, `app.js` (formulaire) |
+| Adresse | 14 rue des Serruriers, 34200 Sète | contact, pied de page, JSON-LD |
+| Note Google | 4,9 / 214 avis | Hero, section Avis |
+| **Avis clients** | six avis rédigés pour la maquette | section Avis — **à remplacer par de vrais avis**, jamais publiés tels quels |
+| Prix « dès » | 89 € à 1 290 € | section Services |
+| Délais, garantie | 30 min, 2 ans | Garanties, zone |
+| Atelier | fondé en 1998, 3 compagnons, A2P | section Atelier |
+| SIRET | à compléter | pied de page |
+
+Une fois remplacées : retirer `noindex`, et ajouter un `aggregateRating` au JSON-LD seulement
+avec la vraie note Google.
+
+## La direction
+
+Sapin `#183630` domine (Hero, feuilles fortes, pied de page), Pierre `#E3DAC9` respire, Or sablé
+`#E5C690` n'est qu'un accent : filets, chiffres, appels — jamais en aplat, et jamais en texte sur
+la pierre (contraste insuffisant). Titres en Cormorant Garamond, texte en Manrope, petites
+capitales espacées, parfois verticales comme les codes couleur de la charte (repris dans le pied
+de page).
+
+Les sections sont des **feuilles** aux coins arrondis d'un seul côté : chacune reste collée en bas
+de l'écran pendant que la suivante glisse par-dessus, recule et s'assombrit. Les boutons sont
+arrondis d'un seul côté eux aussi, comme une tête de clé. La navigation est un **rail vertical**
+au bureau (le fût du monogramme), avec sept goupilles qui montent à mesure qu'on avance.
+
+## La mécanique, section par section
+
+- **Intro** — le monogramme (colonne percée d'une entrée de clé) se dessine trait par trait, le
+  compteur passe de 00 à 05 goupilles, puis le monogramme rejoint sa place dans la Hero.
+- **Hero** — un cylindre européen de démonstration, corps en verre, goupilles en laiton. La Hero
+  reste épinglée : la clé entre, et chaque goupille suit **réellement** le profil des dents (la
+  hauteur est calculée à chaque image depuis la géométrie de la clé). Le compteur passe à 5/5, un
+  filet d'or marque la ligne de coupe, la clé tourne d'un quart de tour, le panneton tourne, le pêne
+  recule. Puis la page s'ouvre en deux battants : « Ouvert, sans casse. »
+- **Engagements** — quatre casiers verrouillés : l'entrée de clé tourne, les deux battants
+  s'écartent, le chiffre roule comme un compteur mécanique.
+- **Atelier** — le manifeste s'allume mot à mot ; une planche technique (vue éclatée du cylindre)
+  se dessine au défilement.
+- **Services** — six colonnes décalées comme des goupilles ; au défilement elles s'alignent sur
+  une ligne de coupe dorée qui traverse les prix. Survol (ou toucher) : la colonne s'ouvre.
+- **Méthode** — un engrenage à cliquet avance d'un cran par étape, le pignon suit au bon rapport.
+- **Avis** — note qui roule, étoiles qui se remplissent, deux colonnes d'avis en parallaxe inverse.
+- **Zone** — un cadran généré depuis la liste des villes ; l'aiguille pointe la ville survolée.
+- **Contact** — numéro géant, formulaire de devis.
+
+Toujours visibles : le **bouton d'appel flottant** en or (« Intervention rapide » + numéro), et un
+CTA d'action à la fin de chaque section.
+
+## Mobile d'abord
+
+La FAB occupe toute la largeur sous le pouce ; la Hero met le cylindre au-dessus du titre, le
+compteur de goupilles dans le coin ; les colonnes de services deviennent un accordéon ; les avis
+défilent horizontalement. Le rendu 3D est plafonné (densité de pixels, pas d'anticrénelage sur
+petit écran) et s'arrête dès que la Hero est passée.
+
+## Le formulaire
+
+Il n'y a pas encore de serveur pour ce client : le formulaire valide nom et téléphone, puis ouvre
+la messagerie du visiteur avec la demande pré-remplie (`mailto:`). Pour un envoi direct, le
+brancher sur une fonction comme `api/contact.js` du site de l'agence.
+
+## Accessibilité et repli
+
+- `prefers-reduced-motion` : pas d'intro, pas d'épinglage ni de feuilles collantes, cylindre
+  affiché clé engagée, tous les contenus visibles d'emblée.
+- Sans WebGL : le monogramme remplace le cylindre. Sans GSAP : la page reste complète.
+- axe-core : **0 violation**, au bureau avec animations et au téléphone en mouvement réduit.
+
+## Régénérer le cylindre 3D
+
+Three.js n'est plus distribué minifié ; on l'assemble avec seulement ce que le cylindre utilise :
+
+```bash
+npm i --no-save esbuild three@0.187.0
+node serrurier/build-3d.js
+```
+
+## Images
+
+Aucune photo : le réseau de développement n'avait pas accès à Unsplash/Pexels, et le brief les
+voulait « uniquement si nécessaire ». Tout est dessiné (3D, SVG, typographie), ce qui garde la
+page légère. Les vraies photos de l'atelier trouveront naturellement leur place dans la section
+Atelier, à côté de la planche technique.
+
+## Reste à faire
+
+- Remplacer les données d'exemple (tableau ci-dessus).
+- Pages À propos, Services, Contact : la navigation pointe pour l'instant vers les sections de
+  l'accueil.
+- Brancher le formulaire sur un envoi serveur.
