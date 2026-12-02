@@ -889,6 +889,7 @@ function arriveeVoile() {
   heroEntree(tl, .35);
 }
 
+window.nacrePret = true; // le script a pris la main : le filet de sécurité de index.html se retire
 if (reduit) {
   if (scene) { const p = poses().hero; Object.assign(scene.pose, p); }
   finArrivee();

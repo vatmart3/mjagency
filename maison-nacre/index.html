@@ -76,6 +76,16 @@
     try { vu = sessionStorage.getItem('nacre:intro') === '1'; } catch (e) {}
     d.classList.add('js');
     d.classList.add(reduit ? 'mouvement-reduit' : (vu ? 'arrivee-voile' : 'arrivee-intro'));
+    /* Filet de sécurité : si les scripts n'ont pas pris la main (réseau lent,
+       fichier bloqué…), on ne laisse jamais la page cachée sous l'intro. */
+    setTimeout(function () {
+      if (window.nacrePret) return;
+      d.classList.remove('arrivee-intro', 'arrivee-voile');
+      var intro = document.querySelector('.intro');
+      if (intro) intro.remove();
+      var trait = document.querySelector('.voile__trait');
+      if (trait) trait.style.strokeDashoffset = 1;
+    }, 9000);
   })();
 </script>
 </head>
