@@ -10,6 +10,10 @@
 const fs = require('fs');
 const path = require('path');
 const G = require('./build-locales.js');
+/* Les avis ont leur propre fichier : le compte affiché y est calculé à
+   partir de la liste, pour qu'il ne puisse plus diverger du nombre
+   d'avis réellement montrés — il l'avait déjà fait une fois. */
+const { AVIS, MOYENNE, MOYENNE_FR, NOTE_AFFICHABLE, LIBELLE_COMPTE, etoiles } = require('./contenu/avis.js');
 const { MJFORM } = require('./contenu/chrome');
 const { ICONES } = require('./contenu/icones');
 const { ASSISTANT } = require('./contenu/assistant');
@@ -659,7 +663,7 @@ function pageOutils() {
 
   return tete({
     url,
-    titre: "Carte NFC d'avis Google et carte de fidélité digitale | MJ Agency",
+    titre: "Carte NFC d'avis Google et de fidélité | MJ Agency",
     desc: "Deux outils simples pour les commerçants de l'Hérault : une carte NFC qui ouvre votre page d'avis Google, et une carte de fidélité digitale sans application.",
     ld: [faqLd(faq), crumbLd([['Accueil', `${SITE}/`], ['Outils commerçants', url]])]
   }) + `
@@ -1734,6 +1738,144 @@ ${ASSISTANT.map(barre).join('\n')}
    hauteur calculée en JavaScript, et ça marche au doigt même si le
    script ne se charge pas.
    ========================================================= */
+/* =========================================================
+   LES AVIS, À CHEVAL SUR LA BASCULE
+
+   POURQUOI ICI, ET POURQUOI À CHEVAL
+   ----------------------------------
+   Deux raisons, et la première n'est pas graphique.
+
+   1. Ces trois avis Google étaient enterrés sur /work#avis. C'est
+      l'actif le plus crédible de l'agence — trois clients réels, 5 sur
+      5, reproduits mot pour mot — et il fallait cliquer un lien
+      discret au milieu de l'accueil pour le voir. Une entreprise qui a
+      des avis les montre ; les cacher, c'est se priver de la seule
+      chose qu'un visiteur ne peut pas soupçonner d'être du discours
+      commercial.
+
+   2. La bascule du sombre vers le clair était un vide de 300 px. Un
+      dégradé de trois cents pixels sans rien dedans, ça ne fait pas
+      « respiration », ça fait « il manque une section ». Les cartes le
+      remplissent.
+
+   Le dispositif — une rangée de cartes qui chevauche la jointure entre
+   deux sections de couleurs différentes — est celui de la mise en page
+   de référence, qui l'emploie quatre fois. Ce qu'il apporte : l'œil
+   traverse le changement de couleur au lieu de buter dessus. Une page
+   dont chaque section commence et finit net se lit comme une pile de
+   blocs ; une page dont les éléments se recouvrent se lit comme une
+   seule composition. C'est la différence entre un assemblage et un
+   dessin.
+
+   CE QUI N'EST PAS FAIT ICI, ET POURQUOI
+   --------------------------------------
+   Pas de balisage aggregateRating. Google considère comme
+   « auto-promotionnels » les avis qu'une entreprise collecte et publie
+   sur son propre site à son propre sujet : pour un LocalBusiness ils
+   ne donnent droit à aucune étoile dans les résultats, et les baliser
+   quand même expose à une action manuelle. Les avis sont donc affichés
+   pour le visiteur, pas déclarés au moteur. Les étoiles qui comptent
+   pour Google sont celles de la fiche Google Business, là où les
+   clients les ont laissées.
+   ========================================================= */
+function blocAvisAccueil() {
+  const carte = (a, i) => `        <li class="av5__i">
+          <span class="av5__e" aria-label="${a.note} sur 5">${etoiles(a.note)}</span>
+          <p class="av5__t">&laquo;&nbsp;${a.texte}&nbsp;&raquo;</p>
+          <p class="av5__q">${a.qui} <span>&middot; ${a.source}</span></p>
+        </li>`;
+
+  /* La note ne s'affiche qu'à partir de trois avis : en dessous, une
+     moyenne ne veut rien dire. Le fichier des avis tranche, pas ici. */
+  const note = NOTE_AFFICHABLE ? `
+      <p class="av5__n">
+        <span class="av5__ne" aria-hidden="true">${etoiles(MOYENNE)}</span>
+        <span><b>${MOYENNE_FR}</b> sur 5 &middot; ${LIBELLE_COMPTE}</span>
+      </p>` : '';
+
+  /* LES CARTES SONT LE DERNIER ÉLÉMENT DE LA SECTION, ET C'EST VOULU.
+
+     Premier jet : la mention « reproduits mot pour mot » était placée
+     SOUS les cartes. Le chevauchement ne marchait pas — relevé à 39 px
+     sur un écran d'ordinateur et à MOINS 96 px sur un téléphone, c'est-
+     à-dire que les cartes s'arrêtaient cent pixels avant la bascule.
+     La raison : une marge négative sur les cartes tire vers le haut ce
+     qui les SUIT, et ce qui les suivait était cette mention, pas la
+     bascule. La section gardait donc sa hauteur et rien ne débordait.
+
+     Les cartes closent maintenant la section : leur marge négative
+     réduit la hauteur de la section elle-même, et elles dépassent par
+     le bas, sur la bascule.
+
+     La mention passe au-dessus, et elle y est mieux : elle dit comment
+     les avis ont été recueillis, ce qui se lit avant de les lire, pas
+     après. */
+  return `  <section class="av5" aria-labelledby="av5-t">
+    <div class="container av5__k">
+      <div class="av5__h">
+        <span class="eyebrow">Avis clients</span>
+        <h2 class="h2" id="av5-t">Ce qu&rsquo;ils en disent.</h2>${note}
+        <p class="av5__m">Avis publi&eacute;s sur notre fiche Google et reproduits ici mot
+        pour mot, sans correction&nbsp;: nous n&rsquo;en modifions ni le contenu ni l&rsquo;ordre.
+        <a href="/work#avis">Voir la page r&eacute;alisations <span class="arw" aria-hidden="true">&#8594;</span></a></p>
+      </div>
+      <ul class="av5__l">
+${AVIS.map(carte).join('\n')}
+      </ul>
+    </div>
+  </section>`;
+}
+
+/* La même source, sur la page réalisations.
+
+   work.html gardait ses trois avis écrits en dur, et le compte annoncé
+   au-dessus l'était aussi. Les deux avaient déjà divergé — « 4 avis »
+   pour trois avis montrés — et le commentaire laissé sur place
+   demandait de penser à corriger les deux ensemble le jour où un
+   quatrième arriverait. Une consigne qu'il faut se rappeler est une
+   consigne qu'on oubliera.
+
+   Les deux pages lisent maintenant contenu/avis.js, et le compte y est
+   calculé. Ajouter un avis dans ce fichier suffit : il apparaît sur
+   l'accueil et sur cette page, et le chiffre suit tout seul. */
+function blocAvisWork() {
+  const carte = a => `          <li class="ruban__avis">
+            <span class="ruban__eto" aria-label="${a.note} sur 5">${etoiles(a.note)}</span>
+            <p class="ruban__txt">&laquo;&nbsp;${a.texte}&nbsp;&raquo;</p>
+            <div class="ruban__qui">${a.qui} <span>&middot; ${a.source}</span></div>
+          </li>`;
+
+  const note = NOTE_AFFICHABLE ? `
+        <div class="ruban__note">
+          <span class="ruban__eto" aria-hidden="true">${etoiles(MOYENNE)}</span>
+          <span class="ruban__chiffre"><b>${MOYENNE_FR}</b> sur 5 &middot; ${LIBELLE_COMPTE}</span>
+        </div>` : '';
+
+  return `  <section class="pad-y sep" id="avis" aria-labelledby="avis-t">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="eyebrow">Avis clients</span>
+        <h2 class="h2" id="avis-t">Ce qu&rsquo;ils en disent.</h2>${note}
+      </div>
+    </div>
+
+    <div class="ruban" data-ruban>
+      <div class="ruban__defile">
+        <ul class="ruban__piste">
+${AVIS.map(carte).join('\n')}
+        </ul>
+      </div>
+    </div>
+
+    <div class="container">
+      <div class="ruban__pied">
+        <p class="ruban__mention">Avis publi&eacute;s sur notre fiche Google et reproduits ici
+        mot pour mot, sans correction. Nous n&rsquo;en modifions ni le contenu ni l&rsquo;ordre.</p>
+      </div>
+    </div>
+  </section>`;
+}
+
 function blocRessourcesAccueil() {
   const carte = g => `        <li class="rs">
           <a href="/guides/${g.slug}">
@@ -2127,7 +2269,8 @@ function recoller() {
 
     /* Deux sections de l'accueil sont remplies entre balises. */
     const balises = f === 'index.html'
-      ? [['PRIX', blocPrixAccueil()], ['QUIZ', blocQuestionnaire()], ['AUTRES', blocAutresAccueil()], ['ASSIST', blocAssistantAccueil()], ['RESS', blocRessourcesAccueil()], ['ZONE', blocZoneAccueil()], ['LD', blocLdAccueil()]]
+      ? [['PRIX', blocPrixAccueil()], ['AVIS', blocAvisAccueil()], ['QUIZ', blocQuestionnaire()], ['AUTRES', blocAutresAccueil()], ['ASSIST', blocAssistantAccueil()], ['RESS', blocRessourcesAccueil()], ['ZONE', blocZoneAccueil()], ['LD', blocLdAccueil()]]
+      : f === 'work.html' ? [['AVISW', blocAvisWork()]]
       : f === 'contact.html' ? [['CHAMPS', blocChamps()]] : [];
     if (balises.length) {
       for (const [balise, contenu] of balises) {

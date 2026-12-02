@@ -30,7 +30,7 @@ const METIERS = [
     photo: 'commercants',
     alt: "Devanture d'un commerce de proximité, produits en vitrine",
     h1: 'Un site pour faire entrer<br>dans votre boutique.',
-    titre: 'Site internet pour commerçants à Sète et dans l’Hérault | MJ Agency',
+    titre: 'Site internet pour commerçants dans l’Hérault | MJ Agency',
     desc: "Création de site pour les commerces de proximité du Bassin de Thau : horaires justes sur Google, carte NFC d'avis, fidélité digitale. Devis gratuit.",
     intro: "Un client qui cherche votre commerce le fait depuis son téléphone, souvent à quelques minutes de chez vous, et souvent juste avant de choisir. Ce qu'il trouve à ce moment-là décide de sa visite.",
     points: [
@@ -70,7 +70,7 @@ const METIERS = [
     photo: 'restaurants',
     alt: 'Salle de restaurant, tables dressées',
     h1: 'Remplir les tables,<br>pas les commissions.',
-    titre: 'Site internet pour restaurants à Sète et dans l’Hérault | MJ Agency',
+    titre: 'Site internet pour restaurants dans l’Hérault | MJ Agency',
     desc: "Création de site pour restaurants du Bassin de Thau : carte à jour en deux minutes, réservation en direct sans intermédiaire, menu du jour visible avant midi.",
     intro: "Entre le moment où quelqu'un a faim et celui où il choisit, il se passe rarement plus de dix minutes. Pendant ces dix minutes, votre carte doit être lisible et à jour.",
     points: [
@@ -90,7 +90,7 @@ const METIERS = [
     photo: 'independants',
     alt: 'Personne travaillant seule à son bureau',
     h1: 'Inspirer confiance<br>avant le premier appel.',
-    titre: 'Site internet pour indépendants et professions libérales | MJ Agency',
+    titre: 'Site internet pour indépendants et libéraux | MJ Agency',
     desc: "Création de site pour indépendants et professions libérales de l'Hérault : une page claire, la prise de rendez-vous en ligne, et un site que vous mettez à jour seul.",
     intro: "Quand on travaille seul, le site fait le premier rendez-vous à votre place. Il doit dire ce que vous faites, pour qui, et à quel prix — sans que personne ait à vous écrire pour le savoir.",
     points: [

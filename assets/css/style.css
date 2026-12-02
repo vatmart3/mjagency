@@ -6383,3 +6383,131 @@ main > section:first-of-type .rs > *{
 @media (max-width:700px){
   .bloc-rond,.bloc-rond--haut,.bloc-rond--bas,.mouv{border-radius:0}
 }
+
+/* =========================================================
+   LES AVIS À CHEVAL SUR LA BASCULE
+
+   Le dispositif : une rangée de cartes qui chevauche la jointure entre
+   deux sections de couleurs différentes. La mise en page de référence
+   l'emploie quatre fois. Ce qu'il apporte n'est pas décoratif — l'œil
+   traverse le changement de couleur au lieu de buter dessus. Une page
+   dont chaque section commence et finit net se lit comme une pile de
+   blocs ; une page dont les éléments se recouvrent se lit comme une
+   seule composition.
+
+   POURQUOI LE TITRE EST AU-DESSUS ET PAS DEDANS
+
+   Premier jet : poser toute la section à cheval, titre compris, en la
+   remontant d'une marge négative. Écarté avant d'être écrit. La
+   position exacte du dégradé dépend de la hauteur de la fenêtre
+   (clamp(120px,18vh,220px)) : selon l'écran, un titre blanc serait
+   tombé tantôt sur le noir, tantôt sur le crème. Blanc sur crème, c'est
+   1,1:1 — invisible. J'ai déjà fait exactement cette erreur sur ce
+   site, avec les cartes claires devenues sable sur crème parce que
+   .sur-nuit redéfinissait --encre.
+
+   Donc le titre reste dans la zone noire, dont il ne peut pas sortir,
+   et seules les CARTES débordent. Elles sont blanches : lisibles sur le
+   noir comme sur le crème, quelle que soit la hauteur de la fenêtre.
+   Le dispositif est le même à l'œil, et il n'a plus de cas limite.
+   ========================================================= */
+.av5{
+  background:#0A0912;
+  padding-top:var(--sec);
+  padding-bottom:0;
+  /* z-index SUR LA SECTION, pas sur la liste de cartes.
+
+     Premier jet : z-index:1 sur .av5__l. Sans effet, et les cartes
+     sortaient tronquées — le texte coupé en plein milieu d'une phrase.
+     La raison : isolation:isolate fait de .av5 un contexte
+     d'empilement, donc le z-index de la liste ne vaut QU'À L'INTÉRIEUR
+     de la section. Face à la bascule, qui est un frère, c'est l'ordre
+     du document qui tranchait — et la bascule vient après.
+
+     C'est la même nature d'erreur que le voile du halo peint sous le
+     halo : un z-index ne se compare qu'entre éléments du même contexte.
+     Il faut donc élever la SECTION, qui emporte ses cartes avec elle. */
+  position:relative;z-index:1;
+  /* Le grain, comme sur les autres bandes noires : sans lui, le raccord
+     avec la section précédente se voit en palier de quelques points. */
+  isolation:isolate;
+}
+.av5::before{
+  content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  opacity:.045;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.av5__k{position:relative;z-index:1}
+
+.av5__h{
+  max-width:46rem;margin:0 auto clamp(26px,4.2vh,46px);
+  text-align:center;
+}
+/* Couleurs écrites en clair et non en jetons : .sur-nuit redéfinit
+   --encre et --eyebrow, et cette section n'en porte pas la classe. */
+.av5__h .eyebrow{color:#C4B5FD}
+.av5__h .h2{color:#FFFFFF}
+.av5__n{
+  display:inline-flex;align-items:center;gap:10px;
+  margin:var(--s3) 0 0;padding:8px 16px;
+  border:1px solid rgba(196,181,253,.3);border-radius:var(--pilule);
+  font-size:14.5px;color:#F2EFE9;
+}
+.av5__n b{color:#FFFFFF}
+.av5__ne{color:#C4B5FD;letter-spacing:.05em}
+
+.av5__l{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:clamp(14px,1.6vw,22px);
+  list-style:none;margin:0;padding:0;
+  /* LE CHEVAUCHEMENT. La marge négative réduit la hauteur de la
+     section : les cartes, qui la closent, dépassent par le bas et
+     recouvrent la bascule. */
+  margin-bottom:calc(-1 * clamp(64px,9vh,120px));
+}
+.av5__i{
+  background:#FFFFFF;
+  /* --rond n'existe pas : la première écriture de cette règle
+     l'utilisait, la déclaration était donc invalide, ignorée, et les
+     cartes sortaient à coins vifs au milieu d'un site tout en coins
+     arrondis. Même piège que var(--s5) et var(--s7), qui avaient fait
+     tomber des marges à zéro sans rien signaler. Un jeton inexistant ne
+     lève aucune erreur : il faut aller vérifier qu'il existe. */
+  border-radius:var(--radius-l);
+  padding:clamp(20px,2.3vw,30px);
+  display:flex;flex-direction:column;gap:12px;
+  box-shadow:var(--ombre-flot);
+}
+.av5__e{color:#6D28D9;font-size:15px;letter-spacing:.06em}
+.av5__t{
+  margin:0;font-size:15.5px;line-height:1.6;color:#2A2A33;
+  /* Les avis n'ont pas la même longueur ; sans cela les trois cartes
+     ont trois hauteurs et la rangée part de travers. */
+  flex:1 1 auto;
+}
+.av5__q{
+  margin:0;font-family:var(--titre);font-weight:600;
+  font-size:14.5px;color:#15151C;
+}
+.av5__q span{font-weight:400;color:#5B5B66}
+/* La mention est passée AU-DESSUS des cartes : elle est donc sur fond
+   noir et non plus sur crème. Les couleurs changent en conséquence —
+   #5B5B66 sur #0A0912 donne 2,8:1, sous le seuil. */
+.av5__m{
+  max-width:62ch;margin:var(--s3) auto 0;
+  text-align:center;font-size:13.5px;line-height:1.6;
+  color:rgba(242,239,233,.72);
+}
+.av5__m a{color:#C4B5FD;font-weight:600}
+
+/* La bascule passe sous les cartes : elle ne doit pas les masquer. */
+.av5 + .bascule{position:relative;z-index:0}
+
+@media (max-width:900px){
+  .av5__l{grid-template-columns:1fr;max-width:34rem;margin-inline:auto}
+}
+@media (max-width:560px){
+  /* Sur un téléphone, les cartes sont empilées : un débord de 120 px
+     ferait descendre la bascule au milieu de la dernière carte. */
+  .av5__l{margin-bottom:calc(-1 * clamp(36px,6vh,56px))}
+}

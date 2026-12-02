@@ -210,6 +210,34 @@ const SANS_SCRIPT = `
 
 const FAVICON = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23FFFFFF'/%3E%3Ctext x='50' y='68' font-family='Arial' font-weight='700' font-size='54' fill='%230D0D0F' text-anchor='middle'%3EMJ%3C/text%3E%3C/svg%3E";
 
+/* LE NOM DU SITE DANS LES RÉSULTATS GOOGLE
+
+   Google affiche, au-dessus du titre d'un résultat, le nom du site —
+   mais seulement s'il le trouve dans un schéma WebSite. Sans ce
+   schéma, il le devine à partir du nom de domaine, et « mjagency.eu »
+   est moins lisible que « MJ Agency ».
+
+   Ça règle aussi, au passage, la question des titres trop longs. Les
+   23 titres qui dépassaient 60 caractères finissaient tous par
+   « | MJ Agency » : ce qui était tronqué, c'était donc la marque,
+   c'est-à-dire la partie la moins utile. Avec ce schéma, la marque est
+   affichée séparément et le suffixe ne porte plus rien. Je n'ai donc
+   raccourci que les onze titres où il y avait une vraie redondance à
+   enlever, plutôt que de sacrifier des mots-clés sur les douze autres
+   pour un gain purement cosmétique.
+
+   Ce schéma est le même sur les 68 pages, d'où sa place ici plutôt que
+   dans chaque définition de page. */
+const SCHEMA_SITE = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  '@id': SITE + '/#site',
+  name: 'MJ Agency',
+  url: SITE + '/',
+  inLanguage: 'fr-FR',
+  publisher: { '@id': SITE + '/#agence' }
+};
+
 function tete({ url, titre, desc, geo, placename, ld = [] }) {
   return `<!DOCTYPE html>
 <html lang="fr">
@@ -231,7 +259,17 @@ function tete({ url, titre, desc, geo, placename, ld = [] }) {
 <meta property="og:url" content="${url}">
 <meta property="og:image" content="${SITE}/assets/img/og.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#FFFFFF">
+<!-- La couleur que le navigateur donne à sa propre interface sur
+     mobile : barre d'adresse sur Android, zone sous l'encoche sur iOS.
+     Elle était blanche alors que le haut de CHAQUE page est l'en-tête
+     noir. Sur un téléphone, ça faisait un bandeau blanc posé au-dessus
+     d'un en-tête noir — exactement le genre de raccord qui trahit un
+     site assemblé vite. On prend la couleur de l'en-tête.
+
+     color-scheme reste « light » : il décrit le document, dont le fond
+     général est clair, et il commande l'apparence des champs de
+     formulaire et des ascenseurs, pas celle de la barre d'adresse. -->
+<meta name="theme-color" content="#0A0912">
 <meta name="color-scheme" content="light">
 <link rel="icon" href="${FAVICON}">
 <!-- La police du premier texte, préchargée. Sans cela le navigateur ne
@@ -245,7 +283,7 @@ function tete({ url, titre, desc, geo, placename, ld = [] }) {
       href="/assets/fonts/dmsans-latin.woff2">
 <link rel="stylesheet" href="/assets/css/style.css">
 ${SANS_SCRIPT}
-${ld.map(o => `<script type="application/ld+json">${JSON.stringify(o)}</script>`).join('\n')}
+${[SCHEMA_SITE, ...ld].map(o => `<script type="application/ld+json">${JSON.stringify(o)}</script>`).join('\n')}
 </head>
 <body>
 ${ANNONCE}

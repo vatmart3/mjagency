@@ -18,7 +18,7 @@ const GUIDES = [
   {
     slug: 'combien-coute-un-site-internet-dans-l-herault',
     titre: "Combien coûte un site internet dans l'Hérault en 2026 ?",
-    titreSeo: "Combien coûte un site internet dans l'Hérault en 2026 ? | MJ Agency",
+    titreSeo: "Prix d'un site internet dans l'Hérault en 2026 | MJ Agency",
     desc: "Les prix réels d'un site internet dans l'Hérault : achat, location, abonnement. Ce qui est compris, les frais qu'on oublie, et comment comparer deux devis.",
     date: '2026-11-30',
     resume: "Entre une offre à 29 € par mois et un devis à 4 000 €, l'écart n'est pas dans la qualité du design. Il est dans ce que vous achetez : un service qu'on vous loue, ou un site qui devient le vôtre.",
@@ -134,7 +134,7 @@ const GUIDES = [
   {
     slug: 'site-en-location-ou-site-achete',
     titre: "Site en location ou site acheté : ce qu'il faut savoir avant de signer",
-    titreSeo: "Site en location ou site acheté : ce qu'il faut savoir | MJ Agency",
+    titreSeo: "Site en location ou site acheté : que choisir ? | MJ Agency",
     desc: "Location, achat, abonnement avec transfert : les trois modèles comparés honnêtement. Les clauses à lire, les questions à poser, et comment calculer le coût réel.",
     date: '2026-11-30',
     resume: "Les deux modèles sont légitimes. Ce qui ne l'est pas, c'est de signer sans savoir lequel on signe. Voici les questions à poser avant, pas après.",
