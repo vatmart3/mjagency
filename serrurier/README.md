@@ -8,10 +8,11 @@ servir le site. Elle est servie sur `/serrurier/` (`cleanUrls` est déjà actif 
 ```
 serrurier/
   index.html                 → page d'accueil
+  realisations.html          → portfolio des chantiers (filtres, fiche détaillée)
   assets/css/style.css       → design system (variables en tête de fichier)
   assets/js/app.js           → intro, Hero pilotée au défilement, feuilles empilées, interactions
   assets/js/cylindre.min.js  → le cylindre 3D (Three.js assemblé, ~150 Ko gzip)
-  assets/js/vendor/          → GSAP 3.15 + ScrollTrigger, Lenis 1.3 (fichiers officiels, non modifiés)
+  assets/js/vendor/          → GSAP 3.15 + ScrollTrigger + Flip, Lenis 1.3 (fichiers officiels, non modifiés)
   assets/src/cylindre.js     → source lisible du cylindre
   assets/fonts/              → Cormorant Garamond + Manrope, auto-hébergées (SIL OFL, licences incluses)
   build-3d.js                → régénère cylindre.min.js
@@ -81,9 +82,25 @@ au bureau (le fût du monogramme), avec sept goupilles qui montent à mesure qu'
 Toujours visibles : le **bouton d'appel flottant** en or (« Intervention rapide » + numéro), et un
 CTA d'action à la fin de chaque section.
 
+## Page Réalisations
+
+`realisations.html` reprend le rail, la barre, le menu, la FAB et le pied de page de l'accueil
+(dont les liens pointent vers `index.html#…`).
+
+- **En-tête** — trois planches empilées en éventail qui se tracent puis s'écartent au défilement,
+  compteurs +500 chantiers / +30 ans / 2 métiers.
+- **Grille** — dix chantiers en cartes de tailles alternées ; chaque carte monte et son dessin
+  se trace à l'apparition. Filtres Tous / Métallerie / Serrurerie animés avec GSAP Flip ; les
+  cartes restantes reprennent le rythme de la grille.
+- **Fiche** — un clic ouvre une fiche (`<dialog>`) : grand dessin, description, caractéristiques,
+  CTA devis, précédent/suivant (flèches du clavier aussi), Échap pour fermer.
+- Les dix chantiers et leurs planches au trait sont **des exemples** (mentionné sous la grille) :
+  chaque carte attend une vraie photo — remplacer le `<svg>` de `.pf-card__art` par une `<img>`,
+  et le texte de `.pf-card__more` par la vraie fiche.
+
 ## Mobile d'abord
 
-La FAB occupe toute la largeur sous le pouce ; la Hero met le cylindre au-dessus du titre, le
+La FAB occupe toute la largeur sous le pouce ; la barre du haut et son petit logo restent affichés pendant tout le défilement ; la Hero met le cylindre au-dessus du titre, le
 compteur de goupilles dans le coin ; les colonnes de services deviennent un accordéon ; les avis
 défilent horizontalement. Le rendu 3D est plafonné (densité de pixels, pas d'anticrénelage sur
 petit écran) et s'arrête dès que la Hero est passée.

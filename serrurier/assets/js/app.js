@@ -272,6 +272,7 @@
     if (hudCount) hudCount.textContent = String(n);
   }
   try {
+    if (!canvas) throw new Error('pas de Hero 3D sur cette page');
     if (!window.Cylindre) throw new Error('3D absente');
     cyl = window.Cylindre.createCylindre(canvas, { onAlign: onAlign, lowPower: window.innerWidth < 700 });
   } catch (err) {
@@ -288,6 +289,9 @@
     clearTimeout(resizeT);
     resizeT = setTimeout(function () { if (cyl) cyl.resize(); }, 120);
   });
+
+  // la page Réalisations (filtres, fiche détaillée) marche aussi sans animation
+  initPortfolio();
 
   /* ------------------------------------------------------------
      Sans animation : état final, et on s'arrête là
@@ -313,6 +317,13 @@
   }
 
   /* ---------- Hero : intro + verrou piloté par le défilement ---------- */
+  var intro = $('.intro');
+  // l'ouverture ne se joue qu'une fois par visite, et pas sur une arrivée par ancre
+  var introSeen = false;
+  try { introSeen = sessionStorage.getItem('farrieux-intro') === '1'; sessionStorage.setItem('farrieux-intro', '1'); } catch (e) { /* stockage indisponible */ }
+  if (intro && (introSeen || location.hash.length > 1 || !hero)) { intro.remove(); intro = null; }
+
+  if (hero) {
   var heroLines = $$('.hero__title .line > span');
   var heroItems = $$('[data-hero-item]');
   var heroIntro = { v: 0 };
@@ -330,8 +341,7 @@
     return tl;
   }
 
-  var intro = $('.intro');
-  window.scrollTo(0, 0);
+  if (location.hash.length < 2) window.scrollTo(0, 0);
   if (cyl) cyl.start();
   if (intro) {
     html.classList.add('is-locked');
@@ -399,6 +409,7 @@
     .to(doors[1], { xPercent: 101, duration: .22, ease: 'power3.inOut' }, .76)
     .to(seam, { opacity: 0, duration: .05 }, .76)
     .fromTo('.hero__beyond', { scale: 1.18, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: .24, ease: 'power2.out' }, .76);
+  } // fin de la Hero
 
 
   /* ---------- feuilles empilées ---------- */
@@ -468,7 +479,7 @@
   $$('[data-split]').forEach(function (el) {
     gsap.from($$('.w > span', el), {
       yPercent: 115, rotation: 3, duration: 1.15, stagger: .045, ease: 'power4.out',
-      scrollTrigger: { trigger: el, start: 'top 86%', once: true },
+      scrollTrigger: { trigger: el, start: 'top 86%', toggleActions: 'play none none none' },
     });
   });
   $$('[data-light]').forEach(function (el) {
@@ -478,7 +489,7 @@
     });
   });
   $$('.head__aside, .atelier__cols, .cta-row, .fineprint, .rings, .coords, .bigtel, .zone .lead, .steps').forEach(function (el) {
-    gsap.from(el, { y: 36, autoAlpha: 0, duration: 1.1, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 90%', once: true } });
+    gsap.from(el, { y: 36, autoAlpha: 0, duration: 1.1, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 90%', toggleActions: 'play none none none' } });
   });
 
   /* ---------- garanties : casiers qui se déverrouillent ---------- */
@@ -493,25 +504,25 @@
       .from($('.locker__body', el), { scale: .94, duration: 1, ease: 'power3.out' }, '<.2')
       .add(function () { rollOdo($('.odo', el)); }, '<.1')
       .set(cover, { display: 'none' });
-    ST.create({ trigger: el, start: 'top 84%', once: true, onEnter: function () { tl.delay((i % 4) * .16).play(); } });
+    ST.create({ trigger: el, start: 'top 84%', toggleActions: 'play none none none', onEnter: function () { tl.delay((i % 4) * .16).play(); } });
   });
 
   /* ---------- atelier : chiffres et planche ---------- */
-  $$('.facts .odo, .score .odo').forEach(function (o) {
-    ST.create({ trigger: o, start: 'top 88%', once: true, onEnter: function () { rollOdo(o); } });
+  $$('.facts .odo, .score .odo, .pf-stats .odo').forEach(function (o) {
+    ST.create({ trigger: o, start: 'top 88%', toggleActions: 'play none none none', onEnter: function () { rollOdo(o); } });
   });
   $$('.plate').forEach(function (plate) {
     gsap.to($$('.plate__draw path, .plate__draw circle', plate), {
       strokeDashoffset: 0, stagger: .06, ease: 'none',
       scrollTrigger: { trigger: plate, start: 'top 85%', end: 'bottom 35%', scrub: 1 },
     });
-    gsap.from($$('.plate__labels text', plate), { autoAlpha: 0, x: -8, stagger: .1, duration: .8, scrollTrigger: { trigger: plate, start: 'top 55%', once: true } });
+    gsap.from($$('.plate__labels text', plate), { autoAlpha: 0, x: -8, stagger: .1, duration: .8, scrollTrigger: { trigger: plate, start: 'top 55%', toggleActions: 'play none none none' } });
     gsap.fromTo($('.plate__svg', plate), { yPercent: 6 }, { yPercent: -4, ease: 'none', scrollTrigger: { trigger: plate, start: 'top bottom', end: 'bottom top', scrub: true } });
   });
 
   /* ---------- métallerie : chaque ligne est « soudée » d'un trait d'or ---------- */
   $$('.work').forEach(function (w, i) {
-    gsap.timeline({ scrollTrigger: { trigger: w, start: 'top 88%', once: true } })
+    gsap.timeline({ scrollTrigger: { trigger: w, start: 'top 88%', toggleActions: 'play none none none' } })
       .fromTo(w, { '--weld': 0 }, { '--weld': 1, duration: .9, ease: 'power3.inOut', delay: (i % 2) * .08 })
       .from(w.children, { y: 18, autoAlpha: 0, duration: .7, stagger: .06, ease: 'power3.out' }, .25);
   });
@@ -532,7 +543,7 @@
     // opacité seulement : le transform des colonnes appartient au CSS (--off × --lift)
     gsap.from(pins, {
       autoAlpha: 0, duration: 1, stagger: .07, ease: 'power2.out',
-      scrollTrigger: { trigger: bitting, start: 'top 90%', once: true },
+      scrollTrigger: { trigger: bitting, start: 'top 90%', toggleActions: 'play none none none' },
     });
   }
 
@@ -553,7 +564,7 @@
   steps.forEach(function (s, i) {
     ST.create({ trigger: s, start: 'top 62%', end: 'bottom 62%', onToggle: function (self) { if (self.isActive) setStep(i); } });
   });
-  if (gearBig) gsap.from('.gears', { rotation: -30, scale: .9, autoAlpha: 0, duration: 1.6, ease: 'power3.out', transformOrigin: '42% 50%', scrollTrigger: { trigger: '.methode', start: 'top 70%', once: true } });
+  if (gearBig) gsap.from('.gears', { rotation: -30, scale: .9, autoAlpha: 0, duration: 1.6, ease: 'power3.out', transformOrigin: '42% 50%', scrollTrigger: { trigger: '.methode', start: 'top 70%', toggleActions: 'play none none none' } });
 
   /* ---------- avis ---------- */
   var cols = $$('.reviews__col');
@@ -563,47 +574,167 @@
       if (cols[1]) gsap.fromTo(cols[1], { y: -100 }, { y: 60, ease: 'none', scrollTrigger: { trigger: '.reviews', start: 'top bottom', end: 'bottom top', scrub: true } });
     },
   });
-  gsap.from('.review', { y: 40, autoAlpha: 0, duration: 1, stagger: .08, ease: 'power3.out', scrollTrigger: { trigger: '.reviews', start: 'top 85%', once: true } });
-  gsap.from('.score__fill', { width: '0%', duration: 1.6, ease: 'power3.inOut', scrollTrigger: { trigger: '.score', start: 'top 85%', once: true } });
+  gsap.from('.review', { y: 40, autoAlpha: 0, duration: 1, stagger: .08, ease: 'power3.out', scrollTrigger: { trigger: '.reviews', start: 'top 85%', toggleActions: 'play none none none' } });
+  gsap.from('.score__fill', { width: '0%', duration: 1.6, ease: 'power3.inOut', scrollTrigger: { trigger: '.score', start: 'top 85%', toggleActions: 'play none none none' } });
 
   /* ---------- zone : le cadran tourne avec la page ---------- */
   if (dialSvg) {
     gsap.fromTo('.bezel-g', { rotation: 24 }, { rotation: -24, ease: 'none', svgOrigin: '0 0', scrollTrigger: { trigger: '.dial', start: 'top bottom', end: 'bottom top', scrub: true } });
-    gsap.from('.dial .city', { autoAlpha: 0, scale: .4, svgOrigin: '0 0', duration: .9, stagger: .04, ease: 'back.out(2)', scrollTrigger: { trigger: '.dial', start: 'top 75%', once: true } });
+    gsap.from('.dial .city', { autoAlpha: 0, scale: .4, svgOrigin: '0 0', duration: .9, stagger: .04, ease: 'back.out(2)', scrollTrigger: { trigger: '.dial', start: 'top 75%', toggleActions: 'play none none none' } });
   }
 
   /* ---------- formulaire ---------- */
-  gsap.from('.devis', { y: 80, rotation: 1.2, autoAlpha: 0, duration: 1.3, ease: 'power4.out', transformOrigin: '0% 100%', scrollTrigger: { trigger: '.devis', start: 'top 92%', once: true } });
+  gsap.from('.devis', { y: 80, rotation: 1.2, autoAlpha: 0, duration: 1.3, ease: 'power4.out', transformOrigin: '0% 100%', scrollTrigger: { trigger: '.devis', start: 'top 92%', toggleActions: 'play none none none' } });
 
   /* ---------- rail, barre mobile ---------- */
   var rail = $('.rail'), railLinks = $$('.rail__nav a'), railPins = $$('.rail__pins i');
-  var navFor = ['accueil', 'garanties', 'atelier', 'services', 'metallerie', 'methode', 'avis', 'zone', 'contact'];
-  var navMap = { accueil: 'accueil', garanties: 'accueil', atelier: 'atelier', services: 'services', metallerie: 'metallerie', methode: 'metallerie', avis: 'avis', zone: 'zone', contact: 'contact' };
+  // chaque section dit à quel lien du rail elle appartient (data-rail)
+  var topSection = $('main > section:not(.sheet)');
+  var railSections = (topSection ? [topSection] : []).concat(sheets);
   function setSection(i) {
-    var id = navFor[i];
-    railLinks.forEach(function (a) { a.classList.toggle('is-active', a.getAttribute('data-nav') === navMap[id]); });
+    var sec = railSections[i];
+    var key = sec && sec.getAttribute('data-rail');
+    railLinks.forEach(function (a) { a.classList.toggle('is-active', a.getAttribute('data-nav') === key); });
     railPins.forEach(function (p, k) { p.classList.toggle('is-set', k < i); p.classList.toggle('is-now', k === i); });
-    var sec = $('#' + id);
-    if (rail && i > 0) rail.classList.toggle('on-light', !!(sec && sec.classList.contains('sheet--pierre')));
+    if (rail && sec !== hero) rail.classList.toggle('on-light', !!(sec && sec.classList.contains('sheet--pierre')));
   }
+  var offset = topSection ? 1 : 0;
   sheets.forEach(function (s, i) {
     ST.create({
       trigger: marks[i], start: 'top 55%',
       endTrigger: marks[i + 1] || '.footer', end: 'top 55%',
-      onToggle: function (self) { if (self.isActive) setSection(i + 1); },
+      onToggle: function (self) { if (self.isActive) setSection(i + offset); },
     });
   });
-  ST.create({ trigger: hero, start: 'top top', end: 'bottom 55%', onToggle: function (self) { if (self.isActive) setSection(0); } });
+  if (topSection) ST.create({ trigger: topSection, start: 'top top', end: 'bottom 55%', onToggle: function (self) { if (self.isActive) setSection(0); } });
 
+  // La barre mobile (et son petit logo) reste toujours affichée ; elle se pose sur un fond au défilement
   var topbar = $('.topbar');
   if (topbar) ST.create({
     start: 0, end: 'max',
-    onUpdate: function (self) {
-      var y = self.scroll();
-      topbar.classList.toggle('is-solid', y > 60);
-      topbar.classList.toggle('is-hidden', y > window.innerHeight * 1.2 && self.direction > 0 && menuBtn.getAttribute('aria-expanded') !== 'true');
-    },
+    onUpdate: function (self) { topbar.classList.toggle('is-solid', self.scroll() > 60); },
   });
 
-  window.addEventListener('load', function () { ST.refresh(); });
+  window.addEventListener('load', function () {
+    ST.refresh();
+    // arrivée depuis une autre page sur une ancre (index.html#services, par exemple)
+    if (location.hash.length > 1 && $(location.hash)) gsap.delayedCall(.2, function () { goTo(location.hash); });
+  });
+
+  /* ============================================================
+     Réalisations : filtres (Flip), apparition, fiche détaillée
+     ============================================================ */
+  function initPortfolio() {
+    var grid = $('.pf-grid');
+    if (!grid) return;
+    var cards = $$('.pf-card', grid);
+    var filters = $$('.pf-filter');
+    var countEl = $('.pf-count');
+    var Flip = window.Flip;
+    var animated = motion && !!Flip;
+    if (animated) gsap.registerPlugin(Flip);
+
+    function applyFilter(cat) {
+      filters.forEach(function (f) {
+        var on = f.getAttribute('data-filter') === cat;
+        f.classList.toggle('is-on', on);
+        f.setAttribute('aria-pressed', String(on));
+      });
+      var state = animated ? Flip.getState(cards) : null;
+      var n = 0;
+      // les cartes visibles reprennent le rythme de la grille (larges et étroites alternées)
+      var RYTHME = ['l', 's', 's', 'l', 'm', 'm', 's', 'l', 'l', 's'];
+      cards.forEach(function (c) {
+        var show = cat === 'tous' || c.getAttribute('data-cat') === cat;
+        c.hidden = !show;
+        if (!show) return;
+        c.classList.remove('pf-card--l', 'pf-card--s', 'pf-card--m');
+        c.classList.add('pf-card--' + RYTHME[n % RYTHME.length]);
+        n++;
+      });
+      if (countEl) countEl.textContent = n + (n > 1 ? ' chantiers affichés' : ' chantier affiché');
+      if (!state) return;
+      Flip.from(state, {
+        duration: .85, ease: 'power3.inOut', absolute: true, scale: true, nested: true,
+        onEnter: function (els) { return gsap.fromTo(els, { autoAlpha: 0, scale: .92 }, { autoAlpha: 1, scale: 1, duration: .6, ease: 'power3.out' }); },
+        onLeave: function (els) { return gsap.to(els, { autoAlpha: 0, scale: .92, duration: .35 }); },
+        onComplete: function () { ST.refresh(); },
+      });
+    }
+    filters.forEach(function (f) {
+      f.addEventListener('click', function () { applyFilter(f.getAttribute('data-filter')); });
+    });
+
+    // en-tête : les trois planches se déploient en éventail, puis s'écartent au défilement
+    var stack = $$('.pf-stack__card');
+    if (motion && stack.length) {
+      gsap.from(stack, { y: 90, rotation: 0, autoAlpha: 0, duration: 1.4, stagger: .14, ease: 'power4.out', delay: .2 });
+      gsap.fromTo($$('.pf-stack__card svg'), { '--d': 1 }, { '--d': 0, duration: 2.2, stagger: .2, ease: 'power2.inOut', delay: .4 });
+      stack.forEach(function (c, i) {
+        gsap.to(c, { yPercent: [-18, 10, -6][i], rotation: '+=' + [-5, 5, 0][i], ease: 'none', scrollTrigger: { trigger: '.pf-hero', start: 'top top', end: 'bottom top', scrub: true } });
+      });
+    }
+
+    // apparition : la carte monte, puis son dessin se trace
+    if (motion) cards.forEach(function (c, i) {
+      var art = $('.pf-card__art svg', c);
+      gsap.timeline({ scrollTrigger: { trigger: c, start: 'top 90%', toggleActions: 'play none none none' } })
+        .from(c, { y: 70, autoAlpha: 0, duration: 1, ease: 'power3.out', delay: (i % 2) * .1 })
+        .fromTo(art, { '--d': 1 }, { '--d': 0, duration: 2, ease: 'power2.inOut' }, .2);
+    });
+
+    /* ---------- fiche détaillée ---------- */
+    var dlg = $('.pf-dialog');
+    if (!dlg || typeof dlg.showModal !== 'function') return;
+    var current = null, lastFocus = null;
+    function visibleCards() { return cards.filter(function (c) { return !c.hidden; }); }
+    function fill(card) {
+      current = card;
+      $('.pf-dialog__art use', dlg).setAttribute('href', card.getAttribute('data-art'));
+      $('.pf-dialog__title', dlg).textContent = $('h3', card).textContent;
+      $('.pf-dialog__meta', dlg).textContent = $('.pf-card__meta', card).textContent;
+      $('.pf-dialog__more', dlg).innerHTML = $('.pf-card__more', card).innerHTML;
+      var list = visibleCards();
+      $('.pf-dialog__pos', dlg).textContent = (list.indexOf(card) + 1) + ' / ' + list.length;
+      if (motion) {
+        gsap.fromTo($('.pf-dialog__art svg', dlg), { '--d': 1 }, { '--d': 0, duration: 1.8, ease: 'power2.inOut' });
+        gsap.fromTo($$('.pf-dialog__body > *', dlg), { y: 24, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: .7, stagger: .05, ease: 'power3.out' });
+      }
+    }
+    function openCard(card) {
+      lastFocus = document.activeElement;
+      fill(card);
+      dlg.showModal();
+      html.classList.add('is-locked');
+      if (lenis) lenis.stop();
+      if (motion) gsap.fromTo($('.pf-dialog__inner', dlg), { y: 60, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: .7, ease: 'power4.out' });
+    }
+    function closeDialog() {
+      var done = function () {
+        if (dlg.open) dlg.close();
+        html.classList.remove('is-locked');
+        if (lenis) lenis.start();
+        if (lastFocus) lastFocus.focus({ preventScroll: true });
+      };
+      if (motion) gsap.to($('.pf-dialog__inner', dlg), { y: 40, autoAlpha: 0, duration: .35, ease: 'power2.in', onComplete: done });
+      else done();
+    }
+    cards.forEach(function (c) { $('.pf-card__open', c).addEventListener('click', function () { openCard(c); }); });
+    $('.pf-dialog__close', dlg).addEventListener('click', closeDialog);
+    dlg.addEventListener('cancel', function (e) { e.preventDefault(); closeDialog(); });
+    dlg.addEventListener('click', function (e) { if (e.target === dlg) closeDialog(); });
+    $$('[data-step]', dlg).forEach(function (b) {
+      b.addEventListener('click', function () {
+        var list = visibleCards(), i = list.indexOf(current);
+        fill(list[(i + Number(b.getAttribute('data-step')) + list.length) % list.length]);
+      });
+    });
+    dlg.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+        var list = visibleCards(), i = list.indexOf(current);
+        fill(list[(i + (e.key === 'ArrowRight' ? 1 : -1) + list.length) % list.length]);
+      }
+    });
+    $$('a', dlg).forEach(function (a) { a.addEventListener('click', function () { if (dlg.open) dlg.close(); html.classList.remove('is-locked'); if (lenis) lenis.start(); }); });
+  }
 })();
