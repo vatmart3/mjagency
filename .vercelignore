@@ -1,0 +1,5 @@
+# Le site vitrine MJ AGENCY est servi tel quel depuis la racine.
+# La plateforme Espace MJ FORM (dossier espace-mjform/) est un projet
+# Next.js distinct, déployé dans son propre projet Vercel avec
+# « Root Directory » = espace-mjform : rien à publier ici.
+espace-mjform

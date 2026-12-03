@@ -15,6 +15,14 @@ serverless, pour l'envoi du formulaire.
 | `creation-site-internet-sete.html` *et 3 autres* | Pages locales, générées |
 | `au-bon-pain/` | Site client, servi depuis `/au-bon-pain` |
 
+## Espace MJ FORM
+
+Le dossier `espace-mjform/` contient la plateforme de formation privée de
+MJ FORM (Next.js + Supabase). C'est un projet à part, déployé dans son
+propre projet Vercel (Root Directory = `espace-mjform`) ; `.vercelignore`
+l'exclut du site, et les scripts de ce dépôt l'ignorent. Voir
+[`espace-mjform/README.md`](espace-mjform/README.md).
+
 ## Direction artistique
 
 Charte claire, dans l'esprit Apple : blanc dominant, `#0071E3` en accent,
