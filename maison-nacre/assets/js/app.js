@@ -330,45 +330,12 @@ if (!reduit) {
 }
 
 /* ==========================================================================
-   Carte des prestations : l'aperçu suit le curseur
+   Tarifs : les lignes apparaissent au défilement (pas d'image au survol)
    ========================================================================== */
-const apercu = $('.apercu');
-const visuels = new Map(); // clé de rendu → URL d'image
-if (!tactile && !reduit) {
-  const img = $('.apercu__img');
-  const xTo = gsap.quickTo(apercu, 'x', { duration: .7, ease: 'power3' });
-  const yTo = gsap.quickTo(apercu, 'y', { duration: .7, ease: 'power3' });
-  const rTo = gsap.quickTo(apercu, 'rotation', { duration: .9, ease: 'power3' });
-  let dernierX = 0;
-  gsap.set(apercu, { xPercent: -50, yPercent: -60, scale: .6 });
-  $('.carte').addEventListener('pointermove', (e) => {
-    xTo(e.clientX + 60); yTo(e.clientY);
-    rTo(gsap.utils.clamp(-12, 12, (e.clientX - dernierX) * .6));
-    dernierX = e.clientX;
-  });
-  $$('.carte__ligne').forEach((li) => {
-    li.addEventListener('pointerenter', () => {
-      const src = visuels.get(li.dataset.rendu);
-      if (src) img.src = src; else img.removeAttribute('src');
-      $('.apercu__cadre').style.background = gradientRepli(li.dataset.rendu);
-      $('.apercu__duree').textContent = `Durée ${li.dataset.duree}`;
-      $('.apercu__prix').textContent = li.dataset.prix;
-      gsap.to(apercu, { autoAlpha: 1, scale: 1, duration: .6 });
-    });
-  });
-  $('.carte').addEventListener('pointerleave', () => gsap.to(apercu, { autoAlpha: 0, scale: .6, duration: .5 }));
-}
-
 $$('.carte__ligne').forEach((li) => {
   if (reduit) return;
   gsap.from(li, { y: 40, opacity: 0, duration: 1.1, scrollTrigger: { trigger: li, start: 'top 94%', once: true } });
 });
-
-function gradientRepli(cle) {
-  const t = trouverTeinte(cle);
-  const c = t ? t.flacon : '#E7C6B4';
-  return `radial-gradient(80% 60% at 40% 30%, #fff8, transparent), linear-gradient(160deg, ${c}, #EADCD3)`;
-}
 
 /* ==========================================================================
    Les prestations en images : deux rangs de vignettes qui défilent,
@@ -612,14 +579,14 @@ addEventListener('pageshow', (e) => { if (e.persisted) { trait.style.strokeDasho
    ========================================================================== */
 async function remplirVisuels() {
   const cibles = $$('img[data-rendu]:not([src])');
-  const cles = [...new Set([...cibles.map((i) => i.dataset.rendu), ...$$('.carte__ligne').map((l) => l.dataset.rendu)])];
+  const cles = [...new Set(cibles.map((i) => i.dataset.rendu))];
+  if (!cles.length) return;
   let urls = new Map();
   if (studio && !reduit) {
     try { urls = await studio(cles, etroit() ? { largeur: 480, hauteur: 600 } : { largeur: 720, hauteur: 900 }); }
     catch (e) { console.warn('[Maison Nacre] studio 3D indisponible', e); }
   }
   if (!urls.size) urls = await rendus2D(cles);
-  urls.forEach((u, k) => visuels.set(k, u));
   cibles.forEach((img) => {
     const u = urls.get(img.dataset.rendu);
     if (!u) return;
