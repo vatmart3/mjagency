@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Réserver — Maison Nacre, prothésiste ongulaire à Sète</title>
+<meta name="description" content="Prenez rendez-vous en ligne chez Maison Nacre, prothésiste ongulaire au centre-ville de Sète : pose gel, capsules américaines, semi-permanent, nail art. Choisissez votre prestation et votre créneau en trois étapes.">
+<meta name="theme-color" content="#F5F0EA">
+<link rel="canonical" href="https://www.mjagency.eu/maison-nacre/reservation">
+<link rel="preload" href="assets/fonts/jost-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/style.css">
+<script type="importmap">
+{ "imports": { "three": "./assets/vendor/three.min.js" } }
+</script>
+<script>
+  (function () {
+    var d = document.documentElement;
+    d.classList.add('js');
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('mouvement-reduit');
+    // filet de sécurité : la page ne reste jamais cachée sous l'intro
+    setTimeout(function () { if (!window.nacrePret) { var i = document.querySelector('.intro'); if (i) i.remove(); } }, 9000);
+  })();
+</script>
+</head>
+<body class="page-resa">
+
+<canvas class="gl" aria-hidden="true"></canvas>
+
+<header class="nav">
+  <a class="nav__logo" href="index.html" aria-label="Maison Nacre, accueil">
+    <span class="nav__marque">Maison Nacre</span>
+    <span class="nav__sous mono">Atelier — Sète</span>
+  </a>
+  <a class="calque-resa__fermer mono" href="index.html">Retour au site</a>
+</header>
+
+<main class="resa" data-resa>
+  <noscript><p>La réservation en ligne a besoin de JavaScript. Appelez l'atelier au 06 00 00 00 00 ou écrivez à contact@maison-nacre.fr.</p></noscript>
+</main>
+
+<script src="assets/vendor/gsap.min.js" defer></script>
+<script type="module" src="assets/js/page-reservation.js"></script>
+</body>
+</html>

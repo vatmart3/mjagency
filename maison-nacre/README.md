@@ -119,13 +119,47 @@ large, WebP ou JPEG. Le nom, la durée et le prix de la vignette viennent de la 
 Pour un salon d'onglerie, **la photo des vraies poses reste l'argument numéro un** : les
 rendus 3D posent l'univers en attendant, ils ne remplacent pas le travail réel.
 
+## La prise de rendez-vous
+
+Chaque bouton « Réserver » rejoue la goutte de l'intro, puis ouvre la prise de
+rendez-vous par-dessus l'accueil (adresse `#reservation`, « Fermer » ou Échap pour
+revenir). La même page existe seule, `reservation.html`, pour les liens directs
+(bio Instagram, fiche Google). Les deux utilisent `assets/js/reservation.js`.
+
+1. **Prestation** : une ou plusieurs, options french et nail art (par ongle), teinte
+   préremplie depuis le nuancier. Récapitulatif avec durée et prix en direct.
+2. **Créneau** : 5 semaines à l'avance, du mardi au samedi, 9h30 – 19h, un départ tous
+   les quarts d'heure, jamais à moins de 2 h. Les créneaux tiennent compte de la durée
+   totale et des rendez-vous déjà pris : **une cliente à la fois**, deux rendez-vous ne
+   se chevauchent jamais. Jour complet ou fermé grisé, « prochain créneau libre » proposé.
+3. **Coordonnées** : prénom, nom, téléphone (vérifié), e-mail, un mot pour l'atelier,
+   première visite (−10 % avec le code de bienvenue), consentement.
+4. **Confirmation** : récapitulatif, fichier agenda (.ics, rappel 2 h avant), message
+   WhatsApp prérempli pour l'atelier.
+
+Horaires, durées, pas des créneaux et délai : `assets/js/prestations.js`.
+
+### Où vont les rendez-vous
+
+Le stockage est interchangeable (`creerStockage` dans `reservation.js`) :
+
+| Mode | Quand | Ce qui se passe |
+| --- | --- | --- |
+| **en ligne** | page publiée sur claude.ai | rendez-vous enregistrés dans la base de la page ; un créneau pris disparaît pour tout le monde ; la propriétaire voit un **espace atelier** (liste, téléphone, annulation). Les coordonnées des clientes ne sont lisibles que par elle. Seuls la propriétaire et les personnes ayant l'accès « Contributeur » peuvent réserver : c'est un **prototype à tester**, pas le canal des vraies clientes. |
+| **api** | vrai site, quand `api` est renseigné dans la config | `GET {api}/creneaux` → `[{jour, debut, fin}]` ; `POST {api}/reservations` → `201 {id}` ou `409` si le créneau vient d'être pris. |
+| **démo** | sinon | rendez-vous gardés dans le navigateur, pour essayer le parcours. Un bandeau le signale. |
+
+**Pour que les vraies clientes réservent sur le domaine**, il reste à brancher le mode
+« api » sur un service qui garde les rendez-vous (par exemple une table Supabase avec
+une fonction qui refuse les chevauchements, et une alerte e-mail / WhatsApp à
+l'atelier à chaque réservation).
+
 ## Les autres pages
 
 La navigation pointe déjà vers les pages prévues : `services.html`, `lookbook.html`,
-`tarifs.html`, `a-propos.html`, `faq.html`, `contact.html`, `reservation.html`
-(prise de rendez-vous en 3 étapes, qui lira `?teinte=` et le code de bienvenue),
-`mentions-legales.html`, `confidentialite.html`. **Elles restent à créer** : tant qu'elles
-n'existent pas, ces liens mènent à une 404.
+`tarifs.html`, `a-propos.html`, `faq.html`, `contact.html`, `mentions-legales.html`,
+`confidentialite.html`. **Elles restent à créer** : tant qu'elles n'existent pas, ces
+liens mènent à une 404. `reservation.html` existe (voir plus haut).
 
 ## Régénérer Three.js
 

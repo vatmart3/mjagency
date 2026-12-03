@@ -529,6 +529,16 @@
   </div>
 </footer>
 
+<!-- Prise de rendez-vous : s'ouvre par-dessus l'accueil, après la goutte.
+     (reservation.html est la même page, accessible directement.) -->
+<div class="calque-resa" id="reservation" role="dialog" aria-modal="true" aria-label="Prendre rendez-vous" hidden data-lenis-prevent>
+  <div class="calque-resa__barre">
+    <span class="nav__logo"><span class="nav__marque">Maison Nacre</span><span class="nav__sous mono">Atelier — Sète</span></span>
+    <button type="button" class="calque-resa__fermer mono" data-fermer-resa>Fermer <span aria-hidden="true">✕</span></button>
+  </div>
+  <div class="resa" data-resa></div>
+</div>
+
 <!-- Réserver, toujours sous le pouce (mobile) -->
 <div class="collant" data-collant>
   <a class="collant__resa" href="reservation.html"><span>Réserver</span><small class="mono">Plus que <b data-nacre="creneaux">3</b> créneaux</small></a>

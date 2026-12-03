@@ -776,3 +776,210 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .manifeste { height: auto; }
   .manifeste__colle { position: relative; }
 }
+
+/* ==========================================================================
+   Prise de rendez-vous — calque par-dessus l'accueil, ou page reservation.html
+   ========================================================================== */
+.intro.est-active { display: block; pointer-events: auto; }
+
+.calque-resa {
+  position: fixed; inset: 0; z-index: 80;
+  overflow-y: auto; overscroll-behavior: contain;
+  background: var(--lait);
+}
+.calque-resa[hidden] { display: none; }
+.calque-resa__barre {
+  position: sticky; top: 0; z-index: 3;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 18px var(--marge);
+  background: rgba(245,240,234,.9);
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(20,18,18,.08);
+}
+.calque-resa__fermer { background: none; border: 1px solid rgba(20,18,18,.25); padding: 10px 14px; cursor: pointer; }
+.calque-resa__fermer:hover { border-color: var(--encre); }
+.resa-ouverte .collant { display: none; }
+
+.resa { padding: 6vh var(--marge) 16vh; max-width: 1360px; margin: 0 auto; }
+.resa__sur { color: var(--vernis); }
+.resa__titre { font-family: var(--titre); font-weight: 300; font-size: clamp(44px, 6vw, 104px); line-height: .95; letter-spacing: -.03em; margin: 14px 0 20px; }
+.resa__infos { display: flex; flex-wrap: wrap; gap: 6px 22px; color: var(--encre-douce); }
+
+.resa__progression { margin: 6vh 0 4vh; }
+.resa__etapes { display: flex; gap: 6px 26px; flex-wrap: wrap; color: var(--encre-douce); }
+.resa__etapes li { display: flex; gap: 8px; opacity: .45; transition: opacity .4s; }
+.resa__etapes li span { color: var(--vernis); }
+.resa__etapes li.est-active, .resa__etapes li.est-faite { opacity: 1; }
+.resa__etapes li.est-active { color: var(--encre); }
+.resa__barre { height: 2px; background: rgba(20,18,18,.1); margin-top: 14px; }
+.resa__barre i { display: block; height: 100%; background: var(--vernis); transform: scaleX(.02); transform-origin: left; }
+
+.resa__mode { margin: 0 0 3vh; padding: 12px 14px; border: 1px dashed rgba(20,18,18,.3); color: var(--encre-douce); }
+
+.resa__grille { display: grid; gap: 5vh; }
+@media (min-width: 1000px) {
+  .resa__grille { grid-template-columns: minmax(0, 1fr) 360px; gap: 5vw; align-items: start; }
+  .resa__recap { position: sticky; top: 110px; }
+}
+.resa__h2 { font-family: var(--titre); font-weight: 300; font-size: clamp(30px, 3.2vw, 48px); line-height: 1.05; letter-spacing: -.02em; margin-bottom: 3vh; outline: none; }
+.resa__groupe { color: var(--vernis); margin: 4vh 0 10px; }
+.resa__groupe span { color: var(--encre-douce); text-transform: none; letter-spacing: 0; }
+.resa__aide { color: var(--encre-douce); max-width: 60ch; margin-bottom: 3vh; }
+.resa__aide b { color: var(--encre); }
+
+/* Étape 1 : la liste des prestations */
+.resa__liste { border-top: 1px solid rgba(20,18,18,.15); }
+.resa__presta {
+  display: grid; grid-template-columns: 1fr auto; grid-template-areas: "txt prix" "btn btn";
+  gap: 12px 18px; align-items: center;
+  padding: 18px 0; border-bottom: 1px solid rgba(20,18,18,.15);
+  transition: background-color .4s;
+}
+.resa__presta-txt { grid-area: txt; }
+.resa__presta-prix { grid-area: prix; font-family: var(--titre); font-weight: 300; font-size: 24px; white-space: nowrap; }
+.resa__choisir { grid-area: btn; justify-self: start; }
+@media (min-width: 700px) {
+  .resa__presta { grid-template-columns: 1fr auto auto; grid-template-areas: "txt prix btn"; }
+  .resa__choisir { justify-self: end; }
+}
+.resa__presta-nom { font-size: 18px; font-weight: 500; }
+.resa__presta-detail { color: var(--encre-douce); margin-top: 4px; }
+.resa__choisir {
+  min-width: 118px; padding: 11px 18px;
+  background: transparent; border: 1px solid var(--encre); cursor: pointer;
+  font-weight: 600; font-size: 14px;
+  transition: background-color .3s, color .3s, border-color .3s;
+}
+.resa__choisir:hover { background: var(--encre); color: var(--lait); }
+.resa__choisir[aria-pressed="true"] { background: var(--vernis); border-color: var(--vernis); color: var(--lait); }
+.resa__presta.est-choisie .resa__presta-nom { color: var(--vernis); }
+
+.resa__options { margin-top: 1vh; }
+.resa__option {
+  display: grid; grid-template-columns: auto 1fr auto; gap: 14px; align-items: center;
+  padding: 16px 0; border-bottom: 1px solid rgba(20,18,18,.15); cursor: pointer;
+}
+div.resa__option { grid-template-columns: 1fr auto; cursor: default; }
+.resa__option b { display: block; font-weight: 500; }
+.resa__option-prix { font-family: var(--titre); font-weight: 300; font-size: 22px; white-space: nowrap; }
+.resa__option .mono { color: var(--encre-douce); }
+.resa__option input { width: 20px; height: 20px; accent-color: var(--vernis); }
+.resa__compteur { display: inline-flex; align-items: center; border: 1px solid var(--encre); }
+.resa__compteur button { width: 42px; height: 42px; background: none; border: 0; cursor: pointer; font-size: 20px; }
+.resa__compteur button:hover { background: var(--nacre); }
+.resa__compteur output { min-width: 30px; text-align: center; font-family: var(--mono); }
+
+.resa__teintes { display: flex; flex-wrap: wrap; gap: 6px; }
+
+.resa__actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px; margin-top: 5vh; }
+.resa__actions .lien-fleche { margin: 0; background: none; border-width: 0 0 1px; cursor: pointer; padding: 0 0 4px; font: inherit; font-weight: 600; font-size: 15px; }
+.resa__suivant, .resa__confirmer { margin-left: auto; }
+.bouton:disabled { opacity: .35; cursor: not-allowed; }
+
+/* Étape 2 : jours et heures */
+.resa__jours-tete { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.resa__mois { color: var(--encre-douce); }
+.resa__fleche { width: 44px; height: 44px; background: none; border: 1px solid rgba(20,18,18,.25); cursor: pointer; font-size: 18px; }
+.resa__fleche:disabled { opacity: .3; cursor: default; }
+.resa__jours {
+  display: grid; grid-auto-flow: column; grid-auto-columns: minmax(76px, 1fr); gap: 6px;
+  overflow-x: auto; scroll-snap-type: x proximity; padding-bottom: 6px; scrollbar-width: thin;
+}
+.resa__jour {
+  scroll-snap-align: start;
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+  padding: 12px 6px; background: transparent; border: 1px solid rgba(20,18,18,.18); cursor: pointer;
+  transition: border-color .3s, background-color .3s, color .3s;
+}
+.resa__jour b { font-family: var(--titre); font-weight: 300; font-size: 30px; line-height: 1.1; }
+.resa__jour small { font-size: 9.5px; color: var(--vernis); margin-top: 2px; }
+.resa__jour:hover:not(:disabled) { border-color: var(--encre); }
+.resa__jour:disabled { opacity: .38; cursor: default; }
+.resa__jour:disabled small { color: var(--encre-douce); }
+.resa__jour[aria-selected="true"] { background: var(--encre); border-color: var(--encre); color: var(--lait); }
+.resa__jour[aria-selected="true"] small { color: var(--nacre); }
+.resa__heures { margin-top: 4vh; min-height: 120px; }
+.resa__jour-choisi { font-family: var(--titre); font-weight: 300; font-size: 24px; margin-bottom: 2vh; }
+.resa__jour-choisi::first-letter { text-transform: uppercase; }
+.resa__moment { margin-bottom: 3vh; }
+.resa__moment > .mono { color: var(--encre-douce); margin-bottom: 10px; }
+.resa__creneaux { display: grid; grid-template-columns: repeat(auto-fill, minmax(86px, 1fr)); gap: 6px; }
+.resa__creneau {
+  padding: 13px 0; background: transparent; border: 1px solid rgba(20,18,18,.2); cursor: pointer;
+  font-family: var(--mono); font-size: 14px;
+  transition: background-color .25s, color .25s, border-color .25s;
+}
+.resa__creneau:hover { border-color: var(--vernis); color: var(--vernis); }
+.resa__creneau[aria-pressed="true"] { background: var(--vernis); border-color: var(--vernis); color: var(--lait); }
+.resa__vide { color: var(--encre-douce); }
+.resa__vide .lien-fleche { margin-top: 12px; display: inline-flex; background: none; border-width: 0 0 1px; padding: 0 0 4px; cursor: pointer; font: inherit; font-weight: 600; color: var(--vernis); }
+.resa__etat { margin-top: 2vh; color: var(--encre-douce); }
+
+/* Étape 3 : coordonnées */
+.resa__champs { display: grid; gap: 14px; }
+@media (min-width: 700px) { .resa__champs { grid-template-columns: 1fr 1fr; } .champ--large { grid-column: 1 / -1; } }
+.champ { display: flex; flex-direction: column; gap: 6px; }
+.champ > span { font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--encre-douce); }
+.champ input, .champ textarea {
+  width: 100%; padding: 14px 14px; font: inherit; font-size: 16px;
+  background: #fff; border: 1px solid rgba(20,18,18,.2); border-radius: 0; color: var(--encre);
+  transition: border-color .3s, box-shadow .3s;
+}
+.champ input:focus, .champ textarea:focus { outline: none; border-color: var(--vernis); box-shadow: 0 0 0 3px rgba(110,31,43,.12); }
+.resa__case { display: flex; gap: 12px; align-items: flex-start; margin-top: 18px; cursor: pointer; }
+.resa__case input { width: 20px; height: 20px; margin-top: 2px; flex: none; accent-color: var(--vernis); }
+.resa__case b { display: inline-block; margin-left: 6px; color: var(--vernis); font-weight: 500; }
+.resa__erreur { margin-top: 18px; padding: 12px 14px; background: rgba(110,31,43,.08); border-left: 2px solid var(--vernis); color: var(--vernis); }
+
+/* Confirmation */
+.resa__merci { text-align: left; }
+.resa__sceau { width: 96px; margin-bottom: 3vh; overflow: visible; }
+.resa__sceau-ongle { fill: var(--vernis); filter: drop-shadow(0 12px 18px rgba(20,18,18,.18)); }
+.resa__sceau-coche { fill: none; stroke: var(--lait); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
+.resa__resume { display: grid; grid-template-columns: 110px 1fr; gap: 12px 18px; margin: 0; padding: 22px 0; border-top: 1px solid rgba(20,18,18,.15); border-bottom: 1px solid rgba(20,18,18,.15); }
+.resa__resume dt { color: var(--encre-douce); padding-top: 3px; }
+.resa__resume dd { margin: 0; }
+.resa__resume dd::first-letter { text-transform: uppercase; }
+.resa__actions--merci { justify-content: flex-start; }
+.resa.est-finie .resa__recap { display: none; }
+.resa.est-finie .resa__grille { grid-template-columns: minmax(0, 760px); }
+
+/* Récapitulatif */
+.resa__recap { padding: 24px; background: var(--nacre); }
+.resa__recap-titre { color: var(--vernis); margin-bottom: 16px; }
+.resa__recap-lignes li { display: flex; justify-content: space-between; gap: 14px; padding: 8px 0; border-bottom: 1px solid rgba(20,18,18,.12); font-size: 15px; }
+.resa__recap-lignes b { font-weight: 500; white-space: nowrap; }
+.resa__recap-vide { color: var(--encre-douce); font-size: 15px; }
+.resa__recap-infos { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; margin: 16px 0 0; font-size: 14px; }
+.resa__recap-infos dt { color: var(--encre-douce); }
+.resa__recap-infos dd { margin: 0; }
+.resa__recap-total { display: flex; justify-content: space-between; align-items: baseline; margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--encre); }
+.resa__recap-total b { font-family: var(--titre); font-weight: 300; font-size: 34px; }
+.resa__recap-note { margin-top: 14px; color: var(--encre-douce); font-size: 10px; }
+
+/* Barre collante (mobile) */
+.resa__collant {
+  position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 85;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 8px 8px 8px 16px; background: var(--encre); color: var(--lait);
+  box-shadow: 0 16px 40px -12px rgba(20,18,18,.5);
+}
+.resa__collant[hidden] { display: none; }
+.resa__collant-total { font-size: 14px; }
+.resa__collant .bouton { min-height: 46px; padding: 0 18px; }
+@media (min-width: 1000px) { .resa__collant { display: none; } }
+@media (max-width: 999px) { .resa .resa__actions .resa__suivant, .resa .resa__actions .resa__confirmer { display: none; } }
+
+/* Espace atelier (visible par la propriétaire) */
+.resa__atelier { margin-top: 12vh; padding-top: 6vh; border-top: 1px solid var(--encre); }
+.resa__atelier .resa__h2 .mono { color: var(--encre-douce); font-size: 11px; }
+.resa__atelier-liste { display: grid; gap: 10px; }
+@media (min-width: 800px) { .resa__atelier-liste { grid-template-columns: 1fr 1fr; } }
+.resa__rdv { padding: 18px 20px; background: #fff; border: 1px solid rgba(20,18,18,.1); display: grid; gap: 6px; }
+.resa__rdv > .mono:first-child { color: var(--vernis); }
+.resa__rdv-qui { font-family: var(--titre); font-weight: 300; font-size: 24px; }
+.resa__rdv-note { color: var(--encre-douce); font-style: italic; }
+.resa__rdv .lien-fleche { justify-self: start; margin-top: 6px; background: none; border-width: 0 0 1px; padding: 0 0 3px; cursor: pointer; font: inherit; font-size: 13px; }
+
+/* Page reservation.html autonome */
+.page-resa .nav { position: sticky; background: rgba(245,240,234,.9); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }

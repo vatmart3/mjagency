@@ -4,6 +4,8 @@
    l'ongle (scene.js, chargé à la demande).
    ========================================================================== */
 import { TEINTES, teinte as trouverTeinte, finition } from './teintes.js';
+import { jouerGoutte, pointsAmande } from './intro.js';
+import { monterReservation } from './reservation.js';
 
 /* --------------------------------------------------------------------------
    RÉGLAGES — tout ce que l'atelier peut avoir à changer, au même endroit.
@@ -103,22 +105,6 @@ if (!reduit) {
 /* ==========================================================================
    Formes : l'amande qui s'ouvre (images et intro)
    ========================================================================== */
-function demiLargeur(v) {
-  const c = .15, corps = .36;
-  let f;
-  if (v < c) f = Math.sqrt(1 - ((c - v) / c) ** 2);
-  else if (v < corps) f = 1;
-  else f = Math.cos(((v - corps) / (1 - corps)) * Math.PI / 2) ** .85;
-  return f;
-}
-
-const N_AMANDE = 30;
-function pointsAmande(k, cx, cy, lx, ly) {
-  const pts = [];
-  for (let i = 0; i <= N_AMANDE; i++) { const v = i / N_AMANDE; pts.push([cx + k * demiLargeur(v) * lx, cy + k * (.5 - v) * ly]); }
-  for (let i = N_AMANDE; i >= 0; i--) { const v = i / N_AMANDE; pts.push([cx - k * demiLargeur(v) * lx, cy + k * (.5 - v) * ly]); }
-  return pts;
-}
 const clipAmande = (k) => `polygon(${pointsAmande(k, 50, 50, 56, 100).map(([x, y]) => `${x.toFixed(2)}% ${y.toFixed(2)}%`).join(',')})`;
 
 function revelerAmande(el, opts = {}) {
@@ -171,6 +157,7 @@ const CLES = ['x', 'y', 's', 'rz', 'ouverture'];
 let reperes = [];            // [{ y, pose }] — positions de défilement clés
 let finEventail = Infinity;  // au-delà, la 3D s'arrête
 let suiviActif = false;      // le défilement pilote l'éventail
+let resaOuverte = false;     // la prise de rendez-vous est ouverte par-dessus
 let choixNuancier = memoire.lire('nacre:teinte');
 
 function mesurer() {
@@ -196,7 +183,7 @@ function mesurer() {
 const adoucir = gsap.parseEase('sine.inOut');
 const lirePose = (p) => (typeof p === 'function' ? p() : p);
 function suivre() {
-  if (!scene || !suiviActif || !reperes.length) return;
+  if (!scene || !suiviActif || resaOuverte || !reperes.length) return;
   const y = scrollY;
   /* Sur téléphone, le texte occupe toute la largeur : un éventail qui voyage
      passerait forcément sur les lettres. Il reste donc dans ses emplacements,
@@ -566,6 +553,9 @@ document.addEventListener('click', (e) => {
   const url = new URL(a.href, location.href);
   if (url.origin !== location.origin || url.protocol.startsWith('tel') || (url.pathname === location.pathname && url.hash)) return;
   e.preventDefault();
+  // « Réserver » : la prise de rendez-vous s'ouvre ici, après la goutte
+  if (/reservation\.html$/.test(url.pathname)) { ouvrirResa(url.searchParams); return; }
+  if (a.closest('.calque-resa') && /index\.html$|\/$/.test(url.pathname)) { fermerResa(); return; }
   try { sessionStorage.setItem('nacre:intro', '1'); } catch (err) { /* */ }
   if (reduit) { location.href = url.href; return; }
   lenis?.stop();
@@ -662,6 +652,8 @@ function finArrivee() {
   lenis?.start();
   majNav();
   ('requestIdleCallback' in window ? requestIdleCallback : setTimeout)(remplirVisuels, { timeout: 2500 });
+  // lien direct vers la réservation (#reservation)
+  if (/^#reservation/.test(location.hash)) ouvrirResa(new URLSearchParams(location.hash.split('-').slice(1).join('-')), { historique: false });
 }
 
 ScrollTrigger.addEventListener('refresh', () => { mesurer(); suivre(); });
@@ -671,63 +663,11 @@ lenis?.on('scroll', suivre);
 async function introGoutte() {
   lenis?.stop();
   scrollTo(0, 0);
-  const svg = $('.intro__eclat');
-  const W = innerWidth, H = innerHeight;
-  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
-  const diag = Math.hypot(W, H) / 2;
-
-  // la tache : un contour irrégulier + des gouttelettes projetées
-  const R = diag / .78, n = 16, pts = [];
-  for (let i = 0; i < n; i++) {
-    const a = (i / n) * Math.PI * 2, r = R * (1 + .16 * Math.sin(i * 7.3) + .08 * Math.cos(i * 3.1));
-    pts.push([W / 2 + Math.cos(a) * r, H / 2 + Math.sin(a) * r]);
-  }
-  let d = `M${pts[0]}`;
-  for (let i = 0; i < n; i++) {
-    const p0 = pts[(i - 1 + n) % n], p1 = pts[i], p2 = pts[(i + 1) % n], p3 = pts[(i + 2) % n];
-    d += ` C${p1[0] + (p2[0] - p0[0]) / 6},${p1[1] + (p2[1] - p0[1]) / 6} ${p2[0] - (p3[0] - p1[0]) / 6},${p2[1] - (p3[1] - p1[1]) / 6} ${p2[0]},${p2[1]}`;
-  }
-  let gouttelettes = '';
-  for (let i = 0; i < 14; i++) {
-    const a = i * 2.39, r = R * (1.12 + (i % 4) * .12);
-    gouttelettes += `<circle cx="${W / 2 + Math.cos(a) * r}" cy="${H / 2 + Math.sin(a) * r}" r="${R * (.025 + (i % 3) * .018)}"/>`;
-  }
-  const tache = $('.intro__tache');
-  tache.innerHTML = `<path d="${d}Z" fill="#6E1F2B"/><g fill="#6E1F2B">${gouttelettes}</g>
-    <path d="${d}Z" fill="none" stroke="#8a2a38" stroke-width="${R * .02}" opacity=".6"/>`;
-  gsap.set(tache, { scale: 0, svgOrigin: `${W / 2} ${H / 2}` });
-
-  const amande = $('.intro__amande');
-  const etat = { k: 0 };
-  const dessinerAmande = () => {
-    const p = pointsAmande(etat.k, W / 2, H / 2, H * .3, H);
-    amande.setAttribute('d', `M${p.map((q) => q.join(',')).join('L')}Z`);
-  };
-  dessinerAmande();
-
-  await Promise.race([document.fonts?.ready, new Promise((ok) => setTimeout(ok, 1800))]);
-
-  const tl = gsap.timeline({ onComplete: () => { $('.intro').remove(); finArrivee(); } });
-  const compteur = { v: 0 };
-  tl.to(compteur, { v: 100, duration: 1.3, ease: 'power2.inOut', onUpdate: () => { $('.intro__nombre').textContent = String(Math.round(compteur.v)).padStart(2, '0'); } }, 0);
-
-  const impact = scene ? 1.3 : .5;
-  if (scene) {
-    const g = scene.goutte;
-    tl.set(g, { visible: true, y: 1.3, etire: 0, ecrase: 0, teinte: 0 }, .15)
-      .to(g, { y: 0, duration: 1.15, ease: 'power3.in' }, .15)
-      .to(g, { etire: 1, duration: 1.15, ease: 'power2.in' }, .15)
-      .to(g, { teinte: 1, duration: 1.1, ease: 'power1.in' }, .2)
-      .to(g, { etire: 0, ecrase: 1, duration: .12, ease: 'power2.out' }, impact)
-      .set(g, { visible: false }, impact + .1);
-  }
-  tl.to(tache, { scale: 1, duration: 1.05, ease: 'expo.out' }, impact + .02)
-    .to(['.intro__ligne', '.intro__compteur'], { autoAlpha: 0, duration: .4 }, impact)
-    .set('.intro__fond', { autoAlpha: 0 }, impact + .75)
-    .set('.gl', { zIndex: 4 }, impact + .75)
-    .to(etat, { k: 2.8, duration: 1.5, ease: 'expo.inOut', onUpdate: dessinerAmande }, impact + .8);
-  eventailEntree(tl, impact + 1.05);
-  heroEntree(tl, impact + 1.25);
+  await jouerGoutte({
+    gsap, scene,
+    onRevele: (tl, t) => { eventailEntree(tl, t); heroEntree(tl, t + .2); },
+  });
+  finArrivee();
 }
 
 function arriveeVoile() {
@@ -737,6 +677,66 @@ function arriveeVoile() {
   eventailEntree(tl, .3);
   heroEntree(tl, .35);
 }
+
+/* ==========================================================================
+   Prise de rendez-vous : la goutte retombe, puis la page de réservation
+   s'ouvre par-dessus l'accueil (même parcours que reservation.html)
+   ========================================================================== */
+const calque = $('.calque-resa');
+let resaMontee = null;
+
+async function ouvrirResa(params = new URLSearchParams(), { historique = true } = {}) {
+  if (resaOuverte) return;
+  resaOuverte = true;
+  lenis?.stop();
+  majNav();
+  if (historique) history.pushState({ resa: true }, '', `#reservation${params.toString() ? '-' + params.toString() : ''}`);
+  if (scene) scene.eventail.visible = false;
+
+  const afficher = () => {
+    calque.hidden = false;
+    calque.scrollTop = 0;
+    document.documentElement.classList.add('resa-ouverte');
+    if (!resaMontee) {
+      resaMontee = monterReservation($('[data-resa]'), {
+        gsap, reduit,
+        teinte: params.get('teinte') || choixNuancier,
+        config: { whatsapp: NACRE.whatsapp, code: NACRE.codeBienvenue, note: NACRE.noteGoogle },
+      });
+    }
+  };
+  if (reduit) { afficher(); return; }
+  await jouerGoutte({
+    gsap, scene, legende: 'Prise de rendez-vous',
+    onRevele: (tl, t) => {
+      tl.add(afficher, t - .3)
+        .from('.calque-resa .resa__tete > *, .calque-resa .resa__progression', { y: 40, autoAlpha: 0, stagger: .08, duration: 1.2, ease: 'expo.out' }, t + .1);
+    },
+  });
+  scene?.activer(false);
+  $('.resa__h2', calque)?.focus({ preventScroll: true });
+}
+
+function fermerResa({ historique = true } = {}) {
+  if (!resaOuverte) return;
+  const fin = () => {
+    calque.hidden = true;
+    document.documentElement.classList.remove('resa-ouverte');
+    resaOuverte = false;
+    lenis?.start();
+    suivre();
+    majNav();
+  };
+  if (historique && /^#reservation/.test(location.hash)) history.back();
+  if (reduit) { fin(); return; }
+  gsap.to(calque, { autoAlpha: 0, duration: .5, ease: 'power2.in', onComplete: () => { gsap.set(calque, { clearProps: 'opacity,visibility' }); fin(); } });
+}
+$$('[data-fermer-resa]').forEach((b) => b.addEventListener('click', () => fermerResa()));
+addEventListener('keydown', (e) => { if (e.key === 'Escape' && resaOuverte) fermerResa(); });
+addEventListener('popstate', () => {
+  if (resaOuverte && !/^#reservation/.test(location.hash)) fermerResa({ historique: false });
+  else if (!resaOuverte && /^#reservation/.test(location.hash)) ouvrirResa(new URLSearchParams(location.hash.split('-').slice(1).join('-')), { historique: false });
+});
 
 window.nacrePret = true; // le script a pris la main : le filet de sécurité de index.html se retire
 if (reduit) {
