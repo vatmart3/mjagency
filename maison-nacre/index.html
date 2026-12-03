@@ -13,7 +13,7 @@
 <meta property="og:description" content="Des mains qu'on remarque. Pose gel, capsules américaines et nail art sur-mesure, une cliente à la fois, au centre-ville de Sète.">
 <meta property="og:locale" content="fr_FR">
 
-<link rel="preload" href="assets/fonts/bodoni-moda-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/jost-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/jetbrains-mono-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/style.css">
@@ -237,12 +237,30 @@
   </div>
 </section>
 
-<!-- ───────────── 04 · Prestations ───────────── -->
+<!-- ───────────── 04 · Les prestations en images ───────────── -->
+<section class="galerie" id="galerie" aria-labelledby="titre-galerie">
+  <div class="galerie__tete">
+    <p class="mono galerie__num">N°04 — Nos prestations</p>
+    <h2 class="titre" id="titre-galerie" data-split>Nos prestations <em>en images.</em></h2>
+    <p class="galerie__chapo">Du semi-permanent au forfait mariée, chaque prestation de la carte, en un coup d'œil. <span class="provisoire">Visuels provisoires</span></p>
+  </div>
+  <!-- Les vignettes sont construites par app.js à partir de la carte (#prestations) :
+       nom, durée, prix et visuel ne s'écrivent qu'à un seul endroit. Pour mettre
+       une vraie photo, renseigner data-photo="assets/img/…" sur la ligne de la carte. -->
+  <div class="defile galerie__rang" data-sens="1"><div class="defile__piste"></div></div>
+  <div class="defile galerie__rang" data-sens="-1"><div class="defile__piste"></div></div>
+  <div class="galerie__pied">
+    <p>Une prestation vous tente ? <b>Ne passez plus vos soirées à refaire votre vernis.</b></p>
+    <a class="bouton bouton--vernis" href="reservation.html" data-magnet data-cursor="Réserver"><span class="bouton__txt">Réserver une prestation</span><span class="bouton__fleche" aria-hidden="true">→</span></a>
+  </div>
+</section>
+
+<!-- ───────────── 05 · Tarifs ───────────── -->
 <section class="prestations" id="prestations" aria-labelledby="titre-prestations">
-  <p class="marge mono">N°04 — La carte</p>
+  <p class="marge mono">N°05 — Tarifs</p>
   <div class="prestations__tete">
-    <h2 class="titre" id="titre-prestations" data-split>La <em>carte</em> de l'atelier.</h2>
-    <p class="prestations__chapo">Composée comme un menu : chaque prestation est réalisée par la même main, du premier rendez-vous au remplissage.</p>
+    <h2 class="titre" id="titre-prestations" data-split>Les tarifs de l'atelier.</h2>
+    <p class="prestations__chapo">Tous les prix, composés comme un menu. Chaque prestation est réalisée par la même main, du premier rendez-vous au remplissage.</p>
   </div>
 
   <ol class="carte">
@@ -349,24 +367,6 @@
   <div class="prestations__pied">
     <p>Tarifs indicatifs, confirmés au diagnostic. <b>Ne passez plus vos soirées à refaire votre vernis.</b></p>
     <a class="bouton bouton--contour" href="tarifs.html" data-magnet><span class="bouton__txt">Voir tous les tarifs</span><span class="bouton__fleche" aria-hidden="true">→</span></a>
-  </div>
-</section>
-
-<!-- ───────────── 05 · Les prestations en images ───────────── -->
-<section class="galerie" id="galerie" aria-labelledby="titre-galerie">
-  <div class="galerie__tete">
-    <p class="mono galerie__num">N°05 — En images</p>
-    <h2 class="titre" id="titre-galerie" data-split>Nos prestations <em>en images.</em></h2>
-    <p class="galerie__chapo">Du semi-permanent au forfait mariée, chaque prestation de la carte, en un coup d'œil. <span class="provisoire">Visuels provisoires</span></p>
-  </div>
-  <!-- Les vignettes sont construites par app.js à partir de la carte (#prestations) :
-       nom, durée, prix et visuel ne s'écrivent qu'à un seul endroit. Pour mettre
-       une vraie photo, renseigner data-photo="assets/img/…" sur la ligne de la carte. -->
-  <div class="defile galerie__rang" data-sens="1"><div class="defile__piste"></div></div>
-  <div class="defile galerie__rang" data-sens="-1"><div class="defile__piste"></div></div>
-  <div class="galerie__pied">
-    <p>Une prestation vous tente ? <b>Ne passez plus vos soirées à refaire votre vernis.</b></p>
-    <a class="bouton bouton--vernis" href="reservation.html" data-magnet data-cursor="Réserver"><span class="bouton__txt">Réserver une prestation</span><span class="bouton__fleche" aria-hidden="true">→</span></a>
   </div>
 </section>
 

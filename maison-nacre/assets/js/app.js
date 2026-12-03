@@ -163,7 +163,7 @@ const poseDans = (el) => () => { const r = el.getBoundingClientRect(); return po
 
 // pendant le manifeste : refermé, dans la marge, entièrement à l'écran
 const TRAVERSEE = {
-  large: { x: -.8, y: .55, s: .36, rz: -1.2, ouverture: .06 },
+  large: { x: .5, y: .55, s: .36, rz: -1.2, ouverture: .06 },
   etroit: { x: .3, y: .7, s: .17, rz: -.9, ouverture: .06 },
 };
 const CLES = ['x', 'y', 's', 'rz', 'ouverture'];
@@ -198,6 +198,18 @@ const lirePose = (p) => (typeof p === 'function' ? p() : p);
 function suivre() {
   if (!scene || !suiviActif || !reperes.length) return;
   const y = scrollY;
+  /* Sur téléphone, le texte occupe toute la largeur : un éventail qui voyage
+     passerait forcément sur les lettres. Il reste donc dans ses emplacements,
+     défile avec la page, et se déplie en arrivant sur les couleurs. */
+  if (etroit()) {
+    const enHaut = eventailHero.getBoundingClientRect().bottom > 0;
+    const el = enHaut ? eventailHero : eventailSlot;
+    const pose = poseDans(el)();
+    if (!enHaut) pose.ouverture = gsap.utils.clamp(0, 1, (innerHeight - el.getBoundingClientRect().top) / (innerHeight * .55));
+    Object.assign(scene.eventail, pose, { visible: true });
+    scene.activer(y < finEventail + 60);
+    return;
+  }
   const der = reperes[reperes.length - 1];
   let pose = lirePose(reperes[0].pose);
   if (y >= der.y) pose = lirePose(der.pose);

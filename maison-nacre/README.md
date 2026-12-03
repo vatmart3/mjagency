@@ -12,7 +12,7 @@ maison-nacre/
   assets/js/scene.js      → la 3D : l'ongle, la goutte de l'intro, le « studio » de rendu
   assets/js/teintes.js    → la liste des vernis, partagée par tout le site
   assets/vendor/          → GSAP 3.15 (+ ScrollTrigger, SplitText), Lenis 1.3, Three.js r187
-  assets/fonts/           → Bodoni Moda, Manrope, JetBrains Mono (SIL OFL, licences incluses)
+  assets/fonts/           → Jost, Manrope, JetBrains Mono (SIL OFL, licences incluses)
 ```
 
 En production, la page répond sur `/maison-nacre` (`cleanUrls` est actif dans `vercel.json`).
@@ -23,8 +23,8 @@ depuis `file://`) : `npx serve .` à la racine du dépôt, puis `/maison-nacre/`
 
 « Laboratoire de beauté éditorial » : un magazine de mode croisé avec un atelier de
 joaillerie. Blanc lait, nacre rosée, encre, bordeaux vernis ; le chrome ne sert qu'aux
-reflets et aux liserés. Titres en Bodoni Moda, une didone de magazine de mode à taille
-optique (le titre du hero monte à 12,6 vw), texte en Manrope, détails techniques en JetBrains Mono, comme une
+reflets et aux liserés. Titres en Jost léger, une géométrique de la famille du Futura, celle
+des maisons de mode et de beauté (le titre du hero monte à 9,4 vw), texte en Manrope, détails techniques en JetBrains Mono, comme une
 fiche de labo : « N°03 — DURÉE 1 H 30 — TIENT 3 SEM. ». Grille de 12 colonnes, marges de
 6 vw, numéros de section posés à la verticale dans la marge. Seuls les éléments « ongle »
 sont arrondis (forme amande), tout le reste est net.
@@ -43,9 +43,12 @@ Tout est calculé dans le navigateur, sans modèle à télécharger :
   comme les nuanciers d'atelier. Chaque capsule est une surface calculée (dessus bombé, bord
   fin), avec un matériau physique : vernis (clearcoat), irisation, chrome, paillettes ; les
   reflets viennent d'un studio de boîtes à lumière.
-- **Son voyage** : à l'arrivée, l'éventail se déplie sous le titre du hero, baguette après
-  baguette. Au défilement, il se referme et glisse dans la marge du manifeste, puis se
-  rouvre d'un coup en arrivant sur « Nos couleurs disponibles », où il se pose.
+- **Son voyage** : à l'arrivée, l'éventail se déplie à droite du titre du hero, baguette
+  après baguette. Sur ordinateur, il se referme dans la marge de droite pendant le
+  manifeste, puis se rouvre en se posant dans « Nos couleurs disponibles ». Tant qu'il
+  voyage, il reste fixe à l'écran et ne passe jamais sur le texte : titre à gauche,
+  éventail à droite, à chaque étape. Sur téléphone, où le texte prend toute la largeur, il
+  reste dans ses emplacements, défile avec la page et se déplie en arrivant sur les couleurs.
 - **Le choix d'une teinte** : un clic ou un toucher sur une capsule la choisit (la capsule
   sort légèrement de l'éventail). Pas d'animation au survol. La liste de pastilles sous
   l'éventail en est la version clavier et lecteur d'écran, et le repli sans 3D.
