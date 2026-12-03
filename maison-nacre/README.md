@@ -12,7 +12,7 @@ maison-nacre/
   assets/js/scene.js      → la 3D : l'ongle, la goutte de l'intro, le « studio » de rendu
   assets/js/teintes.js    → la liste des vernis, partagée par tout le site
   assets/vendor/          → GSAP 3.15 (+ ScrollTrigger, SplitText), Lenis 1.3, Three.js r187
-  assets/fonts/           → Instrument Serif, Manrope, JetBrains Mono (SIL OFL, licences incluses)
+  assets/fonts/           → Bodoni Moda, Manrope, JetBrains Mono (SIL OFL, licences incluses)
 ```
 
 En production, la page répond sur `/maison-nacre` (`cleanUrls` est actif dans `vercel.json`).
@@ -23,11 +23,16 @@ depuis `file://`) : `npx serve .` à la racine du dépôt, puis `/maison-nacre/`
 
 « Laboratoire de beauté éditorial » : un magazine de mode croisé avec un atelier de
 joaillerie. Blanc lait, nacre rosée, encre, bordeaux vernis ; le chrome ne sert qu'aux
-reflets et aux liserés. Titres en Instrument Serif très grands (le titre du hero monte à
-17,5 vw et déborde), texte en Manrope, détails techniques en JetBrains Mono, comme une
+reflets et aux liserés. Titres en Bodoni Moda, une didone de magazine de mode à taille
+optique (le titre du hero monte à 12,6 vw), texte en Manrope, détails techniques en JetBrains Mono, comme une
 fiche de labo : « N°03 — DURÉE 1 H 30 — TIENT 3 SEM. ». Grille de 12 colonnes, marges de
 6 vw, numéros de section posés à la verticale dans la marge. Seuls les éléments « ongle »
 sont arrondis (forme amande), tout le reste est net.
+
+Pas de « mot en italique coloré » dans les titres : ce procédé, devenu la signature des
+sites générés à la chaîne, a été écarté. Les titres restent à l'encre, l'emphase vient de
+la composition (tailles, retraits, débords). Les balises `em` du HTML sont neutralisées
+dans les titres et les citations.
 
 ## La 3D
 

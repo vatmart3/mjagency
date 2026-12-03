@@ -133,30 +133,38 @@ function revelerAmande(el, opts = {}) {
 
 /* ==========================================================================
    L'éventail suit le défilement : il se déplie sous le titre du hero, se
-   referme en traversant le manifeste, puis se rouvre d'un coup en arrivant
-   sur « Nos couleurs disponibles ».
+   referme dans la marge pendant le manifeste, puis se rouvre en se posant
+   dans « Nos couleurs disponibles ».
+   Règle : tant qu'il voyage, il reste fixe à l'écran (positions mesurées à
+   l'avance) ; il ne suit une section que lorsqu'il y est posé. Il ne sort
+   donc jamais de l'écran pour réapparaître.
    ========================================================================== */
 const eventailHero = $('.hero__eventail');
 const eventailSlot = $('.nuancier__eventail');
 
-/* Pose d'un éventail posé dans un emplacement : pivot (l'anneau) en haut à
+/* Pose d'un éventail dans un rectangle de l'écran : pivot (l'anneau) en haut à
    gauche, baguettes de l'horizontale à la verticale. Encombrement, en rayons :
    1,04 de large, 1,16 de haut, pivot à 0,05 du bord gauche et 0,16 du haut. */
-function poseDans(el) {
-  return () => {
-    const r = el.getBoundingClientRect();
-    const R = Math.min(r.width / 1.1, r.height / 1.3); // marge pour l'inclinaison 3D
-    return {
-      x: ((r.left + (r.width - 1.04 * R) / 2 + .05 * R) / innerWidth) * 2 - 1,
-      y: 1 - ((r.top + (r.height - 1.16 * R) / 2 + .16 * R) / innerHeight) * 2,
-      s: R / innerHeight, rz: 0, ouverture: 1,
-    };
+function poseRect(left, top, width, height) {
+  const R = Math.min(width / 1.1, height / 1.3); // marge pour l'inclinaison 3D
+  return {
+    x: ((left + (width - 1.04 * R) / 2 + .05 * R) / innerWidth) * 2 - 1,
+    y: 1 - ((top + (height - 1.16 * R) / 2 + .16 * R) / innerHeight) * 2,
+    s: R / innerHeight, rz: 0, ouverture: 1,
   };
 }
-// en traversant le manifeste : refermé, dans la marge
+// l'emplacement tel qu'il sera à l'écran pour un défilement donné (pose figée)
+function poseA(el, defilement) {
+  const r = el.getBoundingClientRect();
+  return poseRect(r.left, r.top + scrollY - defilement, r.width, r.height);
+}
+// l'emplacement tel qu'il est maintenant (pose qui suit la section)
+const poseDans = (el) => () => { const r = el.getBoundingClientRect(); return poseRect(r.left, r.top, r.width, r.height); };
+
+// pendant le manifeste : refermé, dans la marge, entièrement à l'écran
 const TRAVERSEE = {
-  large: { x: -.86, y: .5, s: .36, rz: -.5, ouverture: .08 },
-  etroit: { x: .5, y: .78, s: .2, rz: -.5, ouverture: .08 },
+  large: { x: -.8, y: .55, s: .36, rz: -1.2, ouverture: .06 },
+  etroit: { x: .3, y: .7, s: .17, rz: -.9, ouverture: .06 },
 };
 const CLES = ['x', 'y', 's', 'rz', 'ouverture'];
 
@@ -168,17 +176,21 @@ let choixNuancier = memoire.lire('nacre:teinte');
 function mesurer() {
   const haut = (el) => el.getBoundingClientRect().top + scrollY;
   const vh = innerHeight;
-  const hero = haut($('.hero')), mani = haut($('.manifeste')), nuan = haut($('.nuancier'));
+  const hero = haut($('.hero')), mani = haut($('.manifeste'));
   const maniFin = Math.max(mani, mani + $('.manifeste').offsetHeight - vh);
-  const arrivee = Math.max(maniFin + 1, nuan - vh * .05);
+  // il se pose quand son emplacement est centré à l'écran
+  const slotHaut = haut(eventailSlot), slotH = eventailSlot.offsetHeight;
+  const arrivee = Math.max(maniFin + 1, slotHaut - Math.max(0, (vh - slotH) / 2));
   const traversee = TRAVERSEE[etroit() ? 'etroit' : 'large'];
   reperes = [
-    { y: hero, pose: poseDans(eventailHero) },
-    { y: hero + (mani - hero) * .85, pose: traversee },
+    { y: hero, pose: poseA(eventailHero, hero) },
+    { y: hero + (mani - hero) * .7, pose: traversee },
     { y: maniFin, pose: traversee },
-    { y: arrivee, pose: poseDans(eventailSlot) },
+    { y: arrivee, pose: poseA(eventailSlot, arrivee) },
   ];
-  finEventail = haut(eventailSlot) + eventailSlot.offsetHeight;
+  // une fois posé, il repart avec la section
+  reperes.push({ y: arrivee + 1, pose: poseDans(eventailSlot) });
+  finEventail = slotHaut + slotH;
 }
 
 const adoucir = gsap.parseEase('sine.inOut');
@@ -214,10 +226,6 @@ function afficherTeinteHero(cle) {
    l'effet de dotation
    ========================================================================== */
 const couleurs = $('.couleurs');
-function luminance(hex) {
-  const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((v) => (v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4));
-  return .2126 * r + .7152 * g + .0722 * b;
-}
 
 $('.nuancier__compte').textContent = `${TEINTES.length} teintes`;
 $('.hero__compte').textContent = TEINTES.length;
@@ -237,8 +245,7 @@ function afficherChoix(cle, { annoncer = true } = {}) {
   const maj = () => {
     $('.nuancier__code').textContent = `Réf. ${t.ref}`;
     $('.nuancier__fini').textContent = t.fini;
-    $('.nuancier__nom').innerHTML = `<em>${t.nom}</em>`;
-    $('.nuancier__nom').style.color = luminance(t.flacon) > .32 ? 'var(--encre)' : t.flacon;
+    $('.nuancier__nom').innerHTML = `<span class="nuancier__pastille${t.paillettes ? ' couleur__pastille--paillettes' : ''}" style="--c:${t.flacon}"></span>${t.nom}`;
   };
   if (annoncer && !reduit) gsap.timeline().to(res, { opacity: 0, y: -10, duration: .25, ease: 'power2.in', onComplete: maj }).to(res, { opacity: 1, y: 0, duration: .6 });
   else maj();
