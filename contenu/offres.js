@@ -126,4 +126,24 @@ const REASSURANCE = [
    "Le site vous appartient. Vous partez avec les fichiers, le domaine et les accès, quand vous voulez."]
 ];
 
-module.exports = { OFFRES, OPTIONS, SUR_MESURE, REASSURANCE };
+/* LES LIGNES DU DEVIS
+
+   Les trois engagements ci-dessus, redits sous la forme où un client
+   les lira vraiment : des lignes sur un devis. Un libellé, une valeur.
+
+   Ces six lignes ne disent RIEN de plus que REASSURANCE — chacune en
+   découpe un morceau. C'est voulu, et c'est la règle pour en ajouter :
+   une ligne n'a sa place ici que si la phrase correspondante figure
+   déjà plus haut, c'est-à-dire si elle est vraie pour toutes les
+   formules. « Engagement : aucun » n'y est pas, par exemple, parce que
+   l'abonnement engage un an. */
+const LIGNES_DEVIS = [
+  ['Devis', 'gratuit'],
+  ['Réponse', 'sous 24 h'],
+  ['Prix', 'ferme, écrit après le premier échange'],
+  ['Règlement', 'en 2 ou 3 fois, une facture à chaque versement'],
+  ['Prélèvement automatique', 'aucun'],
+  ['Le site, le domaine, les accès', 'à vous']
+];
+
+module.exports = { OFFRES, OPTIONS, SUR_MESURE, REASSURANCE, LIGNES_DEVIS };

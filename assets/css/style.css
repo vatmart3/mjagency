@@ -5254,16 +5254,7 @@ main > section:first-of-type .rs > *{
 .ong5__b:hover{color:#FFFFFF}
 .ong5__b.est-actif{background:var(--violet-clair);color:#0A2540}
 
-.rass5{
-  list-style:none;margin:var(--s6) 0;padding:0;
-  display:grid;gap:var(--s3) var(--s6);
-  grid-template-columns:repeat(3,minmax(0,1fr));
-}
-.rass5 li{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;align-items:start}
-.rass5__i{grid-row:1 / 3;color:var(--violet-clair)}
-.rass5__i svg{width:22px;height:22px;display:block}
-.rass5 b{font-family:var(--titre);font-size:15.5px;font-weight:600;color:var(--paper)}
-.rass5 span:not(.rass5__i){font-size:14px;line-height:1.45;color:rgba(255,255,255,.66)}
+
 
 /* stretch et non start : à start, chaque carte prend la hauteur de son
    contenu et les trois bas de carte se retrouvent à trois hauteurs
@@ -5353,7 +5344,6 @@ main > section:first-of-type .rs > *{
 .prix5__l{margin:var(--s6) 0 0;text-align:center}
 
 @media (max-width:980px){
-  .rass5{grid-template-columns:1fr;gap:var(--s3)}
   .c7l{grid-template-columns:1fr;max-width:460px;margin-inline:auto}
   /* Empilées, les cartes n'ont plus de rang d'où sortir : la carte
      phare remonte en tête et perd son élévation. La charte le demande
@@ -6654,3 +6644,173 @@ main > section:first-of-type .rs > *{
   .appel__ph-f img{aspect-ratio:3 / 4}
   .appel__txt .appel__l{margin-top:var(--s4)}
 }
+
+/* =========================================================
+   LA FEUILLE DE DEVIS
+
+   Elle remplace la rangée de trois colonnes icône + titre + paragraphe
+   (devis gratuit, paiement en 2 ou 3 fois, pas d'engagement piège).
+   Voir blocFeuilleDevis() dans build-pages.js pour le pourquoi.
+
+   C'EST UNE FEUILLE, DONC ELLE EN A LES MANIÈRES
+   Des coins presque vifs (6 px) au milieu d'un site tout en arrondis :
+   une carte d'interface a des coins ronds, un papier non. Une encre
+   unique. Des points de conduite entre le libellé et la valeur, comme
+   sur un devis ou une table des matières. Et elle est posée un degré
+   de travers, parce qu'un papier qu'on pose n'est jamais droit — c'est
+   le seul élément incliné de la page, et c'est ce qui le fait lire
+   comme un objet plutôt que comme un bloc de plus.
+
+   L'inclinaison est un transform statique : aucune animation, aucun
+   coût. Elle disparaît sur téléphone, où un degré sur 340 px de large
+   fait dépasser un coin de l'écran.
+   ========================================================= */
+.dv5{
+  display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);
+  gap:clamp(28px,5vw,72px);align-items:center;
+  max-width:1040px;margin:clamp(48px,7vw,88px) auto 0;
+}
+.dv5__f{
+  background:#FFFFFF;color:#0A2540;
+  border-radius:6px;
+  padding:clamp(22px,2.6vw,34px) clamp(20px,2.8vw,36px) clamp(18px,2.2vw,28px);
+  box-shadow:0 1px 0 rgba(255,255,255,.5) inset, 0 22px 50px -24px rgba(3,14,26,.75);
+  transform:rotate(-1deg);
+  /* Le filet du haut : l'en-tête d'un papier à en-tête, en une ligne. */
+  border-top:4px solid #0066CC;
+}
+.dv5__e{
+  margin:0 0 clamp(12px,1.6vw,18px);
+  font-family:var(--titre);font-size:12.5px;font-weight:700;
+  letter-spacing:.1em;text-transform:uppercase;color:#0066CC;
+}
+.dv5__l{margin:0}
+.dv5__l > div{
+  display:flex;align-items:baseline;gap:10px;
+  padding:9px 0;
+}
+.dv5__l > div + div{border-top:1px solid rgba(10,37,64,.08)}
+.dv5__l dt{order:1;flex:none;max-width:52%;font-size:15px;line-height:1.35;color:#3A4D63}
+/* Les points de conduite. Un pseudo-élément qui prend la place qui
+   reste : ils s'allongent et se raccourcissent tout seuls, et ne sont
+   pas lus par un lecteur d'écran. */
+.dv5__l > div::after{
+  content:"";order:2;flex:1 1 20px;min-width:16px;
+  border-bottom:2px dotted rgba(10,37,64,.26);
+  transform:translateY(-4px);
+}
+.dv5__l dd{
+  order:3;margin:0;flex:0 1 auto;max-width:58%;
+  font-family:var(--titre);font-size:15.5px;font-weight:700;line-height:1.3;
+  text-align:right;color:#0A2540;
+}
+
+.dv5__a{text-align:left}
+.dv5__t{
+  margin:0 0 var(--s3);
+  font-family:var(--titre);font-weight:700;
+  font-size:clamp(26px,3.1vw,40px);line-height:1.1;letter-spacing:-.02em;
+  color:#FFFFFF;
+}
+.dv5__tel{margin:14px 0 0;font-size:15px;color:rgba(255,255,255,.74)}
+.dv5__tel a{color:#FFFFFF;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+
+/* Sur fond clair (la page des tarifs), le titre et le téléphone passent
+   à l'encre, et la feuille prend un contour : blanc sur blanc, elle
+   n'avait plus de bord. */
+.dv5-clair .dv5{margin-top:clamp(40px,6vw,72px)}
+.dv5-clair .dv5__f{box-shadow:var(--ombre-flot);outline:1px solid rgba(10,37,64,.1)}
+.dv5-clair .dv5__t{color:#0A2540}
+.dv5-clair .dv5__tel{color:#3A4D63}
+.dv5-clair .dv5__tel a{color:#0066CC}
+
+@media (max-width:860px){
+  .dv5{grid-template-columns:1fr;gap:var(--s4)}
+  .dv5__a{text-align:center}
+  .dv5__f{transform:none}
+}
+@media (max-width:480px){
+  /* Sur un petit écran, la valeur longue (« en 2 ou 3 fois, une facture
+     à chaque versement ») ne tient plus à droite du libellé : la ligne
+     s'empile, et les points de conduite n'ont plus lieu d'être. */
+  .dv5__l > div{flex-direction:column;gap:2px;padding:10px 0}
+  .dv5__l > div::after{display:none}
+  .dv5__l dt,.dv5__l dd{max-width:none;text-align:left}
+}
+
+/* ---------- La fenêtre de devis : le choix de la formule ---------- */
+.dev__f{border:0;margin:6px 0 2px;padding:0;min-width:0}
+.dev__f legend{
+  padding:0;margin-bottom:8px;
+  font-size:13.5px;font-weight:600;color:var(--gris-muet);
+}
+.dev__l{display:flex;flex-wrap:wrap;gap:8px}
+.dev__c{position:relative;cursor:pointer}
+/* Le bouton radio reste dans la page — atteignable au clavier, annoncé
+   par un lecteur d'écran — mais on ne le montre pas : c'est la pastille
+   qui porte l'état. */
+.dev__c input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.dev__c span{
+  display:block;padding:9px 15px;border-radius:var(--pilule);
+  border:1.5px solid rgba(10,37,64,.2);
+  font-size:14.5px;font-weight:600;color:#0A2540;background:#FFFFFF;
+  transition:background .18s var(--ease),border-color .18s var(--ease),color .18s var(--ease);
+}
+.dev__c:hover span{border-color:#0066CC}
+.dev__c input:checked + span{background:#0066CC;border-color:#0066CC;color:#FFFFFF}
+.dev__c input:focus-visible + span{outline:3px solid rgba(0,113,227,.5);outline-offset:2px}
+
+/* =========================================================
+   UN SEUL BOUTON PRINCIPAL, ET IL SE VOIT
+
+   Sur fond nuit, le bouton principal était bleu pâle — la conversion
+   mécanique du lavande d'avant. Joli, mais c'est la couleur des
+   accents : les sur-titres, les étoiles, les liens ont la même. Le
+   bouton ne se détachait de rien.
+
+   Charte bleu/blanc, donc deux états et pas un de plus :
+     — sur fond nuit, le bouton principal est BLANC, encre bleu nuit.
+       15,5:1, et c'est la seule chose blanche et pleine de la section.
+     — sur fond clair, il est BLEU (#0066CC), texte blanc. 5,57:1.
+   Les boutons secondaires restent en simple contour. Écrit en dernier,
+   pour passer après les cinq règles qui se disputaient ce bouton selon
+   la section où il se trouvait.
+   ========================================================= */
+.sur-nuit .btn--glow,
+.sur-foret .btn--glow,
+.hero-bloc .btn--glow,
+.av5 .btn--glow,
+.nav__cta,
+.mobile-menu .btn--glow{
+  background:#FFFFFF;border-color:#FFFFFF;color:#0A2540;font-weight:700;
+}
+.sur-nuit .btn--glow:hover,
+.sur-foret .btn--glow:hover,
+.hero-bloc .btn--glow:hover,
+.nav__cta:hover,
+.mobile-menu .btn--glow:hover{
+  background:#CFE4FF;border-color:#CFE4FF;color:#0A2540;
+}
+/* Les cartes de prix et la fenêtre sont blanches, même posées dans une
+   section nuit : leur bouton principal revient au bleu. */
+.c7 .btn--glow,
+.pop .btn--glow,
+.dv5-clair .btn--glow{
+  background:#0066CC;border-color:#0066CC;color:#FFFFFF;
+}
+.c7 .btn--glow:hover,
+.pop .btn--glow:hover,
+.dv5-clair .btn--glow:hover{background:#0053A6;border-color:#0053A6;color:#FFFFFF}
+
+/* La fenêtre de devis : trois retouches relevées sur capture.
+   — le formulaire collait au paragraphe d'introduction ;
+   — les champs n'avaient de contour que sous le curseur : sur une boîte
+     blanche, un champ au fond gris très pâle ne se lit pas comme un
+     champ, et les deux suivants ressemblaient à du texte posé là ;
+   — le bouton d'envoi était en graisse normale, donc plus léger que
+     les pastilles de formule juste au-dessus de lui. */
+.pop--devis .pop__form{margin-top:var(--s3)}
+.pop--devis .field input{border:1.5px solid rgba(10,37,64,.18)}
+.pop--devis .field input:focus{border-color:#0066CC}
+.pop--devis .btn--glow{font-weight:700}
+.dv5__l dd{max-width:62%}

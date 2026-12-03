@@ -592,6 +592,14 @@
       if (!href || href.startsWith('#') || href.startsWith('http') ||
           href.startsWith('mailto') || href.startsWith('tel') || a.target === '_blank') return;
       a.addEventListener('click', e => {
+        /* Un lien marqué data-devis n'emmène nulle part : il ouvre la
+           fenêtre de devis, et son href n'est qu'un secours pour qui
+           navigue sans JavaScript. Sans cette ligne, la transition
+           ci-dessous prenait le clic la première — elle est attachée au
+           lien lui-même, donc elle passe avant l'écouteur délégué posé
+           sur le document — et emmenait le visiteur sur la page contact
+           pendant que la fenêtre attendait son tour. */
+        if (a.hasAttribute('data-devis')) return;
         if (reduced) return;
         e.preventDefault();
         wipe(() => { location.href = href; });
@@ -985,13 +993,13 @@
           <button type="button" class="pop__fermer" aria-label="Fermer">✕</button>
           <span class="pop__marque"><i></i> MJ&nbsp;Agency <em>· Offert</em></span>
           <h2 class="pop__t" id="pop-t">Votre site relu en 5&nbsp;points. Offert.</h2>
-          <p class="pop__d">Laissez-nous son adresse&nbsp;: nous le passons en revue et
+          <p class="pop__d">Laissez-nous son adresse. Nous le passons en revue et
           vous envoyons nos observations sous 48&nbsp;h. Sans engagement, et sans suite
           commerciale si vous n'en voulez pas.</p>
           <ol class="pop__pts">
             <li><b>1</b> La vitesse de chargement, sur téléphone comme sur ordinateur</li>
             <li><b>2</b> Le rendu et le confort de lecture sur mobile</li>
-            <li><b>3</b> Le référencement local&nbsp;: ce que Google comprend de vous</li>
+            <li><b>3</b> Le référencement local, ce que Google comprend de vous</li>
             <li><b>4</b> La clarté de l'offre dès le premier écran</li>
             <li><b>5</b> Ce qui retient vos visiteurs de vous contacter</li>
           </ol>
@@ -1135,6 +1143,225 @@
 
       return ouvrir;
     }
+
+    /* ---------------- La fenêtre de devis ----------------
+
+       LA PORTE UNIQUE.
+
+       L'accueil proposait trois actions sous deux vocabulaires : « audit
+       gratuit », qui ouvrait une fenêtre ; « demander un devis », qui
+       changeait de page ; « profiter de l'offre », qui en changeait
+       aussi. Un visiteur décidé devait choisir entre trois portes, et
+       deux sur trois l'éloignaient de l'endroit où il s'était décidé.
+
+       Il n'y en a plus qu'une, et elle s'ouvre sur place : cette
+       fenêtre. Tous les boutons d'action du site y mènent, avec les
+       mêmes mots.
+
+       TROIS CHAMPS, PAS UN DE PLUS. Le nom, de quoi répondre, et de
+       quoi rappeler — le téléphone est facultatif mais c'est lui que
+       les commerçants laissent le plus volontiers. La formule est
+       cochée d'avance quand on vient d'une carte de prix : on ne
+       redemande pas ce que le visiteur vient de dire en cliquant.
+
+       L'audit garde sa propre fenêtre, ouverte par sa propre section
+       (la barre où l'on tape l'adresse de son site). C'est une autre
+       demande, pour un autre public : ceux qui ont déjà un site. */
+    const FORMULES = ['Essentiel', 'Vitrine', 'Boutique', 'Abonnement'];
+
+    function devis(formule, sujet) {
+      /* Une seule fenêtre à la fois : un double clic n'en empile pas deux. */
+      if (document.querySelector('.pop--devis')) return null;
+
+      /* Le numéro n'est pas réécrit ici : on le lit dans la page, où il
+         figure déjà. Un numéro recopié dans un script est un numéro
+         qu'on oublie de changer le jour où il change. */
+      const lienTel = document.querySelector('a[href^="tel:"]');
+      const telHref = lienTel ? lienTel.getAttribute('href') : '';
+      const telAff  = lienTel ? (lienTel.textContent.match(/[\d ][\d .]{8,}/) || [''])[0].trim() : '';
+
+      const choix = FORMULES.concat('Je ne sais pas encore').map((n, i) => `
+              <label class="dev__c"><input type="radio" name="offre" value="${n}"${
+                (formule ? n === formule : i === FORMULES.length) ? ' checked' : ''}><span>${n}</span></label>`).join('');
+
+      const p = noeud('div', 'pop pop--devis', `
+        <div class="pop__boite" role="dialog" aria-modal="true" aria-labelledby="dev-t">
+          <button type="button" class="pop__fermer" aria-label="Fermer">✕</button>
+          <span class="pop__marque"><i></i> MJ&nbsp;Agency <em>· Devis gratuit</em></span>
+          <h2 class="pop__t" id="dev-t">Votre devis, écrit et gratuit.</h2>
+          <p class="pop__d">Laissez-nous de quoi vous joindre. Vous avez une réponse sous
+          24&nbsp;h, et un prix ferme avant de commencer.</p>
+          <form class="pop__form" novalidate>
+            <div class="field">
+              <input type="text" id="dev-nom" name="nom" placeholder=" " autocomplete="name" required>
+              <label for="dev-nom">Votre nom</label>
+            </div>
+            <div class="field">
+              <input type="tel" id="dev-tel" name="telephone" placeholder=" " autocomplete="tel" inputmode="tel">
+              <label for="dev-tel">Votre téléphone, si vous préférez un appel</label>
+            </div>
+            <div class="field">
+              <input type="email" id="dev-email" name="email" placeholder=" " autocomplete="email" required>
+              <label for="dev-email">Votre email</label>
+            </div>
+            <fieldset class="dev__f">
+              <legend>Ce qui vous intéresse</legend>
+              <div class="dev__l">${choix}
+              </div>
+            </fieldset>
+            <input type="text" name="site" tabindex="-1" autocomplete="off" aria-hidden="true"
+                   style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+            <div class="form-msg" role="status"></div>
+            <button type="submit" class="btn btn--glow">Recevoir mon devis</button>
+            <p class="pop__note">Vos coordonnées ne servent qu'à vous répondre. Aucune
+            inscription à une liste de diffusion.
+            <a href="/confidentialite">Politique de confidentialité</a></p>
+          </form>
+        </div>`);
+      document.body.appendChild(p);
+
+      const boite = p.querySelector('.pop__boite');
+      const form  = p.querySelector('form');
+      const msg   = p.querySelector('.form-msg');
+      const btn   = p.querySelector('button[type="submit"]');
+      const btnHtml = btn.innerHTML;
+      let ouverte = false;
+      let avant = null;
+
+      function ouvrir() {
+        avant = document.activeElement;
+        p.classList.add('montre');
+        requestAnimationFrame(() => p.classList.add('vu'));
+        document.body.style.overflow = 'hidden';
+        ouverte = true;
+        p.querySelector('#dev-nom').focus({ preventScroll: true });
+        document.addEventListener('keydown', echapPartout);
+      }
+      /* ÉCHAP DOIT FERMER MÊME QUAND LE FOCUS EST SORTI DE LA BOÎTE.
+
+         L'écouteur de la boîte ne suffit pas. Pendant l'envoi le bouton
+         est désactivé, et un bouton désactivé perd le focus : il part
+         sur <body>. Si l'envoi échoue, le visiteur se retrouve devant
+         un message d'erreur, appuie sur Échap — et rien ne se passe,
+         parce que la touche n'est plus frappée DANS la fenêtre. Relevé
+         par le test de parcours, sur le cas d'échec précisément.
+
+         On écoute donc aussi le document, le temps que la fenêtre est
+         ouverte, et le bouton reprend le focus après une erreur. */
+      function echapPartout(e) { if (e.key === 'Escape') fermer(); }
+      function fermer() {
+        if (!ouverte) return;
+        ouverte = false;
+        document.removeEventListener('keydown', echapPartout);
+        p.classList.remove('vu');
+        document.body.style.overflow = '';
+        setTimeout(() => p.remove(), reduced ? 0 : 350);
+        if (avant && avant.focus) avant.focus({ preventScroll: true });
+      }
+
+      p.querySelector('.pop__fermer').addEventListener('click', fermer);
+      p.addEventListener('click', e => { if (e.target === p) fermer(); });
+      p.addEventListener('keydown', e => {
+        if (e.key !== 'Tab') return;
+        const f = [...boite.querySelectorAll('button, input:not([tabindex="-1"]), a[href]')]
+          .filter(n => n.offsetParent !== null);
+        if (!f.length) return;
+        const premier = f[0], dernier = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === premier) { e.preventDefault(); dernier.focus(); }
+        else if (!e.shiftKey && document.activeElement === dernier) { e.preventDefault(); premier.focus(); }
+      });
+
+      function dire(texte, erreur, html) {
+        msg.classList.add('show');
+        msg.classList.toggle('form-msg--erreur', Boolean(erreur));
+        if (html) msg.innerHTML = html; else msg.textContent = texte;
+      }
+
+      form.addEventListener('submit', async e => {
+        e.preventDefault();
+        if (form.querySelector('[name="site"]').value) return;   // automate
+
+        const nom   = form.querySelector('[name="nom"]').value.trim();
+        const email = form.querySelector('[name="email"]').value.trim();
+        const telephone = form.querySelector('[name="telephone"]').value.trim();
+        const coche = form.querySelector('[name="offre"]:checked');
+        const offre = coche ? coche.value : '';
+
+        if (!nom) { dire('Indiquez votre nom.', true); form.querySelector('[name="nom"]').focus(); return; }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+          dire('Vérifiez votre adresse email.', true);
+          form.querySelector('[name="email"]').focus();
+          return;
+        }
+
+        btn.disabled = true;
+        btn.textContent = 'Envoi…';
+        dire('Envoi en cours…', false);
+
+        try {
+          const rep = await fetch(POINT_ENVOI, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+            /* Le message dit d'où la demande est partie : la page, et
+               le sujet du bouton s'il en portait un (une commune, un
+               service, un outil). C'est ce qui évite de rappeler
+               quelqu'un en lui demandant de quoi il voulait parler. */
+            body: JSON.stringify({ type: 'devis', nom, email, telephone, offre, site: '',
+              message: ['Page : ' + location.pathname, sujet ? 'À propos de : ' + sujet : '']
+                .filter(Boolean).join('\n') })
+          });
+          const data = await rep.json().catch(() => ({}));
+          if (!rep.ok || !data.ok) {
+            const err = new Error(data.error || `HTTP ${rep.status}`);
+            err.code = data.code || (rep.status === 404 ? 'ROUTE-ABSENTE' : 'HTTP-' + rep.status);
+            throw err;
+          }
+          form.innerHTML = '<p class="pop__d" role="status">C\'est noté. Nous vous répondons ' +
+            'sous 24&nbsp;h' + (telephone ? ', par téléphone ou par écrit.' : ', à cette adresse.') + '</p>';
+          setTimeout(fermer, 3600);
+        } catch (err) {
+          /* L'ENVOI PEUT ÉCHOUER, ET LE VISITEUR NE DOIT PAS REPARTIR LES
+             MAINS VIDES. Il vient de se décider : on lui donne deux
+             façons de finir quand même, le téléphone d'abord parce que
+             c'est la plus courte, puis sa messagerie, déjà remplie. */
+          const corps = `Bonjour,\n\nJe souhaite un devis.\n\nNom : ${nom}\n` +
+            (telephone ? `Téléphone : ${telephone}\n` : '') + `Email : ${email}\n` +
+            (offre ? `Formule : ${offre}\n` : '');
+          const mailto = `mailto:${DESTINATAIRE}?subject=${encodeURIComponent('Demande de devis — ' + nom)}` +
+            `&body=${encodeURIComponent(corps)}`;
+          dire(null, true,
+            `L'envoi a échoué. ` +
+            (telHref ? `Appelez-nous au <a href="${telHref}">${telAff || 'téléphone'}</a>, ou ` : '') +
+            `<a href="${mailto}">${telHref ? 'envoyez' : 'Envoyez'}-le depuis votre messagerie</a>, ` +
+            `tout est déjà rempli. <small class="form-msg__ref">réf. ${err.code || 'RESEAU'}</small>`);
+          console.warn('Devis :', err.code || 'RESEAU', err);
+        } finally {
+          btn.disabled = false;
+          btn.innerHTML = btnHtml;
+          /* Après une erreur le formulaire est toujours là : on rend le
+             focus au bouton, d'où il est parti. Après un succès le
+             formulaire a été remplacé et le bouton n'est plus dans la
+             page — contains() évite de focaliser un nœud détaché. */
+          if (ouverte && p.contains(btn)) btn.focus({ preventScroll: true });
+        }
+      });
+
+      return ouvrir;
+    }
+
+    /* Tout élément marqué data-devis ouvre la fenêtre. Si l'attribut
+       porte un nom de formule (data-devis="Vitrine"), elle est cochée
+       d'avance. Les cartes de prix gardent leur lien vers la page
+       contact : sans JavaScript, le bouton mène toujours quelque part. */
+    document.addEventListener('click', ev => {
+      const b = ev.target.closest('[data-devis]');
+      if (!b) return;
+      const f = b.getAttribute('data-devis');
+      const ouvrir = devis(FORMULES.includes(f) ? f : '', b.getAttribute('data-sujet') || '');
+      if (!ouvrir) return;
+      ev.preventDefault();
+      ouvrir();
+    });
 
     /* Le bandeau répond, puis la fenêtre s'ouvre — tout de suite si le
        visiteur vient de cliquer « Accepter », après un temps de lecture s'il

@@ -28,7 +28,7 @@
 const fs = require('fs');
 const path = require('path');
 
-const { OFFRES, OPTIONS, SUR_MESURE, REASSURANCE } = require('./contenu/offres');
+const { OFFRES, OPTIONS, SUR_MESURE, REASSURANCE, LIGNES_DEVIS } = require('./contenu/offres');
 const { SECTEURS } = require('./contenu/secteurs');
 const { VILLES_THAU } = require('./contenu/villes-thau');
 const { VILLES_MONTPELLIER } = require('./contenu/villes-montpellier');
@@ -173,7 +173,7 @@ function carteOffre(o, opt = {}) {
     ? `\n        <p class="offre__delai"><span>Délai</span> ${o.delai}</p>`
     : '';
   const action = opt.inclus
-    ? `<a href="/contact.html?offre=${encodeURIComponent(o.nom)}" class="btn btn--glow">Demander un devis</a>`
+    ? `<a href="/contact.html?offre=${encodeURIComponent(o.nom)}" class="btn btn--glow" data-devis="${o.nom}">Demander mon devis gratuit</a>`
     : `<a href="/tarifs.html#${o.cle}" class="link-t">Ce qui est compris <span class="arw" aria-hidden="true">↗</span></a>`;
 
   return `      <div class="${classes.join(' ')}"${id}>
@@ -353,7 +353,7 @@ function bandeAppel(titre = 'Un projet&nbsp;?<br>Parlons-en.') {
       <span class="eyebrow">Devis gratuit · Réponse sous 24 h</span>
       <h2 class="h2">${titre}</h2>
       <div class="hero__actions">
-        <a href="/contact.html" class="btn btn--glow">Demander un devis <span class="arw" aria-hidden="true">↗</span></a>
+        <a href="/contact.html" class="btn btn--glow" data-devis>Demander mon devis gratuit</a>
         <a href="tel:${TEL_URI}" class="link-t">${TEL_AFF}</a>
       </div>
     </div>
@@ -459,7 +459,7 @@ ${filAriane([
       <p class="lead reveal">${v.intro}</p>
       <p class="zone__note reveal">${v.distance}</p>
       <div class="hero__actions reveal">
-        <a href="/contact.html?ville=${encodeURIComponent(court)}" class="btn btn--glow" data-magnetic="0.25">Demander un devis <span class="arw" aria-hidden="true">↗</span></a>
+        <a href="/contact.html?ville=${encodeURIComponent(court)}" class="btn btn--glow" data-magnetic="0.25" data-devis data-sujet="${court}">Demander mon devis gratuit</a>
         <a href="/tarifs.html" class="link-t">Voir les tarifs <span class="arw" aria-hidden="true">↗</span></a>
       </div>
     </div>
@@ -564,7 +564,7 @@ ${filAriane([['Accueil', '/'], ["Zone d’intervention", '/zone-intervention'], 
       <h1 class="display reveal">${s.h1}</h1>
       <p class="lead reveal">${s.intro}</p>
       <div class="hero__actions reveal">
-        <a href="/contact.html" class="btn btn--glow">Demander un devis <span class="arw" aria-hidden="true">↗</span></a>
+        <a href="/contact.html" class="btn btn--glow" data-devis>Demander mon devis gratuit</a>
         <a href="/zone-intervention.html" class="link-t">Toute la zone <span class="arw" aria-hidden="true">↗</span></a>
       </div>
     </div>
@@ -612,7 +612,7 @@ module.exports = {};
    ce fichier. Scinder évite un fichier de deux mille lignes.
    ========================================================= */
 Object.assign(module.exports, {
-  VILLES, SECTEURS, SERVICES, GUIDES, OFFRES, OPTIONS, SUR_MESURE, REASSURANCE,
+  VILLES, SECTEURS, SERVICES, GUIDES, OFFRES, OPTIONS, SUR_MESURE, REASSURANCE, LIGNES_DEVIS,
   ETAPES_BASE, MARQUES, carteOffre, parSlug, secteurParCle, serviceParSlug, offreParCle, optionParCle,
   ANNONCE, NAV, MENU, PIED, BARRE_M, SITE, TEL_AFF, TEL_URI, MAIL, FAVICON, SANS_SCRIPT,
   tete, PIEDS_DE_PAGE, faqLd, crumbLd, blocFaq, bandeAppel, blocOffres, blocPreuve, filAriane,

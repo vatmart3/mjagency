@@ -310,7 +310,7 @@
       <span class="nav__co-i" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="8" cy="15.8" r="4"/><path d="m10.9 13 8.3-8.3"/><path d="m16.4 7.5 2 2M14.2 9.7l2 2"/></svg></span>
       <span class="nav__co-t">Connexion</span>
     </a>
-    <button type="button" class="nav__cta" data-audit data-magnetic="0.3">Audit gratuit</button>
+    <button type="button" class="nav__cta" data-devis data-magnetic="0.3">Devis gratuit</button>
     <!-- aria-label : sous 1180 px le numéro est masqué en CSS et il ne
          reste que le pictogramme, qui est aria-hidden. Le lien n'avait
          alors plus aucun nom. -->
@@ -359,7 +359,7 @@
   <a href="tel:+33611718368" class="mobile-menu__tel">06 11 71 83 68</a>
   <a href="/boutique" class="mobile-menu__a">Boutique</a>
   <a href="/panier" class="mobile-menu__a">Panier <span class="nav__pan-n nav__pan-n--m" data-panier-nb hidden></span></a>
-  <button type="button" class="btn btn--glow mobile-menu__cta" data-audit>Demander mon audit gratuit</button>
+  <button type="button" class="btn btn--glow mobile-menu__cta" data-devis>Demander mon devis gratuit</button>
 </nav>
 
 <main class="wrap">
@@ -439,8 +439,15 @@
       <p class="ho__cd" data-compte-hero hidden aria-live="off"></p>
 
       <div class="hero__actions">
-        <a href="/tarifs#offres" class="btn btn--glow">Profiter de l’offre</a>
-        <button type="button" class="btn" data-audit>Demander mon audit gratuit</button>
+        <!-- UNE action, pas deux. Il y avait ici « Profiter de l'offre »,
+             qui emmenait sur la page des tarifs, et « Demander mon audit
+             gratuit », qui ouvrait une fenêtre : deux boutons de même
+             poids, deux vocabulaires, et le premier éloignait le
+             visiteur de l'endroit où il venait de se décider. Le bouton
+             ouvre maintenant la demande de devis sur place ; les prix
+             sont juste dessous, et le second lien y descend. -->
+        <button type="button" class="btn btn--glow" data-devis>Demander mon devis gratuit</button>
+        <a href="#prix" class="btn">Voir les formules</a>
       </div>
 
       <p class="ho__f">Agence web à Sète · Prix annoncé avant de commencer · Un seul interlocuteur</p>
@@ -472,12 +479,6 @@
               id="ong5-a" aria-controls="pan5-a" aria-selected="false" tabindex="-1">Abonnement mensuel</button>
       </div>
 
-      <ul class="rass5 reveal">
-        <li><span class="rass5__i" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11.1 3.2H19a1.8 1.8 0 0 1 1.8 1.8v7.9a1.8 1.8 0 0 1-.5 1.3l-6.9 6.9a1.8 1.8 0 0 1-2.6 0l-7-7a1.8 1.8 0 0 1 0-2.6l6.9-6.9a1.8 1.8 0 0 1 1.3-.5Z"/><circle cx="16.1" cy="7.9" r="1.3"/></svg></span><b>Devis gratuit · Réponse sous 24 h</b><span>Un chiffre ferme et écrit après le premier échange. Il ne bouge plus ensuite.</span></li>
-        <li><span class="rass5__i" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13.4 2.8 4.6 13.4h6.2l-1.2 7.8 8.8-10.6h-6.2Z"/></svg></span><b>Paiement en 2 ou 3 fois</b><span>Une facture à chaque versement. Aucun prélèvement automatique, aucun mandat à signer.</span></li>
-        <li><span class="rass5__i" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21.2s7.4-3.4 7.4-9V5.6L12 2.8 4.6 5.6v6.6c0 5.6 7.4 9 7.4 9Z"/><path d="m8.8 11.8 2.3 2.3 4.1-4.5"/></svg></span><b>Pas d'engagement piège</b><span>Le site vous appartient. Vous partez avec les fichiers, le domaine et les accès, quand vous voulez.</span></li>
-      </ul>
-
       <div class="prix5__p" id="pan5-u" role="tabpanel" aria-labelledby="ong5-u">
         <div class="c7l">
         <article class="c7">
@@ -486,7 +487,7 @@
           <p class="c7__pour">Vous démarrez, ou vous n'avez encore rien en ligne.</p>
           <p class="c7__prix"><span class="c7__des">à partir de</span><b>690</b><span class="c7__dev">&nbsp;€</span></p>
           <p class="c7__rem" data-remise>Remise de fin d’année déduite de votre devis.</p>
-          <a href="/contact?offre=Essentiel" class="btn c7__cta">Demander un devis</a>
+          <a href="/contact?offre=Essentiel" class="btn c7__cta" data-devis="Essentiel">Demander mon devis gratuit</a>
           <p class="c7__it">Ce qui est compris</p>
           <ul class="c7__l">
             <li>Une page sur mesure, dessinée pour votre activité — pas un modèle recoloré</li>
@@ -505,7 +506,7 @@
           <p class="c7__pour">Vous avez plusieurs prestations, ou plusieurs communes à couvrir.</p>
           <p class="c7__prix"><span class="c7__des">à partir de</span><b>1 490</b><span class="c7__dev">&nbsp;€</span></p>
           <p class="c7__rem" data-remise>Remise de fin d’année déduite de votre devis.</p>
-          <a href="/contact?offre=Vitrine" class="btn btn--glow c7__cta">Demander un devis</a>
+          <a href="/contact?offre=Vitrine" class="btn btn--glow c7__cta" data-devis="Vitrine">Demander mon devis gratuit</a>
           <p class="c7__it">Ce qui est compris</p>
           <ul class="c7__l">
             <li>5 à 8 pages sur mesure, structurées pour le référencement local</li>
@@ -524,7 +525,7 @@
           <p class="c7__pour">Vous voulez vendre en ligne, livrer ou faire retirer sur place.</p>
           <p class="c7__prix"><span class="c7__des">à partir de</span><b>2 990</b><span class="c7__dev">&nbsp;€</span></p>
           <p class="c7__rem" data-remise>Remise de fin d’année déduite de votre devis.</p>
-          <a href="/contact?offre=Boutique" class="btn c7__cta">Demander un devis</a>
+          <a href="/contact?offre=Boutique" class="btn c7__cta" data-devis="Boutique">Demander mon devis gratuit</a>
           <p class="c7__it">Ce qui est compris</p>
           <ul class="c7__l">
             <li>Boutique en ligne sur mesure, catalogue et fiches produits</li>
@@ -548,7 +549,7 @@
           <p class="c7__pour">Vous préférez étaler la dépense plutôt que de sortir la somme d'un coup.</p>
           <p class="c7__prix"><span class="c7__des">à partir de</span><b>99</b><span class="c7__dev">&nbsp;€</span><span class="c7__u">/mois</span></p>
           <p class="c7__rem" data-remise>Remise de fin d’année déduite de votre devis.</p>
-          <a href="/contact?offre=Abonnement" class="btn btn--glow c7__cta">Demander un devis</a>
+          <a href="/contact?offre=Abonnement" class="btn btn--glow c7__cta" data-devis="Abonnement">Demander mon devis gratuit</a>
           <p class="c7__it">Ce qui est compris</p>
           <ul class="c7__l">
             <li>Aucun frais au démarrage</li>
@@ -565,6 +566,25 @@
         <p class="prix5__n">L’abonnement n’est pas une quatrième formule. C’est une façon
         de payer les trois autres. Le montant exact dépend de celle que vous choisissez — il
         est chiffré dans le devis, et il ne bouge plus ensuite.</p>
+      </div>
+
+      <div class="dv5 reveal">
+        <div class="dv5__f">
+          <p class="dv5__e">Sur votre devis, noir sur blanc</p>
+          <dl class="dv5__l">
+            <div><dt>Devis</dt><dd>gratuit</dd></div>
+            <div><dt>Réponse</dt><dd>sous 24 h</dd></div>
+            <div><dt>Prix</dt><dd>ferme, écrit après le premier échange</dd></div>
+            <div><dt>Règlement</dt><dd>en 2 ou 3 fois, une facture à chaque versement</dd></div>
+            <div><dt>Prélèvement automatique</dt><dd>aucun</dd></div>
+            <div><dt>Le site, le domaine, les accès</dt><dd>à vous</dd></div>
+          </dl>
+        </div>
+        <div class="dv5__a">
+          <p class="dv5__t">On vous l’écrit<br>avant de commencer.</p>
+          <button type="button" class="btn btn--glow" data-devis>Demander mon devis gratuit</button>
+          <p class="dv5__tel">ou appelez le <a href="tel:+33611718368">06 11 71 83 68</a></p>
+        </div>
       </div>
 
       <p class="prix5__l">
@@ -764,7 +784,7 @@
           <p class="quiz__rd">Une page, mais une vraie. Tout ce qu'un client cherche avant d'appeler.</p>
           <p class="quiz__rm" data-mensuel hidden>En abonnement, aucun frais au démarrage,
           à partir de 99&nbsp;€/mois selon la formule, et le site est à vous au bout de 24&nbsp;mois.</p>
-          <a href="/contact?offre=Essentiel" class="btn btn--glow quiz__rb">Demander un devis pour cette formule</a>
+          <a href="/contact?offre=Essentiel" class="btn btn--glow quiz__rb" data-devis="Essentiel">Demander mon devis gratuit</a>
         </div>
         <div class="quiz__r" data-offre="vitrine" hidden>
           <p class="quiz__rt">Ce qui vous correspond</p>
@@ -773,7 +793,7 @@
           <p class="quiz__rd">Cinq à huit pages, une par chose que vous vendez. C'est ce qui vous fait sortir sur Google.</p>
           <p class="quiz__rm" data-mensuel hidden>En abonnement, aucun frais au démarrage,
           à partir de 99&nbsp;€/mois selon la formule, et le site est à vous au bout de 24&nbsp;mois.</p>
-          <a href="/contact?offre=Vitrine" class="btn btn--glow quiz__rb">Demander un devis pour cette formule</a>
+          <a href="/contact?offre=Vitrine" class="btn btn--glow quiz__rb" data-devis="Vitrine">Demander mon devis gratuit</a>
         </div>
         <div class="quiz__r" data-offre="boutique" hidden>
           <p class="quiz__rt">Ce qui vous correspond</p>
@@ -782,7 +802,7 @@
           <p class="quiz__rd">Une boutique qui vous appartient, sans commission sur vos ventes.</p>
           <p class="quiz__rm" data-mensuel hidden>En abonnement, aucun frais au démarrage,
           à partir de 99&nbsp;€/mois selon la formule, et le site est à vous au bout de 24&nbsp;mois.</p>
-          <a href="/contact?offre=Boutique" class="btn btn--glow quiz__rb">Demander un devis pour cette formule</a>
+          <a href="/contact?offre=Boutique" class="btn btn--glow quiz__rb" data-devis="Boutique">Demander mon devis gratuit</a>
         </div>
         <p class="quiz__note">Une recommandation, pas un devis. Le prix définitif est
         écrit après le premier échange, et il ne bouge plus ensuite.</p>
@@ -1037,7 +1057,7 @@
             <li>La carte de fidélité sur le téléphone, qui ne se perd pas au fond d&rsquo;un sac</li>
             <li>Des photos de vos produits, pas des photos de banque d&rsquo;images</li>
           </ul>
-          <button type="button" class="btn btn--glow" data-audit>Demander mon audit gratuit</button>
+          <button type="button" class="btn btn--glow" data-devis>Demander mon devis gratuit</button>
         </div>
         <div class="onglets__viz"><img src="/assets/img/metiers/commercants.webp" srcset="/assets/img/metiers/commercants.webp 560w, /assets/img/metiers/commercants@2x.webp 1120w" sizes="(max-width:860px) 92vw, 34vw" width="560" height="420" loading="lazy" decoding="async" alt="Devanture d’un commerce de centre-ville"></div>
       </div>
@@ -1051,7 +1071,7 @@
             <li>Un formulaire de devis qui arrive sur votre téléphone</li>
             <li>Vos assurances et garanties affichées, parce qu&rsquo;on vous les demande</li>
           </ul>
-          <button type="button" class="btn btn--glow" data-audit>Demander mon audit gratuit</button>
+          <button type="button" class="btn btn--glow" data-devis>Demander mon devis gratuit</button>
         </div>
         <div class="onglets__viz"><img src="/assets/img/metiers/artisans.webp" srcset="/assets/img/metiers/artisans.webp 560w, /assets/img/metiers/artisans@2x.webp 1120w" sizes="(max-width:860px) 92vw, 34vw" width="560" height="420" loading="lazy" decoding="async" alt="Atelier d’artisan, établi et outils"></div>
       </div>
@@ -1065,7 +1085,7 @@
             <li>Le menu du jour visible avant midi, quand on le cherche</li>
             <li>Les avis Google mis en avant plutôt que subis</li>
           </ul>
-          <button type="button" class="btn btn--glow" data-audit>Demander mon audit gratuit</button>
+          <button type="button" class="btn btn--glow" data-devis>Demander mon devis gratuit</button>
         </div>
         <div class="onglets__viz"><img src="/assets/img/metiers/restaurants.webp" srcset="/assets/img/metiers/restaurants.webp 560w, /assets/img/metiers/restaurants@2x.webp 1120w" sizes="(max-width:860px) 92vw, 34vw" width="560" height="420" loading="lazy" decoding="async" alt="Cuisinier au travail en cuisine"></div>
       </div>
@@ -1079,7 +1099,7 @@
             <li>Vos références et votre parcours, lisibles en trente secondes</li>
             <li>Un site que vous mettez à jour sans nous rappeler</li>
           </ul>
-          <button type="button" class="btn btn--glow" data-audit>Demander mon audit gratuit</button>
+          <button type="button" class="btn btn--glow" data-devis>Demander mon devis gratuit</button>
         </div>
         <div class="onglets__viz"><img src="/assets/img/metiers/independants.webp" srcset="/assets/img/metiers/independants.webp 560w, /assets/img/metiers/independants@2x.webp 1120w" sizes="(max-width:860px) 92vw, 34vw" width="560" height="420" loading="lazy" decoding="async" alt="Indépendante travaillant sur son ordinateur portable"></div>
       </div>
@@ -1123,7 +1143,7 @@
         </ul>
 
         <div class="hero__actions">
-          <button type="button" class="btn btn--glow" data-audit>Demander mon audit gratuit</button>
+          <button type="button" class="btn btn--glow" data-devis>Demander mon devis gratuit</button>
           <a href="/zone-intervention" class="link-t">Où l’on se déplace <span class="arw" aria-hidden="true">&#8599;</span></a>
         </div>
       </div>
@@ -1447,7 +1467,7 @@
     </div>
 
     <div class="container">
-      <p class="connect__n reveal">Une autre connexion&nbsp;? <button type="button" class="link-t" data-audit>Dites-nous laquelle <span class="arw" aria-hidden="true">&#8599;</span></button></p>
+      <p class="connect__n reveal">Une autre connexion&nbsp;? <button type="button" class="link-t" data-devis data-sujet="Une connexion à un autre outil">Dites-nous laquelle <span class="arw" aria-hidden="true">&#8599;</span></button></p>
     </div>
   </section>
 
@@ -1624,7 +1644,7 @@
         <h2 class="h2" id="appel-t">Prêt à faire décoller<br>votre commerce&nbsp;?</h2>
         <p class="lead">Trente minutes au téléphone. On cadre votre besoin, puis vous recevez une proposition claire et un prix ferme.</p>
         <div class="hero__actions appel__btns">
-          <button type="button" class="btn btn--glow" data-audit>Demander mon audit gratuit</button>
+          <button type="button" class="btn btn--glow" data-devis>Demander mon devis gratuit</button>
           <a href="tel:+33611718368" class="btn">06 11 71 83 68</a>
         </div>
         <!-- Les communes sont celles de niveau 1 du fichier des villes,
@@ -1802,7 +1822,7 @@
   <a href="tel:+33611718368" class="barre-m__a">
     <span class="barre-m__i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8.1 3.6H5.8A2.2 2.2 0 0 0 3.6 6c.5 7.6 6.8 13.9 14.4 14.4a2.2 2.2 0 0 0 2.4-2.2v-2.3a1.5 1.5 0 0 0-1.2-1.5l-3-.6a1.5 1.5 0 0 0-1.5.6l-.9 1.2a12.6 12.6 0 0 1-5.4-5.4l1.2-.9a1.5 1.5 0 0 0 .6-1.5l-.6-3a1.5 1.5 0 0 0-1.5-1.2Z"/></svg></span>Appeler
   </a>
-  <button type="button" class="barre-m__b" data-audit>Audit gratuit</button>
+  <button type="button" class="barre-m__b" data-devis>Devis gratuit</button>
 </nav>
 <button type="button" class="assist-f" data-assistant
         aria-expanded="false" aria-controls="assistant">

@@ -197,6 +197,12 @@ const CONFIDENTIALITE = [
         <li>la <b>description de votre projet</b> (facultative)&nbsp;;</li>
         <li>la <b>date et l’heure</b> du créneau que vous choisissez.</li>
       </ul>
+      <p>La demande de <b>devis</b> collecte</p>
+      <ul>
+        <li>votre <b>nom</b> et votre <b>adresse électronique</b> (obligatoires, pour vous répondre)&nbsp;;</li>
+        <li>votre <b>téléphone</b> (facultatif, si vous préférez être rappelé)&nbsp;;</li>
+        <li>la <b>formule</b> qui vous intéresse, et la <b>page</b> depuis laquelle vous avez fait la demande.</li>
+      </ul>
       <p>La demande d’<b>audit offert</b> collecte</p>
       <ul>
         <li>votre <b>adresse électronique</b>, pour vous envoyer l’audit&nbsp;;</li>

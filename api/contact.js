@@ -203,6 +203,14 @@ module.exports = async (req, res) => {
   const audit = type === 'audit';
   const acces = type === 'acces';
   const panier = type === 'panier';
+  /* Le cinquième type, et celui qui compte le plus : la demande de devis.
+
+     Elle passait par le type par défaut, « rendez-vous », dont le
+     courriel ne montre ni le téléphone ni la formule choisie — il a
+     été écrit pour un formulaire qui demandait une date. Un commerçant
+     qui laisse son numéro pour être rappelé arrivait donc dans la
+     boîte sans son numéro. */
+  const devis = type === 'devis';
 
   const c = {
     nom:     coupe(b.nom, MAX.nom),
@@ -249,6 +257,13 @@ module.exports = async (req, res) => {
     if (c.siret.length !== 14) {
       return res.status(400).json({ ok: false, error: 'SIRET invalide', code: 'SIRET' });
     }
+  } else if (devis) {
+    if (!c.nom) return res.status(400).json({ ok: false, error: 'Nom manquant', code: 'NOM' });
+    /* Le site actuel est facultatif. S'il est donné, on le nettoie comme
+       pour l'audit, mais on ne refuse jamais une demande de devis pour
+       une adresse mal tapée : on la garde telle quelle, lisible dans le
+       courriel. */
+    if (c.lien) { try { c.lien = new URL(/^https?:\/\//i.test(c.lien) ? c.lien : 'https://' + c.lien).href; } catch { /* gardée telle quelle */ } }
   } else if (panier) {
     if (!c.nom) return res.status(400).json({ ok: false, error: 'Nom manquant', code: 'NOM' });
     if (!c.panier) return res.status(400).json({ ok: false, error: 'Panier vide', code: 'PANIER' });
@@ -266,6 +281,7 @@ module.exports = async (req, res) => {
     audit ? `Audit offert — ${c.lien.replace(/^https?:\/\//, '').replace(/\/$/, '')}`
   : acces ? `Accès espace projet — ${c.societe || c.nom}`
   : panier ? `Commande à chiffrer — ${c.societe || c.nom}`
+  : devis ? `Demande de devis — ${c.nom}${c.offre ? ` (${c.offre})` : ''}`
   :         `Demande de rendez-vous — ${c.nom}${c.date ? ` (${c.date} ${c.heure})` : ''}`
   );
 
@@ -275,6 +291,8 @@ module.exports = async (req, res) => {
              ['Email', c.email], ['Téléphone', c.telephone]]
   : panier ? [['Nom', c.nom], ['Société', c.societe], ['Email', c.email],
               ['Téléphone', c.telephone], ['Commune', c.ville]]
+  : devis ? [['Nom', c.nom], ['Téléphone', c.telephone], ['Email', c.email],
+             ['Formule', c.offre], ['Site actuel', c.lien]]
   :         [['Nom', c.nom], ['Email', c.email], ['Société', c.societe],
              ['Budget', c.budget], ['Rendez-vous', c.date ? `${c.date} à ${c.heure}` : '']]
   ).filter(([, v]) => v);
@@ -282,8 +300,9 @@ module.exports = async (req, res) => {
   const titre = audit ? 'Demande d\'audit offert'
               : acces ? 'Demande d\'accès à l\'espace projet'
               : panier ? 'Commande composée sur le site — à chiffrer'
+              : devis ? 'Demande de devis'
               : 'Nouvelle demande depuis le site';
-  const blocLabel = audit ? 'À faire' : acces ? 'Message' : panier ? 'Panier' : 'Projet';
+  const blocLabel = audit ? 'À faire' : acces ? 'Message' : panier ? 'Panier' : devis ? 'À faire' : 'Projet';
   const blocTexte = panier
     ? c.panier + (c.message ? '\n\nMessage :\n' + c.message : '')
     : acces ? (c.message || '(aucun message)') : audit
@@ -294,6 +313,8 @@ module.exports = async (req, res) => {
        "  4. clarté de l'offre",
        '  5. freins à la prise de contact',
        '', 'Réponse annoncée au visiteur : sous 48 h.'].join('\n')
+    : devis ? (c.telephone ? 'Rappeler ou répondre par écrit.' : 'Répondre par écrit (pas de téléphone laissé).') +
+              '\nRéponse annoncée au visiteur : sous 24 h.' + (c.message ? '\n\nMessage :\n' + c.message : '')
     : (c.message || '(non renseigné)');
 
   const texte = [

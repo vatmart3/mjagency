@@ -101,7 +101,7 @@ function bandePhoto(service) {
 }
 
 const {
-  ANNONCE, BARRE_M, VILLES, SECTEURS, SERVICES, GUIDES, OFFRES, OPTIONS, SUR_MESURE, REASSURANCE,
+  ANNONCE, BARRE_M, VILLES, SECTEURS, SERVICES, GUIDES, OFFRES, OPTIONS, SUR_MESURE, REASSURANCE, LIGNES_DEVIS,
   ETAPES_BASE, carteOffre, parSlug, serviceParSlug, offreParCle, optionParCle,
   NAV, MENU, PIED, SITE, TEL_AFF, TEL_URI, MAIL,
   tete, PIEDS_DE_PAGE, faqLd, crumbLd, blocFaq, bandeAppel, blocOffres, blocPreuve, filAriane,
@@ -432,7 +432,7 @@ ${filAriane([['Accueil', '/'], ['Services', '/zone-intervention'], [s.nom, null]
           <p class="lead reveal">${s.intro}</p>
           ${prix ? `<p class="prix-ligne reveal">${prixTexte(prix)}</p>` : ''}
           <div class="hero__actions reveal">
-            <a href="/contact.html?offre=${encodeURIComponent(s.nom)}" class="btn btn--glow">Demander un devis <span class="arw" aria-hidden="true">↗</span></a>
+            <a href="/contact.html?offre=${encodeURIComponent(s.nom)}" class="btn btn--glow" data-devis data-sujet="${s.nom}">Demander mon devis gratuit</a>
             <a href="/tarifs.html" class="btn">Voir tous les tarifs</a>
           </div>
         </div>
@@ -588,8 +588,8 @@ function pageTarifs() {
 ${OFFRES.map(carte).join('\n')}
     </div>
 
-    <div class="rassure reveal">
-${REASSURANCE.map(([t, d]) => `      <div><div class="rassure__t">${t}</div><p class="rassure__d">${d}</p></div>`).join('\n')}
+    <div class="dv5-clair">
+${blocFeuilleDevis()}
     </div>
   </section>
 
@@ -684,7 +684,7 @@ function pageOutils() {
         <h2 class="h2 mt-m">Le problème&nbsp;:<br>personne ne pense<br>à laisser un avis.</h2>
         <p class="lead mt-m">Vos clients sont contents et ne le disent nulle part. Leur demander de chercher votre fiche sur Google, c’est trois manipulations. La plupart abandonnent avant la fin.</p>
         <p class="prix-ligne mt-m">${prixTexte(nfc)}</p>
-        <a href="/contact.html?offre=${encodeURIComponent("Carte NFC d'avis")}" class="btn btn--glow mt-m">En commander une <span class="arw" aria-hidden="true">↗</span></a>
+        <a href="/contact.html?offre=${encodeURIComponent("Carte NFC d'avis")}" class="btn btn--glow mt-m" data-devis data-sujet="Carte NFC d'avis">En commander une</a>
       </div>
       <div class="reveal">
         <h3 class="cap__name">Comment ça marche</h3>
@@ -705,7 +705,7 @@ function pageOutils() {
         <h2 class="h2 mt-m">Le problème&nbsp;:<br>la carte en carton<br>reste au fond du sac.</h2>
         <p class="lead mt-m">Elle se perd, elle se mouille, le client l’oublie. Et vous n’avez aucun moyen de savoir qui revient, ni à quelle fréquence.</p>
         <p class="prix-ligne mt-m">${prixTexte(fid)}</p>
-        <a href="/contact.html?offre=${encodeURIComponent('Carte de fidélité digitale')}" class="btn btn--glow mt-m">En parler <span class="arw" aria-hidden="true">↗</span></a>
+        <a href="/contact.html?offre=${encodeURIComponent('Carte de fidélité digitale')}" class="btn btn--glow mt-m" data-devis data-sujet="Carte de fidélité digitale">En parler</a>
       </div>
       <div class="reveal">
         <h3 class="cap__name">Comment ça marche</h3>
@@ -1240,7 +1240,7 @@ function pageBoutique() {
           <h3 class="bq__t">${o.nom}</h3>
           <p class="bq__d">${o.desc}</p>
           <p class="bq__p bq__p--devis">Prix à établir ensemble</p>
-          <a href="/contact?offre=${encodeURIComponent(o.nom)}" class="btn bq__b">Demander un prix</a>
+          <a href="/contact?offre=${encodeURIComponent(o.nom)}" class="btn bq__b" data-devis data-sujet="${o.nom}">Demander un prix</a>
         </li>`;
 
   return tete({
@@ -1453,7 +1453,7 @@ ${filAriane([['Accueil', '/'], ['Solutions', '/zone-intervention'], [m.nom, null
           <h1 class="display reveal">${m.h1}</h1>
           <p class="lead reveal">${m.intro}</p>
           <div class="hero__actions reveal">
-            <a href="/contact.html?offre=${encodeURIComponent(offre ? offre.nom : '')}" class="btn btn--glow">Demander un devis <span class="arw" aria-hidden="true">&#8599;</span></a>
+            <a href="/contact.html?offre=${encodeURIComponent(offre ? offre.nom : '')}" class="btn btn--glow" data-devis="${offre ? offre.nom : ''}">Demander mon devis gratuit</a>
             <a href="/tarifs.html" class="btn">Voir les tarifs</a>
           </div>
         </div>
@@ -1553,6 +1553,55 @@ const A_LA_MAIN = ['index.html', 'work.html', 'studio.html', 'contact.html'];
 /* Deux sections de l'accueil sont générées plutôt qu'écrites à la main :
    les prix, pour qu'ils ne puissent pas diverger de contenu/offres.js, et
    la zone d'intervention, pour qu'elle suive la liste des communes. */
+/* =========================================================
+   LA FEUILLE DE DEVIS
+
+   CE QU'ELLE REMPLACE
+   -------------------
+   Une rangée de trois colonnes : un pictogramme, un titre en gras, un
+   paragraphe gris. « Devis gratuit », « Paiement en 2 ou 3 fois »,
+   « Pas d'engagement piège ». Le fond était juste ; la forme est celle
+   que produit n'importe quel générateur quand on lui demande « trois
+   arguments rassurants » — et elle se reconnaît au premier coup d'œil.
+   Trois icônes alignées ne disent pas « voici nos conditions », elles
+   disent « voici un gabarit ».
+
+   CE QU'ELLE EST
+   --------------
+   Un document. Les mêmes engagements, écrits comme ils le seront sur
+   le devis que le client recevra : un libellé, des points de conduite,
+   une valeur. On ne décrit plus le devis, on en montre un morceau.
+
+   Et elle se termine sur le bouton. Les conditions sont la dernière
+   chose qu'on lit avant de se décider ; le bouton est donc à côté
+   d'elles, pas trois sections plus bas.
+
+   OÙ ELLE EST
+   -----------
+   Après les prix, et plus avant. Elle était posée entre le sélecteur
+   de paiement et les cartes : il fallait la traverser pour arriver aux
+   prix, qui sont ce que le visiteur est venu voir.
+
+   C'est une vraie liste de définitions (<dl>), pas des <div> habillés :
+   un lecteur d'écran annonce « Réponse : sous 24 heures ». Les points
+   de conduite sont un décor, tracés en CSS, et ne sont pas lus.
+   ========================================================= */
+function blocFeuilleDevis() {
+  return `      <div class="dv5 reveal">
+        <div class="dv5__f">
+          <p class="dv5__e">Sur votre devis, noir sur blanc</p>
+          <dl class="dv5__l">
+${LIGNES_DEVIS.map(([k, v]) => `            <div><dt>${k}</dt><dd>${v}</dd></div>`).join('\n')}
+          </dl>
+        </div>
+        <div class="dv5__a">
+          <p class="dv5__t">On vous l’écrit<br>avant de commencer.</p>
+          <button type="button" class="btn btn--glow" data-devis>Demander mon devis gratuit</button>
+          <p class="dv5__tel">ou appelez le <a href="tel:${TEL_URI}">${TEL_AFF}</a></p>
+        </div>
+      </div>`;
+}
+
 function blocPrixAccueil() {
   /* =========================================================
      S5 · LES OFFRES SUR L'ACCUEIL
@@ -1590,7 +1639,7 @@ function blocPrixAccueil() {
           <p class="c7__pour">${o.pour}</p>
           <p class="c7__prix"><span class="c7__des">à partir de</span><b>${prix}</b><span class="c7__dev">&nbsp;€</span>${unite}</p>
           <p class="c7__rem" data-remise>Remise de fin d’année déduite de votre devis.</p>
-          <a href="/contact?offre=${encodeURIComponent(o.nom)}" class="btn${phare ? ' btn--glow' : ''} c7__cta">Demander un devis</a>
+          <a href="/contact?offre=${encodeURIComponent(o.nom)}" class="btn${phare ? ' btn--glow' : ''} c7__cta" data-devis="${o.nom}">Demander mon devis gratuit</a>
           <p class="c7__it">Ce qui est compris</p>
           <ul class="c7__l">
 ${o.inclus.map(i => `            <li>${i}</li>`).join('\n')}
@@ -1629,10 +1678,6 @@ ${onglet('u', 'Paiement unique', true)}
 ${onglet('a', 'Abonnement mensuel', false)}
       </div>
 
-      <ul class="rass5 reveal">
-${REASSURANCE.map(([t, d], i) => `        <li><span class="rass5__i" aria-hidden="true">${ICONES[['tarif', 'eclair', 'bouclier'][i]]}</span><b>${t}</b><span>${d}</span></li>`).join('\n')}
-      </ul>
-
       <div class="prix5__p" id="pan5-u" role="tabpanel" aria-labelledby="ong5-u">
         <div class="c7l">
 ${paiement.map((o, i) => carte(o, i === 1)).join('\n')}
@@ -1647,6 +1692,8 @@ ${carte(abo, true)}
         de payer les trois autres. Le montant exact dépend de celle que vous choisissez — il
         est chiffré dans le devis, et il ne bouge plus ensuite.</p>
       </div>
+
+${blocFeuilleDevis()}
 
       <p class="prix5__l">
         <a href="/tarifs.html" class="link-t">Comparer les formules ligne par ligne <span class="arw" aria-hidden="true">&#8594;</span></a>
@@ -2035,7 +2082,7 @@ ${choix.map(([v, l]) => `            <button type="button" class="quiz__ch" data
           <p class="quiz__rd">${o.resume}</p>
           <p class="quiz__rm" data-mensuel hidden>En abonnement, aucun frais au démarrage,
           à partir de ${abo()}&nbsp;€/mois selon la formule, et le site est à vous au bout de 24&nbsp;mois.</p>
-          <a href="/contact?offre=${encodeURIComponent(o.nom)}" class="btn btn--glow quiz__rb">Demander un devis pour cette formule</a>
+          <a href="/contact?offre=${encodeURIComponent(o.nom)}" class="btn btn--glow quiz__rb" data-devis="${o.nom}">Demander mon devis gratuit</a>
         </div>`;
   };
   const abo = () => (OFFRES.find(o => o.cle === 'abonnement') || { prix: 0 }).prix;

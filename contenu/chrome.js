@@ -96,7 +96,7 @@ function barreMobile({ legale = false } = {}) {
      devient un lien de contact, qui lui marche partout. */
   const second = legale
     ? `<a href="/contact.html" class="barre-m__b">Nous écrire</a>`
-    : `<button type="button" class="barre-m__b" data-audit>Audit gratuit</button>`;
+    : `<button type="button" class="barre-m__b" data-devis>Devis gratuit</button>`;
 
   /* <nav> et non <div> : axe signalait que son contenu n'appartenait à
      aucun repère de page. Une barre qui ne contient que deux raccourcis
@@ -310,7 +310,7 @@ ${carte('/index.html#carte-cadeau', 'cadeau', 'Carte cadeau', 'Offrir un audit, 
       <span class="nav__co-i" aria-hidden="true">${ICONES.cle}</span>
       <span class="nav__co-t">Connexion</span>
     </a>
-    <button type="button" class="nav__cta" data-audit data-magnetic="0.3">Audit gratuit</button>
+    <button type="button" class="nav__cta" data-devis data-magnetic="0.3">Devis gratuit</button>
     <!-- aria-label : sous 1180 px le numéro est masqué en CSS et il ne
          reste que le pictogramme, qui est aria-hidden. Le lien n'avait
          alors plus aucun nom. -->
@@ -368,7 +368,7 @@ ${services}
   <a href="tel:${TEL_URI}" class="mobile-menu__tel">${TEL_AFF}</a>
   <a href="/boutique.html" class="mobile-menu__a">Boutique</a>
   <a href="/panier.html" class="mobile-menu__a">Panier <span class="nav__pan-n nav__pan-n--m" data-panier-nb hidden></span></a>
-  <button type="button" class="btn btn--glow mobile-menu__cta" data-audit>Demander mon audit gratuit</button>
+  <button type="button" class="btn btn--glow mobile-menu__cta" data-devis>Demander mon devis gratuit</button>
 </nav>`;
 }
 
