@@ -54,10 +54,10 @@ const METIERS = [
     desc: "Création de site pour artisans du Bassin de Thau et de l'Hérault : une page par commune, chantiers en photo, devis qui arrive sur votre téléphone.",
     intro: "Un particulier qui cherche un artisan tape son besoin et sa commune. S'il n'y a pas de page pour cette commune, vous n'apparaissez pas — quelle que soit la qualité de votre travail.",
     points: [
-      ['Une page par commune où vous intervenez', 'Réellement. Pas trente communes recopiées : celles où vous vous déplacez vraiment, chacune avec son texte.'],
+      ['Une page par commune où vous intervenez', 'Réellement. Pas trente communes recopiées. Celles où vous vous déplacez vraiment, chacune avec son texte.'],
       ['Vos chantiers en photo', 'Avant, pendant, après. C’est la preuve que personne ne peut écrire à votre place.'],
       ['Un formulaire de devis qui arrive sur votre téléphone', 'Sans passer par une boîte mail qu’on ouvre le soir. Vous rappelez pendant que le client cherche encore.'],
-      ['Vos assurances et garanties affichées', 'Décennale, RC pro, certifications. On vous les demande de toute façon : autant les avoir déjà données.']
+      ['Vos assurances et garanties affichées', 'Décennale, RC pro, certifications. On vous les demande de toute façon. Autant les avoir déjà données.']
     ],
     offre: 'vitrine'
   },

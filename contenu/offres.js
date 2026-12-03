@@ -18,7 +18,7 @@ const OFFRES = [
     prix: 690,
     prixTexte: 'à partir de 690 €',
     pour: "Vous démarrez, ou vous n'avez encore rien en ligne.",
-    resume: "Une page, mais une vraie : tout ce qu'un client cherche avant d'appeler.",
+    resume: "Une page, mais une vraie. Tout ce qu'un client cherche avant d'appeler.",
     delai: '2 à 3 semaines',
     inclus: [
       "Une page sur mesure, dessinée pour votre activité — pas un modèle recoloré",

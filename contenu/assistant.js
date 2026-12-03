@@ -63,7 +63,7 @@ const ASSISTANT = [
     cle: 'refonte',
     barre: 'Mon site',
     q: 'J’ai déjà un site, je le perds ?',
-    r: "Non. Une refonte reprend ce que le site a mis des années à gagner : ses adresses, " +
+    r: "Non. Une refonte reprend ce que le site a mis des années à gagner. Ses adresses, " +
        "ses positions sur Google, ses contenus qui marchent. Les redirections sont comprises, " +
        "et c'est précisément ce qui fait qu'une refonte ne vous coûte pas vos visiteurs.",
     lien: ['Comment se passe une refonte', '/refonte-site-internet'],

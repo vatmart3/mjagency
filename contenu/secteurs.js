@@ -23,9 +23,9 @@ const SECTEURS = [
     h1: "Agence web<br>dans le bassin de Thau",
     intro: "C'est chez nous. Le studio est à Sète, et la plupart de nos rendez-vous se font à moins de vingt minutes de route.",
     contexte: [
-      "Le bassin de Thau tient sur une lagune et deux économies qui se regardent : la conchyliculture et la pêche d'un côté, le tourisme et le thermalisme de l'autre. Entre les deux, un tissu dense de commerces de centre-ville et d'artisans qui travaillent pour les deux publics.",
+      "Le bassin de Thau tient sur une lagune et deux économies qui se regardent. La conchyliculture et la pêche d'un côté, le tourisme et le thermalisme de l'autre. Entre les deux, un tissu dense de commerces de centre-ville et d'artisans qui travaillent pour les deux publics.",
       "La saison change tout. Un établissement de Marseillan ou du Cap peut faire l'essentiel de son année en trois mois, pendant que le boucher de Poussan ou le garagiste de Gigean travaillent douze mois sur douze avec une clientèle qui ne bouge pas. Les deux ont besoin d'un site, mais pas du même.",
-      "Le point commun : tout le monde cherche sur mobile, souvent à moins de dix minutes de chez soi, et souvent en marchant. Un site lent ou illisible sur téléphone ne coûte pas une mauvaise impression, il coûte l'appel."
+      "Le point commun. Tout le monde cherche sur mobile, souvent à moins de dix minutes de chez soi, et souvent en marchant. Un site lent ou illisible sur téléphone ne coûte pas une mauvaise impression, il coûte l'appel."
     ],
     aussi: []
   },
@@ -39,7 +39,7 @@ const SECTEURS = [
     h1: "Agence web<br>dans la métropole<br>de Montpellier",
     intro: "Trente minutes de Sète par l'autoroute. Nous nous déplaçons sur rendez-vous, et le reste du suivi se fait en visio et par téléphone.",
     contexte: [
-      "Montpellier et sa couronne, c'est l'autre moitié de notre activité. Le marché n'y ressemble pas à celui du bassin : la concurrence en ligne est réelle, les agences sont nombreuses, et un commerçant qui n'a pas de site n'est tout simplement pas trouvé.",
+      "Montpellier et sa couronne, c'est l'autre moitié de notre activité. Le marché n'y ressemble pas à celui du bassin. La concurrence en ligne est réelle, les agences sont nombreuses, et un commerçant qui n'a pas de site n'est tout simplement pas trouvé.",
       "La métropole se lit par couronnes. Le centre vit du commerce, de l'étudiant et du tourisme urbain. La première couronne — Castelnau, Lattes, Saint-Jean-de-Védas, Juvignac — est résidentielle et commerçante, desservie par le tram, avec une clientèle qui cherche près de chez elle. Et la frange littorale, Palavas et Pérols, bascule complètement en saison.",
       "Notre place ici n'est pas de rivaliser avec les grosses structures sur les gros budgets. C'est d'être l'interlocuteur direct d'un commerçant ou d'un artisan qui veut parler à la personne qui fabrique son site."
     ],
@@ -56,7 +56,7 @@ const SECTEURS = [
     intro: "Une heure de Sète. Nous y allons sur rendez-vous, et nous travaillons volontiers avec les domaines viticoles et les commerces du centre.",
     contexte: [
       "Le Biterrois vit de la vigne, du Canal du Midi et d'un littoral qui se remplit l'été. Béziers concentre le commerce et les services ; autour, les domaines viticoles vendent de plus en plus en direct, et c'est là que le site change vraiment quelque chose.",
-      "Un domaine qui vend sa production au caveau et par correspondance n'a pas besoin de la même chose qu'un commerce de centre-ville : il lui faut une boutique qui tienne la route, des fiches produits honnêtes, et un référencement qui le fasse sortir sur son appellation.",
+      "Un domaine qui vend sa production au caveau et par correspondance n'a pas besoin de la même chose qu'un commerce de centre-ville. Il lui faut une boutique qui tienne la route, des fiches produits honnêtes, et un référencement qui le fasse sortir sur son appellation.",
       "Le littoral, Valras et Sérignan, vit une saison courte et intense. Le site doit être prêt en mars, pas en juin."
     ],
     aussi: []
@@ -69,11 +69,11 @@ const SECTEURS = [
     titre: "Agence web à Agde et Pézenas — création de site | MJ Agency",
     desc: "Création de site internet à Agde, Cap d'Agde, Pézenas, Florensac. Studio sétois, déplacement gratuit dans l'Hérault.",
     h1: "Agence web<br>entre Agde<br>et Pézenas",
-    intro: "Trente minutes de Sète. Deux économies qui ne se ressemblent pas : le tourisme de masse d'un côté, les métiers d'art de l'autre.",
+    intro: "Trente minutes de Sète. Deux économies qui ne se ressemblent pas. Le tourisme de masse d'un côté, les métiers d'art de l'autre.",
     contexte: [
-      "Agde et le Cap vivent du tourisme, et d'un tourisme qui se décide en ligne, souvent des mois à l'avance et depuis un autre pays. Le site est la première impression, parfois la seule : il est consulté avant la réservation, pas après.",
+      "Agde et le Cap vivent du tourisme, et d'un tourisme qui se décide en ligne, souvent des mois à l'avance et depuis un autre pays. Le site est la première impression, parfois la seule. Il est consulté avant la réservation, pas après.",
       "Pézenas est l'inverse exact. Une ville d'antiquaires, de métiers d'art et de petits producteurs, avec une clientèle qui vient pour la qualité et qui regarde les détails. Un site bâclé y fait plus de mal qu'ailleurs, parce qu'il contredit ce que la boutique raconte.",
-      "Entre les deux, la plaine viticole et Florensac, où les caves coopératives et les domaines ont les mêmes besoins que dans le Biterrois : vendre en direct, et être trouvés sur leur nom."
+      "Entre les deux, la plaine viticole et Florensac, où les caves coopératives et les domaines ont les mêmes besoins que dans le Biterrois. Vendre en direct, et être trouvés sur leur nom."
     ],
     aussi: []
   },
@@ -89,7 +89,7 @@ const SECTEURS = [
     contexte: [
       "Lunel et Mauguio forment la frange est du département, à la limite du Gard. Le secteur vit de la vigne, du maraîchage, d'un commerce de centre-ville actif, et de la proximité immédiate de l'aéroport et des étangs.",
       "C'est, de tous nos secteurs, celui où l'on croise encore le plus de commerces sans site, ou avec un site laissé à l'abandon depuis des années. Ce qui veut dire, concrètement, que la première place sur une recherche locale y est souvent encore libre.",
-      "Le public est local et fidèle. On ne cherche pas ici à toucher la France entière : on cherche à être le premier nom qui sort quand quelqu'un tape votre métier suivi du nom de la commune."
+      "Le public est local et fidèle. On ne cherche pas ici à toucher la France entière. On cherche à être le premier nom qui sort quand quelqu'un tape votre métier suivi du nom de la commune."
     ],
     aussi: []
   },
@@ -104,7 +104,7 @@ const SECTEURS = [
     intro: "L'arrière-pays, entre le Salagou et les contreforts du Larzac. Moins de monde, plus de distance, et des commerces qui comptent beaucoup sur le passage.",
     contexte: [
       "Le Cœur d'Hérault, c'est Clermont-l'Hérault, Lodève, Bédarieux et les villages autour. Un territoire de vigne, de lac, de randonnée et de tourisme vert, où la saison est plus étalée que sur la côte mais où le passage reste décisif.",
-      "Ici, la distance joue contre les commerces : un visiteur qui descend vers le Salagou ou qui remonte vers le Larzac décide en route, sur son téléphone, avec une couverture réseau qui n'est pas toujours excellente. Un site léger n'est pas un confort, c'est une condition.",
+      "Ici, la distance joue contre les commerces. Un visiteur qui descend vers le Salagou ou qui remonte vers le Larzac décide en route, sur son téléphone, avec une couverture réseau qui n'est pas toujours excellente. Un site léger n'est pas un confort, c'est une condition.",
       "C'est aussi le secteur où le travail à distance a le plus de sens. Nous nous déplaçons pour le premier rendez-vous et pour la livraison ; entre les deux, la visio évite à tout le monde deux heures de route."
     ],
     aussi: []

@@ -24,13 +24,13 @@ const VILLES_MONTPELLIER = [
     h1: 'Agence web<br>à Montpellier',
     intro: "Trente minutes de notre studio sétois. Nous nous déplaçons à Montpellier sur rendez-vous, et le reste du suivi se fait en visio et par téléphone.",
     contexte: [
-      "Montpellier est un marché mûr, et il faut le dire franchement : la concurrence en ligne y est réelle. Les agences sont nombreuses, les commerces établis ont souvent déjà un site, et une première place ne s'y obtient pas en trois semaines.",
+      "Montpellier est un marché mûr, et il faut le dire franchement. La concurrence en ligne y est réelle. Les agences sont nombreuses, les commerces établis ont souvent déjà un site, et une première place ne s'y obtient pas en trois semaines.",
       "Ce qui reste accessible, en revanche, c'est la précision. Une recherche large comme « restaurant Montpellier » est disputée par des acteurs qui y mettent des moyens. Une recherche précise — un métier, un quartier, une spécialité — l'est beaucoup moins, et c'est souvent elle qui amène le client qui vous convient.",
       "La ville se lit par quartiers autant que par métiers. L'Écusson et ses commerces, les Beaux-Arts, Port Marianne et ses bureaux, Antigone, les faubourgs résidentiels. Un site qui dit simplement « Montpellier » parle à tout le monde et donc à personne.",
       "Notre place ici n'est pas de rivaliser sur les gros budgets. Elle est d'être l'interlocuteur direct d'un commerçant, d'un artisan ou d'un indépendant qui veut parler à la personne qui fabrique son site, obtenir un prix clair d'avance, et repartir propriétaire de ce qu'il a payé."
     ],
     besoins: [
-      ['Commerces &amp; restauration', "Se distinguer sur une recherche précise plutôt que de se battre sur la plus large. Quartier, spécialité, créneau : c'est là que ça se gagne."],
+      ['Commerces &amp; restauration', "Se distinguer sur une recherche précise plutôt que de se battre sur la plus large. Quartier, spécialité, créneau. C'est là que ça se gagne."],
       ['Artisans &amp; bâtiment', "Une page par prestation et par commune de la métropole. C'est long à écrire et c'est ce qui fonctionne."],
       ['Indépendants &amp; professions libérales', "Un site sobre, rapide, qui inspire confiance et prend les rendez-vous sans intermédiaire."],
       ['Refonte d’un site existant', "Beaucoup de sites montpelliérains sont corrects sur le fond et lents sur mobile. La refonte récupère les positions acquises au lieu de repartir de zéro."]
@@ -62,8 +62,8 @@ const VILLES_MONTPELLIER = [
     intro: "Trente-cinq minutes du studio. Une commune résidentielle, desservie par le tram, où le commerce de proximité tient bon.",
     contexte: [
       "Castelnau-le-Lez est l'une de ces communes de première couronne qui ont grandi avec le tram sans perdre leur vie de quartier. Le commerce de proximité y résiste, porté par une population installée et des habitudes de voisinage.",
-      "Le public cherche près de chez lui, souvent à pied ou à quelques stations. Cela change la façon d'écrire un site : la commune compte autant que le métier dans la recherche, et une fiche Google complète pèse souvent plus qu'une belle page d'accueil.",
-      "Les praticiens de santé et les professions libérales sont nombreux. Pour eux, la demande est simple et exigeante à la fois : des informations pratiques justes, une prise de rendez-vous qui fonctionne, et rien qui fasse perdre du temps.",
+      "Le public cherche près de chez lui, souvent à pied ou à quelques stations. Cela change la façon d'écrire un site. La commune compte autant que le métier dans la recherche, et une fiche Google complète pèse souvent plus qu'une belle page d'accueil.",
+      "Les praticiens de santé et les professions libérales sont nombreux. Pour eux, la demande est simple et exigeante à la fois. Des informations pratiques justes, une prise de rendez-vous qui fonctionne, et rien qui fasse perdre du temps.",
       "La proximité immédiate de Montpellier est à double tranchant. Elle élargit le marché, mais elle met aussi votre site en concurrence avec ceux du centre-ville. D'où l'intérêt d'assumer la commune plutôt que de la noyer dans « Montpellier et alentours »."
     ],
     besoins: [
@@ -76,7 +76,7 @@ const VILLES_MONTPELLIER = [
       ["Dois-je viser Castelnau ou Montpellier&nbsp;?",
        "Les deux, mais pas sur la même page. Assumer Castelnau vous fait sortir sur les recherches locales, où la concurrence est bien moindre qu'en centre-ville."],
       ["Mes clients viennent par recommandation, un site sert-il&nbsp;?",
-       "Oui, et c'est souvent son rôle principal ici : quelqu'un à qui l'on vous a recommandé va vérifier en ligne avant d'appeler. Ce qu'il trouve décide."],
+       "Oui, et c'est souvent son rôle principal ici. Quelqu'un à qui l'on vous a recommandé va vérifier en ligne avant d'appeler. Ce qu'il trouve décide."],
       ["Vous vous déplacez&nbsp;?",
        "Oui, sur rendez-vous. Trente-cinq minutes depuis le studio."]
     ]
@@ -95,15 +95,15 @@ const VILLES_MONTPELLIER = [
     h1: 'Création de<br>site internet<br>à Lattes',
     intro: "Trente minutes du studio. Entre la ville et les étangs, une commune où le commerce pèse lourd et où la concurrence se joue sur le détail.",
     contexte: [
-      "Lattes concentre plusieurs économies sur un petit territoire : les zones commerciales qui attirent toute la métropole, les restaurants et commerces de Port Ariane autour du port de plaisance, le village ancien, et un patrimoine archéologique avec le site de Lattara.",
-      "Pour un restaurant de Port Ariane, la difficulté n'est pas d'être trouvé mais d'être choisi. Les concurrents directs sont à cinquante mètres, et le client compare sur son téléphone, debout, en moins d'une minute. Photos réelles, carte à jour, réservation immédiate : rien d'autre ne compte à cet instant.",
-      "Pour les entreprises des zones d'activité, la logique est inverse et plus froide : on vous cherche par métier et par spécialité, souvent depuis un bureau, et ce sont vos références qui décident.",
+      "Lattes concentre plusieurs économies sur un petit territoire. Les zones commerciales qui attirent toute la métropole, les restaurants et commerces de Port Ariane autour du port de plaisance, le village ancien, et un patrimoine archéologique avec le site de Lattara.",
+      "Pour un restaurant de Port Ariane, la difficulté n'est pas d'être trouvé mais d'être choisi. Les concurrents directs sont à cinquante mètres, et le client compare sur son téléphone, debout, en moins d'une minute. Photos réelles, carte à jour, réservation immédiate. Rien d'autre ne compte à cet instant.",
+      "Pour les entreprises des zones d'activité, la logique est inverse et plus froide. On vous cherche par métier et par spécialité, souvent depuis un bureau, et ce sont vos références qui décident.",
       "La proximité de l'aéroport et des grands axes amène aussi une clientèle de passage et d'affaires, qui réserve à distance et qui ne pardonne pas une information fausse."
     ],
     besoins: [
-      ['Restaurants de Port Ariane', "Être choisi, pas seulement trouvé : photos vraies, carte à jour, réservation en un geste."],
+      ['Restaurants de Port Ariane', "Être choisi, pas seulement trouvé. Photos vraies, carte à jour, réservation en un geste."],
       ['Commerces &amp; zones d’activité', "Dire ce que vous avez en stock et vos horaires réels. C'est ce qu'on vérifie avant de se déplacer."],
-      ['Entreprises &amp; prestataires', "Un site qui tient face à un donneur d'ordre : spécialités, références, moyens, délais."]
+      ['Entreprises &amp; prestataires', "Un site qui tient face à un donneur d'ordre. Spécialités, références, moyens, délais."]
     ],
     services: ['creation-site-vitrine', 'referencement-local'],
     faq: [
@@ -129,13 +129,13 @@ const VILLES_MONTPELLIER = [
     h1: 'Création de<br>site internet<br>à Pérols',
     intro: "Trente-cinq minutes du studio. Une commune que des dizaines de milliers de gens traversent sans la voir — et c'est tout le problème à résoudre.",
     contexte: [
-      "Pérols vit d'un flux commercial considérable, entre Montpellier et l'étang de l'Or, desservi par le tram et les grands axes. Mais ce flux ne profite pas automatiquement aux indépendants : on vient pour une grande enseigne, et on repart sans avoir vu le reste.",
+      "Pérols vit d'un flux commercial considérable, entre Montpellier et l'étang de l'Or, desservi par le tram et les grands axes. Mais ce flux ne profite pas automatiquement aux indépendants. On vient pour une grande enseigne, et on repart sans avoir vu le reste.",
       "Pour une boutique indépendante installée là, la question est donc celle de l'existence propre. Être trouvé par son nom, par son produit, par sa spécialité — et pas seulement par hasard en passant devant.",
       "Le village ancien et les abords de l'étang gardent par ailleurs une vie de proximité, avec une clientèle qui habite là et qui cherche près de chez elle.",
       "C'est aussi un secteur où beaucoup d'enseignes indépendantes n'ont qu'une page de réseau social. Une vraie page de site, avec des horaires exacts et un stock annoncé, suffit souvent à faire la différence."
     ],
     besoins: [
-      ['Commerces indépendants', "Exister à côté des grandes enseignes : être trouvable par produit, pas seulement par hasard."],
+      ['Commerces indépendants', "Exister à côté des grandes enseignes. Être trouvable par produit, pas seulement par hasard."],
       ['Artisans &amp; services', "Zone d'intervention claire, devis simple, et une fiche Google complète."],
       ['Restauration', "Horaires justes et photos réelles. Le flux est là, il faut lui donner une raison de s'arrêter."]
     ],
@@ -163,10 +163,10 @@ const VILLES_MONTPELLIER = [
     h1: 'Création de<br>site internet à<br>Palavas-les-Flots',
     intro: "Quarante minutes du studio. Une station balnéaire où tout se décide en hiver pour un été qui dure trois mois.",
     contexte: [
-      "Palavas est une station au sens strict : la population et l'activité changent d'échelle en saison, et une large part du chiffre se fait sur un trimestre. Ce qui veut dire qu'un site mis à jour en juin arrive après la bataille.",
+      "Palavas est une station au sens strict. La population et l'activité changent d'échelle en saison, et une large part du chiffre se fait sur un trimestre. Ce qui veut dire qu'un site mis à jour en juin arrive après la bataille.",
       "Les réservations, les locations et les choix de restaurant se préparent en ligne, souvent dès l'hiver, depuis l'extérieur du département. Le site travaille donc surtout hors saison, au moment où le commerce est calme.",
       "La ville garde aussi une vie à l'année autour du port, de la pêche et des commerces de proximité. Une partie de la clientèle vient de la métropole pour la journée, et décide en route.",
-      "Un point concret : beaucoup d'établissements de bord de mer sont jugés sur leurs photos avant tout. Des photos honnêtes et récentes valent mieux qu'un long texte, et une photo trompeuse se paie en avis négatifs."
+      "Un point concret. Beaucoup d'établissements de bord de mer sont jugés sur leurs photos avant tout. Des photos honnêtes et récentes valent mieux qu'un long texte, et une photo trompeuse se paie en avis négatifs."
     ],
     besoins: [
       ['Restaurants &amp; bars de plage', "Photos réelles, carte et horaires justes, réservation immédiate. La décision se prend en quelques secondes."],
@@ -178,7 +178,7 @@ const VILLES_MONTPELLIER = [
       ["Quand faut-il lancer le site&nbsp;?",
        "À l'automne ou en hiver. Les réservations de l'été se décident bien avant l'été, et le référencement a besoin de quelques mois pour s'installer."],
       ["La réservation en direct en vaut-elle la peine&nbsp;?",
-       "Faites le calcul sur une saison : la commission versée à une plateforme sur vos nuitées dépasse en général largement le prix du site."],
+       "Faites le calcul sur une saison. La commission versée à une plateforme sur vos nuitées dépasse en général largement le prix du site."],
       ["Vous venez à Palavas&nbsp;?",
        "Oui, sur rendez-vous. Quarante minutes depuis Sète."]
     ]
@@ -198,7 +198,7 @@ const VILLES_MONTPELLIER = [
     h1: 'Création de<br>site internet à<br>Villeneuve-lès-Maguelone',
     intro: "Trente minutes du studio, à mi-chemin entre le bassin et la métropole. Terres maraîchères, étangs, et une cathédrale au bout d'une plage.",
     contexte: [
-      "Villeneuve-lès-Maguelone cumule des atouts rares : des terres maraîchères encore en activité, un littoral préservé, et la cathédrale de Maguelone qui attire une fréquentation régulière de visiteurs et de curieux.",
+      "Villeneuve-lès-Maguelone cumule des atouts rares. Des terres maraîchères encore en activité, un littoral préservé, et la cathédrale de Maguelone qui attire une fréquentation régulière de visiteurs et de curieux.",
       "Pour un producteur, c'est le terrain idéal de la vente directe. Le public de la métropole cherche à acheter près de chez lui et à savoir d'où vient ce qu'il mange. Dire simplement qui vous êtes, où vous êtes et quand vous vendez suffit souvent à remplir un étal.",
       "Le site de Maguelone et les plages amènent par ailleurs un flux saisonnier que les commerces et les hébergeurs peuvent capter, à condition d'être présents au moment où la visite se prépare.",
       "Enfin, la commune est résidentielle et bien reliée à Montpellier. Les artisans qui y sont installés travaillent couramment des deux côtés, vers la métropole comme vers le bassin."
@@ -206,12 +206,12 @@ const VILLES_MONTPELLIER = [
     besoins: [
       ['Maraîchers &amp; vente directe', "Jours et heures de vente, paniers, points de retrait. Simple, à jour, et cela suffit."],
       ['Artisans &amp; bâtiment', "Deux secteurs à couvrir, métropole et bassin, avec une page propre à chacun."],
-      ['Hébergement &amp; visite', "Capter le public qui prépare sa venue : accès, horaires, photos, réservation directe."]
+      ['Hébergement &amp; visite', "Capter le public qui prépare sa venue. Accès, horaires, photos, réservation directe."]
     ],
     services: ['creation-site-vitrine', 'fiche-google-business'],
     faq: [
       ["Je vends mes légumes en direct, quel site me faut-il&nbsp;?",
-       "Une page claire suffit souvent : qui vous êtes, ce que vous cultivez, où et quand on vous trouve. L'offre Essentiel couvre exactement ce besoin."],
+       "Une page claire suffit souvent. Qui vous êtes, ce que vous cultivez, où et quand on vous trouve. L'offre Essentiel couvre exactement ce besoin."],
       ["Je travaille sur Montpellier et sur le bassin, comment le dire&nbsp;?",
        "Une page par secteur, avec un contenu propre à chacun. C'est ce qui vous fait sortir des deux côtés."],
       ["Le déplacement est-il compris&nbsp;?",
@@ -239,7 +239,7 @@ const VILLES_MONTPELLIER = [
       "La position de la commune sur l'axe vers Sète en fait aussi un terrain naturel pour des entreprises qui travaillent des deux côtés, métropole et bassin de Thau."
     ],
     besoins: [
-      ['Entreprises &amp; prestataires', "Un site qui tient face à un professionnel : spécialités, références, moyens, délais annoncés."],
+      ['Entreprises &amp; prestataires', "Un site qui tient face à un professionnel. Spécialités, références, moyens, délais annoncés."],
       ['Artisans du bâtiment', "Une page par prestation, une page par commune, et un devis en ligne qui ne décourage personne."],
       ['Commerces &amp; services de proximité', "Horaires exacts et fiche Google tenue, pour la clientèle qui habite la commune."]
     ],
@@ -248,7 +248,7 @@ const VILLES_MONTPELLIER = [
       ["Mon site actuel est vieux, faut-il tout refaire&nbsp;?",
        "Pas forcément. Une refonte récupère vos contenus et vos positions acquises, avec des redirections pour ne rien perdre. C'est souvent plus rentable que de repartir de zéro."],
       ["Je travaille pour des entreprises, le ton doit-il changer&nbsp;?",
-       "Oui. Moins d'ambiance, plus de preuves : ce que vous faites, pour qui, avec quels moyens, en combien de temps."],
+       "Oui. Moins d'ambiance, plus de preuves. Ce que vous faites, pour qui, avec quels moyens, en combien de temps."],
       ["Vous venez sur place&nbsp;?",
        "Oui, sans frais. C'est la commune de la métropole la plus proche de notre studio."]
     ]
@@ -268,7 +268,7 @@ const VILLES_MONTPELLIER = [
     intro: "Quarante minutes du studio, à l'ouest de Montpellier. Une commune qui a beaucoup grandi, et des commerces qui courent après cette croissance.",
     contexte: [
       "Juvignac a connu une croissance résidentielle importante, avec de nouveaux quartiers et une population qui s'est renouvelée. Le golf de Fontcaude et les abords du Lez donnent à la commune un caractère un peu à part dans la métropole.",
-      "Cette croissance a une conséquence concrète pour les commerces : une partie de la clientèle est arrivée récemment et n'a pas d'habitudes. Elle ne demande pas au voisin, elle cherche sur son téléphone. Ce qu'elle trouve en premier devient son habitude.",
+      "Cette croissance a une conséquence concrète pour les commerces. Une partie de la clientèle est arrivée récemment et n'a pas d'habitudes. Elle ne demande pas au voisin, elle cherche sur son téléphone. Ce qu'elle trouve en premier devient son habitude.",
       "C'est une fenêtre qui ne reste pas ouverte indéfiniment. Les commerces et artisans qui s'installent en ligne maintenant prennent des positions que les suivants devront aller chercher.",
       "La commune reste par ailleurs très liée à Montpellier pour l'emploi. Les recherches se font souvent le soir, depuis chez soi, pour une intervention ou une visite le lendemain."
     ],

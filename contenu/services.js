@@ -14,7 +14,7 @@
 
 const ETAPES_BASE = [
   ['Écoute', "Un rendez-vous, chez vous quand c'est possible. On regarde votre activité, vos clients, ce qui marche déjà et ce qui vous manque. À la fin, vous avez un prix ferme et écrit."],
-  ['Conception', "On décide ensemble de la structure : quelles pages, dans quel ordre, avec quel message. C'est l'étape où l'on gagne ou perd le référencement, bien avant d'écrire une ligne de code."],
+  ['Conception', "On décide ensemble de la structure. Quelles pages, dans quel ordre, avec quel message. C'est l'étape où l'on gagne ou perd le référencement, bien avant d'écrire une ligne de code."],
   ['Création', "On dessine et on construit. Vous voyez le site avancer sur une adresse privée, et vous dites ce qui ne va pas pendant qu'il est encore facile de le changer."],
   ['Mise en ligne', "Nom de domaine, hébergement, fiche Google, adresse e-mail. On s'occupe de tout, et on vous montre comment faire vos modifications."]
 ];
@@ -37,16 +37,16 @@ const SERVICES = [
     ],
     corps: [
       ["Ce qu'est vraiment un site vitrine",
-       "Un site vitrine n'est pas une plaquette en ligne. C'est l'endroit où quelqu'un qui hésite se décide. Il arrive souvent par une recherche, il reste quelques dizaines de secondes, et il cherche trois choses : est-ce que vous faites ce dont j'ai besoin, est-ce que vous êtes sérieux, et comment je vous joins. Tout le reste est du décor."],
+       "Un site vitrine n'est pas une plaquette en ligne. C'est l'endroit où quelqu'un qui hésite se décide. Il arrive souvent par une recherche, il reste quelques dizaines de secondes, et il cherche trois choses. Est-ce que vous faites ce dont j'ai besoin, est-ce que vous êtes sérieux, et comment je vous joins. Tout le reste est du décor."],
       ["Pourquoi sur mesure plutôt qu'un modèle",
-       "Un modèle vous impose sa structure, et sa structure a été pensée pour personne. On finit par tordre son activité pour la faire rentrer dans des cases prévues pour un autre métier. Nous partons de l'inverse : vos prestations, vos communes, vos clients, et la structure qui en découle. C'est aussi ce qui fait la différence en référencement, parce que Google lit la structure avant de lire le style."],
+       "Un modèle vous impose sa structure, et sa structure a été pensée pour personne. On finit par tordre son activité pour la faire rentrer dans des cases prévues pour un autre métier. Nous partons de l'inverse. Vos prestations, vos communes, vos clients, et la structure qui en découle. C'est aussi ce qui fait la différence en référencement, parce que Google lit la structure avant de lire le style."],
       ["La vitesse n'est pas un détail technique",
-       "Nos sites sont statiques : il n'y a pas de base de données à interroger ni de système à faire tourner à chaque visite. Concrètement, la page s'affiche en moins de deux secondes sur un téléphone avec une connexion moyenne. Ce n'est pas un luxe d'ingénieur : c'est ce qui fait qu'un visiteur attend au lieu de partir."]
+       "Nos sites sont statiques. Il n'y a pas de base de données à interroger ni de système à faire tourner à chaque visite. Concrètement, la page s'affiche en moins de deux secondes sur un téléphone avec une connexion moyenne. Ce n'est pas un luxe d'ingénieur. C'est ce qui fait qu'un visiteur attend au lieu de partir."]
     ],
     inclusTitre: "Ce qui est compris",
     faq: [
       ["Combien de pages faut-il&nbsp;?",
-       "Cinq à huit dans la plupart des cas : une page d'accueil, une par prestation importante, une par commune que vous voulez travailler, une page à propos et un contact. Moins, et vous vous privez de référencement ; beaucoup plus, et on dilue le message."],
+       "Cinq à huit dans la plupart des cas. Une page d'accueil, une par prestation importante, une par commune que vous voulez travailler, une page à propos et un contact. Moins, et vous vous privez de référencement ; beaucoup plus, et on dilue le message."],
       ["Qui écrit les textes&nbsp;?",
        "Nous, à partir d'un entretien avec vous. Vous parlez de votre métier mieux que personne, mais l'écrire est un autre travail. Vous relisez et vous corrigez autant de fois qu'il faut."],
       ["Et si je n'ai pas de photos&nbsp;?",
@@ -75,20 +75,20 @@ const SERVICES = [
     ],
     corps: [
       ["La commission est le vrai sujet",
-       "Une place de marché prend sa part sur chaque commande, chaque mois, indéfiniment. Faites le calcul sur un an de ventes : dans la plupart des cas que nous rencontrons, le montant dépasse largement le prix d'une boutique qui vous appartiendrait. La différence, c'est qu'une boutique s'achète une fois et que la commission se paie toujours."],
+       "Une place de marché prend sa part sur chaque commande, chaque mois, indéfiniment. Faites le calcul sur un an de ventes. Dans la plupart des cas que nous rencontrons, le montant dépasse largement le prix d'une boutique qui vous appartiendrait. La différence, c'est qu'une boutique s'achète une fois et que la commission se paie toujours."],
       ["Ce qu'on construit autour de votre façon d'expédier",
-       "Une boutique de producteur n'a rien à voir avec une boutique de créateur. Fenêtres d'expédition, emballage isotherme, retrait sur place, jours de livraison, pointe de décembre : ce sont ces contraintes-là qui dessinent la boutique, pas l'inverse. Nous commençons par les comprendre."],
+       "Une boutique de producteur n'a rien à voir avec une boutique de créateur. Fenêtres d'expédition, emballage isotherme, retrait sur place, jours de livraison, pointe de décembre. Ce sont ces contraintes-là qui dessinent la boutique, pas l'inverse. Nous commençons par les comprendre."],
       ["Les pièces uniques, un cas à part",
-       "Antiquaires, ateliers d'art, créateurs : quand chaque pièce est différente, le catalogue classique ne fonctionne pas. Il faut une fiche par pièce, de vraies photos et une description honnête. C'est plus de travail au départ, et c'est ce qui fait qu'une pièce se vend à quelqu'un qui ne l'a jamais vue."]
+       "Antiquaires, ateliers d'art, créateurs. Quand chaque pièce est différente, le catalogue classique ne fonctionne pas. Il faut une fiche par pièce, de vraies photos et une description honnête. C'est plus de travail au départ, et c'est ce qui fait qu'une pièce se vend à quelqu'un qui ne l'a jamais vue."]
     ],
     inclusTitre: "Ce qui est compris",
     faq: [
       ["Prenez-vous une commission sur mes ventes&nbsp;?",
        "Aucune. La boutique vous appartient. Il reste les frais du prestataire de paiement, qui sont les mêmes pour tout le monde et que vous payez directement."],
       ["Puis-je gérer mes produits moi-même&nbsp;?",
-       "Oui, et nous vous formons à la prise en main, chez vous. Ajouter un produit, changer un prix, mettre en rupture : ce sont des gestes simples."],
+       "Oui, et nous vous formons à la prise en main, chez vous. Ajouter un produit, changer un prix, mettre en rupture. Ce sont des gestes simples."],
       ["Mon gros mois est décembre, le site tiendra-t-il&nbsp;?",
-       "C'est un point que nous testons avant la mise en ligne. Le site est statique et diffusé par un réseau mondial : il encaisse une pointe de trafic sans ralentir."],
+       "C'est un point que nous testons avant la mise en ligne. Le site est statique et diffusé par un réseau mondial. Il encaisse une pointe de trafic sans ralentir."],
       ["Et la livraison&nbsp;?",
        "Nous configurons vos zones, vos tarifs et vos délais réels. Si vous ne livrez que dans l'Hérault le mardi, la boutique le dit et ne prend pas de commande impossible."],
       ["Combien de temps&nbsp;?",
@@ -113,11 +113,11 @@ const SERVICES = [
     ],
     corps: [
       ["Ce qu'une refonte mal faite détruit",
-       "Un site qui existe depuis des années a accumulé quelque chose d'invisible et de précieux : des adresses connues de Google, des liens pointant vers lui, un historique. Refaire le site en changeant toutes les adresses sans redirections, c'est repartir de zéro — et beaucoup de refontes font exactement cela. La chute de trafic arrive deux mois plus tard, quand plus personne ne fait le lien."],
+       "Un site qui existe depuis des années a accumulé quelque chose d'invisible et de précieux. Des adresses connues de Google, des liens pointant vers lui, un historique. Refaire le site en changeant toutes les adresses sans redirections, c'est repartir de zéro — et beaucoup de refontes font exactement cela. La chute de trafic arrive deux mois plus tard, quand plus personne ne fait le lien."],
       ["Comment nous procédons",
        "On relève d'abord toutes les adresses existantes et celles qui reçoivent du trafic. Chaque ancienne adresse reçoit une redirection permanente vers sa nouvelle équivalente. Les contenus qui fonctionnaient sont repris et améliorés, pas jetés. Ce travail est invisible et c'est le plus important de la refonte."],
       ["Ce qui change vraiment pour vos visiteurs",
-       "La vitesse d'abord, surtout sur mobile où se fait l'essentiel des visites. La lisibilité ensuite : beaucoup de sites anciens ont un texte trop petit et trop pâle, que leurs propriétaires ne voient plus. Et la capacité à vous joindre, qui est souvent reléguée au bas d'une page de contact alors qu'elle devrait être visible partout."]
+       "La vitesse d'abord, surtout sur mobile où se fait l'essentiel des visites. La lisibilité ensuite. Beaucoup de sites anciens ont un texte trop petit et trop pâle, que leurs propriétaires ne voient plus. Et la capacité à vous joindre, qui est souvent reléguée au bas d'une page de contact alors qu'elle devrait être visible partout."]
     ],
     inclusTitre: "Ce qui est compris",
     faq: [
@@ -130,7 +130,7 @@ const SERVICES = [
       ["Combien de temps le site sera-t-il coupé&nbsp;?",
        "Pas une minute. Le nouveau site est construit en parallèle sur une adresse privée, et la bascule se fait quand tout est prêt."],
       ["Est-ce moins cher qu'un site neuf&nbsp;?",
-       "Pas forcément : le travail de reprise et de redirection a un coût. Mais vous gardez l'acquis, ce qui rapporte beaucoup plus que l'économie que vous feriez en repartant de zéro."]
+       "Pas forcément. Le travail de reprise et de redirection a un coût. Mais vous gardez l'acquis, ce qui rapporte beaucoup plus que l'économie que vous feriez en repartant de zéro."]
     ]
   },
 
@@ -153,7 +153,7 @@ const SERVICES = [
       ["La seule recherche qui compte",
        "Être premier sur « agence web » n'intéresse personne ; être premier sur « couvreur Frontignan » change une entreprise. Le référencement local, c'est travailler les recherches qui contiennent une intention d'achat et un lieu. Elles sont moins nombreuses, beaucoup moins disputées, et ce sont elles qui font sonner le téléphone."],
       ["Une page par commune, réellement écrite",
-       "C'est le levier le plus efficace et le plus mal utilisé. Une page par commune que vous desservez vraiment, avec un contenu propre à chacune : le tissu économique local, les communes voisines, ce que vous y faites. Une page dupliquée dont on ne change que le nom de la ville est détectée et déclassée — Google appelle cela une page satellite, et il les sanctionne."],
+       "C'est le levier le plus efficace et le plus mal utilisé. Une page par commune que vous desservez vraiment, avec un contenu propre à chacune. Le tissu économique local, les communes voisines, ce que vous y faites. Une page dupliquée dont on ne change que le nom de la ville est détectée et déclassée — Google appelle cela une page satellite, et il les sanctionne."],
       ["La fiche Google pèse souvent plus que le site",
        "Sur une recherche locale depuis un téléphone, l'encadré qui apparaît avant les résultats vient de Google Business Profile, pas de votre site. Une fiche complète, avec les bonnes catégories, des photos récentes et des avis, pèse souvent plus lourd que trois mois de travail sur le site. Nous la mettons en place et nous vous montrons comment l'entretenir."],
       ["Ce que nous ne faisons pas",
@@ -164,11 +164,11 @@ const SERVICES = [
       ["En combien de temps voit-on un effet&nbsp;?",
        "Quelques semaines pour les appels venus de la fiche Google, trois à six mois pour le référencement du site lui-même. Quiconque vous annonce des résultats en quinze jours vous ment."],
       ["Garantissez-vous la première place&nbsp;?",
-       "Non, et personne ne le peut honnêtement. Nous garantissons le travail : structure, vitesse, contenus réellement écrits, fiche tenue. C'est ce qui produit les positions."],
+       "Non, et personne ne le peut honnêtement. Nous garantissons le travail. Structure, vitesse, contenus réellement écrits, fiche tenue. C'est ce qui produit les positions."],
       ["Faut-il un suivi mensuel&nbsp;?",
        "Pas obligatoirement. Un site bien construit travaille seul. Le suivi mensuel sert à ajouter des contenus, entretenir la fiche et surveiller les positions — utile quand la concurrence est active."],
       ["Combien de communes puis-je travailler&nbsp;?",
-       "Autant que vous en desservez réellement. Le critère n'est pas le nombre mais l'honnêteté : si vous n'y allez pas, la page ne tiendra pas."]
+       "Autant que vous en desservez réellement. Le critère n'est pas le nombre mais l'honnêteté. Si vous n'y allez pas, la page ne tiendra pas."]
     ]
   },
 
@@ -191,9 +191,9 @@ const SERVICES = [
       ["Pourquoi elle compte autant",
        "Quand quelqu'un cherche un commerce ou un artisan depuis son téléphone, Google affiche d'abord une carte et trois établissements. Cet encadré capte une grande partie des clics, avant même le premier résultat classique. Y figurer est souvent plus rentable que de gagner trois places dans les résultats en dessous."],
       ["Les erreurs qui coûtent le plus",
-       "Des horaires faux, en premier lieu : un client qui se déplace pour trouver porte close ne revient pas, et il le dit. Ensuite, une catégorie principale mal choisie, qui vous fait sortir sur les mauvaises recherches. Enfin, l'absence de photos récentes : une fiche sans photo inspire la même confiance qu'une boutique aux vitres sales."],
+       "Des horaires faux, en premier lieu. Un client qui se déplace pour trouver porte close ne revient pas, et il le dit. Ensuite, une catégorie principale mal choisie, qui vous fait sortir sur les mauvaises recherches. Enfin, l'absence de photos récentes. Une fiche sans photo inspire la même confiance qu'une boutique aux vitres sales."],
       ["Les avis, honnêtement",
-       "Les avis pèsent, et il n'existe qu'une façon correcte d'en obtenir : les demander à de vrais clients satisfaits, au bon moment. Acheter des avis est une pratique commerciale trompeuse, sanctionnée par le code de la consommation, et Google les supprime. Nous proposons une carte NFC posée près de la caisse : le client approche son téléphone, l'avis s'ouvre. C'est simple et c'est légal."]
+       "Les avis pèsent, et il n'existe qu'une façon correcte d'en obtenir. Les demander à de vrais clients satisfaits, au bon moment. Acheter des avis est une pratique commerciale trompeuse, sanctionnée par le code de la consommation, et Google les supprime. Nous proposons une carte NFC posée près de la caisse. Le client approche son téléphone, l'avis s'ouvre. C'est simple et c'est légal."]
     ],
     inclusTitre: "Ce que couvre la prestation",
     faq: [
@@ -204,7 +204,7 @@ const SERVICES = [
       ["Puis-je supprimer un avis négatif&nbsp;?",
        "Seulement s'il enfreint les règles de Google, et c'est rare. La meilleure réponse à un avis négatif reste une réponse publique, calme et factuelle — elle est souvent lue plus attentivement que l'avis lui-même."],
       ["La carte NFC d'avis, comment ça marche&nbsp;?",
-       "Vous la posez près de la caisse. Le client approche son téléphone, la page d'avis s'ouvre directement. Pas d'application, pas de recherche à faire : c'est la friction en moins qui transforme une bonne journée en avis écrit."]
+       "Vous la posez près de la caisse. Le client approche son téléphone, la page d'avis s'ouvre directement. Pas d'application, pas de recherche à faire. C'est la friction en moins qui transforme une bonne journée en avis écrit."]
     ]
   },
 
@@ -215,7 +215,7 @@ const SERVICES = [
     titre: "Identité de marque et logo dans l'Hérault | MJ Agency",
     desc: "Création d'identité de marque : logo, palette, typographies et règles d'usage. À partir de 790 €. Studio sétois, travail sur mesure.",
     h1: 'Identité<br>de marque',
-    intro: "Un logo ne suffit pas. Ce qui fait qu'on vous reconnaît, c'est que tout se ressemble : l'enseigne, le site, la carte, le camion, la page Instagram.",
+    intro: "Un logo ne suffit pas. Ce qui fait qu'on vous reconnaît, c'est que tout se ressemble. L'enseigne, le site, la carte, le camion, la page Instagram.",
     offre: null,
     optionCle: 'identite',
     villes: ['creation-site-internet-pezenas', 'creation-site-internet-sete', 'agence-web-montpellier'],
@@ -226,7 +226,7 @@ const SERVICES = [
     ],
     corps: [
       ["Ce qu'on achète vraiment",
-       "On ne commande pas un logo, on commande une cohérence. Un logo seul, livré en deux fichiers, se dégrade en six mois : quelqu'un le recolore pour un flyer, quelqu'un d'autre change la police sur un panneau, et la marque se dilue sans que personne ne l'ait décidé. Ce qui tient, c'est un ensemble de règles assez simples pour être suivies."],
+       "On ne commande pas un logo, on commande une cohérence. Un logo seul, livré en deux fichiers, se dégrade en six mois. Quelqu'un le recolore pour un flyer, quelqu'un d'autre change la police sur un panneau, et la marque se dilue sans que personne ne l'ait décidé. Ce qui tient, c'est un ensemble de règles assez simples pour être suivies."],
       ["Comment nous travaillons",
        "On part de votre métier et de vos clients, pas d'une tendance. Une boucherie, un couvreur et un institut de beauté n'ont pas les mêmes codes, et les copier d'un secteur à l'autre se voit tout de suite. On propose des directions, vous choisissez, on affine."],
       ["Ce que vous recevez",
@@ -237,7 +237,7 @@ const SERVICES = [
       ["Puis-je prendre l'identité sans le site&nbsp;?",
        "Oui, les deux sont indépendants. Beaucoup de clients commencent par l'identité et font le site plus tard."],
       ["Combien de propositions&nbsp;?",
-       "Trois directions distinctes, puis des allers-retours sur celle que vous choisissez. On ne vous noie pas sous vingt variantes : trois directions bien différentes forcent une vraie décision."],
+       "Trois directions distinctes, puis des allers-retours sur celle que vous choisissez. On ne vous noie pas sous vingt variantes. Trois directions bien différentes forcent une vraie décision."],
       ["Les fichiers m'appartiennent-ils&nbsp;?",
        "Oui, entièrement, dans tous les formats, avec la cession des droits. Vous pouvez les confier à n'importe quel imprimeur ou prestataire."],
       ["Combien de temps&nbsp;?",

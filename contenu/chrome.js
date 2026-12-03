@@ -67,7 +67,7 @@ function annonce() {
     <span class="promo__i" aria-hidden="true">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0l-7.2-7.2A2 2 0 0 1 2.8 12V4.8A2 2 0 0 1 4.8 2.8H12a2 2 0 0 1 1.4.6l7.2 7.2a2 2 0 0 1 0 2.8Z"/><circle cx="7.6" cy="7.6" r="1.2" fill="currentColor"/></svg>
     </span>
-    <span class="promo__t"><b>${OFFRE.intitule}</b><span class="promo__long"> : jusqu’à −${OFFRE.remise} % sur votre site</span></span>
+    <span class="promo__t"><b>${OFFRE.intitule}</b><span class="promo__long">, jusqu’à −${OFFRE.remise} % sur votre site</span></span>
     <a href="/tarifs.html#offres" class="promo__l">Voir les offres</a>
     <span class="promo__cd" data-compte hidden aria-label="Temps restant">
       <b data-cd-j>—</b><i>j</i><b data-cd-h>—</b><i>h</i><b data-cd-m>—</b><i>min</i>
@@ -160,9 +160,9 @@ function panneauAssistant() {
     <ul class="assist__l">
 ${ASSISTANT.map(q).join('\n')}
     </ul>
-    <p class="assist__n">Ce ne sont pas des réponses d’une intelligence artificielle&nbsp;:
-    ce sont celles qu’on écrit nous-mêmes, reprises de la FAQ. Pour une question
-    qui n’est pas dans la liste&nbsp;: <a href="/contact.html">écrivez-nous</a>
+    <p class="assist__n">Ce ne sont pas des réponses d’une intelligence artificielle.
+    Ce sont celles qu’on écrit nous-mêmes, reprises de la FAQ. Pour une question
+    qui n’est pas dans la liste, <a href="/contact.html">écrivez-nous</a>
     ou appelez le <a href="tel:${TEL_URI}">${TEL_AFF}</a>.</p>
   </div>
 </aside>`;

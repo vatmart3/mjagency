@@ -127,7 +127,7 @@ ${BARRE_M_LEGALE}
 /* ---------- Contenu des deux pages légales ---------- */
 const MENTIONS = [
   ['Éditeur du site', `
-      <p>Le présent site est édité par&nbsp;:</p>
+      <p>Le présent site est édité par</p>
       <ul>
         <li><b>Dénomination</b> : ${IDENTITE.denomination}</li>
         <li><b>Forme juridique</b> : ${aRemplir(IDENTITE.forme, 'Forme juridique')}</li>
@@ -145,7 +145,7 @@ const MENTIONS = [
       l’adresse <a href="mailto:${IDENTITE.mail}">${IDENTITE.mail}</a>.</p>`],
 
   ['Hébergement', `
-      <p>Le site est hébergé par&nbsp;:</p>
+      <p>Le site est hébergé par</p>
       <ul>
         <li><b>Hébergeur</b> : ${IDENTITE.hebergeur}</li>
         <li><b>Adresse</b> : ${aRemplir(IDENTITE.hebergeurAdr, 'Adresse de l’hébergeur, à recopier depuis vercel.com')}</li>
@@ -180,7 +180,7 @@ const CONFIDENTIALITE = [
   ['En deux lignes', `
       <p>Ce site n’utilise <b>aucun outil de mesure d’audience</b> et ne contient
       <b>aucun traceur publicitaire</b>. Il conserve seulement deux informations
-      techniques dans votre navigateur&nbsp;: votre choix sur le bandeau, et le fait
+      techniques dans votre navigateur. Votre choix sur le bandeau, et le fait
       de vous avoir déjà proposé notre audit offert. Les seules données personnelles
       que nous recevons sont celles que vous nous transmettez volontairement, par le
       formulaire de rendez-vous ou par la demande d’audit.</p>`],
@@ -190,30 +190,30 @@ const CONFIDENTIALITE = [
       <a href="mailto:${IDENTITE.mail}">${IDENTITE.mail}</a>.</p>`],
 
   ['Données collectées', `
-      <p>Le formulaire de prise de rendez-vous collecte&nbsp;:</p>
+      <p>Le formulaire de prise de rendez-vous collecte</p>
       <ul>
         <li>votre <b>nom</b> et votre <b>adresse électronique</b> (obligatoires, pour vous répondre)&nbsp;;</li>
         <li>votre <b>société</b> et votre <b>budget indicatif</b> (facultatifs)&nbsp;;</li>
         <li>la <b>description de votre projet</b> (facultative)&nbsp;;</li>
         <li>la <b>date et l’heure</b> du créneau que vous choisissez.</li>
       </ul>
-      <p>La demande d’<b>audit offert</b> collecte&nbsp;:</p>
+      <p>La demande d’<b>audit offert</b> collecte</p>
       <ul>
         <li>votre <b>adresse électronique</b>, pour vous envoyer l’audit&nbsp;;</li>
         <li>l’<b>adresse de votre site</b>, qui est ce que nous relisons.</li>
       </ul>
-      <p>Cette demande ne vous inscrit à <b>aucune liste de diffusion</b>&nbsp;: votre
+      <p>Cette demande ne vous inscrit à <b>aucune liste de diffusion</b>. Votre
       adresse sert à vous envoyer cet audit, et à rien d’autre.</p>
       <p>Aucune autre donnée n’est collectée. Nous ne recueillons ni votre adresse IP
       à des fins de suivi, ni votre historique de navigation.</p>`],
 
   ['Ce qui reste dans votre navigateur', `
-      <p>Trois valeurs, et seulement trois. Ce ne sont pas des cookies&nbsp;: elles ne
+      <p>Trois valeurs, et seulement trois. Ce ne sont pas des cookies. Elles ne
       sont pas envoyées au serveur, elles ne quittent jamais votre appareil et elles
       ne permettent pas de vous identifier.</p>
       <ul>
         <li><b>mj-cookies</b> — votre réponse au bandeau, «&nbsp;oui&nbsp;» ou «&nbsp;non&nbsp;».
-        Elle est enregistrée dans les deux cas&nbsp;: sans elle, nous ne pourrions pas
+        Elle est enregistrée dans les deux cas. Sans elle, nous ne pourrions pas
         respecter un refus et le bandeau reviendrait à chaque page.</li>
         <li><b>mj-audit</b> — le fait que la fenêtre d’audit vous a déjà été proposée,
         pour ne pas vous la remontrer. Elle n’est écrite <b>que si vous acceptez</b>.</li>
@@ -230,11 +230,11 @@ const CONFIDENTIALITE = [
       échange et établir une proposition. Elles ne sont jamais vendues, louées ni
       cédées à des fins commerciales.</p>
       <p>La base légale est l’<b>exécution de mesures précontractuelles</b> prises à
-      votre demande (article 6.1.b du RGPD)&nbsp;: vous nous écrivez pour obtenir une
+      votre demande (article 6.1.b du RGPD). Vous nous écrivez pour obtenir une
       proposition ou un audit de votre site.</p>`],
 
   ['Qui d’autre y a accès', `
-      <p>Pour acheminer votre message, nous faisons appel à des sous-traitants&nbsp;:</p>
+      <p>Pour acheminer votre message, nous faisons appel à des sous-traitants</p>
       <ul>
         <li><b>Vercel Inc.</b> — hébergement du site et de la fonction qui reçoit le formulaire.</li>
         <li><b>Resend</b> (Plus Five Five, Inc.) — acheminement du courriel vers notre boîte.</li>
@@ -255,7 +255,7 @@ const CONFIDENTIALITE = [
       <p>Vous disposez d’un droit d’<b>accès</b>, de <b>rectification</b>,
       d’<b>effacement</b>, de <b>limitation</b>, d’<b>opposition</b> et de
       <b>portabilité</b> sur vos données. Pour l’exercer, écrivez à
-      <a href="mailto:${IDENTITE.mail}">${IDENTITE.mail}</a>&nbsp;: nous répondons sous
+      <a href="mailto:${IDENTITE.mail}">${IDENTITE.mail}</a>. Nous répondons sous
       un mois au plus.</p>
       <p>Si notre réponse ne vous satisfait pas, vous pouvez saisir la
       <b>CNIL</b> — 3 place de Fontenoy, TSA 80715, 75334 Paris Cedex 07 —
@@ -264,8 +264,8 @@ const CONFIDENTIALITE = [
   ['Cookies', `
       <p>Aucun cookie n’est déposé sur votre appareil, ni par nous ni par un tiers.
       Le site ne conserve rien dans le stockage local de votre navigateur. C’est la
-      raison pour laquelle aucune bannière de consentement ne vous est présentée&nbsp;:
-      il n’y a rien à consentir.</p>`],
+      raison pour laquelle aucune bannière de consentement ne vous est présentée.
+      Il n’y a rien à consentir.</p>`],
 
   ['Sécurité', `
       <p>Le site est servi exclusivement en HTTPS. Les clés d’accès aux services

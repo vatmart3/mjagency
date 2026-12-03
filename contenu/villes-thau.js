@@ -28,11 +28,11 @@ const VILLES_THAU = [
     titre: 'Création de site internet à Sète — agence web | MJ Agency',
     desc: "Agence web à Sète (34200) : création de site sur mesure, refonte et boutique en ligne. Studio sur place, déplacement gratuit, prix annoncé d'avance.",
     h1: 'Agence web à Sète,<br>création de<br>site internet',
-    intro: "Nous sommes installés à Sète. Pas de plateforme à distance ni de commercial de passage : on se voit, on regarde votre activité, et on construit un site qui vous ressemble.",
+    intro: "Nous sommes installés à Sète. Pas de plateforme à distance ni de commercial de passage. On se voit, on regarde votre activité, et on construit un site qui vous ressemble.",
     contexte: [
-      "Sète vit du port, de la pêche, du tourisme et d'un centre-ville commerçant dense. Trois économies avec trois publics différents : un restaurant des quais, un artisan du quartier Haut et une entreprise du port n'ont ni la même clientèle ni le même besoin en ligne.",
-      "Le tourisme y est saisonnier et concentré. Votre site doit être irréprochable au moment précis où les visiteurs cherchent : sur mobile, en terrasse, avec une connexion moyenne, et souvent à dix minutes à pied de chez vous.",
-      "La ville a aussi une particularité que peu de communes partagent : une identité forte, immédiatement reconnaissable. Les joutes, les canaux, le mont Saint-Clair, la criée. Un site sétois qui ressemble à n'importe quel autre site passe à côté de son meilleur argument.",
+      "Sète vit du port, de la pêche, du tourisme et d'un centre-ville commerçant dense. Trois économies avec trois publics différents. Un restaurant des quais, un artisan du quartier Haut et une entreprise du port n'ont ni la même clientèle ni le même besoin en ligne.",
+      "Le tourisme y est saisonnier et concentré. Votre site doit être irréprochable au moment précis où les visiteurs cherchent. Sur mobile, en terrasse, avec une connexion moyenne, et souvent à dix minutes à pied de chez vous.",
+      "La ville a aussi une particularité que peu de communes partagent. Une identité forte, immédiatement reconnaissable. Les joutes, les canaux, le mont Saint-Clair, la criée. Un site sétois qui ressemble à n'importe quel autre site passe à côté de son meilleur argument.",
       "Enfin, la concurrence en ligne y est réelle mais inégale. Beaucoup de commerces du centre n'ont qu'une page Facebook laissée de côté. Sortir sur une recherche locale y est souvent plus accessible qu'on ne le croit."
     ],
     besoins: [
@@ -48,7 +48,7 @@ const VILLES_THAU = [
       ["Vous vous déplacez dans Sète&nbsp;?",
        "Oui, sans frais, et nous préférons même commencer par là. Voir votre local, vos produits et votre façon de travailler change tout au moment de concevoir le site."],
       ["Le référencement est-il compris&nbsp;?",
-       "Les bases le sont toujours : structure, vitesse, balises, données locales, et l'aide à la mise en place de votre fiche Google Business. Le référencement local se gagne surtout là, plus que dans le code."],
+       "Les bases le sont toujours. Structure, vitesse, balises, données locales, et l'aide à la mise en place de votre fiche Google Business. Le référencement local se gagne surtout là, plus que dans le code."],
       ["Reprenez-vous un site existant&nbsp;?",
        "Oui, la refonte représente une bonne moitié de notre activité à Sète. Nous récupérons vos contenus, redirigeons les anciennes adresses vers les nouvelles pour ne perdre aucun positionnement acquis, et remettons le site aux standards de vitesse et de mobile."]
     ]
@@ -69,12 +69,12 @@ const VILLES_THAU = [
     intro: "Dix minutes de route depuis le studio. Frontignan est la commune où nous intervenons le plus souvent après Sète, et notre réalisation phare y est installée.",
     contexte: [
       "Frontignan est une commune à trois visages, et c'est ce qui rend le travail intéressant. Le centre ancien et ses commerces de proximité, La Peyrade et sa zone d'activité, et le front de mer avec les Aresquiers qui bascule complètement l'été.",
-      "Le muscat de Frontignan donne à la commune une notoriété qui dépasse largement le bassin. Pour un domaine ou un caveau, cela change la donne : on ne cherche pas seulement à être trouvé par un voisin, mais par quelqu'un qui tape le nom de l'appellation depuis l'autre bout du pays. La vente en direct y a un vrai potentiel.",
+      "Le muscat de Frontignan donne à la commune une notoriété qui dépasse largement le bassin. Pour un domaine ou un caveau, cela change la donne. On ne cherche pas seulement à être trouvé par un voisin, mais par quelqu'un qui tape le nom de l'appellation depuis l'autre bout du pays. La vente en direct y a un vrai potentiel.",
       "Côté artisanat et bâtiment, la commune est dense et la concurrence en ligne reste faible. Beaucoup d'entreprises sérieuses n'ont qu'une fiche Google incomplète. C'est exactement le terrain où un site bien construit se voit vite.",
-      "Un détail qui compte : une bonne partie de la clientèle de Frontignan habite Sète, Balaruc ou Vic, et inversement. Une page qui ne parle que de sa propre commune se prive de la moitié de son public."
+      "Un détail qui compte. Une bonne partie de la clientèle de Frontignan habite Sète, Balaruc ou Vic, et inversement. Une page qui ne parle que de sa propre commune se prive de la moitié de son public."
     ],
     besoins: [
-      ['Artisans &amp; bâtiment', "Couvreurs, plombiers, maçons, électriciens : un site qui dit ce que vous faites, où vous intervenez, et qui donne confiance avant l'appel. C'est précisément ce que nous avons construit pour Couvreur Proximité 34."],
+      ['Artisans &amp; bâtiment', "Couvreurs, plombiers, maçons, électriciens. Un site qui dit ce que vous faites, où vous intervenez, et qui donne confiance avant l'appel. C'est précisément ce que nous avons construit pour Couvreur Proximité 34."],
       ['Domaines &amp; caveaux du muscat', "Une boutique qui vend en direct, sans commission prélevée sur chaque bouteille, et un référencement sur l'appellation."],
       ['Commerces du centre', "Horaires justes, photos réelles, et une fiche Google tenue à jour. Dans une commune de cette taille, c'est souvent ce qui décide."],
       ['Locations &amp; hébergement', "Un site qui prend la réservation en direct plutôt que de laisser une plateforme prendre sa part sur chaque séjour."]
@@ -82,7 +82,7 @@ const VILLES_THAU = [
     services: ['creation-site-vitrine', 'referencement-local', 'creation-boutique-en-ligne'],
     faq: [
       ["Vous avez déjà travaillé à Frontignan&nbsp;?",
-       "Oui. Couvreur Proximité 34, couvreur zingueur installé à Frontignan, est notre réalisation la plus complète : plus de trente pages, et nous avons géré le domaine, la fiche Google et l'adresse e-mail professionnelle en plus du site."],
+       "Oui. Couvreur Proximité 34, couvreur zingueur installé à Frontignan, est notre réalisation la plus complète. Plus de trente pages, et nous avons géré le domaine, la fiche Google et l'adresse e-mail professionnelle en plus du site."],
       ["Le déplacement est-il facturé&nbsp;?",
        "Non. Frontignan est à dix minutes du studio, nous venons autant de fois qu'il le faut."],
       ["Mon site doit-il parler des communes voisines&nbsp;?",
@@ -103,12 +103,12 @@ const VILLES_THAU = [
     titre: "Création de site internet à Balaruc-les-Bains | MJ Agency",
     desc: "Agence web à Balaruc-les-Bains : site internet sur mesure pour meublés de curistes, commerces et praticiens. Studio sétois à quinze minutes, déplacement gratuit.",
     h1: 'Création de<br>site internet à<br>Balaruc-les-Bains',
-    intro: "Quinze minutes du studio. Balaruc est un cas à part dans le bassin : une clientèle qui vient pour plusieurs semaines, et qui prépare son séjour longtemps à l'avance.",
+    intro: "Quinze minutes du studio. Balaruc est un cas à part dans le bassin. Une clientèle qui vient pour plusieurs semaines, et qui prépare son séjour longtemps à l'avance.",
     contexte: [
-      "Balaruc-les-Bains est la première station thermale de France par sa fréquentation. Cela crée une économie qu'on ne retrouve nulle part ailleurs autour de l'étang : une clientèle de curistes qui séjourne trois semaines, revient souvent chaque année, et réserve son hébergement des mois à l'avance.",
-      "Pour un propriétaire de meublé, c'est décisif. La recherche ne se fait pas sur place : elle se fait depuis chez soi, parfois depuis un autre département, plusieurs mois avant la cure. Si votre logement n'est pas trouvable en ligne, avec des photos honnêtes et des disponibilités claires, il n'existe pas.",
-      "La saison thermale s'étale de l'hiver à l'automne, bien plus longue que la saison balnéaire du reste du bassin. C'est une chance : le site travaille presque toute l'année, et pas seulement en juillet.",
-      "Autour des thermes, tout un tissu vit du même flux : commerces de proximité, restauration, praticiens de santé, petits services. Le point commun, c'est un public âgé en moyenne, qui lit sur téléphone avec des caractères agrandis. Un site dense et mal contrasté perd ce public immédiatement."
+      "Balaruc-les-Bains est la première station thermale de France par sa fréquentation. Cela crée une économie qu'on ne retrouve nulle part ailleurs autour de l'étang. Une clientèle de curistes qui séjourne trois semaines, revient souvent chaque année, et réserve son hébergement des mois à l'avance.",
+      "Pour un propriétaire de meublé, c'est décisif. La recherche ne se fait pas sur place. Elle se fait depuis chez soi, parfois depuis un autre département, plusieurs mois avant la cure. Si votre logement n'est pas trouvable en ligne, avec des photos honnêtes et des disponibilités claires, il n'existe pas.",
+      "La saison thermale s'étale de l'hiver à l'automne, bien plus longue que la saison balnéaire du reste du bassin. C'est une chance. Le site travaille presque toute l'année, et pas seulement en juillet.",
+      "Autour des thermes, tout un tissu vit du même flux. Commerces de proximité, restauration, praticiens de santé, petits services. Le point commun, c'est un public âgé en moyenne, qui lit sur téléphone avec des caractères agrandis. Un site dense et mal contrasté perd ce public immédiatement."
     ],
     besoins: [
       ['Meublés &amp; hébergeurs de curistes', "Disponibilités, photos réelles, distance à pied des thermes, et la réservation en direct plutôt qu'une commission versée à une plateforme sur chaque séjour."],
@@ -119,7 +119,7 @@ const VILLES_THAU = [
     services: ['creation-site-vitrine', 'referencement-local', 'fiche-google-business'],
     faq: [
       ["Je loue un meublé à des curistes, que me faut-il&nbsp;?",
-       "Un site simple mais irréprochable : photos honnêtes et nombreuses, distance à pied des thermes, équipements, et un calendrier de disponibilités à jour. L'offre Essentiel suffit dans la plupart des cas, et elle se rembourse avec les commissions que vous ne versez plus."],
+       "Un site simple mais irréprochable. Photos honnêtes et nombreuses, distance à pied des thermes, équipements, et un calendrier de disponibilités à jour. L'offre Essentiel suffit dans la plupart des cas, et elle se rembourse avec les commissions que vous ne versez plus."],
       ["Mon site sera-t-il lisible par une clientèle âgée&nbsp;?",
        "C'est un point sur lequel nous ne transigeons pas, à Balaruc plus qu'ailleurs. Texte suffisamment grand, contrastes francs, boutons larges, et une navigation qui tient sur un pouce. Nous vérifions chaque page sur un vrai téléphone."],
       ["Quand faut-il que le site soit en ligne&nbsp;?",
@@ -143,24 +143,24 @@ const VILLES_THAU = [
     intro: "Vingt-cinq minutes par la rive nord de l'étang. Mèze est la commune du bassin où la vente directe est la plus ancrée.",
     contexte: [
       "Mèze est le plus grand port conchylicole de l'étang de Thau, et la vente directe y fait partie de la culture locale depuis longtemps. Les producteurs ont l'habitude de recevoir, d'expliquer et de vendre sur place.",
-      "C'est précisément pour ce genre d'activité qu'une boutique en ligne a du sens. Un conchyliculteur qui expédie déjà ses huîtres à Noël n'a pas besoin qu'on lui explique la vente à distance : il a besoin d'un outil qui ne lui prenne pas une commission sur chaque colis et qui tienne la charge au moment du rush de fin d'année.",
-      "Le centre-ville et le port forment l'autre moitié de l'économie locale : restaurants, commerces, marché. Une clientèle mélangée, locale toute l'année et touristique l'été, qui cherche d'abord sur son téléphone.",
-      "Mèze est aussi la porte d'entrée de la rive nord. Une bonne partie de ce qui s'y décide concerne aussi Bouzigues, Loupian et Marseillan : un site qui couvre honnêtement ce périmètre travaille pour plusieurs communes à la fois."
+      "C'est précisément pour ce genre d'activité qu'une boutique en ligne a du sens. Un conchyliculteur qui expédie déjà ses huîtres à Noël n'a pas besoin qu'on lui explique la vente à distance. Il a besoin d'un outil qui ne lui prenne pas une commission sur chaque colis et qui tienne la charge au moment du rush de fin d'année.",
+      "Le centre-ville et le port forment l'autre moitié de l'économie locale. Restaurants, commerces, marché. Une clientèle mélangée, locale toute l'année et touristique l'été, qui cherche d'abord sur son téléphone.",
+      "Mèze est aussi la porte d'entrée de la rive nord. Une bonne partie de ce qui s'y décide concerne aussi Bouzigues, Loupian et Marseillan. Un site qui couvre honnêtement ce périmètre travaille pour plusieurs communes à la fois."
     ],
     besoins: [
       ['Conchyliculteurs &amp; vente directe', "Une boutique qui encaisse sans commission, gère les expéditions et tient le choc de décembre. C'est le mois qui fait l'année."],
       ['Restaurants du port', "Carte à jour, réservation en un geste, et des photos qui donnent envie. L'essentiel des recherches se fait à moins d'une heure du repas."],
-      ['Commerces de centre-ville', "Horaires justes et fiche Google tenue : dans une ville de cette taille, c'est souvent ce qui fait la différence."],
+      ['Commerces de centre-ville', "Horaires justes et fiche Google tenue. Dans une ville de cette taille, c'est souvent ce qui fait la différence."],
       ['Producteurs &amp; marchés', "Dire où vous êtes et quand, simplement. Un calendrier de marchés à jour vaut beaucoup de publicité."]
     ],
     services: ['creation-boutique-en-ligne', 'creation-site-vitrine', 'referencement-local'],
     faq: [
       ["Une boutique en ligne pour des huîtres, est-ce que ça tient&nbsp;?",
-       "Oui, à condition que la logistique soit pensée en amont : fenêtres d'expédition, emballage isotherme, jours de livraison. Nous construisons la boutique autour de votre façon d'expédier, pas l'inverse."],
+       "Oui, à condition que la logistique soit pensée en amont. Fenêtres d'expédition, emballage isotherme, jours de livraison. Nous construisons la boutique autour de votre façon d'expédier, pas l'inverse."],
       ["Combien me coûte une vente en ligne&nbsp;?",
-       "Avec une boutique qui vous appartient, rien de notre côté : nous ne prélevons aucune commission. Il reste les frais du prestataire de paiement, qui sont les mêmes pour tout le monde."],
+       "Avec une boutique qui vous appartient, rien de notre côté. Nous ne prélevons aucune commission. Il reste les frais du prestataire de paiement, qui sont les mêmes pour tout le monde."],
       ["Décembre est mon gros mois, le site tiendra-t-il&nbsp;?",
-       "C'est justement le point que nous testons avant la mise en ligne. Le site est statique et hébergé sur un réseau de diffusion : il encaisse une pointe de trafic sans ralentir."],
+       "C'est justement le point que nous testons avant la mise en ligne. Le site est statique et hébergé sur un réseau de diffusion. Il encaisse une pointe de trafic sans ralentir."],
       ["Vous venez à Mèze&nbsp;?",
        "Oui, sans frais. Vingt-cinq minutes par la rive nord."]
     ]
@@ -177,11 +177,11 @@ const VILLES_THAU = [
     titre: "Création de site internet à Marseillan — agence web | MJ Agency",
     desc: "Agence web à Marseillan et Marseillan-Plage : site sur mesure pour domaines, restaurants, hébergeurs et commerces. Studio sétois, déplacement gratuit.",
     h1: 'Création de<br>site internet<br>à Marseillan',
-    intro: "Trente minutes de Sète. Deux communes en une : le port et le village d'un côté, Marseillan-Plage de l'autre, avec des rythmes opposés.",
+    intro: "Trente minutes de Sète. Deux communes en une. Le port et le village d'un côté, Marseillan-Plage de l'autre, avec des rythmes opposés.",
     contexte: [
       "Marseillan a cette particularité d'être deux endroits différents sous un seul nom. Le port et le village vivent à l'année, avec les chais, les restaurants du quai et un centre ancien. Marseillan-Plage, elle, se remplit et se vide au rythme de la saison balnéaire.",
-      "Le nom de Marseillan porte loin, grâce aux chais et à la conchyliculture. Pour un producteur ou un caviste, c'est un atout de départ : des gens cherchent le nom de la commune depuis l'autre bout du pays. Encore faut-il que quelque chose de propre les attende.",
-      "Côté plage, la logique est celle de toutes les stations : la décision se prend en ligne, en hiver, pour un séjour d'été. Un camping, un restaurant de bord de mer ou un loueur qui met son site à jour en juin a déjà perdu la saison.",
+      "Le nom de Marseillan porte loin, grâce aux chais et à la conchyliculture. Pour un producteur ou un caviste, c'est un atout de départ. Des gens cherchent le nom de la commune depuis l'autre bout du pays. Encore faut-il que quelque chose de propre les attende.",
+      "Côté plage, la logique est celle de toutes les stations. La décision se prend en ligne, en hiver, pour un séjour d'été. Un camping, un restaurant de bord de mer ou un loueur qui met son site à jour en juin a déjà perdu la saison.",
       "Entre les deux, le canal du Midi débouche ici sur l'étang. Le tourisme fluvial amène un public qui prépare son itinéraire longtemps à l'avance et qui réserve à distance."
     ],
     besoins: [
@@ -249,21 +249,21 @@ const VILLES_THAU = [
     h1: 'Création de<br>site internet à<br>Balaruc-le-Vieux',
     intro: "Quinze minutes du studio. Un village perché d'un côté, l'une des principales zones commerciales du bassin de l'autre.",
     contexte: [
-      "Balaruc-le-Vieux juxtapose deux mondes : un village ancien sur sa butte, et en contrebas une zone commerciale qui attire bien au-delà de la commune. Les besoins n'ont rien à voir.",
+      "Balaruc-le-Vieux juxtapose deux mondes. Un village ancien sur sa butte, et en contrebas une zone commerciale qui attire bien au-delà de la commune. Les besoins n'ont rien à voir.",
       "Pour les commerces de la zone, la difficulté est la visibilité individuelle. On vient pour l'enseigne principale et on repart sans avoir vu le reste. Un site et une fiche Google bien tenus sont ce qui fait exister une boutique indépendante au milieu d'un flux qui ne lui était pas destiné.",
-      "Pour les artisans et services installés sur la commune, la logique est l'inverse : une clientèle locale, qui cherche un métier suivi d'un nom de commune, et chez qui le premier résultat crédible emporte l'appel."
+      "Pour les artisans et services installés sur la commune, la logique est l'inverse. Une clientèle locale, qui cherche un métier suivi d'un nom de commune, et chez qui le premier résultat crédible emporte l'appel."
     ],
     besoins: [
-      ['Commerces de la zone', "Exister à côté des grandes enseignes : horaires, stock, fiche Google à jour, et une page qui dit ce que vous avez de différent."],
+      ['Commerces de la zone', "Exister à côté des grandes enseignes. Horaires, stock, fiche Google à jour, et une page qui dit ce que vous avez de différent."],
       ['Artisans &amp; services', "Une page par prestation et par commune desservie. C'est ce qui vous fait sortir sur les recherches locales."],
       ['Professions de santé', "Informations pratiques et prise de rendez-vous, sans fioriture."]
     ],
     services: ['creation-site-vitrine', 'fiche-google-business'],
     faq: [
       ["Je suis dans la zone commerciale, un site change quoi&nbsp;?",
-       "Il vous rend trouvable autrement que par hasard. Beaucoup de gens cherchent un produit précis avant de se déplacer : s'ils ne trouvent pas que vous l'avez, ils vont ailleurs."],
+       "Il vous rend trouvable autrement que par hasard. Beaucoup de gens cherchent un produit précis avant de se déplacer. S'ils ne trouvent pas que vous l'avez, ils vont ailleurs."],
       ["Mon activité est très locale, cela vaut-il la dépense&nbsp;?",
-       "C'est justement là que ça rapporte le plus vite : la concurrence en ligne est faible, et une première place sur une recherche locale se gagne avec un site propre et une fiche tenue."],
+       "C'est justement là que ça rapporte le plus vite. La concurrence en ligne est faible, et une première place sur une recherche locale se gagne avec un site propre et une fiche tenue."],
       ["Le déplacement est-il compris&nbsp;?",
        "Oui, sans frais. Quinze minutes depuis le studio."]
     ]
@@ -283,8 +283,8 @@ const VILLES_THAU = [
     intro: "Vingt minutes du studio, entre l'étang et la garrigue. Une commune résidentielle où les commerces vivent de leurs habitants, pas du passage.",
     contexte: [
       "Poussan est un village qui a grandi sans devenir une ville. Le centre ancien garde ses commerces de proximité, et autour se sont installés des pavillons et des familles qui travaillent à Sète, Montpellier ou Balaruc.",
-      "Cela donne une clientèle très différente de celle du littoral : elle habite là, elle revient, et elle choisit par recommandation autant que par recherche. Le site ne sert pas à attirer un touriste de passage, il sert à rassurer un voisin qui hésite entre deux artisans.",
-      "C'est aussi une commune de bascule : beaucoup d'artisans installés à Poussan travaillent sur tout le bassin et jusqu'à la métropole. Leur site doit dire clairement jusqu'où ils se déplacent, sinon on suppose qu'ils ne viennent pas."
+      "Cela donne une clientèle très différente de celle du littoral. Elle habite là, elle revient, et elle choisit par recommandation autant que par recherche. Le site ne sert pas à attirer un touriste de passage, il sert à rassurer un voisin qui hésite entre deux artisans.",
+      "C'est aussi une commune de bascule. Beaucoup d'artisans installés à Poussan travaillent sur tout le bassin et jusqu'à la métropole. Leur site doit dire clairement jusqu'où ils se déplacent, sinon on suppose qu'ils ne viennent pas."
     ],
     besoins: [
       ['Artisans &amp; bâtiment', "Dire votre zone d'intervention noir sur blanc. Un client de Gigean ou de Montbazin ne devinera pas que vous venez."],
@@ -315,12 +315,12 @@ const VILLES_THAU = [
     h1: 'Création de<br>site internet<br>à Gigean',
     intro: "Vingt minutes du studio, au pied de la Gardiole. Une commune bien placée sur les axes, et qui en vit.",
     contexte: [
-      "Gigean doit beaucoup à sa position : au pied du massif de la Gardiole, sur l'axe qui relie Sète à Montpellier, à proximité immédiate de l'autoroute. Cela a attiré des entreprises et une zone d'activité qui rayonne au-delà du village.",
+      "Gigean doit beaucoup à sa position. Au pied du massif de la Gardiole, sur l'axe qui relie Sète à Montpellier, à proximité immédiate de l'autoroute. Cela a attiré des entreprises et une zone d'activité qui rayonne au-delà du village.",
       "Pour une entreprise installée là, le public n'est pas seulement local. Un prestataire de Gigean travaille couramment sur la métropole et sur tout le bassin, et son site doit le montrer plutôt que de le laisser deviner.",
       "Le village lui-même garde une vie de proximité, avec ses commerces et ses artisans, et l'abbaye Saint-Félix de Montceau qui amène une fréquentation de promeneurs le week-end."
     ],
     besoins: [
-      ['Entreprises de la zone', "Un site qui tient face à des donneurs d'ordre : ce que vous faites, pour qui, et des références vérifiables."],
+      ['Entreprises de la zone', "Un site qui tient face à des donneurs d'ordre. Ce que vous faites, pour qui, et des références vérifiables."],
       ['Artisans &amp; bâtiment', "Une page par prestation, une page par commune desservie, et un devis en ligne qui ne décourage personne."],
       ['Commerces &amp; restauration', "Horaires justes et fiche Google tenue, pour capter le passage comme les habitants."]
     ],
@@ -349,18 +349,18 @@ const VILLES_THAU = [
     intro: "Vingt-cinq minutes du studio, sur la rive nord. Vignes, villa gallo-romaine, et une économie de production plus que de passage.",
     contexte: [
       "Loupian vit de la vigne et de la terre, avec un patrimoine qui attire une fréquentation régulière — la villa gallo-romaine et ses mosaïques amènent un public curieux, qui prépare sa visite en ligne.",
-      "Pour un domaine, la logique est celle de la vente directe : le visiteur qui goûte au caveau est aussi celui qui recommandera un carton trois mois plus tard, s'il sait comment faire. Sans boutique ni formulaire clair, cette commande n'arrive jamais.",
+      "Pour un domaine, la logique est celle de la vente directe. Le visiteur qui goûte au caveau est aussi celui qui recommandera un carton trois mois plus tard, s'il sait comment faire. Sans boutique ni formulaire clair, cette commande n'arrive jamais.",
       "La commune est petite et la concurrence en ligne quasi inexistante. Un site correct y prend la première place sur son nom presque mécaniquement."
     ],
     besoins: [
       ['Domaines &amp; caveaux', "Un moyen simple de recommander à distance, et un référencement sur votre appellation."],
-      ['Hébergement &amp; patrimoine', "Un public qui prépare sa visite : horaires, accès, tarifs, et des photos qui donnent envie de faire le détour."],
+      ['Hébergement &amp; patrimoine', "Un public qui prépare sa visite. Horaires, accès, tarifs, et des photos qui donnent envie de faire le détour."],
       ['Artisans', "Une page qui dit votre métier, votre zone et comment vous joindre. Souvent, cela suffit à prendre la première place ici."]
     ],
     services: ['creation-boutique-en-ligne', 'referencement-local'],
     faq: [
       ["Ma commune est petite, le référencement a-t-il un sens&nbsp;?",
-       "Oui, et il y est plus facile qu'ailleurs : avec peu de concurrence en ligne, un site propre et une fiche tenue suffisent souvent à sortir premier."],
+       "Oui, et il y est plus facile qu'ailleurs. Avec peu de concurrence en ligne, un site propre et une fiche tenue suffisent souvent à sortir premier."],
       ["Je veux vendre mon vin à distance, par où commencer&nbsp;?",
        "Par une vitrine solide avec un formulaire de commande, si le volume est encore modeste. La boutique complète devient intéressante dès que les expéditions deviennent régulières."],
       ["Vous venez à Loupian&nbsp;?",
@@ -381,12 +381,12 @@ const VILLES_THAU = [
     h1: 'Création de<br>site internet à<br>Vic-la-Gardiole',
     intro: "Vingt minutes du studio, entre les étangs et la Gardiole. Une commune à mi-chemin entre le bassin et la métropole, et qui travaille avec les deux.",
     contexte: [
-      "Vic-la-Gardiole occupe une position de charnière : assez près de Sète et de Frontignan pour en dépendre, assez près de Villeneuve et de Montpellier pour en vivre aussi. Beaucoup d'habitants travaillent d'un côté et consomment de l'autre.",
+      "Vic-la-Gardiole occupe une position de charnière. Assez près de Sète et de Frontignan pour en dépendre, assez près de Villeneuve et de Montpellier pour en vivre aussi. Beaucoup d'habitants travaillent d'un côté et consomment de l'autre.",
       "Pour un artisan ou un prestataire, cela veut dire que la zone d'intervention naturelle couvre deux secteurs très différents. Ne le dire nulle part revient à se couper de la moitié des demandes.",
       "L'église fortifiée et les étangs amènent une fréquentation de promeneurs et de cyclistes, surtout aux beaux jours. Un hébergeur ou un café qui soigne sa page capte ce flux ; les autres le regardent passer."
     ],
     besoins: [
-      ['Artisans &amp; services', "Annoncer franchement les deux secteurs : bassin de Thau et métropole. Une page pour chacun, rédigée séparément."],
+      ['Artisans &amp; services', "Annoncer franchement les deux secteurs. Bassin de Thau et métropole. Une page pour chacun, rédigée séparément."],
       ['Hébergement &amp; chambres', "Réservation directe, photos honnêtes, et la distance réelle aux plages et aux étangs."],
       ['Commerces &amp; cafés', "Horaires exacts, surtout en saison, et une fiche Google à jour."]
     ],
@@ -416,7 +416,7 @@ const VILLES_THAU = [
     contexte: [
       "Mireval a ceci de précieux qu'une appellation porte son nom. Le muscat de Mireval est cherché pour lui-même, par des gens qui ne sont jamais venus et qui veulent en commander.",
       "C'est un avantage de départ rare pour une commune de cette taille, et largement sous-exploité en ligne. Un domaine qui structure correctement son site sur l'appellation part avec une longueur d'avance que beaucoup de communes voisines n'ont pas.",
-      "Autour, le tissu est celui d'un village de la plaine : artisans, services de proximité, et une population qui travaille souvent vers Montpellier."
+      "Autour, le tissu est celui d'un village de la plaine. Artisans, services de proximité, et une population qui travaille souvent vers Montpellier."
     ],
     besoins: [
       ['Domaines du muscat', "Une boutique qui expédie sans commission, et des pages construites autour de l'appellation plutôt que d'un catalogue générique."],
@@ -426,7 +426,7 @@ const VILLES_THAU = [
     services: ['creation-boutique-en-ligne', 'referencement-local'],
     faq: [
       ["L’appellation m’aide-t-elle à être trouvé&nbsp;?",
-       "Beaucoup, si le site est construit autour d'elle : une page qui l'explique, des fiches produits qui la nomment, et une fiche Google complète."],
+       "Beaucoup, si le site est construit autour d'elle. Une page qui l'explique, des fiches produits qui la nomment, et une fiche Google complète."],
       ["Je préfère vendre au caveau, un site sert-il quand même&nbsp;?",
        "Oui, ne serait-ce que pour les horaires, l'accès et les photos. C'est ce qu'on regarde avant de prendre la route."],
       ["Vous venez à Mireval&nbsp;?",
@@ -448,7 +448,7 @@ const VILLES_THAU = [
     intro: "Vingt-cinq minutes du studio, en arrière du bassin. Un village de vigne et d'artisans, où presque personne n'est encore vraiment présent en ligne.",
     contexte: [
       "Montbazin fait partie de ces communes de l'arrière-bassin qui vivent de la vigne, de l'artisanat et d'une population résidentielle. Pas de flux touristique à capter, pas de concurrence en ligne non plus.",
-      "C'est un terrain où le calcul est simple : il suffit souvent d'un site propre et d'une fiche Google complète pour occuper la première place sur son métier et sa commune. Peu de communes offrent encore ce confort.",
+      "C'est un terrain où le calcul est simple. Il suffit souvent d'un site propre et d'une fiche Google complète pour occuper la première place sur son métier et sa commune. Peu de communes offrent encore ce confort.",
       "La contrepartie, c'est que le marché local est limité. Un artisan de Montbazin a tout intérêt à couvrir aussi Poussan, Gigean et le reste du bassin, et donc à construire son site pour plusieurs communes dès le départ."
     ],
     besoins: [
@@ -459,7 +459,7 @@ const VILLES_THAU = [
     services: ['creation-site-vitrine', 'fiche-google-business'],
     faq: [
       ["Mon village est petit, à quoi bon&nbsp;?",
-       "Justement parce qu'il est petit : il n'y a presque aucune concurrence en ligne, donc la première place se prend vite. Et votre site peut couvrir les communes voisines en plus."],
+       "Justement parce qu'il est petit. Il n'y a presque aucune concurrence en ligne, donc la première place se prend vite. Et votre site peut couvrir les communes voisines en plus."],
       ["Combien ça coûte, au minimum&nbsp;?",
        "L'offre Essentiel démarre à 690 €, domaine, adresse e-mail professionnelle et fiche Google compris. Le prix est annoncé avant de commencer et il ne bouge pas."],
       ["Vous venez jusqu’ici&nbsp;?",

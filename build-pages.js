@@ -53,7 +53,7 @@ const PHOTOS_SERVICES = {
   'creation-boutique-en-ligne': {
     alt: "Préparation d'une commande : un colis refermé sur une table, un ordinateur portable à côté",
     mot: 'Vendre en ligne, ça commence par un carton',
-    txt: "Le reste, la boutique s'en charge : le paiement, le suivi de commande, la facture et le stock. Vous, vous préparez et vous expédiez."
+    txt: "Le reste, la boutique s'en charge. Le paiement, le suivi de commande, la facture et le stock. Vous, vous préparez et vous expédiez."
   },
   'refonte-site-internet': {
     alt: 'Deux personnes travaillant ensemble sur un ordinateur portable, nuanciers et carnets posés sur la table',
@@ -68,7 +68,7 @@ const PHOTOS_SERVICES = {
   'fiche-google-business': {
     alt: 'Une commerçante prend une commande au téléphone derrière son comptoir',
     mot: 'Une fiche remplie, c’est un appel',
-    txt: "Horaires justes, photos à jour, questions répondues : le téléphone sonne souvent avant même que le client ait ouvert votre site."
+    txt: "Horaires justes, photos à jour, questions répondues. Le téléphone sonne souvent avant même que le client ait ouvert votre site."
   },
   'identite-de-marque': {
     alt: 'Planche de présentation et échantillons de couleurs posés sur un bureau',
@@ -523,7 +523,7 @@ ${PIEDS_DE_PAGE}`;
    ========================================================= */
 const FAQ_PRIX = [
   ["Pourquoi n’y a-t-il pas de frais cachés&nbsp;?",
-   "Parce que le devis liste tout avant de commencer : le site, le nom de domaine, l'hébergement de la première année, la fiche Google. Ce qui n'y figure pas ne vous sera pas facturé. Et le chiffre annoncé ne bouge plus une fois signé."],
+   "Parce que le devis liste tout avant de commencer. Le site, le nom de domaine, l'hébergement de la première année, la fiche Google. Ce qui n'y figure pas ne vous sera pas facturé. Et le chiffre annoncé ne bouge plus une fois signé."],
   ["Le site m’appartient-il vraiment&nbsp;?",
    "Oui, entièrement, dans toutes les formules. Les fichiers, le nom de domaine et les accès sont à votre nom. Vous pouvez partir avec et confier la suite à qui vous voulez, sans nous demander la permission."],
   ["Que se passe-t-il après 24 mois d’abonnement&nbsp;?",
@@ -531,11 +531,11 @@ const FAQ_PRIX = [
   ["Puis-je payer en plusieurs fois&nbsp;?",
    "Oui, en deux ou trois versements. Une facture est émise à chaque fois. Il n'y a ni prélèvement automatique, ni mandat à signer, ni organisme de financement."],
   ["Y a-t-il un engagement de durée&nbsp;?",
-   "Pas sur les formules achetées : vous payez, le site est à vous, fin. Sur l'abonnement, l'engagement est d'un an, puis résiliable avec un préavis d'un mois."],
+   "Pas sur les formules achetées. Vous payez, le site est à vous, fin. Sur l'abonnement, l'engagement est d'un an, puis résiliable avec un préavis d'un mois."],
   ["L’entretien mensuel est-il obligatoire&nbsp;?",
    "Non. Un site statique comme les nôtres fonctionne sans intervention. L'entretien sert à l'hébergement, aux sauvegardes, aux mises à jour de sécurité et à vos modifications de contenu — c'est un confort, pas une condition."],
   ["Les textes et les photos sont-ils compris&nbsp;?",
-   "La rédaction des textes à partir d'un entretien avec vous est comprise à partir de l'offre Vitrine. Les photos, nous travaillons avec les vôtres : si elles manquent, nous vous disons honnêtement lesquelles prendre, et comment."],
+   "La rédaction des textes à partir d'un entretien avec vous est comprise à partir de l'offre Vitrine. Les photos, nous travaillons avec les vôtres. Si elles manquent, nous vous disons honnêtement lesquelles prendre, et comment."],
   ["Et si mon projet ne rentre dans aucune case&nbsp;?",
    "C'est fréquent, et c'est le propre du sur mesure. On en parle, on comprend le besoin, et on chiffre après — jamais avant."]
 ];
@@ -615,7 +615,7 @@ ${OPTIONS.map(o => `      <div class="compare__bloc">
     <div class="sec-head reveal">
       <span class="eyebrow">Le détail</span>
       <h2 class="h2">Ce qui est compris,<br>offre par offre.</h2>
-      <p class="lead">Empilé plutôt qu’en tableau&nbsp;: un tableau à cinq colonnes sur un téléphone ne se lit pas.</p>
+      <p class="lead">Chaque formule reprend la précédente, et dit ce qu’elle y ajoute.</p>
     </div>
     <div class="compare reveal">
 ${OFFRES.map(o => `      <div class="compare__bloc">
@@ -658,7 +658,7 @@ function pageOutils() {
     ["Est-ce légal de demander des avis&nbsp;?",
      "Demander un avis à un vrai client, oui, tout à fait. Ce qui est interdit, c'est d'en acheter, d'en rédiger soi-même ou de ne solliciter que les clients contents en écartant les autres. Nous ne faisons ni l'un ni l'autre."],
     ["Que deviennent les données de fidélité&nbsp;?",
-     "Elles restent les vôtres. Vous pouvez les exporter et les effacer quand vous voulez. Nous appliquons le minimum nécessaire : pas de collecte qui ne serve pas directement au programme."]
+     "Elles restent les vôtres. Vous pouvez les exporter et les effacer quand vous voulez. Nous appliquons le minimum nécessaire. Pas de collecte qui ne serve pas directement au programme."]
   ];
 
   return tete({
@@ -673,7 +673,7 @@ function pageOutils() {
     <div class="stack">
       <span class="eyebrow reveal">Outils commerçants</span>
       <h1 class="display reveal">Deux objets posés<br>près de la caisse.</h1>
-      <p class="lead reveal">Ils ne remplacent pas un site. Ils font le travail que le site ne peut pas faire&nbsp;: capter le client au moment où il est content, et lui donner une raison de revenir.</p>
+      <p class="lead reveal">Ils ne remplacent pas un site. Ils font le travail que le site ne peut pas faire. Capter le client au moment où il est content, et lui donner une raison de revenir.</p>
     </div>
   </section>
 
@@ -682,7 +682,7 @@ function pageOutils() {
       <div class="reveal">
         <span class="eyebrow">01 · Carte NFC d’avis Google</span>
         <h2 class="h2 mt-m">Le problème&nbsp;:<br>personne ne pense<br>à laisser un avis.</h2>
-        <p class="lead mt-m">Vos clients sont contents et ne le disent nulle part. Leur demander de chercher votre fiche sur Google, c’est trois manipulations&nbsp;: la plupart abandonnent avant la fin.</p>
+        <p class="lead mt-m">Vos clients sont contents et ne le disent nulle part. Leur demander de chercher votre fiche sur Google, c’est trois manipulations. La plupart abandonnent avant la fin.</p>
         <p class="prix-ligne mt-m">${prixTexte(nfc)}</p>
         <a href="/contact.html?offre=${encodeURIComponent("Carte NFC d'avis")}" class="btn btn--glow mt-m">En commander une <span class="arw" aria-hidden="true">↗</span></a>
       </div>
@@ -726,7 +726,7 @@ function pageOutils() {
         <h2 class="h2 mt-m">Chez un<br>boucher sétois</h2>
       </div>
       <div class="reveal">
-        <p class="lead">Le programme de fidélité en ligne de la Boucherie Vatuone fonctionne exactement sur ce principe&nbsp;: pas d’application, une carte qui vit dans le téléphone, et des points validés au comptoir.</p>
+        <p class="lead">Le programme de fidélité en ligne de la Boucherie Vatuone fonctionne exactement sur ce principe. Pas d’application, une carte qui vit dans le téléphone, et des points validés au comptoir.</p>
         <a href="/work.html" class="link-t mt-m">Voir nos réalisations <span class="arw" aria-hidden="true">↗</span></a>
       </div>
     </div>
@@ -799,25 +799,25 @@ function pageCouvreur() {
     <div class="article reveal">
       <div class="article__bloc">
         <h2>Le besoin</h2>
-        <p>Un couvreur zingueur installé à Frontignan, qui intervient bien au-delà de sa commune : tout le bassin de Thau, la métropole, et une bonne partie du département jusqu’aux villages où personne ne va chercher un artisan en ligne.</p>
+        <p>Un couvreur zingueur installé à Frontignan, qui intervient bien au-delà de sa commune. Tout le bassin de Thau, la métropole, et une bonne partie du département jusqu’aux villages où personne ne va chercher un artisan en ligne.</p>
         <p>Deux demandes, formulées dès le premier rendez-vous. Être trouvé partout où il se déplace réellement, village par village. Et ne pas avoir un site qui « fasse fait par une intelligence artificielle » — ses mots. Dans un métier où la confiance se joue avant l’appel, un site qui ressemble à tous les autres travaille contre vous.</p>
       </div>
       <div class="article__bloc">
         <h2>Ce que nous avons livré</h2>
-        <p>Un site de plus de trente pages : onze pages de services, une par prestation réellement proposée ; quatorze pages villes, une par commune où il se déplace vraiment ; et sept pages secteurs pour les regroupements qui ont du sens.</p>
-        <p>Chaque page a un contenu qui lui est propre. C’est le travail le plus long et c’est le seul qui compte : une page ville dont on ne change que le nom de la commune est détectée par Google comme une page satellite, et déclassée. Nous avons écrit chacune à partir de ce que le couvreur sait de son terrain.</p>
-        <p>Au-delà du site, nous avons géré le nom de domaine, la fiche Google Business et l’adresse e-mail professionnelle. C’est souvent ce qui bloque un artisan : il veut bien un site, mais il ne veut pas devenir administrateur système.</p>
+        <p>Un site de plus de trente pages. Onze pages de services, une par prestation réellement proposée ; quatorze pages villes, une par commune où il se déplace vraiment ; et sept pages secteurs pour les regroupements qui ont du sens.</p>
+        <p>Chaque page a un contenu qui lui est propre. C’est le travail le plus long et c’est le seul qui compte. Une page ville dont on ne change que le nom de la commune est détectée par Google comme une page satellite, et déclassée. Nous avons écrit chacune à partir de ce que le couvreur sait de son terrain.</p>
+        <p>Au-delà du site, nous avons géré le nom de domaine, la fiche Google Business et l’adresse e-mail professionnelle. C’est souvent ce qui bloque un artisan. Il veut bien un site, mais il ne veut pas devenir administrateur système.</p>
       </div>
       <div class="article__bloc">
         <h2>L’architecture de référencement</h2>
-        <p>Le principe est simple à énoncer et long à exécuter : une page par intention de recherche. Quelqu’un qui tape « réparation de toiture Gigean » et quelqu’un qui tape « zingueur Balaruc » ne cherchent pas la même chose, et une page unique ne peut pas répondre correctement aux deux.</p>
+        <p>Le principe est simple à énoncer et long à exécuter. Une page par intention de recherche. Quelqu’un qui tape « réparation de toiture Gigean » et quelqu’un qui tape « zingueur Balaruc » ne cherchent pas la même chose, et une page unique ne peut pas répondre correctement aux deux.</p>
         <p>Chaque page de service renvoie vers les communes où il intervient ; chaque page ville renvoie vers son secteur et vers les communes voisines. Ce maillage fait que Google comprend le périmètre réel de l’entreprise, au lieu de le deviner.</p>
-        <p>S’y ajoutent les données structurées — service, zone desservie, questions fréquentes, fil d’Ariane — et les fondations qui ne se voient pas : un site statique qui s’affiche en moins de deux secondes sur un téléphone, parce qu’un artisan se cherche en déplacement, souvent avec une connexion moyenne.</p>
+        <p>S’y ajoutent les données structurées — service, zone desservie, questions fréquentes, fil d’Ariane — et les fondations qui ne se voient pas. Un site statique qui s’affiche en moins de deux secondes sur un téléphone, parce qu’un artisan se cherche en déplacement, souvent avec une connexion moyenne.</p>
       </div>
       <div class="article__bloc">
         <h2>Le résultat</h2>
         <p>Le site est en ligne depuis novembre 2026. L’entreprise affiche 5,0 sur 5 pour 15 avis clients sur sa fiche Google.</p>
-        <p>Nous ne donnerons pas de chiffres de trafic ou de conversion : ils seraient trop récents pour être honnêtes. Ce que nous pouvons montrer, c’est le travail — et vous pouvez le vérifier vous-même, le site est en ligne.</p>
+        <p>Nous ne donnerons pas de chiffres de trafic ou de conversion. Ils seraient trop récents pour être honnêtes. Ce que nous pouvons montrer, c’est le travail — et vous pouvez le vérifier vous-même, le site est en ligne.</p>
       </div>
     </div>
   </section>
@@ -827,7 +827,7 @@ function pageCouvreur() {
       <div class="reveal">
         <span class="eyebrow">Sur mobile</span>
         <h2 class="h2 mt-m">Pensé pour<br>le téléphone</h2>
-        <p class="lead mt-m">C’est là que se cherche un artisan : en déplacement, souvent dans l’urgence, parfois sur un toit. Le numéro est visible en permanence, et la page s’affiche avant qu’on ait le temps de repartir.</p>
+        <p class="lead mt-m">C’est là que se cherche un artisan. En déplacement, souvent dans l’urgence, parfois sur un toit. Le numéro est visible en permanence, et la page s’affiche avant qu’on ait le temps de repartir.</p>
         <a href="https://couvreurproximite34.fr" target="_blank" rel="noopener" class="btn btn--glow mt-m">Voir le site en ligne <span class="arw" aria-hidden="true">↗</span></a>
       </div>
       <!-- La capture fait 520×1125. On la recadre par le haut plutôt que
@@ -999,7 +999,7 @@ function pageMjForm() {
           <a href="${MJFORM}" target="_blank" rel="noopener" class="btn btn--glow">Voir les ateliers et les dates <span class="arw" aria-hidden="true">&#8599;</span></a>
           <a href="${MJFORM}/espace" target="_blank" rel="noopener" class="btn">Espace stagiaire</a>
         </div>
-        <p class="mjf-hero__n reveal">MJ FORM a son propre site&nbsp;: le lien ouvre un nouvel onglet.</p>
+        <p class="mjf-hero__n reveal">MJ FORM a son propre site. Le lien ouvre un nouvel onglet.</p>
       </div>
       <div class="mjf-hero__viz reveal" aria-hidden="true">
         <div class="mjf-carte">
@@ -1022,7 +1022,7 @@ function pageMjForm() {
 ${atelier('Atelier découverte', 'Le premier pas. À quoi sert vraiment l’IA dans un commerce, et à quoi elle ne sert pas.')}
 ${atelier('Maîtriser Claude et les assistants IA', 'Se servir des assistants comme d’un outil de travail, pas comme d’un gadget.')}
 ${atelier('Créer ses propres agents IA', 'Faire exécuter des tâches répétitives par un agent qu’on a réglé soi-même.')}
-${atelier('Concevoir ses propres solutions', 'Aller plus loin&nbsp;: bâtir un outil qui répond à son métier.')}
+${atelier('Concevoir ses propres solutions', 'Aller plus loin. Bâtir un outil qui répond à son métier.')}
     </ul>
   </section>
 
@@ -1159,7 +1159,7 @@ ${pt('cle', 'Vos accès et vos fichiers', 'Le nom de domaine, les identifiants, 
         <div class="form-msg" role="status"></div>
 
         <button type="submit" class="btn btn--glow" data-magnetic="0.25">Demander mes accès <span class="arw" aria-hidden="true">&#8594;</span></button>
-        <p class="dim" style="font-size:13px">Votre SIRET et vos coordonnées servent uniquement à ouvrir votre accès&nbsp;: voir la <a href="/confidentialite.html" style="color:var(--blue);text-decoration:underline">politique de confidentialité</a>.</p>
+        <p class="dim" style="font-size:13px">Votre SIRET et vos coordonnées servent uniquement à ouvrir votre accès. Voir la <a href="/confidentialite.html" style="color:var(--blue);text-decoration:underline">politique de confidentialité</a>.</p>
       </form>
     </div>
   </section>
@@ -1306,8 +1306,8 @@ function pageCarteCadeau() {
     <div class="cc__x">
       <span class="eyebrow reveal">Carte cadeau</span>
       <h1 class="display reveal">Offrir un site,<br>ou juste un coup de main.</h1>
-      <p class="lead reveal">Le montant est libre et se déduit de n'importe quelle prestation :
-      un site, une carte NFC, une séance de formation. Elle ne se périme pas en un an —
+      <p class="lead reveal">Le montant est libre et se déduit de n'importe quelle prestation.
+      Un site, une carte NFC, une séance de formation. Elle ne se périme pas en un an —
       la durée de validité est écrite sur la carte, et elle est d'un an minimum.</p>
     </div>
 
@@ -1325,7 +1325,7 @@ ${montants.map(m => `          <button type="button" class="cc__mb" data-montant
                  inputmode="numeric" placeholder=" " required>
           <label for="cc-montant">Ou un autre montant, en euros</label>
         </div>
-        <p class="cc__n">De 20 à 5 000 €. Au-delà, écrivez-nous&nbsp;: une carte de ce montant
+        <p class="cc__n">De 20 à 5 000 €. Au-delà, écrivez-nous. Une carte de ce montant
         se prépare avec vous.</p>
       </fieldset>
 
@@ -1395,7 +1395,7 @@ function pagePanier() {
              clair, à l'endroit exact où on s'attend à payer — pas en
              petits caractères sous le bouton. -->
         <p class="pn__dit">Le paiement en ligne n'est pas encore en place sur ce site.
-        Votre panier nous arrive comme une commande à chiffrer&nbsp;: nous vous renvoyons
+        Votre panier nous arrive comme une commande à chiffrer. Nous vous renvoyons
         un devis ferme, et vous réglez par virement, chèque ou carte, en une à trois fois.</p>
 
         <form class="pn__f" data-panier-form novalidate>
@@ -1500,7 +1500,7 @@ function page404() {
     <div class="stack">
       <span class="eyebrow reveal">Erreur 404</span>
       <h1 class="display reveal">Cette page<br>n’existe pas.</h1>
-      <p class="lead reveal">Un lien a vieilli, ou une adresse a été mal recopiée. Ce n’est pas grave&nbsp;: voici par où continuer.</p>
+      <p class="lead reveal">Un lien a vieilli, ou une adresse a été mal recopiée. Ce n’est pas grave. Voici par où continuer.</p>
       <div class="hero__actions reveal">
         <a href="/index.html" class="btn btn--glow">Retour à l’accueil <span class="arw" aria-hidden="true">↗</span></a>
         <a href="/tarifs.html" class="link-t">Voir les tarifs</a>
@@ -1591,7 +1591,7 @@ function blocPrixAccueil() {
           <p class="c7__prix"><span class="c7__des">à partir de</span><b>${prix}</b><span class="c7__dev">&nbsp;€</span>${unite}</p>
           <p class="c7__rem" data-remise>Remise de fin d’année déduite de votre devis.</p>
           <a href="/contact?offre=${encodeURIComponent(o.nom)}" class="btn${phare ? ' btn--glow' : ''} c7__cta">Demander un devis</a>
-          <p class="c7__it">Ce qui est compris&nbsp;:</p>
+          <p class="c7__it">Ce qui est compris</p>
           <ul class="c7__l">
 ${o.inclus.map(i => `            <li>${i}</li>`).join('\n')}
           </ul>
@@ -1643,7 +1643,7 @@ ${paiement.map((o, i) => carte(o, i === 1)).join('\n')}
         <div class="c7l c7l--seule">
 ${carte(abo, true)}
         </div>
-        <p class="prix5__n">L’abonnement n’est pas une quatrième formule&nbsp;: c’est une façon
+        <p class="prix5__n">L’abonnement n’est pas une quatrième formule. C’est une façon
         de payer les trois autres. Le montant exact dépend de celle que vous choisissez — il
         est chiffré dans le devis, et il ne bouge plus ensuite.</p>
       </div>
@@ -1816,7 +1816,7 @@ function blocAvisAccueil() {
         <span class="eyebrow">Avis clients</span>
         <h2 class="h2" id="av5-t">Ce qu&rsquo;ils en disent.</h2>${note}
         <p class="av5__m">Avis publi&eacute;s sur notre fiche Google et reproduits ici mot
-        pour mot, sans correction&nbsp;: nous n&rsquo;en modifions ni le contenu ni l&rsquo;ordre.
+        pour mot, sans correction. Nous n&rsquo;en modifions ni le contenu ni l&rsquo;ordre.
         <a href="/work#avis">Voir la page r&eacute;alisations <span class="arw" aria-hidden="true">&#8594;</span></a></p>
       </div>
       <ul class="av5__l">
@@ -2029,11 +2029,11 @@ ${choix.map(([v, l]) => `            <button type="button" class="quiz__ch" data
   const resultat = o => {
     const prix = o.prix.toLocaleString('fr-FR').replace(/ | /g, '&nbsp;');
     return `        <div class="quiz__r" data-offre="${o.cle}" hidden>
-          <p class="quiz__rt">Ce qui vous correspond&nbsp;:</p>
+          <p class="quiz__rt">Ce qui vous correspond</p>
           <h3 class="quiz__rn">${o.nom}</h3>
           <p class="quiz__rp"><span>à partir de</span> <b>${prix}&nbsp;€</b></p>
           <p class="quiz__rd">${o.resume}</p>
-          <p class="quiz__rm" data-mensuel hidden>En abonnement&nbsp;: aucun frais au démarrage,
+          <p class="quiz__rm" data-mensuel hidden>En abonnement, aucun frais au démarrage,
           à partir de ${abo()}&nbsp;€/mois selon la formule, et le site est à vous au bout de 24&nbsp;mois.</p>
           <a href="/contact?offre=${encodeURIComponent(o.nom)}" class="btn btn--glow quiz__rb">Demander un devis pour cette formule</a>
         </div>`;
@@ -2213,7 +2213,7 @@ function blocZoneAccueil() {
 ${n1.map(v => `          <li><a href="/${v.slug}.html">${nom(v)}</a></li>`).join('\n')}
 ${SECTEURS.map(s => `          <li><a href="/${s.slug}.html">${s.lienPied}</a></li>`).join('\n')}
         </ul>
-        <p class="zone__note">Ailleurs en France&nbsp;? Nous travaillons aussi entièrement à distance&nbsp;: même méthode, même prix.</p>
+        <p class="zone__note">Ailleurs en France&nbsp;? Nous travaillons aussi entièrement à distance. Même méthode, même prix.</p>
       </div>
     </div>
     </div>

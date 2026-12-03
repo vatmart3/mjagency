@@ -470,7 +470,7 @@ ${filAriane([
       <div class="reveal">
         <span class="eyebrow">Le contexte</span>
         <h2 class="h2 mt-m">Travailler<br>à ${court}</h2>
-        <p class="zone__note mt-m"><a href="/${sect.slug}.html" class="link-t">Secteur&nbsp;: ${sect.nom} <span class="arw" aria-hidden="true">↗</span></a></p>
+        <p class="zone__note mt-m"><a href="/${sect.slug}.html" class="link-t">Secteur ${sect.nom} <span class="arw" aria-hidden="true">↗</span></a></p>
       </div>
       <div class="reveal">
         ${v.contexte.map((p, i) => `<p class="lead${i ? ' mt-m dim' : ''}">${p}</p>`).join('\n        ')}
