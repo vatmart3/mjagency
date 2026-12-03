@@ -1410,6 +1410,85 @@
   })();
 
   /* =========================================================
+     LES PAQUETS DE CARTES
+
+     Trois cartes par paquet ; data-pos dit où chacune se trouve :
+     0 devant, 1 à droite, 2 à gauche. Un battement ne fait que changer
+     ces trois chiffres — tout le mouvement est dans la feuille de
+     style, en transform. Le script ne touche à aucune dimension.
+
+     Le sens : devant → gauche, droite → devant, gauche → droite. Celle
+     qui traverse de gauche à droite le fait derrière les deux autres.
+
+     QUAND ÇA NE BOUGE PAS
+     — si le visiteur a demandé moins de mouvement : jamais. Le paquet
+       reste posé, l'étiquette de la première carte affichée ;
+     — hors de l'écran : un minuteur qui tourne pour une section qu'on
+       ne regarde pas use la batterie pour rien ;
+     — quand l'onglet est en arrière-plan ;
+     — sous la souris ou sous le focus clavier : on ne retire pas une
+       étiquette à quelqu'un qui est en train de la lire ou de la viser ;
+     — quand le bouton de pause est enfoncé, et alors définitivement.
+     ========================================================= */
+  (function paquets() {
+    const tous = document.querySelectorAll('[data-paquet]');
+    if (!tous.length) return;
+    const calme = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const SUIVANT = { 0: '2', 1: '0', 2: '1' };
+
+    tous.forEach(p => {
+      const cartes = [...p.querySelectorAll('.paq__i')];
+      const liens  = [...p.querySelectorAll('.paq__a')];
+      const pause  = p.querySelector('.paq__p');
+      if (cartes.length !== 3) return;
+
+      function battre() {
+        cartes.forEach(c => { c.dataset.pos = SUIVANT[c.dataset.pos]; });
+        const devant = cartes.findIndex(c => c.dataset.pos === '0');
+        liens.forEach((l, i) => l.classList.toggle('on', i === devant));
+      }
+
+      /* Toucher une carte du fond l'amène devant : deux battements au
+         plus. Ça marche aussi sans animation automatique. */
+      cartes.forEach(c => c.addEventListener('click', () => {
+        let garde = 0;
+        while (c.dataset.pos !== '0' && garde++ < 2) battre();
+      }));
+
+      if (calme) return;
+
+      let visible = false, retenu = false, arrete = false, minuteur = 0;
+      function regler() {
+        clearInterval(minuteur); minuteur = 0;
+        if (visible && !retenu && !arrete && !document.hidden) minuteur = setInterval(battre, 3000);
+      }
+
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(es => { visible = es[0].isIntersecting; regler(); },
+          { threshold: .35 }).observe(p);
+      } else { visible = true; regler(); }
+
+      p.addEventListener('pointerenter', () => { retenu = true; regler(); });
+      p.addEventListener('pointerleave', () => { retenu = false; regler(); });
+      p.addEventListener('focusin',  () => { retenu = true; regler(); });
+      p.addEventListener('focusout', () => { retenu = false; regler(); });
+      document.addEventListener('visibilitychange', regler);
+
+      if (pause) {
+        pause.hidden = false;
+        pause.addEventListener('click', () => {
+          arrete = !arrete;
+          pause.setAttribute('aria-pressed', String(arrete));
+          pause.setAttribute('aria-label', arrete
+            ? 'Relancer le défilement des cartes'
+            : 'Mettre en pause le défilement des cartes');
+          regler();
+        });
+      }
+    });
+  })();
+
+  /* =========================================================
      L'INVITE QUI SE TAPE TOUTE SEULE
 
      Trois formulations se succèdent dans le champ vide de la barre

@@ -6814,3 +6814,135 @@ main > section:first-of-type .rs > *{
 .pop--devis .field input:focus{border-color:#0066CC}
 .pop--devis .btn--glow{font-weight:700}
 .dv5__l dd{max-width:62%}
+
+/* =========================================================
+   LE PAQUET DE CARTES
+
+   LE NOM. Le composant s'appelle .paq et pas .pq, qui était le premier
+   choix : .pq existe déjà plus haut dans cette feuille (« Pourquoi MJ
+   Agency », un bloc qu'aucune page n'affiche plus mais dont les règles
+   sont restées). Les deux se sont additionnées sans rien signaler —
+   un trait bleu de 2 px au-dessus des cartes, un display:flex et un
+   padding-top venus de nulle part. C'est le trait qui a trahi la
+   collision, sur capture. Une classe à deux lettres dans une feuille
+   de sept mille lignes est un nom déjà pris.
+
+   Trois cartes : une devant, deux derrière, plus petites, qui
+   dépassent de chaque côté. À chaque battement, celle de devant part à
+   gauche et passe derrière ; celle de droite vient devant ; celle de
+   gauche traverse, cachée, jusqu'à droite.
+
+   TOUT LE MOUVEMENT EST UN TRANSFORM
+   Les trois places ne diffèrent que par translateX et scale. Aucune
+   largeur, aucune position ne change : le navigateur ne recalcule
+   jamais la mise en page, il déplace trois calques. C'est la règle de
+   ce site depuis le début, et c'est ce qui fait qu'un téléphone
+   d'entrée de gamme tient le mouvement sans saccade.
+
+   LE Z-INDEX CHANGE AU TIERS DE LA COURSE, PAS AU DÉBUT
+   C'est le détail qui fait que les cartes se croisent au lieu de se
+   téléporter. Un z-index ne s'anime pas : il bascule d'un coup. S'il
+   bascule au départ, la carte qui s'en va disparaît sous l'autre avant
+   d'avoir bougé. Avec un délai de 0,26 s sur une course de 0,8 s, elle
+   a le temps de s'écarter, puis l'autre lui passe devant.
+
+   L'opacité des cartes du fond (.86) leur donne le léger voile de
+   distance ; un filtre de luminosité aurait fait la même chose en
+   obligeant le navigateur à repeindre chaque image à chaque trame.
+   ========================================================= */
+.paq{
+  position:relative;width:100%;max-width:540px;margin-inline:auto;
+  aspect-ratio:10 / 11;
+}
+.paq__c{list-style:none;margin:0;padding:0;position:absolute;inset:0 0 10% 0}
+.paq__i{
+  position:absolute;top:0;left:21%;width:58%;height:100%;
+  border-radius:var(--radius);overflow:hidden;
+  background:#E7EDF4;
+  box-shadow:var(--ombre-flot);
+  transition:transform .8s cubic-bezier(.22,.8,.24,1),
+             opacity .8s cubic-bezier(.22,.8,.24,1),
+             z-index 0s linear .26s;
+  will-change:transform;
+  cursor:pointer;
+}
+.paq__i img{display:block;width:100%;height:100%;object-fit:cover}
+.paq__i[data-pos="0"]{transform:translateX(0) scale(1);z-index:3;opacity:1;cursor:default}
+.paq__i[data-pos="1"]{transform:translateX(44%) scale(.84);z-index:2;opacity:.86}
+.paq__i[data-pos="2"]{transform:translateX(-44%) scale(.84);z-index:1;opacity:.86}
+
+/* L'étiquette. Dans la mise en page de référence c'est une invite de
+   saisie posée à cheval sur le bas des cartes ; ici c'est un lien, qui
+   dit ce que la carte de devant représente et y mène. Les trois liens
+   occupent la même case de grille : ils ont donc tous la hauteur du
+   plus long, et la boîte ne saute pas quand le texte change. */
+.paq__l{
+  position:absolute;left:50%;bottom:0;z-index:5;
+  width:min(84%,400px);transform:translateX(-50%);
+  display:grid;
+}
+.paq__a{
+  grid-area:1 / 1;
+  display:flex;align-items:center;justify-content:space-between;gap:14px;
+  padding:12px 12px 12px 18px;
+  background:#FFFFFF;border:1.5px solid #0066CC;border-radius:16px;
+  box-shadow:0 2px 6px rgba(9,34,59,.06), 0 18px 40px -16px rgba(9,34,59,.28);
+  text-decoration:none;color:#0A2540;
+  /* Les deux liens qui ne sont pas devant sont retirés pour de bon —
+     visibility:hidden les sort aussi de l'ordre de tabulation, ce que
+     opacity:0 seul ne ferait pas : on tomberait au clavier sur un lien
+     invisible. Le retard sur visibility laisse le fondu se terminer. */
+  opacity:0;visibility:hidden;
+  transition:opacity .35s var(--ease), visibility 0s linear .35s;
+}
+.paq__a.on{opacity:1;visibility:visible;transition:opacity .4s var(--ease) .2s, visibility 0s}
+.paq__x{min-width:0}
+.paq__x b{display:block;font-family:var(--titre);font-size:15.5px;font-weight:700;line-height:1.25}
+.paq__x span{display:block;margin-top:2px;font-size:13.5px;line-height:1.35;color:#4D5864}
+.paq__f{
+  flex:none;width:36px;height:36px;border-radius:10px;
+  display:grid;place-items:center;
+  background:#0066CC;color:#FFFFFF;font-size:17px;
+  transition:transform .2s var(--ease);
+}
+.paq__a:hover .paq__f{transform:translateX(3px)}
+
+/* Le bouton de pause. Un mouvement qui dure plus de cinq secondes et
+   démarre tout seul doit pouvoir être arrêté par celui qui le regarde
+   (WCAG 2.2.2) : la pause au survol ne suffit pas, elle n'existe ni au
+   clavier ni sur un écran tactile. Deux barres, qui deviennent un
+   triangle quand c'est en pause — dessinées en CSS, sans image. */
+.paq__p{
+  position:absolute;top:8px;right:0;z-index:6;
+  width:34px;height:34px;border-radius:50%;
+  border:1px solid rgba(10,37,64,.18);background:rgba(255,255,255,.92);
+  cursor:pointer;display:grid;place-items:center;padding:0;
+}
+.paq__p[hidden]{display:none}
+.paq__p::before{
+  content:"";display:block;width:10px;height:11px;
+  border-inline:3px solid #0A2540;
+}
+.paq__p[aria-pressed="true"]::before{
+  width:0;height:0;border-inline:0;
+  border-left:10px solid #0A2540;border-block:6px solid transparent;
+  margin-left:3px;
+}
+
+@media (max-width:980px){
+  .paq{max-width:440px;margin-top:var(--s4)}
+}
+@media (prefers-reduced-motion:reduce){
+  .paq__i,.paq__a{transition:none}
+}
+
+/* Le paquet n'a pas de cadre. .feature__viz en posait un — coins
+   arrondis, ombre, overflow:hidden — parce qu'il contenait une
+   photographie pleine boîte. Trois cartes qui flottent dans un cadre,
+   c'est un diaporama dans une vignette ; sans cadre, ce sont des objets
+   posés sur la page. La double classe sert à passer par-dessus la règle
+   de téléphone, qui redonne à .feature__viz un format 16/10. */
+.feature__viz.paq{
+  overflow:visible;box-shadow:none;border-radius:0;background:none;
+  aspect-ratio:10 / 11;
+}
