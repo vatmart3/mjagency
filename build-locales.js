@@ -208,7 +208,7 @@ const SANS_SCRIPT = `
   .masque>span,.hero__title .line>span{transform:none!important}
 </style></noscript>`;
 
-const FAVICON = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23FFFFFF'/%3E%3Ctext x='50' y='68' font-family='Arial' font-weight='700' font-size='54' fill='%230D0D0F' text-anchor='middle'%3EMJ%3C/text%3E%3C/svg%3E";
+const FAVICON = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23FFFFFF'/%3E%3Ctext x='50' y='68' font-family='Arial' font-weight='700' font-size='54' fill='%230A2540' text-anchor='middle'%3EMJ%3C/text%3E%3C/svg%3E";
 
 /* LE NOM DU SITE DANS LES RÉSULTATS GOOGLE
 
@@ -269,7 +269,7 @@ function tete({ url, titre, desc, geo, placename, ld = [] }) {
      color-scheme reste « light » : il décrit le document, dont le fond
      général est clair, et il commande l'apparence des champs de
      formulaire et des ascenseurs, pas celle de la barre d'adresse. -->
-<meta name="theme-color" content="#0A0912">
+<meta name="theme-color" content="#0A2540">
 <meta name="color-scheme" content="light">
 <link rel="icon" href="${FAVICON}">
 <!-- La police du premier texte, préchargée. Sans cela le navigateur ne
