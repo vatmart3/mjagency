@@ -7,8 +7,12 @@
    POUR AJOUTER UN PROJET (site, charte graphique, logo…)
    ------------------------------------------------------
    1. Déposer l'image dans assets/img/realisations/, au format .webp,
-      en 16:10 (1040 × 650 px convient). Pour une charte graphique, une
-      planche qui montre le logo, les couleurs et les typographies.
+      en 16:10, en DEUX tailles : nom.webp (1040 × 650 px) et
+      nom-640.webp (640 × 400 px). La petite est celle que reçoit un
+      téléphone : la vignette n'y fait que 272 px de large, et lui
+      envoyer la grande coûtait une seconde d'affichage (mesuré).
+      Pour une charte graphique, une planche qui montre le logo, les
+      couleurs et les typographies.
    2. Copier un bloc ci-dessous et remplir :
         nom     le nom du client ou du projet
         genre   ce qu'on a fait : « Site internet », « Identité de
@@ -41,8 +45,7 @@ const REALISATIONS = [
     genre: 'Site internet',
     detail: 'Couvreur zingueur à Frontignan',
     statut: 'client',
-    image: '/assets/img/couvreur-bureau',
-    avif: true,
+    image: '/assets/img/realisations/couvreur',
     alt: 'Page d’accueil du site Couvreur Proximité 34, couvreur zingueur à Frontignan',
     lien: '/realisation-couvreur-proximite-34',
     action: 'Lire l’étude de cas'

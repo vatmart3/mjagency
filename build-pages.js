@@ -1848,13 +1848,16 @@ function blocPortfolio() {
        ne sont pas en chargement différé, sinon elles apparaîtraient
        après le texte. */
     const tot = REALISATIONS.indexOf(r) < 2;
-    const img = `<img src="${r.image}.webp" width="1040" height="650" ${tot ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" alt="${r.alt}">`;
-    return r.avif
-      ? `<picture>
-                <source srcset="${r.image}.avif" type="image/avif">
-                ${img}
-              </picture>`
-      : img;
+    /* Deux tailles, et le navigateur choisit. La vignette fait 272 px
+       sur un téléphone et au plus 500 px sur un grand écran : `sizes`
+       le lui dit, pour qu'il n'aille pas chercher la grande par défaut.
+       Pas d'AVIF ici : sur un téléphone ralenti, son décodage coûtait
+       plus que ce que son poids faisait gagner — la première vignette
+       est le plus grand élément de l'écran, c'est elle qui fixe le LCP. */
+    return `<img src="${r.image}.webp"
+                   srcset="${r.image}-640.webp 640w, ${r.image}.webp 1040w"
+                   sizes="(max-width:800px) 272px, (max-width:1470px) 34vw, 500px"
+                   width="1040" height="650" ${tot ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" alt="${r.alt}">`;
   };
 
   const vignette = r => {
