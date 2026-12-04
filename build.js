@@ -1,6 +1,6 @@
 /* =========================================================
    MJ AGENCY — build du fichier unique
-   Assemble les 4 pages + CSS + JS en un seul onepage.html
+   Assemble les 3 pages + CSS + JS en un seul onepage.html
    autonome (navigation interne via le routeur de main.js).
 
    Usage : node build.js
@@ -15,7 +15,6 @@ const read = f => fs.readFileSync(path.join(root, f), 'utf8');
 const PAGES = [
   ['index.html', 'home'],
   ['work.html', 'work'],
-  ['studio.html', 'studio'],
   ['contact.html', 'contact'],
 ];
 
@@ -35,8 +34,8 @@ const SITE = 'https://www.mjagency.eu';
 /* Les liens inter-pages deviennent des cibles du routeur */
 function toRouterLinks(html) {
   return html
-    /* Les quatre pages que l'aperçu embarque : elles passent par le routeur. */
-    .replace(/href="\/?(index|work|studio|contact)(\.html)?"/g,
+    /* Les trois pages que l'aperçu embarque : elles passent par le routeur. */
+    .replace(/href="\/?(index|work|contact)(\.html)?"/g,
       (_, name) => `href="#" data-go="${name === 'index' ? 'home' : name}"`)
     .replace(/href="\/"/g, 'href="#" data-go="home"')
     /* Toutes les autres pages du site existent en ligne mais pas dans ce
@@ -59,7 +58,7 @@ const index = read('index.html');
 
 const nav        = toRouterLinks(slice(index, '<header class="nav"', '</header>', { keepMarkers: true }));
 const mobileMenu = toRouterLinks(slice(index, '<nav class="mobile-menu"', '</nav>', { keepMarkers: true }));
-const footer     = toRouterLinks(slice(index, '<footer class="footer', '</footer>', { keepMarkers: true }));
+const footer     = toRouterLinks(slice(index, '<footer', '</footer>', { keepMarkers: true }));
 
 const bodies = PAGES.map(([file, name]) => {
   const inner = slice(read(file), '<main class="wrap">', '</main>');

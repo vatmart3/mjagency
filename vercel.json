@@ -7,15 +7,49 @@
       "source": "/offre-noel",
       "destination": "/tarifs",
       "permanent": true
+    },
+    {
+      "source": "/solutions-commercants",
+      "destination": "/#metiers",
+      "permanent": true
+    },
+    {
+      "source": "/solutions-artisans",
+      "destination": "/#metiers",
+      "permanent": true
+    },
+    {
+      "source": "/solutions-restaurants",
+      "destination": "/#metiers",
+      "permanent": true
+    },
+    {
+      "source": "/solutions-independants",
+      "destination": "/#metiers",
+      "permanent": true
+    },
+    {
+      "source": "/studio",
+      "destination": "/",
+      "permanent": true
     }
   ],
   "headers": [
     {
       "source": "/(.*)",
       "headers": [
-        { "key": "X-Content-Type-Options", "value": "nosniff" },
-        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
-        { "key": "X-Frame-Options", "value": "SAMEORIGIN" }
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        }
       ]
     }
   ]

@@ -146,50 +146,10 @@
       </div>
     </div>
 
-    <!-- SOLUTIONS — un menu par métier.
-         Il n'a été ajouté qu'une fois les quatre pages métier écrites :
-         un menu qui pointe dans le vide est pire qu'un menu absent.
-         Quatre entrées et pas six — le brief proposait aussi Santé et
-         Immobilier, mais rien dans le projet ne concerne ces secteurs,
-         et il aurait fallu inventer ce qu'on y fait. -->
-    <div class="nav__sous nav__sous--mega">
-      <button type="button" class="nav__sous-b" aria-expanded="false" aria-controls="mega-solutions">
-        Solutions <span class="nav__chev" aria-hidden="true"></span>
-      </button>
-      <div class="mega mega--court" id="mega-solutions">
-        <div class="mega__g mega__g--2">
-        <a href="/solutions-commercants" class="mega__c">
-          <span class="mega__i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 8h16l-1.2 11.2a1.6 1.6 0 0 1-1.6 1.4H6.8a1.6 1.6 0 0 1-1.6-1.4Z"/><path d="M8.6 10.6V7a3.4 3.4 0 0 1 6.8 0v3.6"/></svg></span>
-          <span class="mega__x">
-            <span class="mega__t">Commerces de proximité</span>
-            <span class="mega__d">Faire entrer dans la boutique, pas seulement sur le site.</span>
-          </span>
-        </a>
-        <a href="/solutions-artisans" class="mega__c">
-          <span class="mega__i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.6" y="4.2" width="18.8" height="15.6" rx="2.6"/><path d="m3.4 16.6 4.4-4.1a2 2 0 0 1 2.7 0l3.9 3.6"/><path d="m13.4 14.2 1.9-1.7a2 2 0 0 1 2.7 0l2.6 2.4"/><circle cx="8.6" cy="9" r="1.3"/></svg></span>
-          <span class="mega__x">
-            <span class="mega__t">Artisans du bâtiment</span>
-            <span class="mega__d">Être trouvé sur la commune où vous intervenez.</span>
-          </span>
-        </a>
-        <a href="/solutions-restaurants" class="mega__c">
-          <span class="mega__i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3.5" width="18" height="17" rx="3"/><path d="m12 8.2 1.5 3 3.3.5-2.4 2.3.6 3.3-3-1.6-3 1.6.6-3.3-2.4-2.3 3.3-.5Z"/></svg></span>
-          <span class="mega__x">
-            <span class="mega__t">Restaurants et cafés</span>
-            <span class="mega__d">Remplir les tables, sans commission sur chaque couvert.</span>
-          </span>
-        </a>
-        <a href="/solutions-independants" class="mega__c">
-          <span class="mega__i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.5 11.6a7.6 7.6 0 0 1-8.2 7.6 8.6 8.6 0 0 1-2.4-.4l-5.4 1.5 1.5-4.6a7.4 7.4 0 0 1-1.1-4.1 7.6 7.6 0 0 1 8.2-7.6 7.7 7.7 0 0 1 7.4 7.6Z"/></svg></span>
-          <span class="mega__x">
-            <span class="mega__t">Indépendants et libéraux</span>
-            <span class="mega__d">Inspirer confiance avant même le premier appel.</span>
-          </span>
-        </a>
-        </div>
-      </div>
-    </div>
-
+    <!-- Le menu « Solutions » et ses quatre pages métier ont été retirés
+         à la demande. Ce qu'ils disaient tient maintenant dans la
+         section « À chaque métier ses besoins » de l'accueil, vers
+         laquelle les anciennes adresses sont redirigées. -->
     <a href="/work">Réalisations</a>
     <a href="/tarifs">Tarifs</a>
 
@@ -231,8 +191,8 @@
       </div>
     </div>
 
-    <a href="/studio">Le studio</a>
-    <a href="/contact">Contact</a>
+    <!-- « Le studio » : page retirée. « Contact » : il est dans le pied
+         de page, et chaque écran porte déjà le bouton de devis. -->
   </nav>
 
   <div class="nav__droite">
@@ -241,30 +201,11 @@
          connecté de la maison : il n'y en a pas sur ce site, et un
          bouton de connexion qui ne connecte à rien coûte plus cher
          qu'un bouton en moins. -->
-    <!-- La pilule « Assistant » : bordure en dégradé violet, picto
-         étincelle. C'est le seul élément en pilule qui reste dans
-         l'en-tête — le reste est passé en rectangle à 12 px de rayon.
-         Elle ouvre le panneau d'assistance, pas une page : un bouton
-         qui ouvre quelque chose sur place ne doit pas ressembler à un
-         lien de navigation. -->
-    <button type="button" class="nav__ia" data-assistant aria-expanded="false" aria-controls="assistant">
-      <span class="nav__ia-i" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13.4 2.8 4.6 13.4h6.2l-1.2 7.8 8.8-10.6h-6.2Z"/></svg></span>
-      <span class="nav__ia-t">Assistant</span>
-    </button>
-    <!-- Une seule langue sur ce site : la mention est un état, pas un
-         sélecteur. L'afficher comme un menu déroulant promettrait un
-         anglais qui n'existe pas. -->
-    <span class="nav__lang" aria-label="Site en français">FR</span>
-    <!-- Le panier. Il n'existait pas, et le commentaire plus haut disait
-         pourquoi : « il n'y a ni espace connecté ni boutique sur ce
-         site — un menu qui promet une porte fermée coûte plus cher
-         qu'un menu plus court ». La boutique existe maintenant, donc
-         le panier aussi. Sa pastille ne s'affiche que s'il contient
-         quelque chose : un panier vide n'a rien à annoncer. -->
-    <a href="/panier" class="nav__pan" aria-label="Votre panier, vide">
-      <span class="nav__pan-i" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 8h16l-1.2 11.2a1.6 1.6 0 0 1-1.6 1.4H6.8a1.6 1.6 0 0 1-1.6-1.4Z"/><path d="M8.6 10.6V7a3.4 3.4 0 0 1 6.8 0v3.6"/></svg></span>
-      <span class="nav__pan-n" data-panier-nb hidden></span>
-    </a>
+    <!-- Trois éléments ont quitté cette barre à la demande : la pilule
+         « Assistant » (elle est en bas à droite de l'écran, à la place
+         de « Une question ? »), la mention « FR » et le panier. La
+         barre ne porte plus que ce qui sert à agir : la connexion, le
+         devis, le téléphone. -->
     <!-- L'aria-label disait « Espace client » quand le texte visible
          dit « Connexion ». C'est la règle 2.5.3 de WCAG : le nom
          accessible doit CONTENIR le texte visible, sinon quelqu'un qui
@@ -279,9 +220,9 @@
     <!-- aria-label : sous 1180 px le numéro est masqué en CSS et il ne
          reste que le pictogramme, qui est aria-hidden. Le lien n'avait
          alors plus aucun nom. -->
-    <a href="tel:+33611718368" class="nav__tel" aria-label="Nous appeler au 06 11 71 83 68">
+    <a href="tel:+33647571370" class="nav__tel" aria-label="Nous appeler au 06 47 57 13 70">
       <span class="nav__tel-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8.1 3.6H5.8A2.2 2.2 0 0 0 3.6 6c.5 7.6 6.8 13.9 14.4 14.4a2.2 2.2 0 0 0 2.4-2.2v-2.3a1.5 1.5 0 0 0-1.2-1.5l-3-.6a1.5 1.5 0 0 0-1.5.6l-.9 1.2a12.6 12.6 0 0 1-5.4-5.4l1.2-.9a1.5 1.5 0 0 0 .6-1.5l-.6-3a1.5 1.5 0 0 0-1.5-1.2Z"/></svg></span>
-      <span class="nav__tel-n">06 11 71 83 68</span>
+      <span class="nav__tel-n">06 47 57 13 70</span>
     </a>
   </div>
 
@@ -316,323 +257,309 @@
     </div>
   </details>
 
-  <a href="/studio" class="mobile-menu__l"><small>05</small>Le studio</a>
-  <a href="/contact" class="mobile-menu__l"><small>06</small>Contact</a>
+  <a href="/espace-client" class="mobile-menu__l"><small>05</small>Espace client</a>
 
-  <a href="/espace-client" class="mobile-menu__l"><small>07</small>Espace client</a>
-
-  <a href="tel:+33611718368" class="mobile-menu__tel">06 11 71 83 68</a>
+  <a href="tel:+33647571370" class="mobile-menu__tel">06 47 57 13 70</a>
   <a href="/boutique" class="mobile-menu__a">Boutique</a>
-  <a href="/panier" class="mobile-menu__a">Panier <span class="nav__pan-n nav__pan-n--m" data-panier-nb hidden></span></a>
+  <!-- L'assistant a quitté l'en-tête ; sur ordinateur il est en bas à
+       droite de l'écran. Sur téléphone ce coin est pris par la barre
+       d'appel : son entrée est donc ici, dans le menu. -->
+  <button type="button" class="mobile-menu__a mobile-menu__ia" data-assistant
+          aria-expanded="false" aria-controls="assistant">Assistant</button>
   <button type="button" class="btn btn--glow mobile-menu__cta" data-devis>Demander mon devis gratuit</button>
 </nav>
 
 <main class="wrap">
 
-  <section class="container" style="padding-top:clamp(130px,18vh,200px);padding-bottom:clamp(36px,5vw,60px)">
-    <div class="stack">
-      <span class="eyebrow reveal">Portfolio · 2026</span>
-      <h1 class="display reveal">Nos réalisations.</h1>
-      <p class="lead reveal">Nous sommes un jeune studio. Nous n’affichons que ce qui est réellement en ligne, jamais des maquettes. Deux sites livrés à des clients, deux vitrines que nous avons construites pour montrer ce qu’on sait faire. Chacune porte son étiquette, et le vôtre peut être le prochain.</p>
-    </div>
-  </section>
-
-  <section class="container sep" style="padding-top:var(--sec);padding-bottom:var(--sec)">
-    <div class="grid-cards reveal">
-
-      <!-- Le projet client le plus complet ouvre la page, en pleine
-           largeur. Les trois autres suivent en rangée. -->
-      <a href="/realisation-couvreur-proximite-34"
-         class="card col-12 card--large" data-cat="web" data-cursor="Étude de cas">
-        <div class="thumb">
-          <picture>
-            <source srcset="/assets/img/couvreur-bureau.avif" type="image/avif">
-            <img src="/assets/img/couvreur-bureau.webp" width="1400" height="875"
-                 loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;object-position:top"
-                 alt="Page d’accueil du site Couvreur Proximité 34, couvreur zingueur à Frontignan">
-          </picture>
-        </div>
-        <div class="card__body">
-          <div>
-            <div class="card__meta">Couvreur zingueur à Frontignan · 30+ pages — 2026 · en ligne</div>
-            <h3 class="card__title">Couvreur Proximité 34
-              <span class="work-item__badge">Client</span></h3>
-          </div>
-          <span class="card__go">↗</span>
-        </div>
-      </a>
-
-      <!-- Les deux sites de démonstration ne sont plus cliquables : leur
-           adresse publique est en vercel.app, ce qui dessert une page de
-           réalisations. Ils redeviendront des liens le jour où ils auront
-           un sous-domaine propre. -->
-      <a href="https://boucherievatuonefidelite.fr" target="_blank" rel="noopener"
-         class="card col-4" data-cat="web product" data-cursor="Voir le site">
-        <div class="thumb">
-          <div class="ph ph-fidelite"></div>
-          <div class="fid" aria-hidden="true">
-            <div class="fid__tete">
-              <span class="fid__nom">Carte de fidélité</span>
-              <span class="fid__compte">7 / 10</span>
-            </div>
-            <div class="fid__tampons">
-              <i class="plein"></i><i class="plein"></i><i class="plein"></i><i class="plein"></i>
-              <i class="plein"></i><i class="plein"></i><i class="plein"></i><i></i><i></i><i></i>
-            </div>
-            <div class="fid__pied"><span></span></div>
-          </div>
-        </div>
-        <div class="card__body">
-          <div>
-            <div class="card__meta">Boucherie · Programme de fidélité — 2026 · en ligne</div>
-            <h3 class="card__title">Boucherie Vatuone — fidélité
-              <span class="work-item__badge">Client</span></h3>
-          </div>
-          <span class="card__go">↗</span>
-        </div>
-      </a>
-
-      <!-- Dégradé : vitrine que nous avons construite de bout en bout pour
-           montrer ce qu'on sait faire. La marque est inventée, le site est
-           réellement en ligne — le libellé le dit, il n'y a pas de client
-           derrière et on ne va pas laisser croire le contraire. -->
-      <div class="card col-4" data-cat="web brand">
-        <div class="thumb">
-          <div class="ph ph-barbier"></div>
-          <div class="barb" aria-hidden="true">
-            <div class="barb__enseigne"><i></i></div>
-            <div class="barb__carte">
-              <div class="barb__tete">
-                <span class="barb__nom">Dégradé</span>
-                <span class="barb__lieu">Sète</span>
-              </div>
-              <div class="barb__ligne"><em>Dégradé américain</em><b>28 €</b></div>
-              <div class="barb__ligne"><em>Barbe au coupe-chou</em><b>22 €</b></div>
-              <div class="barb__creneaux">
-                <span>9:30</span><span class="pris">10:15</span><span class="libre">11:00</span><span>14:00</span>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="card__body">
-          <div>
-            <div class="card__meta">Barbier · Site de démonstration — 2026 · en ligne</div>
-            <h3 class="card__title">Dégradé — barbier à Sète
-              <span class="work-item__badge work-item__badge--demo">Démo</span></h3>
-          </div>
-          
-        </div>
-      </div>
-
-      <!-- Brume : même statut que Dégradé — marque inventée, site bien en
-           ligne et de notre main. Le libellé le dit. -->
-      <div class="card col-4" data-cat="web brand">
-        <div class="thumb">
-          <div class="ph ph-brume"></div>
-          <div class="brm" aria-hidden="true">
-            <div class="brm__goutte"></div>
-            <div class="brm__carte">
-              <div class="brm__tete">
-                <span class="brm__nom">Brume</span>
-                <span class="brm__lieu">Balaruc</span>
-              </div>
-              <div class="brm__ligne"><em>Soin visage éclat</em><b>60 min</b></div>
-              <div class="brm__ligne"><em>Rituel corps signature</em><b>90 min</b></div>
-              <div class="brm__duo">Cabine duo</div>
-            </div>
-          </div>
-        </div>
-        <div class="card__body">
-          <div>
-            <div class="card__meta">Institut de soins · Site de démonstration — 2026 · en ligne</div>
-            <h3 class="card__title">Brume — institut à Balaruc</h3>
-          </div>
-          
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- AVIS GOOGLE — bandeau défilant
-       ============================================================
-       Les avis sont reproduits MOT POUR MOT, fautes comprises. On ne les
-       corrige pas : un avis Google est public et vérifiable d'un clic, un
-       texte retouché se repère tout de suite — et l'article L111-7-2 du
-       Code de la consommation interdit d'en modifier le contenu.
-
-       Pour en ajouter un : copier un <li class="ruban__avis"> et coller le
-       texte tel qu'il apparaît sur la fiche. Le bandeau se remesure tout
-       seul, rien d'autre à toucher. Penser à mettre le compte à jour dans
-       .ruban__note juste au-dessus.
-       ============================================================ -->
-  <!-- AVISW — bloc généré par build-pages.js, ne pas éditer à la main -->
-  <section class="pad-y sep" id="avis" aria-labelledby="avis-t">
-    <div class="container">
-      <div class="sec-head reveal">
-        <span class="eyebrow">Avis clients</span>
-        <h2 class="h2" id="avis-t">Ce qu&rsquo;ils en disent.</h2>
-        <div class="ruban__note">
-          <span class="ruban__eto" aria-hidden="true">★★★★★</span>
-          <span class="ruban__chiffre"><b>5,0</b> sur 5 &middot; 3 avis Google</span>
-        </div>
-      </div>
+  <!-- Le haut de la page et le bandeau des réalisations sont générés
+       à partir de contenu/realisations.js : c'est là qu'on ajoute un
+       projet, pas ici. -->
+  <!-- PORTF — bloc généré par build-pages.js, ne pas éditer à la main -->
+  <section class="sur-nuit rea" aria-labelledby="rea-t">
+    <div class="container rea__h">
+      <span class="eyebrow reveal">Réalisations</span>
+      <h1 class="display reveal" id="rea-t">Nos réalisations.</h1>
+      <p class="lead reveal">Tout ce qui défile ici est réellement en ligne. Les projets livrés à des clients, les nôtres, et les sites de démonstration, chacun signalé comme tel.</p>
     </div>
 
-    <div class="ruban" data-ruban>
+    <div class="ruban pf" data-ruban data-vitesse="46">
       <div class="ruban__defile">
         <ul class="ruban__piste">
-          <li class="ruban__avis">
-            <span class="ruban__eto" aria-label="5 sur 5">★★★★★</span>
-            <p class="ruban__txt">&laquo;&nbsp;Je leurs est demandé de crée mon identité visuel pour ma marque de vêtement. J’en suis très content.&nbsp;&raquo;</p>
-            <div class="ruban__qui">powerebook <span>&middot; Google</span></div>
+          <li class="pf__i">
+            <a class="pf__a" href="/realisation-couvreur-proximite-34">
+              <div class="pf__v">
+              <picture>
+                <source srcset="/assets/img/couvreur-bureau.avif" type="image/avif">
+                <img src="/assets/img/couvreur-bureau.webp" width="1040" height="650" fetchpriority="high" decoding="async" alt="Page d’accueil du site Couvreur Proximité 34, couvreur zingueur à Frontignan">
+              </picture>
+              </div>
+              <div class="pf__x">
+                <span class="pf__n">Couvreur Proximité 34</span>
+                <span class="pf__s pf__s--client">Client</span>
+                <span class="pf__g">Site internet &middot; Couvreur zingueur à Frontignan</span>
+                <span class="pf__go">Lire l’étude de cas <span class="arw" aria-hidden="true">&#8594;</span></span>
+              </div>
+            </a>
           </li>
-          <li class="ruban__avis">
-            <span class="ruban__eto" aria-label="5 sur 5">★★★★★</span>
-            <p class="ruban__txt">&laquo;&nbsp;J’ai fait appel à la MJ AGENCY, pour un événement. Tout s’est très bien passé, je recommande fortement. Équipe professionnelle et à l’écoute.&nbsp;&raquo;</p>
-            <div class="ruban__qui">valentin <span>&middot; Google</span></div>
+          <li class="pf__i">
+            <a class="pf__a" href="https://boucherievatuonefidelite.fr" target="_blank" rel="noopener">
+              <div class="pf__v">
+              <div class="ph ph-fidelite"></div>
+              <div class="fid" aria-hidden="true">
+                <div class="fid__tete">
+                  <span class="fid__nom">Carte de fidélité</span>
+                  <span class="fid__compte">7 / 10</span>
+                </div>
+                <div class="fid__tampons">
+                  <i class="plein"></i><i class="plein"></i><i class="plein"></i><i class="plein"></i>
+                  <i class="plein"></i><i class="plein"></i><i class="plein"></i><i></i><i></i><i></i>
+                </div>
+                <div class="fid__pied"><span></span></div>
+              </div>
+              </div>
+              <div class="pf__x">
+                <span class="pf__n">Boucherie Vatuone</span>
+                <span class="pf__s pf__s--client">Client</span>
+                <span class="pf__g">Programme de fidélité &middot; Boucherie, carte de fidélité en ligne</span>
+                <span class="pf__go">Voir le site <span class="arw" aria-hidden="true">&#8599;</span></span>
+              </div>
+            </a>
           </li>
-          <li class="ruban__avis">
-            <span class="ruban__eto" aria-label="5 sur 5">★★★★★</span>
-            <p class="ruban__txt">&laquo;&nbsp;J’ai choisi de leurs faire confiance, et cela n’a pas loupé. Ont va pas ce mentir ce qui m’a attiré ces leurs prix très variable. Merci encore&nbsp;&raquo;</p>
-            <div class="ruban__qui">jerom <span>&middot; Google</span></div>
+          <li class="pf__i">
+            <a class="pf__a" href="/mj-form">
+              <div class="pf__v">
+              <img src="/assets/img/realisations/mjform.webp" width="1040" height="650" loading="lazy" decoding="async" alt="Page d’accueil du site MJ FORM, ateliers et formations IA à Sète">
+              </div>
+              <div class="pf__x">
+                <span class="pf__n">MJ FORM</span>
+                <span class="pf__s pf__s--maison">Projet maison</span>
+                <span class="pf__g">Site et espace stagiaire &middot; Nos ateliers d’IA à Sète</span>
+                <span class="pf__go">Découvrir MJ FORM <span class="arw" aria-hidden="true">&#8594;</span></span>
+              </div>
+            </a>
+          </li>
+          <li class="pf__i">
+            <div class="pf__a">
+              <div class="pf__v">
+              <div class="ph ph-barbier"></div>
+              <div class="barb" aria-hidden="true">
+                <div class="barb__enseigne"><i></i></div>
+                <div class="barb__carte">
+                  <div class="barb__tete">
+                    <span class="barb__nom">Dégradé</span>
+                    <span class="barb__lieu">Sète</span>
+                  </div>
+                  <div class="barb__ligne"><em>Dégradé américain</em><b>28 €</b></div>
+                  <div class="barb__ligne"><em>Barbe au coupe-chou</em><b>22 €</b></div>
+                  <div class="barb__creneaux">
+                    <span>9:30</span><span class="pris">10:15</span><span class="libre">11:00</span><span>14:00</span>
+                  </div>
+                </div>
+              </div>
+              </div>
+              <div class="pf__x">
+                <span class="pf__n">Dégradé</span>
+                <span class="pf__s pf__s--demo">Démo</span>
+                <span class="pf__g">Site de démonstration &middot; Barbier à Sète</span>
+                
+              </div>
+            </div>
+          </li>
+          <li class="pf__i">
+            <div class="pf__a">
+              <div class="pf__v">
+              <div class="ph ph-brume"></div>
+              <div class="brm" aria-hidden="true">
+                <div class="brm__goutte"></div>
+                <div class="brm__carte">
+                  <div class="brm__tete">
+                    <span class="brm__nom">Brume</span>
+                    <span class="brm__lieu">Balaruc</span>
+                  </div>
+                  <div class="brm__ligne"><em>Soin visage éclat</em><b>60 min</b></div>
+                  <div class="brm__ligne"><em>Rituel corps signature</em><b>90 min</b></div>
+                  <div class="brm__duo">Cabine duo</div>
+                </div>
+              </div>
+              </div>
+              <div class="pf__x">
+                <span class="pf__n">Brume</span>
+                <span class="pf__s pf__s--demo">Démo</span>
+                <span class="pf__g">Site de démonstration &middot; Institut de soins à Balaruc</span>
+                
+              </div>
+            </div>
           </li>
         </ul>
       </div>
     </div>
 
-    <div class="container">
-      <div class="ruban__pied">
-        <p class="ruban__mention">Avis publi&eacute;s sur notre fiche Google et reproduits ici
-        mot pour mot, sans correction. Nous n&rsquo;en modifions ni le contenu ni l&rsquo;ordre.</p>
+    <div class="container rea__b">
+      <button type="button" class="pf__pause" data-ruban-pause aria-pressed="false">
+        <span class="pf__pi" aria-hidden="true"></span>
+        <span data-ruban-libelle>Arrêter le défilement</span>
+      </button>
+    </div>
+  </section>
+  <!-- /PORTF -->
+
+  <!-- Les avis sont générés à partir de contenu/avis.js, reproduits
+       MOT POUR MOT, fautes comprises. On ne les corrige pas : un avis
+       Google est public et vérifiable d'un clic, et l'article L111-7-2
+       du Code de la consommation interdit d'en modifier le contenu. -->
+  <!-- AVISW — bloc généré par build-pages.js, ne pas éditer à la main -->
+  <section class="avg" id="avis" aria-labelledby="avis-t">
+    <div class="sur-nuit avg__haut">
+      <div class="container reveal">
+        <span class="eyebrow">Avis clients</span>
+        <h2 class="h2" id="avis-t">Ce qu&rsquo;ils en disent.</h2>
+        <p class="avg__n">
+          <span class="avg__ne" aria-hidden="true">★★★★★</span>
+          <span><b>5,0</b> sur 5 &middot; 3 avis Google</span>
+        </p>
       </div>
+    </div>
+    <div class="avg__fond">
+      <ul class="container avg__l">
+        <li class="avg__i">
+          <span class="avg__e" aria-label="5 sur 5">★★★★★</span>
+          <p class="avg__t">&laquo;&nbsp;Je leurs est demandé de crée mon identité visuel pour ma marque de vêtement. J’en suis très content.&nbsp;&raquo;</p>
+          <p class="avg__q">powerebook <span>&middot; Google</span></p>
+        </li>
+        <li class="avg__i">
+          <span class="avg__e" aria-label="5 sur 5">★★★★★</span>
+          <p class="avg__t">&laquo;&nbsp;J’ai fait appel à la MJ AGENCY, pour un événement. Tout s’est très bien passé, je recommande fortement. Équipe professionnelle et à l’écoute.&nbsp;&raquo;</p>
+          <p class="avg__q">valentin <span>&middot; Google</span></p>
+        </li>
+        <li class="avg__i">
+          <span class="avg__e" aria-label="5 sur 5">★★★★★</span>
+          <p class="avg__t">&laquo;&nbsp;J’ai choisi de leurs faire confiance, et cela n’a pas loupé. Ont va pas ce mentir ce qui m’a attiré ces leurs prix très variable. Merci encore&nbsp;&raquo;</p>
+          <p class="avg__q">jerom <span>&middot; Google</span></p>
+        </li>
+      </ul>
+    </div>
+    <div class="container">
+      <p class="avg__m">Avis publi&eacute;s sur notre fiche Google et reproduits ici mot pour mot,
+      sans correction. Nous n&rsquo;en modifions ni le contenu ni l&rsquo;ordre.</p>
     </div>
   </section>
   <!-- /AVISW -->
 
-
-  <section class="container pad-y sep">
+  <section class="container pad-y">
     <div class="cta-band reveal">
       <span class="eyebrow">Votre projet est le prochain</span>
       <h2 class="h2">On en discute&nbsp;?</h2>
-      <a href="contact.html" class="btn btn--glow" data-magnetic="0.3" data-cursor="Réserver">Parlons de votre projet <span class="arw">↗</span></a>
+      <a href="/contact" class="btn btn--glow" data-devis>Demander mon devis gratuit</a>
     </div>
   </section>
 
 </main>
 
-<footer class="footer fond-motif">
-  <div class="footer__in container">
-  <div class="footer__sceau">
-    <a href="/" class="footer__marque" aria-label="MJ Agency — retour à l’accueil">
-      <span class="dot" aria-hidden="true"></span>MJ <em>Agency</em>
-    </a>
-    <p class="footer__sig">Deux personnes, un atelier à Sète, et les commerçants de l’Hérault pour clients.</p>
-  </div>
-  <div class="footer__cols">
-    <div class="footer__col">
-      <h2>MJ Agency</h2>
-      <p>Agence web et studio créatif à Sète. Sites internet sur mesure, identité de marque et design pour les commerçants et artisans de l’Hérault.</p>
-      <address class="nap">
-        <span class="nap__line">54 rue Marceau, 34200 Sète</span>
-        <a href="tel:+33611718368">06 11 71 83 68</a>
-        <a href="mailto:mjagency.officiel@gmail.com">mjagency.officiel@gmail.com</a>
-        <span class="nap__line">Lun — Ven · 9 h à 18 h</span>
-      </address>
+<footer class="pdp">
+  <div class="container">
+    <div class="pdp__cols">
+      <div class="pdp__col">
+        <h2>Services</h2>
+        <ul>
+          <li><a href="/creation-site-vitrine">Site vitrine</a></li>
+          <li><a href="/creation-boutique-en-ligne">Boutique en ligne</a></li>
+          <li><a href="/refonte-site-internet">Refonte</a></li>
+          <li><a href="/referencement-local">Référencement local</a></li>
+          <li><a href="/fiche-google-business">Fiche Google</a></li>
+          <li><a href="/identite-de-marque">Identité de marque</a></li>
+          <li><a href="/outils-commercants">Outils commerçants</a></li>
+        </ul>
+      </div>
+      <div class="pdp__col">
+        <h2>Villes</h2>
+        <ul>
+          <li><a href="/creation-site-internet-sete">Sète</a></li>
+          <li><a href="/creation-site-internet-frontignan-bassin-de-thau">Frontignan</a></li>
+          <li><a href="/creation-site-internet-balaruc-les-bains">Balaruc-les-Bains</a></li>
+          <li><a href="/creation-site-internet-meze">Mèze</a></li>
+          <li><a href="/creation-site-internet-marseillan">Marseillan</a></li>
+          <li><a href="/agence-web-montpellier">Montpellier</a></li>
+          <li><a href="/creation-site-internet-beziers">Béziers</a></li>
+          <li><a href="/agence-web-agde-cap-d-agde">Agde</a></li>
+          <li><a href="/creation-site-internet-pezenas">Pézenas</a></li>
+        </ul>
+      </div>
+      <div class="pdp__col">
+        <h2>Secteurs</h2>
+        <ul>
+          <li><a href="/agence-web-bassin-de-thau">Bassin de Thau</a></li>
+          <li><a href="/agence-web-montpellier-metropole">Montpellier Métropole</a></li>
+          <li><a href="/agence-web-biterrois">Biterrois</a></li>
+          <li><a href="/agence-web-agde-pezenas">Agde & Pézenas</a></li>
+          <li><a href="/agence-web-lunellois">Lunellois</a></li>
+          <li><a href="/agence-web-coeur-herault">Cœur d’Hérault</a></li>
+        </ul>
+      </div>
+      <div class="pdp__col">
+        <h2>Ressources</h2>
+        <ul>
+          <li><a href="/guides">Guides</a></li>
+          <li><a href="/tarifs">Tarifs</a></li>
+          <li><a href="/boutique">Boutique</a></li>
+          <li><a href="/carte-cadeau">Carte cadeau</a></li>
+          <li><a href="/mj-form">Formations IA — MJ FORM</a></li>
+          <li><a href="/zone-intervention">Zone d’intervention</a></li>
+        </ul>
+      </div>
+      <div class="pdp__col">
+        <h2>L’agence</h2>
+        <ul>
+          <li><a href="/work">Réalisations</a></li>
+          <li><a href="/contact">Contact</a></li>
+          <li><a href="/espace-client">Espace client</a></li>
+          <li><a href="/index#questions">Questions fréquentes</a></li>
+        </ul>
+      </div>
+      <div class="pdp__col pdp__col--joindre">
+        <h2>Nous joindre</h2>
+        <address class="pdp__nap">
+          <a href="tel:+33647571370">06 47 57 13 70</a>
+          <a href="mailto:mjagency.officiel@gmail.com">mjagency.officiel@gmail.com</a>
+          <span>54 rue Marceau, 34200 Sète</span>
+          <span>Lun — Ven · 9 h à 18 h</span>
+        </address>
+      </div>
     </div>
-    <div class="footer__col">
-      <h2>Services</h2>
-      <a href="/creation-site-vitrine">Site vitrine</a>
-      <a href="/creation-boutique-en-ligne">Boutique en ligne</a>
-      <a href="/refonte-site-internet">Refonte</a>
-      <a href="/referencement-local">Référencement local</a>
-      <a href="/fiche-google-business">Fiche Google</a>
-      <a href="/identite-de-marque">Identité de marque</a>
-    </div>
-    <div class="footer__col">
-      <h2>Solutions</h2>
-      <a href="/solutions-commercants">Commerces de proximité</a>
-      <a href="/solutions-artisans">Artisans du bâtiment</a>
-      <a href="/solutions-restaurants">Restaurants et cafés</a>
-      <a href="/solutions-independants">Indépendants et libéraux</a>
-    </div>
-    <div class="footer__col">
-      <h2>Villes</h2>
-      <a href="/creation-site-internet-sete">Sète</a>
-      <a href="/creation-site-internet-frontignan-bassin-de-thau">Frontignan</a>
-      <a href="/creation-site-internet-balaruc-les-bains">Balaruc-les-Bains</a>
-      <a href="/creation-site-internet-meze">Mèze</a>
-      <a href="/creation-site-internet-marseillan">Marseillan</a>
-      <a href="/agence-web-montpellier">Montpellier</a>
-      <a href="/creation-site-internet-beziers">Béziers</a>
-      <a href="/agence-web-agde-cap-d-agde">Agde</a>
-      <a href="/creation-site-internet-pezenas">Pézenas</a>
-    </div>
-    <div class="footer__col">
-      <h2>Secteurs</h2>
-      <a href="/agence-web-bassin-de-thau">Bassin de Thau</a>
-      <a href="/agence-web-montpellier-metropole">Montpellier Métropole</a>
-      <a href="/agence-web-biterrois">Biterrois</a>
-      <a href="/agence-web-agde-pezenas">Agde & Pézenas</a>
-      <a href="/agence-web-lunellois">Lunellois</a>
-      <a href="/agence-web-coeur-herault">Cœur d’Hérault</a>
-    </div>
-    <div class="footer__col">
-      <h2>Ressources</h2>
-      <a href="/guides">Guides</a>
-      <a href="/tarifs">Tarifs</a>
-      <a href="/boutique">Boutique</a>
-      <a href="/carte-cadeau">Carte cadeau</a>
-      <a href="/outils-commercants">Outils commerçants</a>
-      <a href="/mj-form">Formations IA — MJ FORM</a>
-      <a href="/zone-intervention">Zone d’intervention</a>
-    </div>
-    <div class="footer__col">
-      <h2>L’agence</h2>
-      <a href="/studio">Le studio</a>
-      <a href="/work">Réalisations</a>
-      <a href="/contact">Contact</a>
-      <a href="/espace-client">Espace client</a>
-      <a href="/index#questions">Questions fréquentes</a>
-    </div>
-  </div>
 
-  <!-- MOYENS DE PAIEMENT
-       En toutes lettres, pas en logos. Les logos de CB, Visa ou
-       Mastercard sont des marques déposées dont l'usage suppose un
-       accord d'acceptation ; et surtout, afficher un logo Stripe
-       laisserait croire à un paiement en ligne qui n'existe pas encore
-       sur ce site. Ce qui est écrit ici est ce qui se pratique
-       vraiment, et c'est repris de la FAQ. -->
-  <p class="footer__pay">
-    <span>Virement, chèque ou carte</span>
-    <span>Paiement en 2 ou 3 fois, une facture à chaque versement</span>
-    <span>Aucun prélèvement automatique</span>
-  </p>
+    <div class="pdp__m">
+      <a href="/" class="pdp__logo" aria-label="MJ Agency — retour à l’accueil">
+        <span class="dot" aria-hidden="true"></span>MJ <em>Agency</em>
+      </a>
+      <ul class="pdp__soc" aria-label="Nos réseaux">
+        <li><a href="https://www.instagram.com/mjagency.eu/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="3.9"/><circle cx="17.1" cy="6.9" r="1" fill="currentColor" stroke="none"/></svg></a></li>
+      </ul>
+    </div>
 
-  <!-- RÉSEAUX SOCIAUX — en attente des adresses réelles.
-       La charte demande une rangée de liens sociaux ici. Aucun compte
-       n'est renseigné dans le projet, et une icône qui ne mène nulle
-       part est pire que pas d'icône : elle donne l'impression d'une
-       page morte. Dès que les adresses sont fournies, elles vont ici
-       ET dans le champ sameAs des données structurées de l'accueil,
-       qui porte le même TODO.
-       TODO: <div class="footer__soc">…</div> -->
+    <ul class="pdp__pay" aria-label="Moyens de paiement acceptés">
+      <li class="pdp__pm"><span class="vh">Carte bancaire CB</span><svg viewBox="0 0 46 30" aria-hidden="true"><rect width="46" height="30" rx="5" fill="#fff"/><rect x="5" y="6" width="36" height="18" rx="3.500" fill="#0B4F9E"/><path d="M5 15h36v5.500a3.500 3.500 0 0 1-3.500 3.500h-29A3.500 3.500 0 0 1 5 20.500V15Z" fill="#2E9E5B"/><text x="23" y="19.200" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="11" fill="#fff">CB</text></svg></li>
+      <li class="pdp__pm"><span class="vh">Visa</span><svg viewBox="0 0 46 30" aria-hidden="true"><rect width="46" height="30" rx="5" fill="#fff"/><text x="23" y="20" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-style="italic" font-weight="700" font-size="13.500" letter-spacing=".5" fill="#1A1F71">VISA</text></svg></li>
+      <li class="pdp__pm"><span class="vh">Mastercard</span><svg viewBox="0 0 46 30" aria-hidden="true"><rect width="46" height="30" rx="5" fill="#fff"/><circle cx="18.500" cy="15" r="7.500" fill="#EB001B"/><circle cx="27.500" cy="15" r="7.500" fill="#F79E1B"/><path d="M23 9a7.500 7.500 0 0 1 0 12 7.500 7.500 0 0 1 0-12Z" fill="#FF5F00"/></svg></li>
+      <li class="pdp__pt">Virement</li>
+      <li class="pdp__pt">Chèque</li>
+      <li class="pdp__pn">Paiement en 2 ou 3 fois, sans prélèvement automatique</li>
+    </ul>
 
-  <div class="footer__bottom">
-    <span>© 2026 MJ Agency — 54 rue Marceau, 34200 Sète — SIRET 104&nbsp;629&nbsp;019&nbsp;00019</span>
-    <span class="footer__legal">
+    <nav class="pdp__leg" aria-label="Informations légales">
       <a href="/mentions-legales">Mentions légales</a>
-      <a href="/confidentialite">Confidentialité</a>
-      <span class="footer__tva">TVA non applicable, art.&nbsp;293&nbsp;B du CGI</span>
-    </span>
-  </div>
+      <a href="/confidentialite">Politique de confidentialité</a>
+      <a href="/contact">Contact</a>
+    </nav>
+
+    <div class="pdp__bas">
+      <span>© 2026 MJ Agency · 54 rue Marceau, 34200 Sète · SIRET 104&nbsp;629&nbsp;019&nbsp;00019</span>
+      <span>TVA non applicable, art.&nbsp;293&nbsp;B du CGI</span>
+    </div>
   </div>
 </footer>
 
 <script src="assets/js/main.js" defer></script>
 <nav class="barre-m" id="barre-m" aria-label="Nous joindre" hidden>
-  <a href="tel:+33611718368" class="barre-m__a">
+  <a href="tel:+33647571370" class="barre-m__a">
     <span class="barre-m__i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8.1 3.6H5.8A2.2 2.2 0 0 0 3.6 6c.5 7.6 6.8 13.9 14.4 14.4a2.2 2.2 0 0 0 2.4-2.2v-2.3a1.5 1.5 0 0 0-1.2-1.5l-3-.6a1.5 1.5 0 0 0-1.5.6l-.9 1.2a12.6 12.6 0 0 1-5.4-5.4l1.2-.9a1.5 1.5 0 0 0 .6-1.5l-.6-3a1.5 1.5 0 0 0-1.5-1.2Z"/></svg></span>Appeler
   </a>
   <button type="button" class="barre-m__b" data-devis>Devis gratuit</button>
@@ -640,7 +567,7 @@
 <button type="button" class="assist-f" data-assistant
         aria-expanded="false" aria-controls="assistant">
   <span class="assist-f__i" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13.4 2.8 4.6 13.4h6.2l-1.2 7.8 8.8-10.6h-6.2Z"/></svg></span>
-  <span class="assist-f__t">Une question&nbsp;?</span>
+  <span class="assist-f__t">Assistant</span>
 </button>
 <aside class="assist" id="assistant" hidden>
   <div class="assist__b" role="dialog" aria-modal="false" aria-labelledby="assist-t">
@@ -699,7 +626,7 @@
     <p class="assist__n">Ce ne sont pas des réponses d’une intelligence artificielle.
     Ce sont celles qu’on écrit nous-mêmes, reprises de la FAQ. Pour une question
     qui n’est pas dans la liste, <a href="/contact">écrivez-nous</a>
-    ou appelez le <a href="tel:+33611718368">06 11 71 83 68</a>.</p>
+    ou appelez le <a href="tel:+33647571370">06 47 57 13 70</a>.</p>
   </div>
 </aside>
 <!-- /barre-m -->

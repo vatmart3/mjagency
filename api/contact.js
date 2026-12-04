@@ -211,9 +211,13 @@ module.exports = async (req, res) => {
      qui laisse son numéro pour être rappelé arrivait donc dans la
      boîte sans son numéro. */
   const devis = type === 'devis';
+  /* Le message libre de la page contact. Il a remplacé la prise de
+     rendez-vous avec créneau : cinq champs, dont un prénom. */
+  const message = type === 'message';
 
   const c = {
     nom:     coupe(b.nom, MAX.nom),
+    prenom:  coupe(b.prenom, MAX.nom),
     email:   coupe(b.email, MAX.email),
     societe: coupe(b.societe, MAX.societe),
     telephone: coupe(b.telephone, MAX.telephone),
@@ -257,6 +261,9 @@ module.exports = async (req, res) => {
     if (c.siret.length !== 14) {
       return res.status(400).json({ ok: false, error: 'SIRET invalide', code: 'SIRET' });
     }
+  } else if (message) {
+    if (!c.nom) return res.status(400).json({ ok: false, error: 'Nom manquant', code: 'NOM' });
+    if (!c.message) return res.status(400).json({ ok: false, error: 'Message vide', code: 'MESSAGE' });
   } else if (devis) {
     if (!c.nom) return res.status(400).json({ ok: false, error: 'Nom manquant', code: 'NOM' });
     /* Le site actuel est facultatif. S'il est donné, on le nettoie comme
@@ -282,6 +289,7 @@ module.exports = async (req, res) => {
   : acces ? `Accès espace projet — ${c.societe || c.nom}`
   : panier ? `Commande à chiffrer — ${c.societe || c.nom}`
   : devis ? `Demande de devis — ${c.nom}${c.offre ? ` (${c.offre})` : ''}`
+  : message ? `Message depuis le site — ${[c.prenom, c.nom].filter(Boolean).join(' ')}`
   :         `Demande de rendez-vous — ${c.nom}${c.date ? ` (${c.date} ${c.heure})` : ''}`
   );
 
@@ -293,6 +301,7 @@ module.exports = async (req, res) => {
               ['Téléphone', c.telephone], ['Commune', c.ville]]
   : devis ? [['Nom', c.nom], ['Téléphone', c.telephone], ['Email', c.email],
              ['Formule', c.offre], ['Site actuel', c.lien]]
+  : message ? [['Prénom', c.prenom], ['Nom', c.nom], ['Email', c.email], ['Téléphone', c.telephone]]
   :         [['Nom', c.nom], ['Email', c.email], ['Société', c.societe],
              ['Budget', c.budget], ['Rendez-vous', c.date ? `${c.date} à ${c.heure}` : '']]
   ).filter(([, v]) => v);
@@ -301,8 +310,9 @@ module.exports = async (req, res) => {
               : acces ? 'Demande d\'accès à l\'espace projet'
               : panier ? 'Commande composée sur le site — à chiffrer'
               : devis ? 'Demande de devis'
+              : message ? 'Message depuis la page contact'
               : 'Nouvelle demande depuis le site';
-  const blocLabel = audit ? 'À faire' : acces ? 'Message' : panier ? 'Panier' : devis ? 'À faire' : 'Projet';
+  const blocLabel = audit ? 'À faire' : acces || message ? 'Message' : panier ? 'Panier' : devis ? 'À faire' : 'Projet';
   const blocTexte = panier
     ? c.panier + (c.message ? '\n\nMessage :\n' + c.message : '')
     : acces ? (c.message || '(aucun message)') : audit

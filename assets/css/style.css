@@ -93,9 +93,9 @@
 
   /* 10 % — le violet. Boutons principaux sur fond clair, badges
      « Nouveau », et rien d'autre. Au-delà, ce n'est plus un accent. */
-  --violet:     #0066CC;   /* voir la note « BLEU : 0071E3 ou 0066CC » plus bas */
+  --violet:     #0071E3;   /* voir la note « BLEU : 0071E3 ou 0066CC » plus bas */
   --violet-vif: #1A8CFF;   /* décoratif seulement : 3,96:1 sur crème */
-  --violet-fonce:#0066CC;  /* petits textes sur remplissage violet pâle */
+  --violet-fonce:#0066CC;  /* petits textes sur remplissage bleu pâle : #0071E3 n'y donne que 4,30:1 */
   --violet-pale:#EEF6FF;
 
   /* L'encre. Chaude, pas noire : du vrai noir sur du crème fait une
@@ -118,8 +118,8 @@
   --black:      #0C2B4A;
   --dark-gray:  #0A2540;
   --gray:       #0A2540;
-  --blue:       #0066CC;
-  --blue-dark:  #0066CC;
+  --blue:       #0071E3;
+  --blue-dark:  #0071E3;
 
   /* Le gris muet, pour ce qui n'est pas une phrase à lire : étiquettes
      d'illustration, libellé d'un champ vide, état éteint d'une bascule.
@@ -223,8 +223,29 @@
      --violet-btn reprend --violet (#7C3AED) : c'est lui qui passe le
      4,5:1 avec du blanc, pas le #8B5CF6, qui ne donne que 3,4:1 et ne
      sert donc qu'aux halos, bordures et dégradés. */
-  --violet-btn: #0066CC;
-  /* BLEU : 0071E3 OU 0066CC
+  --violet-btn: #0071E3;
+  /* LE BLEU DE MARQUE EST #0071E3, ET IL EST PARTOUT OÙ IL TIENT
+
+     La note qui suit date du moment où tout le site avait été passé en
+     #0066CC par prudence. Résultat : le bleu de la marque n'était plus
+     nulle part, sinon dans des halos. Il est revenu, avec une règle
+     simple, mesurée page par page avec axe-core :
+
+       sur BLANC, ou en APLAT sous du texte BLANC PLEIN  → #0071E3
+                                                           (4,70:1)
+       comme TEXTE sur un fond TEINTÉ (#F2F5F9, #F5F8FB,
+       #EEF6FF)                                          → #0066CC
+                                                           (#0071E3 n'y
+                                                           donne que 4,29
+                                                           à 4,40:1)
+
+     Les deux bleus ne se distinguent pas à l'œil ; l'écart ne se voit
+     qu'au contraste. Conséquence pratique : un texte posé sur un aplat
+     bleu doit être #FFFFFF, pas un blanc à 90 % — à 4,70:1 il n'y a
+     aucune marge.
+
+     ---- la note d'origine ----
+     BLEU : 0071E3 OU 0066CC
 
      La charte bleu/blanc nomme #0071E3. C'est le bleu d'Apple, et Apple
      ne s'en sert que pour ses boutons : ses liens et ses textes bleus
@@ -2438,7 +2459,7 @@ main > section:first-of-type .rs > *{
      SABLE SEULEMENT : 6,06:1, et l'œil ne voit pas la différence
      entre les deux violets d'une section à l'autre. */
   --violet:     #0066CC;
-  --violet-btn: #0066CC;
+  --violet-btn: #0071E3;
   /* --blue est l'alias historique du violet d'accent : c'est LUI que
      lisent .eyebrow et .link-t. Le corriger seulement dans --violet
      ne changeait donc rien, et la mesure le disait encore. */
@@ -3511,7 +3532,7 @@ main > section:first-of-type .rs > *{
   text-decoration:none;
   transition:background .2s var(--ease);
 }
-.annonce__go:hover{background:#FFFFFF;color:#0066CC}
+.annonce__go:hover{background:#FFFFFF;color:#0071E3}
 .annonce__x{color:rgba(255,255,255,.82)}
 .annonce__x:hover{background:rgba(255,255,255,.16)}
 @media (max-width:760px){
@@ -4167,6 +4188,7 @@ main > section:first-of-type .rs > *{
 .mjf__a-d{font-size:var(--t-corps);line-height:1.5;color:var(--gray)}
 
 .mjf__pour{
+  --blue:#0066CC;   /* texte bleu sur fond teinté : voir la note de charte */
   display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,4vw,64px);
   align-items:center;
   padding:clamp(28px,4vw,52px);
@@ -5252,6 +5274,13 @@ main > section:first-of-type .rs > *{
   transition:background .24s var(--ease),color .24s var(--ease);
 }
 .ong5__b:hover{color:#FFFFFF}
+/* Sur un téléphone étroit, « Abonnement mensuel » arrivait à 3 px du
+   bord de la gouttière, rogné par elle. Les deux onglets se partagent
+   alors la largeur, à parts égales. */
+@media (max-width:460px){
+  .prix5 .ong5{width:100%}
+  .ong5__b{flex:1 1 0;padding:11px 8px;font-size:13.5px;text-align:center}
+}
 .ong5__b.est-actif{background:var(--violet-clair);color:#0A2540}
 
 
@@ -5264,104 +5293,207 @@ main > section:first-of-type .rs > *{
 .c7l{display:grid;gap:var(--s3);grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}
 .c7l--seule{grid-template-columns:minmax(0,420px);justify-content:center}
 
-/* ATTENTION — le piège des jetons contextuels.
-   Cette section est dans .sur-nuit, qui redéfinit --encre en #EBE9F2
-   (du sable, fait pour écrire SUR le vert nuit). Une carte claire qui
-   demande var(--encre) hérite donc d'un texte sable sur fond crème :
-   1,2:1, illisible. Mesuré, pas supposé — et invisible dans le code,
-   puisque la déclaration est correcte.
-   Les deux couleurs des cartes sont donc écrites en clair ici. */
+/* =========================================================
+   LA CARTE DE FORMULE
+
+   Sombre sur sombre, et c'est la lueur qui fait le relief : une
+   ellipse bleue qui monte du bas de la carte, derrière le bouton
+   blanc. La carte mise en avant a la même lueur en plus forte, un
+   liseré clair et son étiquette.
+
+   LE PIÈGE DE LA LUEUR
+   --------------------
+   Une lueur lumineuse derrière du texte blanc détruit son contraste :
+   blanc sur #3F9CFF donne 2,9:1. Elle est donc cantonnée au bas de la
+   carte, là où il n'y a qu'un objet — le bouton, qui est blanc plein
+   et porte un texte bleu nuit (15:1 quel que soit ce qu'il y a
+   derrière lui). Tout le texte clair est au-dessus, sur le fond
+   sombre. Le cœur de l'ellipse est sous le bord de la carte : ce
+   qu'on voit en est le halo, pas le centre.
+
+   Les couleurs sont écrites en clair, pas en jetons. Cette section
+   est dans .sur-nuit, qui redéfinit les jetons d'encre pour un fond
+   sombre ; une carte qui s'y fie change de couleur selon l'endroit où
+   on la pose.
+   ========================================================= */
 .c7{
-  position:relative;display:flex;flex-direction:column;
-  padding:28px 26px 26px;border-radius:var(--r-card,24px);
-  background:#FFFFFF;color:#0A2540;
-  border:1px solid rgba(10,37,64,.10);
+  position:relative;isolation:isolate;overflow:hidden;
+  display:flex;flex-direction:column;
+  padding:32px 28px 28px;border-radius:28px;
+  background:linear-gradient(180deg,#10304F 0%,#0B2441 44%,#071B30 100%);
+  color:#FFFFFF;
+  border:1px solid rgba(255,255,255,.11);
 }
-/* La carte du milieu. Elle sort du rang par le fond sombre, une ombre
-   portée et six pixels d'élévation. Sur téléphone l'élévation est
-   retirée : empilées, les cartes n'ont plus de rang d'où sortir. */
+.c7::after{
+  content:"";position:absolute;z-index:-1;pointer-events:none;
+  left:-25%;right:-25%;bottom:-150px;height:330px;
+  background:radial-gradient(50% 50% at 50% 50%,
+    rgba(0,113,227,.92) 0%, rgba(0,113,227,.46) 36%, rgba(0,113,227,0) 72%);
+}
 .c7--phare{
-  background:var(--card-dark,#0C2B4B);color:var(--paper);
-  border-color:rgba(255,255,255,.14);
-  transform:translateY(-6px);
-  box-shadow:0 34px 70px -34px rgba(0,0,0,.8);
+  border-color:rgba(156,203,255,.55);
+  background:linear-gradient(180deg,#143A61 0%,#0C294A 44%,#071B30 100%);
+  box-shadow:0 0 0 1px rgba(156,203,255,.10), 0 44px 90px -46px rgba(0,113,227,.85);
 }
+.c7--phare::after{
+  bottom:-170px;height:380px;
+  background:radial-gradient(50% 50% at 50% 50%,
+    rgba(77,163,255,.95) 0%, rgba(0,113,227,.55) 36%, rgba(0,113,227,0) 72%);
+}
+/* L'étiquette. Dans la carte, pas à cheval sur son bord : la carte
+   coupe ce qui dépasse, c'est ce qui tient la lueur dans ses coins. */
 .c7__b{
-  position:absolute;top:-11px;right:20px;
-  padding:5px 11px;border-radius:var(--r-badge,8px);
-  background:var(--violet-btn);color:#FFFFFF;
-  font-family:var(--titre);font-size:11.5px;font-weight:700;
-  letter-spacing:.02em;white-space:nowrap;
+  align-self:flex-start;margin:0 0 16px;
+  padding:6px 13px;border-radius:var(--pilule);
+  background:#FFFFFF;color:#0A2540;
+  font-family:var(--titre);font-size:12px;font-weight:700;
+  letter-spacing:.01em;white-space:nowrap;line-height:1.2;
 }
-.c7__nom{font-family:var(--titre);font-size:21px;font-weight:700;margin:0;letter-spacing:-.01em}
-.c7__pour{margin:6px 0 0;font-size:14.5px;line-height:1.45;opacity:.76}
-.c7__prix{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 6px;margin:18px 0 0}
-.c7__des{flex:1 0 100%;font-size:13px;opacity:.68}
-.c7__prix b{font-family:var(--titre);font-size:44px;font-weight:700;line-height:1.05;letter-spacing:-.03em}
-.c7__dev,.c7__u{font-family:var(--titre);font-size:19px;font-weight:600}
-.c7__rem{margin:8px 0 0;font-size:12.5px;line-height:1.4;color:var(--violet-btn);font-weight:600}
-.c7--phare .c7__rem{color:var(--violet-clair)}
-.c7__cta{margin-top:18px;width:100%;justify-content:center}
-/* opacity .6 donnait 4,30:1 sur la carte claire — il en faut 4,5
-   pour 12 px. Une couleur écrite plutôt qu'une opacité : une opacité
-   se compose avec le fond et personne ne sait ce qu'elle donne. */
-.c7__it{
-  margin:22px 0 10px;padding-top:18px;
-  border-top:1px solid rgba(10,37,64,.12);
-  font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;
-  color:#4D5864;
-}
-.c7--phare .c7__it{color:rgba(255,255,255,.78)}
-.c7--phare .c7__it{border-top-color:rgba(255,255,255,.14)}
+.c7__nom{font-family:var(--titre);font-size:22px;font-weight:700;margin:0;letter-spacing:-.01em}
+.c7__pour{margin:8px 0 0;font-size:14.5px;line-height:1.5;color:rgba(255,255,255,.76)}
+.c7__prix{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 6px;margin:22px 0 0}
+.c7__des{flex:1 0 100%;font-size:13px;color:rgba(255,255,255,.72);margin-bottom:2px}
+.c7__prix b{font-family:var(--titre);font-size:50px;font-weight:700;line-height:1.05;letter-spacing:-.035em}
+.c7__dev,.c7__u{font-family:var(--titre);font-size:20px;font-weight:600}
+.c7__rem{margin:10px 0 0;font-size:12.5px;line-height:1.45;color:#9CCBFF;font-weight:600}
 /* Les coches. La couleur ne porte aucune information à elle seule :
-   la coche est une forme, lisible même quand on ne distingue pas le
-   vert du gris. */
-.c7__l{list-style:none;margin:0;padding:0;display:grid;gap:9px}
-.c7__l li{
-  position:relative;padding-left:26px;
-  font-size:14.2px;line-height:1.45;
+   la coche est une forme. */
+.c7__l{
+  list-style:none;margin:24px 0 0;padding:22px 0 0;display:grid;gap:12px;
+  border-top:1px solid rgba(255,255,255,.13);
 }
+.c7__l li{position:relative;padding-left:28px;font-size:14.5px;line-height:1.45}
 .c7__l li::before{
-  content:"";position:absolute;left:0;top:.42em;
-  width:13px;height:8px;border-left:2px solid var(--check,#3DDC84);
-  border-bottom:2px solid var(--check,#3DDC84);
+  content:"";position:absolute;left:1px;top:.4em;
+  width:13px;height:7px;border-left:2px solid #9CCBFF;
+  border-bottom:2px solid #9CCBFF;
   transform:rotate(-45deg);
 }
-.c7__d{margin:16px 0 0;font-size:13px;opacity:.66}
+.c7__d{margin:20px 0 0;font-size:13px;line-height:1.45;color:rgba(255,255,255,.72)}
 .c7__plus{
-  margin-top:auto;padding-top:14px;
-  font-size:14px;font-weight:600;color:inherit;
+  align-self:flex-start;margin:10px 0 34px;
+  font-size:13.5px;font-weight:600;color:#FFFFFF;
   text-decoration:underline;text-underline-offset:4px;
-  text-decoration-color:rgba(0,113,227,.5);
+  text-decoration-color:rgba(255,255,255,.45);
 }
-.c7--phare .c7__plus{text-decoration-color:rgba(255,255,255,.45)}
 .c7__plus:hover{text-decoration-color:currentColor}
+/* margin-top:auto pousse le bouton en bas : les trois boutons d'une
+   rangée finissent à la même ligne, quelle que soit la longueur du
+   texte au-dessus. L'écart minimum avec le lien qui le précède est la
+   marge basse de ce lien (34 px), parce que max(34px, auto) n'existe
+   pas en CSS : la déclaration serait jetée sans un mot. */
+.c7__cta{
+  margin-top:auto;
+  display:flex;align-items:center;justify-content:center;
+  min-height:52px;padding:14px 22px;border-radius:var(--pilule);
+  background:#FFFFFF;color:#0A2540;
+  font-family:var(--titre);font-size:15.5px;font-weight:700;letter-spacing:-.005em;
+  text-decoration:none;text-align:center;
+  box-shadow:0 14px 34px -14px rgba(0,60,130,.9);
+  transition:transform .22s var(--ease),background .22s var(--ease);
+}
+.c7__cta:hover{background:#E4F0FF;transform:translateY(-2px)}
+.c7__cta:active{transform:translateY(0)}
+.c7__cta:focus-visible{outline:3px solid #FFFFFF;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){ .c7__cta{transition:none} .c7__cta:hover{transform:none} }
 
 .prix5__n{
   max-width:60ch;margin:var(--s4) auto 0;text-align:center;
-  font-size:14.5px;line-height:1.55;color:rgba(255,255,255,.7);
+  font-size:14.5px;line-height:1.55;color:rgba(255,255,255,.76);
 }
 .prix5__l{margin:var(--s6) 0 0;text-align:center}
 
+/* /tarifs : la section ouvre la page. Elle laisse la place de
+   l'en-tête fixe au-dessus de son titre, et le titre garde la taille
+   d'un titre de page. */
+.prix5--page > .container{padding-top:clamp(128px,17vh,190px);padding-bottom:clamp(40px,5vw,64px)}
+/* Le grain éclaircit le fond de trois niveaux. Sous cette section il
+   y a le dégradé, qui part du bleu nuit exact : sans fondu, la fin du
+   grain se voit comme un trait horizontal (13,39,66 puis 10,37,64,
+   relevé au pixel). Il s'éteint donc sur le dernier cinquième. */
+.prix5--page::before{
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 78%,transparent 100%);
+          mask-image:linear-gradient(180deg,#000 0%,#000 78%,transparent 100%);
+}
+.prix5__h1{font-size:clamp(34px,5.2vw,62px);line-height:1.04;letter-spacing:-.03em}
+
 @media (max-width:980px){
   .c7l{grid-template-columns:1fr;max-width:460px;margin-inline:auto}
-  /* Empilées, les cartes n'ont plus de rang d'où sortir : la carte
-     phare remonte en tête et perd son élévation. La charte le demande
-     aussi — sur mobile, la formule du milieu passe en premier. */
-  .c7--phare{transform:none;order:-1}
+  /* Empilées, la formule mise en avant passe en premier. */
+  .c7--phare{order:-1}
 }
 
-/* Le bouton des deux cartes claires. .sur-nuit habille .btn pour un
-   fond sombre — contour clair, texte clair. Posé sur une carte crème,
-   il disparaissait. Écrit en clair ici, pour la même raison que les
-   couleurs de la carte. */
-.c7:not(.c7--phare) .c7__cta{
-  background:none;color:#0A2540;border:1px solid rgba(10,37,64,.26);
+/* =========================================================
+   /tarifs · TOUS LES TARIFS, PAR FAMILLE
+
+   Des pastilles, puis un panneau. Les pastilles reviennent à la ligne
+   au lieu de défiler : six familles tiennent sur deux rangs sur un
+   téléphone, et une rangée qui défile cache celles qui dépassent.
+   ========================================================= */
+.tf .sec-head{margin-bottom:var(--s4)}
+.tf__o{
+  display:flex;flex-wrap:wrap;justify-content:center;gap:10px;
+  max-width:1040px;margin:0 auto var(--s4);
 }
-.c7:not(.c7--phare) .c7__cta:hover{
-  background:#0A2540;color:#FFFFFF;border-color:#0A2540;
+.tf__b{
+  appearance:none;cursor:pointer;
+  min-height:46px;padding:11px 20px;border-radius:var(--pilule);
+  background:#FFFFFF;color:#0A2540;
+  border:1px solid rgba(10,37,64,.20);
+  font-family:var(--titre);font-size:15px;font-weight:600;white-space:nowrap;
+  transition:background .22s var(--ease),color .22s var(--ease),border-color .22s var(--ease);
 }
-.c7:not(.c7--phare) .c7__plus{text-decoration-color:rgba(0,113,227,.55)}
+.tf__b:hover{border-color:#0A2540}
+.tf__b.est-actif{background:#0A2540;border-color:#0A2540;color:#FFFFFF}
+.tf__b:focus-visible{outline:3px solid #0071E3;outline-offset:3px}
+
+.tf__c{
+  max-width:920px;margin-inline:auto;
+  border:1px solid rgba(10,37,64,.12);border-radius:24px;
+  background:#FFFFFF;
+  box-shadow:0 30px 70px -50px rgba(10,37,64,.45);
+  padding:clamp(20px,3vw,36px);
+}
+.tf__i{margin:0 0 6px;font-size:15px;line-height:1.5;color:#4D5864}
+.tf__l{list-style:none;margin:0;padding:0}
+.tf__r{
+  display:grid;grid-template-columns:minmax(0,1fr) auto minmax(132px,auto);
+  align-items:center;gap:8px 28px;
+  padding:22px 0;border-top:1px solid rgba(10,37,64,.10);
+}
+.tf__r:first-child{border-top:0}
+.tf__n{margin:0;font-family:var(--titre);font-size:18px;font-weight:700;letter-spacing:-.01em;color:#0A2540}
+.tf__d{margin:6px 0 0;font-size:14.5px;line-height:1.5;color:#4D5864;max-width:52ch}
+.tf__prix{margin:0;text-align:right;white-space:nowrap;color:#0A2540;line-height:1.2}
+.tf__des{display:block;font-size:12.5px;color:#4D5864;margin-bottom:3px}
+.tf__prix b{font-family:var(--titre);font-size:24px;font-weight:700;letter-spacing:-.02em}
+.tf__u{font-family:var(--titre);font-size:15px;font-weight:600}
+.tf__prix .tf__sd{font-size:17px;letter-spacing:-.005em}
+.tf__a{
+  justify-self:end;
+  display:inline-flex;align-items:center;justify-content:center;
+  min-height:44px;padding:10px 18px;border-radius:var(--pilule);
+  border:1px solid rgba(10,37,64,.22);
+  font-family:var(--titre);font-size:14px;font-weight:600;color:#0A2540;
+  text-decoration:none;white-space:nowrap;
+  transition:background .22s var(--ease),color .22s var(--ease),border-color .22s var(--ease);
+}
+.tf__a:hover{background:#0A2540;border-color:#0A2540;color:#FFFFFF}
+.tf__m{
+  max-width:920px;margin:var(--s3) auto 0;text-align:center;
+  font-size:13px;line-height:1.5;color:#4D5864;
+}
+@media (max-width:720px){
+  .tf__o{justify-content:flex-start;gap:8px}
+  .tf__b{padding:10px 16px;font-size:14.5px}
+  /* Le prix passe sous le nom, l'action sous le prix : trois colonnes
+     ne tiennent pas dans 340 px sans que le texte touche le prix. */
+  .tf__r{grid-template-columns:minmax(0,1fr);gap:14px;padding:20px 0}
+  .tf__prix{text-align:left}
+  .tf__des{display:inline;margin:0 4px 0 0}
+  .tf__a{justify-self:start}
+}
+@media (prefers-reduced-motion:reduce){ .tf__b,.tf__a{transition:none} }
 
 /* =========================================================
    S6 · LA BANNIÈRE QUESTIONNAIRE ET SON QUIZ
@@ -5554,7 +5686,7 @@ main > section:first-of-type .rs > *{
    ne tient pas le cadrage. */
 .ao--large{grid-column:span 1;background:var(--violet-btn)}
 .ao--large .ao__t{font-size:clamp(22px,2vw,30px)}
-.ao--large .ao__d{max-width:46ch;color:rgba(255,255,255,.9)}
+.ao--large .ao__d{max-width:46ch;color:#FFFFFF}
 .ao__deco{
   position:absolute;z-index:-1;right:-14%;top:-22%;
   width:min(380px,62%);aspect-ratio:1;border-radius:50%;
@@ -5592,24 +5724,33 @@ main > section:first-of-type .rs > *{
    voisins mais pas identiques, et la jointure se voit.
    ========================================================= */
 .bascule{
-  height:clamp(120px,18vh,220px);
-  margin-top:-1px;
-  /* Les deux extrémités sont relevées au pixel, pas prises dans les
-     jetons : la section au-dessus est en #0A0912 (.sur-nuit) et le
-     corps de la page en #FCFCFE — ni l'un ni l'autre n'est --night ou
-     --paper. Avec les mauvaises valeurs, le dégradé laissait un trait
-     net en haut et un autre en bas.
+  /* LE DÉGRADÉ, REFAIT
 
-     Les étapes du milieu suivent la teinte verte au lieu de couper au
-     plus court : une interpolation directe du vert sombre au crème
-     passe par un kaki gris qui se voit comme une salissure. */
+     Il allait du bleu nuit au blanc en passant par un gris-bleu terne
+     et, à 94 %, par un beige (#E8E6DA) resté de la charte vert et
+     sable : la conversion en bleu ne l'avait pas touché, parce qu'il
+     n'était pas violet. Un dégradé bleu qui finit sur une pointe de
+     beige a l'air sale sans qu'on sache dire pourquoi.
+
+     Il traverse maintenant le BLEU DE LA MARQUE. Bleu nuit, bleu
+     profond, #0071E3, bleu ciel, blanc : la couleur monte avant de
+     s'éclaircir, comme un ciel, au lieu de simplement se délaver. C'est
+     aussi le seul endroit de la page où le bleu MJ Agency paraît en
+     aplat large.
+
+     Plus haut qu'avant (jusqu'à 300 px) : sept paliers sur 120 px
+     faisaient des bandes ; sur 300 chaque palier a la place de fondre.
+     Les deux bouts restent relevés au pixel — #0A2540 en haut, qui est
+     le fond de la section du dessus, #FFFFFF en bas, celui de la page. */
+  height:clamp(170px,27vh,300px);
+  margin-top:-1px;
   background:linear-gradient(180deg,
     #0A2540 0%,
-    #0C2B4B 24%,
-    #103A64 46%,
-    #5F7388 66%,
-    #B7C5D3 84%,
-    #E8E6DA 94%,
+    #0A3059 16%,
+    #0A4A93 36%,
+    #0071E3 58%,
+    #57A6F2 76%,
+    #BFDDFB 90%,
     #FFFFFF 100%);
 }
 
@@ -5836,8 +5977,10 @@ main > section:first-of-type .rs > *{
      #F7F6FB tient sur les DEUX fonds — 14,5:1 sur le vert sombre,
      5,08:1 sur le violet — et la question ne se pose plus.
      (Premier essai à #F2F1F7 : 4,49:1 sur le violet, un centième
-     sous le seuil. Un calcul de tête ne remplace pas la mesure.) */
-  color:#F5F8FC;
+     sous le seuil. Un calcul de tête ne remplace pas la mesure.)
+     Avec le bleu de marque #0071E3, plus clair que #0066CC, #F5F8FC
+     retombe à 4,4:1 : blanc plein, 4,70:1. */
+  color:#FFFFFF;
   /* Écrite à la verticale tant que la barre est étroite : à 110 px de
      large, un intitulé horizontal se coupe en deux lignes ou se rogne.
      Quand la barre s'ouvre, elle redevient horizontale. */
@@ -5859,7 +6002,7 @@ main > section:first-of-type .rs > *{
 .ab.est-ouverte .ab__x{display:block;position:relative;z-index:1}
 .ab__r{
   margin:10px 0 0;max-width:46ch;
-  font-size:14.5px;line-height:1.5;color:rgba(255,255,255,.9);
+  font-size:14.5px;line-height:1.5;color:#FFFFFF;
 }
 .ab__f{
   display:inline-flex;align-items:center;gap:6px;
@@ -5877,8 +6020,16 @@ main > section:first-of-type .rs > *{
 @media (max-width:900px){
   .assec__h{grid-template-columns:1fr}
   .abl{flex-direction:column;align-items:stretch;min-height:0;gap:8px}
-  .ab{height:auto!important;min-height:0;padding:16px 18px}
-  .ab.est-ouverte{flex-grow:1}
+  /* flex:none, et c'est le correctif d'un vrai défaut. Les barres
+     héritaient de « flex:1 1 0 » : dans une rangée, cela les rend
+     égales en largeur ; dans une colonne sans hauteur fixée, une base
+     de 0 et un min-height de 0 les écrasent à ZÉRO. Leur texte
+     débordait alors les uns sur les autres et remontait sur le
+     paragraphe d'introduction — relevé par l'audit des espacements à
+     390 px, 195 × 11 px de recouvrement. Chaque barre prend maintenant
+     la hauteur de son contenu. */
+  .ab{flex:none;height:auto!important;min-height:0;padding:16px 18px}
+  .ab.est-ouverte{flex:none}
   .ab__e{writing-mode:horizontal-tb;transform:none;margin-bottom:6px}
   .ab__q{display:block;font-family:var(--titre);font-weight:700;font-size:17px;line-height:1.3}
 }
@@ -6496,7 +6647,7 @@ main > section:first-of-type .rs > *{
   display:flex;flex-direction:column;gap:12px;
   box-shadow:var(--ombre-flot);
 }
-.av5__e{color:#0066CC;font-size:15px;letter-spacing:.06em}
+.av5__e{color:#0071E3;font-size:15px;letter-spacing:.06em}
 .av5__t{
   margin:0;font-size:15.5px;line-height:1.6;color:#0A2540;
   /* Les avis n'ont pas la même longueur ; sans cela les trois cartes
@@ -6645,99 +6796,6 @@ main > section:first-of-type .rs > *{
   .appel__txt .appel__l{margin-top:var(--s4)}
 }
 
-/* =========================================================
-   LA FEUILLE DE DEVIS
-
-   Elle remplace la rangée de trois colonnes icône + titre + paragraphe
-   (devis gratuit, paiement en 2 ou 3 fois, pas d'engagement piège).
-   Voir blocFeuilleDevis() dans build-pages.js pour le pourquoi.
-
-   C'EST UNE FEUILLE, DONC ELLE EN A LES MANIÈRES
-   Des coins presque vifs (6 px) au milieu d'un site tout en arrondis :
-   une carte d'interface a des coins ronds, un papier non. Une encre
-   unique. Des points de conduite entre le libellé et la valeur, comme
-   sur un devis ou une table des matières. Et elle est posée un degré
-   de travers, parce qu'un papier qu'on pose n'est jamais droit — c'est
-   le seul élément incliné de la page, et c'est ce qui le fait lire
-   comme un objet plutôt que comme un bloc de plus.
-
-   L'inclinaison est un transform statique : aucune animation, aucun
-   coût. Elle disparaît sur téléphone, où un degré sur 340 px de large
-   fait dépasser un coin de l'écran.
-   ========================================================= */
-.dv5{
-  display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);
-  gap:clamp(28px,5vw,72px);align-items:center;
-  max-width:1040px;margin:clamp(48px,7vw,88px) auto 0;
-}
-.dv5__f{
-  background:#FFFFFF;color:#0A2540;
-  border-radius:6px;
-  padding:clamp(22px,2.6vw,34px) clamp(20px,2.8vw,36px) clamp(18px,2.2vw,28px);
-  box-shadow:0 1px 0 rgba(255,255,255,.5) inset, 0 22px 50px -24px rgba(3,14,26,.75);
-  transform:rotate(-1deg);
-  /* Le filet du haut : l'en-tête d'un papier à en-tête, en une ligne. */
-  border-top:4px solid #0066CC;
-}
-.dv5__e{
-  margin:0 0 clamp(12px,1.6vw,18px);
-  font-family:var(--titre);font-size:12.5px;font-weight:700;
-  letter-spacing:.1em;text-transform:uppercase;color:#0066CC;
-}
-.dv5__l{margin:0}
-.dv5__l > div{
-  display:flex;align-items:baseline;gap:10px;
-  padding:9px 0;
-}
-.dv5__l > div + div{border-top:1px solid rgba(10,37,64,.08)}
-.dv5__l dt{order:1;flex:none;max-width:52%;font-size:15px;line-height:1.35;color:#3A4D63}
-/* Les points de conduite. Un pseudo-élément qui prend la place qui
-   reste : ils s'allongent et se raccourcissent tout seuls, et ne sont
-   pas lus par un lecteur d'écran. */
-.dv5__l > div::after{
-  content:"";order:2;flex:1 1 20px;min-width:16px;
-  border-bottom:2px dotted rgba(10,37,64,.26);
-  transform:translateY(-4px);
-}
-.dv5__l dd{
-  order:3;margin:0;flex:0 1 auto;max-width:58%;
-  font-family:var(--titre);font-size:15.5px;font-weight:700;line-height:1.3;
-  text-align:right;color:#0A2540;
-}
-
-.dv5__a{text-align:left}
-.dv5__t{
-  margin:0 0 var(--s3);
-  font-family:var(--titre);font-weight:700;
-  font-size:clamp(26px,3.1vw,40px);line-height:1.1;letter-spacing:-.02em;
-  color:#FFFFFF;
-}
-.dv5__tel{margin:14px 0 0;font-size:15px;color:rgba(255,255,255,.74)}
-.dv5__tel a{color:#FFFFFF;font-weight:600;text-decoration:underline;text-underline-offset:3px}
-
-/* Sur fond clair (la page des tarifs), le titre et le téléphone passent
-   à l'encre, et la feuille prend un contour : blanc sur blanc, elle
-   n'avait plus de bord. */
-.dv5-clair .dv5{margin-top:clamp(40px,6vw,72px)}
-.dv5-clair .dv5__f{box-shadow:var(--ombre-flot);outline:1px solid rgba(10,37,64,.1)}
-.dv5-clair .dv5__t{color:#0A2540}
-.dv5-clair .dv5__tel{color:#3A4D63}
-.dv5-clair .dv5__tel a{color:#0066CC}
-
-@media (max-width:860px){
-  .dv5{grid-template-columns:1fr;gap:var(--s4)}
-  .dv5__a{text-align:center}
-  .dv5__f{transform:none}
-}
-@media (max-width:480px){
-  /* Sur un petit écran, la valeur longue (« en 2 ou 3 fois, une facture
-     à chaque versement ») ne tient plus à droite du libellé : la ligne
-     s'empile, et les points de conduite n'ont plus lieu d'être. */
-  .dv5__l > div{flex-direction:column;gap:2px;padding:10px 0}
-  .dv5__l > div::after{display:none}
-  .dv5__l dt,.dv5__l dd{max-width:none;text-align:left}
-}
-
 /* ---------- La fenêtre de devis : le choix de la formule ---------- */
 .dev__f{border:0;margin:6px 0 2px;padding:0;min-width:0}
 .dev__f legend{
@@ -6756,8 +6814,8 @@ main > section:first-of-type .rs > *{
   font-size:14.5px;font-weight:600;color:#0A2540;background:#FFFFFF;
   transition:background .18s var(--ease),border-color .18s var(--ease),color .18s var(--ease);
 }
-.dev__c:hover span{border-color:#0066CC}
-.dev__c input:checked + span{background:#0066CC;border-color:#0066CC;color:#FFFFFF}
+.dev__c:hover span{border-color:#0071E3}
+.dev__c input:checked + span{background:#0071E3;border-color:#0071E3;color:#FFFFFF}
 .dev__c input:focus-visible + span{outline:3px solid rgba(0,113,227,.5);outline-offset:2px}
 
 /* =========================================================
@@ -6794,13 +6852,11 @@ main > section:first-of-type .rs > *{
 /* Les cartes de prix et la fenêtre sont blanches, même posées dans une
    section nuit : leur bouton principal revient au bleu. */
 .c7 .btn--glow,
-.pop .btn--glow,
-.dv5-clair .btn--glow{
-  background:#0066CC;border-color:#0066CC;color:#FFFFFF;
+.pop .btn--glow{
+  background:#0071E3;border-color:#0071E3;color:#FFFFFF;
 }
 .c7 .btn--glow:hover,
-.pop .btn--glow:hover,
-.dv5-clair .btn--glow:hover{background:#0053A6;border-color:#0053A6;color:#FFFFFF}
+.pop .btn--glow:hover{background:#0053A6;border-color:#0053A6;color:#FFFFFF}
 
 /* La fenêtre de devis : trois retouches relevées sur capture.
    — le formulaire collait au paragraphe d'introduction ;
@@ -6811,9 +6867,8 @@ main > section:first-of-type .rs > *{
      les pastilles de formule juste au-dessus de lui. */
 .pop--devis .pop__form{margin-top:var(--s3)}
 .pop--devis .field input{border:1.5px solid rgba(10,37,64,.18)}
-.pop--devis .field input:focus{border-color:#0066CC}
+.pop--devis .field input:focus{border-color:#0071E3}
 .pop--devis .btn--glow{font-weight:700}
-.dv5__l dd{max-width:62%}
 
 /* =========================================================
    LE PAQUET DE CARTES
@@ -6885,7 +6940,7 @@ main > section:first-of-type .rs > *{
   grid-area:1 / 1;
   display:flex;align-items:center;justify-content:space-between;gap:14px;
   padding:12px 12px 12px 18px;
-  background:#FFFFFF;border:1.5px solid #0066CC;border-radius:16px;
+  background:#FFFFFF;border:1.5px solid #0071E3;border-radius:16px;
   box-shadow:0 2px 6px rgba(9,34,59,.06), 0 18px 40px -16px rgba(9,34,59,.28);
   text-decoration:none;color:#0A2540;
   /* Les deux liens qui ne sont pas devant sont retirés pour de bon —
@@ -6902,7 +6957,7 @@ main > section:first-of-type .rs > *{
 .paq__f{
   flex:none;width:36px;height:36px;border-radius:10px;
   display:grid;place-items:center;
-  background:#0066CC;color:#FFFFFF;font-size:17px;
+  background:#0071E3;color:#FFFFFF;font-size:17px;
   transition:transform .2s var(--ease);
 }
 .paq__a:hover .paq__f{transform:translateX(3px)}
@@ -6945,4 +7000,386 @@ main > section:first-of-type .rs > *{
 .feature__viz.paq{
   overflow:visible;box-shadow:none;border-radius:0;background:none;
   aspect-ratio:10 / 11;
+}
+
+/* =========================================================
+   L'ASSISTANT A PRIS LA PLACE DE « UNE QUESTION ? »
+
+   La pilule de l'en-tête a été retirée ; celle du bas de l'écran porte
+   maintenant son nom et devient la seule entrée de l'assistant sur
+   ordinateur. Elle n'attend donc plus que le premier écran soit passé
+   pour apparaître : une porte unique qui ne se montre qu'après avoir
+   défilé n'est pas une porte, c'est une surprise. Elle est en bas à
+   droite, les boutons du premier écran sont au centre — ils ne se
+   recouvrent pas.
+   ========================================================= */
+.assist-f{opacity:1;transform:none;pointer-events:auto}
+.mobile-menu__ia{
+  appearance:none;border:0;background:none;cursor:pointer;
+  font:inherit;color:inherit;text-align:left;padding:0;
+}
+
+/* =========================================================
+   LE PIED DE PAGE CLAIR, EN COLONNES
+
+   Sur le modèle fourni : six listes de liens sous des titres en petites
+   capitales, la marque et les réseaux, les moyens de paiement, les
+   liens légaux, une dernière ligne. Le pied précédent était sombre et
+   occupait un écran entier ; celui-ci est un plan du site.
+
+   Il s'appelle .pdp, et non .footer : les règles de l'ancien pied
+   restent dans la feuille (fond nuit, jetons inversés), et une classe
+   partagée les aurait toutes ramenées. La leçon de .pq a servi.
+
+   Clair sur une page qui finit en bleu nuit : le bandeau final
+   s'arrête net, le pied reprend en dessous. C'est l'enchaînement de la
+   mise en page de référence.
+   ========================================================= */
+.pdp{
+  background:#F5F8FB;color:#0A2540;
+  padding:clamp(48px,6vw,84px) 0 clamp(28px,3vw,40px);
+  border-top:1px solid rgba(10,37,64,.08);
+}
+.pdp__cols{
+  display:grid;grid-template-columns:repeat(6,minmax(0,1fr));
+  gap:clamp(28px,3vw,44px) clamp(18px,2.2vw,36px);
+}
+.pdp__col h2{
+  margin:0 0 16px;
+  font-family:var(--titre);font-size:13px;font-weight:700;line-height:1.3;
+  letter-spacing:.07em;text-transform:uppercase;color:#0A2540;
+}
+.pdp__col ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+/* 24 px de hauteur au moins pour chaque lien : c'est la cible minimale
+   d'un doigt (WCAG 2.5.8), et c'est aussi ce qui empêche deux liens
+   voisins de se toucher. */
+.pdp__col a,.pdp__nap span{
+  display:inline-flex;align-items:center;min-height:26px;
+  font-size:14px;line-height:1.35;color:#3A4D63;text-decoration:none;
+}
+.pdp__col a:hover{color:#0071E3;text-decoration:underline;text-underline-offset:3px}
+.pdp__nap{font-style:normal;display:grid;gap:4px;justify-items:start}
+.pdp__nap a{color:#0A2540;font-weight:600;overflow-wrap:anywhere}
+
+.pdp__m{
+  display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;
+  margin-top:clamp(36px,4.5vw,60px);padding-top:clamp(24px,3vw,36px);
+  border-top:1px solid rgba(10,37,64,.1);
+}
+.pdp__logo{
+  display:inline-flex;align-items:center;gap:9px;
+  font-family:var(--titre);font-size:24px;font-weight:700;letter-spacing:-.02em;
+  color:#0A2540;text-decoration:none;
+}
+.pdp__logo em{font-style:normal;font-weight:500;color:#3A4D63}
+.pdp__logo .dot{width:9px;height:9px;border-radius:50%;background:#0071E3;flex:none}
+.pdp__soc{list-style:none;display:flex;gap:6px;margin:0;padding:0}
+.pdp__soc a{
+  display:grid;place-items:center;width:40px;height:40px;border-radius:50%;
+  color:#0A2540;transition:background .2s var(--ease),color .2s var(--ease);
+}
+.pdp__soc a:hover{background:#0071E3;color:#FFFFFF}
+.pdp__soc svg{width:21px;height:21px}
+
+.pdp__pay{
+  list-style:none;display:flex;flex-wrap:wrap;align-items:center;gap:8px;
+  margin:20px 0 0;padding:0;
+}
+.pdp__pm svg{
+  display:block;width:46px;height:30px;border-radius:5px;
+  box-shadow:0 0 0 1px rgba(10,37,64,.16);
+}
+.pdp__pt{
+  display:inline-flex;align-items:center;height:30px;padding:0 11px;
+  border-radius:5px;background:#FFFFFF;box-shadow:0 0 0 1px rgba(10,37,64,.16);
+  font-size:12.5px;font-weight:700;color:#0A2540;
+}
+.pdp__pn{font-size:13.5px;line-height:1.4;color:#3A4D63;margin-left:8px}
+
+.pdp__leg{display:flex;flex-wrap:wrap;gap:4px 24px;margin-top:20px}
+.pdp__leg a{
+  display:inline-flex;align-items:center;min-height:26px;
+  font-size:13.5px;color:#0A2540;text-decoration:none;
+}
+.pdp__leg a:hover{text-decoration:underline;text-underline-offset:3px}
+.pdp__bas{
+  display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 28px;
+  margin-top:22px;font-size:13px;line-height:1.5;color:#4D5864;
+}
+
+@media (max-width:1100px){ .pdp__cols{grid-template-columns:repeat(3,minmax(0,1fr))} }
+@media (max-width:640px){
+  .pdp__cols{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pdp__pn{margin-left:0;flex-basis:100%}
+}
+/* La barre d'appel collante recouvre le bas de l'écran sur téléphone :
+   le pied garde de quoi laisser lire sa dernière ligne au-dessus. */
+@media (max-width:860px){ .pdp{padding-bottom:calc(92px + env(safe-area-inset-bottom))} }
+/* Sur deux colonnes, « Nous joindre » prend toute la largeur. Dans une
+   demi-colonne de 165 px, l'adresse e-mail se coupait au milieu du mot
+   — « gmail.c / om » — parce qu'elle n'a aucun point de césure. Elle
+   tient sur une ligne dès qu'elle a la largeur de l'écran. */
+@media (max-width:640px){ .pdp__col--joindre{grid-column:1 / -1} }
+
+/* =========================================================
+   LA PAGE CONTACT — cinq champs et les coordonnées
+
+   Deux colonnes : le formulaire, large ; les coordonnées, étroites.
+   Sur téléphone elles s'empilent, le formulaire d'abord.
+   ========================================================= */
+.ctc{padding-top:clamp(130px,18vh,190px);padding-bottom:var(--sec)}
+.ctc__tete{max-width:44rem}
+.ctc__tete .display{margin-top:10px}
+.ctc__tete .lead{margin-top:var(--s2)}
+.ctc__g{
+  display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);
+  gap:clamp(28px,4vw,64px);align-items:start;
+  margin-top:clamp(36px,5vw,64px);
+}
+.ctc__f{display:grid;gap:14px}
+.ctc__2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.ctc__f .field input,.ctc__f .field textarea{border:1.5px solid rgba(10,37,64,.18)}
+.ctc__f .field input:focus,.ctc__f .field textarea:focus{border-color:#0071E3}
+.ctc__f .field textarea{min-height:160px;resize:vertical}
+.ctc__f .btn{justify-self:start;margin-top:4px}
+.ctc__n{margin:0;font-size:13px;line-height:1.5;color:#4D5864}
+.ctc__n a{color:#0A2540;text-decoration:underline;text-underline-offset:3px}
+
+.ctc__d{
+  --blue:#0066CC;   /* texte bleu sur fond teinté : voir la note de charte */
+  background:#F5F8FB;border-radius:var(--radius);
+  padding:clamp(22px,2.6vw,32px);
+  display:grid;gap:4px;
+}
+.ctc__dt{
+  margin:0 0 10px;font-family:var(--titre);font-size:13px;font-weight:700;
+  letter-spacing:.07em;text-transform:uppercase;color:#0A2540;
+}
+.ctc__l{
+  display:grid;gap:2px;padding:12px 0;text-decoration:none;color:#0A2540;
+  border-top:1px solid rgba(10,37,64,.1);
+}
+.ctc__lab{font-size:12.5px;color:#4D5864}
+.ctc__val{font-family:var(--titre);font-size:16.5px;font-weight:600;line-height:1.35;overflow-wrap:anywhere}
+a.ctc__l:hover .ctc__val{color:#0071E3}
+.ctc__dv{margin:14px 0 0;padding-top:14px;border-top:1px solid rgba(10,37,64,.1);font-size:14.5px;color:#3A4D63}
+
+@media (max-width:860px){
+  .ctc__g{grid-template-columns:1fr}
+}
+@media (max-width:480px){
+  .ctc__2{grid-template-columns:1fr}
+}
+/* La dernière colonne porte l'adresse email, qui est le mot le plus long
+   du pied : à largeur égale elle se coupait en deux (« …@gm / ail.com »).
+   Elle prend un peu plus de place que les cinq autres. */
+@media (min-width:1101px){ .pdp__cols{grid-template-columns:repeat(5,minmax(0,1fr)) minmax(0,1.5fr)} }
+.pdp__nap a{font-size:13.5px}
+
+/* =========================================================
+   LE BANDEAU FINAL — portraits plus grands, trois chiffres
+
+   Les portraits prennent la plus large des deux colonnes : ils
+   faisaient 335 px de haut, ils en font plus de 450. Le texte se
+   resserre à gauche, ce qui lui va — un titre, une phrase, un bouton.
+   ========================================================= */
+.appel__in{grid-template-columns:minmax(0,1fr) minmax(0,1.22fr);gap:clamp(28px,4vw,64px)}
+.appel__ph-f img{aspect-ratio:3 / 4.35}
+
+.appel__ch{
+  list-style:none;margin:var(--s5) 0 0;padding:0;
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  border-top:1px solid rgba(255,255,255,.18);
+}
+.appel__ch li{padding:18px 16px 0 0}
+.appel__ch li + li{padding-left:16px;border-left:1px solid rgba(255,255,255,.18)}
+.appel__ch b{
+  display:block;
+  font-family:var(--titre);font-weight:700;
+  font-size:clamp(30px,3.3vw,46px);line-height:1;letter-spacing:-.03em;
+  color:#FFFFFF;white-space:nowrap;
+}
+.appel__ch span{
+  display:block;margin-top:10px;
+  font-size:14px;line-height:1.45;color:rgba(255,255,255,.76);
+}
+/* La ligne des communes touchait ce qui la suivait. */
+.appel__ou{margin-top:var(--s4)}
+
+@media (max-width:1000px){
+  .appel__in{grid-template-columns:1fr}
+  .appel__ph-f img{aspect-ratio:3 / 4}
+  .appel__ph{max-width:38rem}
+}
+@media (max-width:520px){
+  /* Trois colonnes de 100 px ne laissent pas la place d'une phrase :
+     les chiffres passent l'un sous l'autre, le chiffre à gauche et sa
+     ligne à droite. */
+  .appel__ch{grid-template-columns:1fr}
+  .appel__ch li,.appel__ch li + li{
+    display:grid;grid-template-columns:104px 1fr;gap:14px;align-items:baseline;
+    padding:14px 0;border-left:0;
+  }
+  .appel__ch li + li{border-top:1px solid rgba(255,255,255,.18)}
+  .appel__ch span{margin-top:0}
+}
+
+/* =========================================================
+   /work · LE HAUT DE PAGE ET LE BANDEAU DES RÉALISATIONS
+
+   Un bloc bleu nuit, pleine largeur, qui porte le titre puis les
+   projets qui défilent. Le halo bleu derrière le titre est le même
+   geste que sur le premier écran de l'accueil : une lumière qui vient
+   du haut, pas un aplat.
+
+   Le bandeau réutilise le moteur .ruban (main.js mesure, duplique et
+   règle la vitesse). Seule la vignette est propre à cette page.
+   ========================================================= */
+.rea{position:relative;isolation:isolate;overflow:hidden}
+.rea::before{
+  content:"";position:absolute;z-index:-1;pointer-events:none;
+  left:50%;top:-320px;width:min(1500px,150vw);height:900px;translate:-50% 0;
+  background:radial-gradient(50% 50% at 50% 50%,
+    rgba(0,113,227,.50) 0%, rgba(0,113,227,.20) 42%, rgba(0,113,227,0) 72%);
+}
+.rea__h{
+  display:flex;flex-direction:column;align-items:center;text-align:center;gap:var(--s2);
+  padding-top:clamp(130px,18vh,200px);padding-bottom:clamp(40px,5.5vw,72px);
+}
+.rea__h .lead{max-width:56ch}
+
+.pf{margin-top:0}
+.pf .ruban__defile,
+.pf .ruban__piste{gap:24px}
+.pf__i{flex:none;width:clamp(272px,34vw,500px)}
+.pf__a{display:block;color:#FFFFFF;text-decoration:none}
+.pf__v{
+  position:relative;aspect-ratio:16/10;overflow:hidden;
+  border-radius:20px;background:#0C2B4A;
+  border:1px solid rgba(255,255,255,.14);
+  box-shadow:0 30px 60px -36px rgba(0,0,0,.75);
+}
+.pf__v img{
+  display:block;width:100%;height:100%;object-fit:cover;object-position:top;
+  transition:transform .7s var(--ease);
+}
+.pf__v .ph{position:absolute;inset:0}
+a.pf__a:hover .pf__v img{transform:scale(1.035)}
+a.pf__a:focus-visible{outline:none}
+a.pf__a:focus-visible .pf__v{outline:3px solid #FFFFFF;outline-offset:3px}
+/* La légende. Le nom à gauche, le statut à droite, puis deux lignes
+   pleine largeur. Le statut ne rétrécit jamais : c'est le nom qui
+   passe à la ligne s'il est long, pas l'étiquette qui s'écrase. */
+.pf__x{
+  display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;
+  gap:6px 14px;padding:18px 4px 0;
+}
+.pf__n{font-family:var(--titre);font-size:19px;font-weight:700;letter-spacing:-.01em;line-height:1.25}
+.pf__s{
+  padding:5px 11px;border-radius:var(--pilule);white-space:nowrap;
+  font-family:var(--titre);font-size:12px;font-weight:700;line-height:1.2;
+  background:#FFFFFF;color:#0A2540;
+}
+.pf__s--maison{background:#9CCBFF;color:#0A2540}
+.pf__s--demo{background:rgba(255,255,255,.12);color:#FFFFFF;box-shadow:inset 0 0 0 1px rgba(255,255,255,.30)}
+.pf__g{grid-column:1 / -1;font-size:14.5px;line-height:1.45;color:rgba(255,255,255,.78)}
+.pf__go{
+  grid-column:1 / -1;justify-self:start;margin-top:4px;
+  font-size:14px;font-weight:600;
+  text-decoration:underline;text-underline-offset:4px;
+  text-decoration-color:rgba(255,255,255,.45);
+}
+a.pf__a:hover .pf__go{text-decoration-color:currentColor}
+
+.rea__b{
+  display:flex;justify-content:center;
+  padding-top:clamp(28px,3.4vw,44px);padding-bottom:clamp(44px,6vw,80px);
+}
+.pf__pause{
+  appearance:none;cursor:pointer;
+  display:inline-flex;align-items:center;gap:10px;
+  min-height:44px;padding:10px 18px;border-radius:var(--pilule);
+  background:rgba(255,255,255,.07);color:#FFFFFF;
+  border:1px solid rgba(255,255,255,.26);
+  font-family:var(--titre);font-size:14px;font-weight:600;
+  transition:background .22s var(--ease),border-color .22s var(--ease);
+}
+.pf__pause:hover{background:rgba(255,255,255,.14);border-color:#FFFFFF}
+.pf__pause:focus-visible{outline:3px solid #FFFFFF;outline-offset:3px}
+/* Deux barres quand ça défile, un triangle quand c'est arrêté. Le
+   libellé dit la même chose en toutes lettres : le pictogramme n'est
+   qu'un rappel. */
+.pf__pi{
+  width:10px;height:12px;flex:none;
+  border-inline:3px solid currentColor;
+}
+.pf__pause[aria-pressed="true"] .pf__pi{
+  width:0;height:0;border:0;
+  border-block:6px solid transparent;border-left:10px solid currentColor;
+}
+/* Le bouton arrête pour de bon ; le survol et le focus, le temps
+   qu'ils durent. */
+.ruban.est-arrete .ruban__defile{animation-play-state:paused}
+
+@media (prefers-reduced-motion:reduce){
+  /* Le bandeau devient une rangée que l'on fait défiler soi-même : la
+     première vignette ne doit pas être collée au bord de l'écran. */
+  .pf .ruban__piste{padding-inline:var(--gutter)}
+  .pf__v img{transition:none}
+  a.pf__a:hover .pf__v img{transform:none}
+}
+@media (max-width:520px){
+  .pf .ruban__defile,.pf .ruban__piste{gap:16px}
+  .pf__n{font-size:17px}
+}
+
+/* =========================================================
+   /work · LES AVIS, SUR LE DÉGRADÉ
+
+   Trois étages : le titre sur le bleu nuit uni, les cartes sur le
+   dégradé, la mention sur le blanc. Le dégradé reprend les arrêts de
+   .bascule — c'est la même descente du bleu nuit au blanc en passant
+   par le bleu de la marque, étirée sur la hauteur des cartes.
+
+   Il n'y a volontairement AUCUN texte posé à même le dégradé : voir
+   la note dans build-pages.js.
+   ========================================================= */
+.avg__haut{padding-top:clamp(8px,2vw,28px);padding-bottom:clamp(28px,3.5vw,44px);text-align:center}
+.avg__haut .container{display:flex;flex-direction:column;align-items:center;gap:var(--s2)}
+.avg__n{
+  display:inline-flex;align-items:center;gap:10px;margin:6px 0 0;
+  padding:9px 16px;border-radius:var(--pilule);min-height:44px;
+  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.20);
+  font-size:14.5px;color:#FFFFFF;
+}
+.avg__n b{font-weight:700;font-variant-numeric:tabular-nums}
+.avg__ne{color:#FFD27A;letter-spacing:.1em;line-height:1}
+.avg__fond{
+  margin-top:-1px;
+  padding-top:clamp(8px,1.5vw,20px);padding-bottom:clamp(90px,10vw,150px);
+  background:linear-gradient(180deg,
+    #0A2540 0%,#0A3059 14%,#0A4A93 34%,#0071E3 56%,#57A6F2 74%,#BFDDFB 89%,#FFFFFF 100%);
+}
+.avg__l{
+  list-style:none;margin-block:0;padding-block:0;
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;align-items:stretch;
+}
+.avg__i{
+  display:flex;flex-direction:column;gap:14px;
+  padding:28px 26px;border-radius:24px;
+  background:#FFFFFF;color:#0A2540;
+  box-shadow:0 34px 70px -34px rgba(7,27,48,.65);
+}
+/* Les étoiles en bronze : l'ambre vif tombe à 2:1 sur blanc. */
+.avg__e{color:#9A6A0A;font-size:15px;letter-spacing:.12em;line-height:1}
+.avg__t{margin:0;flex:1;font-size:16px;line-height:1.6;color:#0A2540;text-wrap:pretty}
+.avg__q{margin:0;font-size:14.5px;font-weight:700;color:#0A2540}
+.avg__q span{font-weight:400;color:#4D5864}
+.avg__m{
+  max-width:70ch;margin:var(--s3) auto 0;text-align:center;
+  font-size:13.5px;line-height:1.55;color:#4D5864;
+}
+@media (max-width:900px){
+  .avg__l{grid-template-columns:1fr;max-width:560px}
+  .avg__i{padding:24px 22px}
 }

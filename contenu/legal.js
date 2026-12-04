@@ -9,8 +9,8 @@
 'use strict';
 
 const SITE = 'https://www.mjagency.eu';
-const TEL_AFF = '06 11 71 83 68';
-const TEL_URI = '+33611718368';
+const TEL_AFF = '06 47 57 13 70';
+const TEL_URI = '+33647571370';
 const MAIL = 'mjagency.officiel@gmail.com';
 
 /* =========================================================
@@ -183,19 +183,18 @@ const CONFIDENTIALITE = [
       techniques dans votre navigateur. Votre choix sur le bandeau, et le fait
       de vous avoir déjà proposé notre audit offert. Les seules données personnelles
       que nous recevons sont celles que vous nous transmettez volontairement, par le
-      formulaire de rendez-vous ou par la demande d’audit.</p>`],
+      formulaire de contact, par la demande de devis ou par la demande d’audit.</p>`],
 
   ['Responsable du traitement', `
       <p>${IDENTITE.denomination} — ${aRemplir(IDENTITE.siege, 'Adresse du siège')} —
       <a href="mailto:${IDENTITE.mail}">${IDENTITE.mail}</a>.</p>`],
 
   ['Données collectées', `
-      <p>Le formulaire de prise de rendez-vous collecte</p>
+      <p>Le formulaire de contact collecte</p>
       <ul>
-        <li>votre <b>nom</b> et votre <b>adresse électronique</b> (obligatoires, pour vous répondre)&nbsp;;</li>
-        <li>votre <b>société</b> et votre <b>budget indicatif</b> (facultatifs)&nbsp;;</li>
-        <li>la <b>description de votre projet</b> (facultative)&nbsp;;</li>
-        <li>la <b>date et l’heure</b> du créneau que vous choisissez.</li>
+        <li>votre <b>prénom</b>, votre <b>nom</b> et votre <b>adresse électronique</b> (obligatoires, pour vous répondre)&nbsp;;</li>
+        <li>votre <b>téléphone</b> (facultatif)&nbsp;;</li>
+        <li>le <b>message</b> que vous nous écrivez.</li>
       </ul>
       <p>La demande de <b>devis</b> collecte</p>
       <ul>

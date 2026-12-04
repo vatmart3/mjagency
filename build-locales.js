@@ -28,7 +28,7 @@
 const fs = require('fs');
 const path = require('path');
 
-const { OFFRES, OPTIONS, SUR_MESURE, REASSURANCE, LIGNES_DEVIS } = require('./contenu/offres');
+const { OFFRES, OPTIONS, SUR_MESURE, REASSURANCE, FAMILLES } = require('./contenu/offres');
 const { SECTEURS } = require('./contenu/secteurs');
 const { VILLES_THAU } = require('./contenu/villes-thau');
 const { VILLES_MONTPELLIER } = require('./contenu/villes-montpellier');
@@ -206,6 +206,7 @@ const SANS_SCRIPT = `
 <noscript><style>
   .reveal,.rs>*{opacity:1!important;transform:none!important}
   .masque>span,.hero__title .line>span{transform:none!important}
+  [role=tabpanel][hidden]{display:block!important}
 </style></noscript>`;
 
 const FAVICON = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23FFFFFF'/%3E%3Ctext x='50' y='68' font-family='Arial' font-weight='700' font-size='54' fill='%230A2540' text-anchor='middle'%3EMJ%3C/text%3E%3C/svg%3E";
@@ -612,7 +613,7 @@ module.exports = {};
    ce fichier. Scinder évite un fichier de deux mille lignes.
    ========================================================= */
 Object.assign(module.exports, {
-  VILLES, SECTEURS, SERVICES, GUIDES, OFFRES, OPTIONS, SUR_MESURE, REASSURANCE, LIGNES_DEVIS,
+  VILLES, SECTEURS, SERVICES, GUIDES, OFFRES, OPTIONS, SUR_MESURE, REASSURANCE, FAMILLES,
   ETAPES_BASE, MARQUES, carteOffre, parSlug, secteurParCle, serviceParSlug, offreParCle, optionParCle,
   ANNONCE, NAV, MENU, PIED, BARRE_M, SITE, TEL_AFF, TEL_URI, MAIL, FAVICON, SANS_SCRIPT,
   tete, PIEDS_DE_PAGE, faqLd, crumbLd, blocFaq, bandeAppel, blocOffres, blocPreuve, filAriane,

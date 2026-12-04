@@ -13,7 +13,6 @@
 'use strict';
 
 const { SERVICES } = require('./services');
-const { METIERS } = require('./metiers');
 const { SECTEURS } = require('./secteurs');
 const { GUIDES } = require('./guides');
 const { ICONES } = require('./icones');
@@ -21,8 +20,8 @@ const { ASSISTANT } = require('./assistant');
 
 const MJFORM = 'https://mjformv2.vercel.app';
 const MAIL = 'mjagency.officiel@gmail.com';
-const TEL_AFF = '06 11 71 83 68';
-const TEL_URI = '+33611718368';
+const TEL_AFF = '06 47 57 13 70';
+const TEL_URI = '+33647571370';
 
 /* ---------- Le bandeau d'annonce ----------
    Il porte une offre réelle et datée de rien : l'audit existe, il a sa
@@ -146,7 +145,7 @@ function panneauAssistant() {
   const flottante = `<button type="button" class="assist-f" data-assistant
         aria-expanded="false" aria-controls="assistant">
   <span class="assist-f__i" aria-hidden="true">${ICONES.eclair}</span>
-  <span class="assist-f__t">Une question&nbsp;?</span>
+  <span class="assist-f__t">Assistant</span>
 </button>`;
 
   return flottante + `
@@ -232,23 +231,10 @@ ${carte('/outils-commercants.html#fidelite', 'fidelite', 'Carte de fidélité di
       </div>
     </div>
 
-    <!-- SOLUTIONS — un menu par métier.
-         Il n'a été ajouté qu'une fois les quatre pages métier écrites :
-         un menu qui pointe dans le vide est pire qu'un menu absent.
-         Quatre entrées et pas six — le brief proposait aussi Santé et
-         Immobilier, mais rien dans le projet ne concerne ces secteurs,
-         et il aurait fallu inventer ce qu'on y fait. -->
-    <div class="nav__sous nav__sous--mega">
-      <button type="button" class="nav__sous-b" aria-expanded="false" aria-controls="mega-solutions">
-        Solutions <span class="nav__chev" aria-hidden="true"></span>
-      </button>
-      <div class="mega mega--court" id="mega-solutions">
-        <div class="mega__g mega__g--2">
-${METIERS.map(m => carte(`/${m.slug}.html`, m.ico, m.lienNav, m.ligneNav)).join('\n')}
-        </div>
-      </div>
-    </div>
-
+    <!-- Le menu « Solutions » et ses quatre pages métier ont été retirés
+         à la demande. Ce qu'ils disaient tient maintenant dans la
+         section « À chaque métier ses besoins » de l'accueil, vers
+         laquelle les anciennes adresses sont redirigées. -->
     ${lien('/work.html', 'Réalisations', 'work')}
     ${lien('/tarifs.html', 'Tarifs', 'tarifs')}
 
@@ -266,8 +252,8 @@ ${carte('/index.html#carte-cadeau', 'cadeau', 'Carte cadeau', 'Offrir un audit, 
       </div>
     </div>
 
-    ${lien('/studio.html', 'Le studio', 'studio')}
-    ${lien('/contact.html', 'Contact', 'contact')}
+    <!-- « Le studio » : page retirée. « Contact » : il est dans le pied
+         de page, et chaque écran porte déjà le bouton de devis. -->
   </nav>
 
   <div class="nav__droite">
@@ -276,30 +262,11 @@ ${carte('/index.html#carte-cadeau', 'cadeau', 'Carte cadeau', 'Offrir un audit, 
          connecté de la maison : il n'y en a pas sur ce site, et un
          bouton de connexion qui ne connecte à rien coûte plus cher
          qu'un bouton en moins. -->
-    <!-- La pilule « Assistant » : bordure en dégradé violet, picto
-         étincelle. C'est le seul élément en pilule qui reste dans
-         l'en-tête — le reste est passé en rectangle à 12 px de rayon.
-         Elle ouvre le panneau d'assistance, pas une page : un bouton
-         qui ouvre quelque chose sur place ne doit pas ressembler à un
-         lien de navigation. -->
-    <button type="button" class="nav__ia" data-assistant aria-expanded="false" aria-controls="assistant">
-      <span class="nav__ia-i" aria-hidden="true">${ICONES.eclair}</span>
-      <span class="nav__ia-t">Assistant</span>
-    </button>
-    <!-- Une seule langue sur ce site : la mention est un état, pas un
-         sélecteur. L'afficher comme un menu déroulant promettrait un
-         anglais qui n'existe pas. -->
-    <span class="nav__lang" aria-label="Site en français">FR</span>
-    <!-- Le panier. Il n'existait pas, et le commentaire plus haut disait
-         pourquoi : « il n'y a ni espace connecté ni boutique sur ce
-         site — un menu qui promet une porte fermée coûte plus cher
-         qu'un menu plus court ». La boutique existe maintenant, donc
-         le panier aussi. Sa pastille ne s'affiche que s'il contient
-         quelque chose : un panier vide n'a rien à annoncer. -->
-    <a href="/panier.html" class="nav__pan" aria-label="Votre panier, vide">
-      <span class="nav__pan-i" aria-hidden="true">${ICONES.boutique}</span>
-      <span class="nav__pan-n" data-panier-nb hidden></span>
-    </a>
+    <!-- Trois éléments ont quitté cette barre à la demande : la pilule
+         « Assistant » (elle est en bas à droite de l'écran, à la place
+         de « Une question ? »), la mention « FR » et le panier. La
+         barre ne porte plus que ce qui sert à agir : la connexion, le
+         devis, le téléphone. -->
     <!-- L'aria-label disait « Espace client » quand le texte visible
          dit « Connexion ». C'est la règle 2.5.3 de WCAG : le nom
          accessible doit CONTENIR le texte visible, sinon quelqu'un qui
@@ -360,69 +327,103 @@ ${services}
     </div>
   </details>
 
-  <a href="/studio.html" class="mobile-menu__l"><small>05</small>Le studio</a>
-  <a href="/contact.html" class="mobile-menu__l"><small>06</small>Contact</a>
-
-  <a href="/espace-client.html" class="mobile-menu__l"><small>07</small>Espace client</a>
+  <a href="/espace-client.html" class="mobile-menu__l"><small>05</small>Espace client</a>
 
   <a href="tel:${TEL_URI}" class="mobile-menu__tel">${TEL_AFF}</a>
   <a href="/boutique.html" class="mobile-menu__a">Boutique</a>
-  <a href="/panier.html" class="mobile-menu__a">Panier <span class="nav__pan-n nav__pan-n--m" data-panier-nb hidden></span></a>
+  <!-- L'assistant a quitté l'en-tête ; sur ordinateur il est en bas à
+       droite de l'écran. Sur téléphone ce coin est pris par la barre
+       d'appel : son entrée est donc ici, dans le menu. -->
+  <button type="button" class="mobile-menu__a mobile-menu__ia" data-assistant
+          aria-expanded="false" aria-controls="assistant">Assistant</button>
   <button type="button" class="btn btn--glow mobile-menu__cta" data-devis>Demander mon devis gratuit</button>
 </nav>`;
 }
 
 /* ---------- Pied de page ----------
-   Quatre colonnes de liens plus les coordonnées. Les villes listées sont
-   les neuf de niveau 1 : une colonne de trente-deux liens ne serait lue
-   par personne et diluerait le maillage. */
+
+   Un pied clair, en colonnes, sur le modèle fourni : six listes de
+   liens sous des titres en petites capitales, puis la marque et les
+   réseaux, les moyens de paiement, les liens légaux, et une dernière
+   ligne. Il était sombre et occupait un écran entier ; c'est
+   maintenant un plan du site qu'on parcourt d'un regard.
+
+   CE QUI N'Y EST PAS
+   « Solutions » et « Le studio » : ces pages ont été retirées.
+   Une colonne n'existe que si ses liens mènent quelque part.
+
+   LES RÉSEAUX SOCIAUX
+   La rangée est prête, avec ses pictogrammes, mais elle ne s'affiche
+   que pour les comptes renseignés dans RESEAUX ci-dessous. Aucun ne
+   l'est encore : une icône qui ne mène nulle part donne l'impression
+   d'une page morte, et inventer une adresse de compte enverrait les
+   visiteurs chez quelqu'un d'autre. Dès que les adresses sont
+   fournies, elles vont ici ET dans le champ sameAs des données
+   structurées de l'accueil.
+
+   LES MOYENS DE PAIEMENT
+   Ceux que la FAQ annonce : virement, chèque, carte. « Carte », en
+   France, veut dire CB, Visa et Mastercard — ce sont les trois
+   marques affichées. Rien d'autre (ni American Express, ni PayPal, ni
+   paiement mobile) tant que ce n'est pas confirmé : un logo de
+   paiement est une promesse d'encaissement. */
+const RESEAUX = [
+  /* Cette adresse n'a pas été devinée : elle figurait dans la
+     configuration du thème de Noël (lienInstagram), en ligne du
+     12 novembre au 1er décembre. À confirmer par l'agence. */
+  ['instagram', 'https://www.instagram.com/mjagency.eu/', 'Instagram'],
+  /* ['facebook',  'https://www.facebook.com/…',  'Facebook'],
+     ['linkedin',  'https://www.linkedin.com/company/…', 'LinkedIn'],
+     ['tiktok',    'https://www.tiktok.com/@…',   'TikTok'],
+     ['youtube',   'https://www.youtube.com/@…',  'YouTube'] */
+];
+
+const ICO_RESEAU = {
+  instagram: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="3.9"/><circle cx="17.1" cy="6.9" r="1" fill="currentColor" stroke="none"/></svg>',
+  facebook:  '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.6 21v-7.6h2.6l.4-3h-3V8.5c0-.9.3-1.5 1.5-1.5h1.6V4.3c-.3 0-1.2-.1-2.3-.1-2.3 0-3.900 1.400-3.900 4v2.200H8v3h2.500V21h3.100Z"/></svg>',
+  linkedin:  '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5.200 8.800h3.100V19H5.200V8.800Zm1.500-4.900a1.800 1.800 0 1 1 0 3.600 1.800 1.800 0 0 1 0-3.600ZM10.200 8.800h3v1.400c.4-.8 1.500-1.600 3.100-1.600 3.300 0 3.900 2.100 3.900 4.900V19h-3.100v-4.900c0-1.200 0-2.700-1.700-2.700s-1.900 1.300-1.900 2.600v5h-3.100V8.800h-.2Z"/></svg>',
+  tiktok:    '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14.200 3h2.800c.2 1.900 1.300 3.300 3.300 3.600v2.900c-1.200 0-2.300-.3-3.300-.900v5.900a5.300 5.300 0 1 1-5.300-5.300c.3 0 .6 0 .9.100v3a2.400 2.400 0 1 0 1.600 2.300V3Z"/></svg>',
+  youtube:   '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.300 7.600a2.600 2.600 0 0 0-1.800-1.800C17.900 5.400 12 5.400 12 5.400s-5.900 0-7.500.4A2.600 2.600 0 0 0 2.700 7.600C2.300 9.200 2.300 12 2.300 12s0 2.800.4 4.400c.2.900.9 1.600 1.800 1.800 1.600.4 7.500.4 7.500.4s5.900 0 7.500-.4a2.600 2.600 0 0 0 1.800-1.800c.4-1.600.4-4.400.4-4.400s0-2.800-.4-4.400ZM10.100 15V9l5.200 3-5.200 3Z"/></svg>'
+};
+
+/* Les marques de paiement, dessinées au plus simple dans un cartouche
+   blanc. Elles disent « nous acceptons », rien de plus. */
+const PAIEMENTS = [
+  ['Carte bancaire CB',
+   '<svg viewBox="0 0 46 30" aria-hidden="true"><rect width="46" height="30" rx="5" fill="#fff"/><rect x="5" y="6" width="36" height="18" rx="3.500" fill="#0B4F9E"/><path d="M5 15h36v5.500a3.500 3.500 0 0 1-3.500 3.500h-29A3.500 3.500 0 0 1 5 20.500V15Z" fill="#2E9E5B"/><text x="23" y="19.200" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="11" fill="#fff">CB</text></svg>'],
+  ['Visa',
+   '<svg viewBox="0 0 46 30" aria-hidden="true"><rect width="46" height="30" rx="5" fill="#fff"/><text x="23" y="20" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-style="italic" font-weight="700" font-size="13.500" letter-spacing=".5" fill="#1A1F71">VISA</text></svg>'],
+  ['Mastercard',
+   '<svg viewBox="0 0 46 30" aria-hidden="true"><rect width="46" height="30" rx="5" fill="#fff"/><circle cx="18.500" cy="15" r="7.500" fill="#EB001B"/><circle cx="27.500" cy="15" r="7.500" fill="#F79E1B"/><path d="M23 9a7.500 7.500 0 0 1 0 12 7.500 7.500 0 0 1 0-12Z" fill="#FF5F00"/></svg>']
+];
+const PAIEMENTS_MOTS = ['Virement', 'Chèque'];
+
 function pied(villes) {
   const n1 = villes.filter(v => v.niveau === 1);
 
   const col = (titre, liens) =>
-    `    <div class="footer__col">
-      <h2>${titre}</h2>
+    `      <div class="pdp__col">
+        <h2>${titre}</h2>
+        <ul>
 ${liens.map(([h, t]) => h.startsWith('http')
-      ? `      <a href="${h}" target="_blank" rel="noopener">${t}</a>`
-      : `      <a href="${h}">${t}</a>`).join('\n')}
-    </div>`;
+      ? `          <li><a href="${h}" target="_blank" rel="noopener">${t}</a></li>`
+      : `          <li><a href="${h}">${t}</a></li>`).join('\n')}
+        </ul>
+      </div>`;
 
-  /* Le gros « Parlons-en » a été retiré : la page porte déjà deux
-     appels au même endroit — la bande d'appel final juste au-dessus, et
-     la barre collante sur mobile. Un troisième, en 52 px, ne faisait
-     que répéter. Le pied redevient ce qu'il doit être : un plan du
-     site et des coordonnées, sur un écran entier. */
-  /* Le pied occupe un écran entier et n'avait, tout en haut, que du vide.
-     La marque y prend sa place en grand : c'est le seul logo que nous
-     ayons le droit d'afficher — le nôtre. Pas de logo de client, pas de
-     logo de collectivité, pas de logo d'outil tiers : aucun de ces
-     partenariats n'existe, et les afficher le laisserait croire. */
-  /* Le pied porte le fond vert d'un bord à l'autre de l'écran : c'est
-     .footer qui est pleine largeur, et .footer__in qui recentre le
-     contenu. Avant, .footer portait .container — le vert s'arrêtait donc
-     à 1200 px et flottait au milieu de la crème, coins arrondis compris.
-     Un pied de page est le socle de la page, pas une carte posée dessus. */
-  return `<footer class="footer fond-motif">
-  <div class="footer__in container">
-  <div class="footer__sceau">
-    <a href="/index.html" class="footer__marque" aria-label="MJ Agency — retour à l’accueil">
-      <span class="dot" aria-hidden="true"></span>MJ <em>Agency</em>
-    </a>
-    <p class="footer__sig">Deux personnes, un atelier à Sète, et les commerçants de l’Hérault pour clients.</p>
-  </div>
-  <div class="footer__cols">
-    <div class="footer__col">
-      <h2>MJ Agency</h2>
-      <p>Agence web et studio créatif à Sète. Sites internet sur mesure, identité de marque et design pour les commerçants et artisans de l’Hérault.</p>
-      <address class="nap">
-        <span class="nap__line">54 rue Marceau, 34200 Sète</span>
-        <a href="tel:${TEL_URI}">${TEL_AFF}</a>
-        <a href="mailto:${MAIL}">${MAIL}</a>
-        <span class="nap__line">Lun — Ven · 9 h à 18 h</span>
-      </address>
-    </div>
-${col('Services', SERVICES.map(s => [`/${s.slug}.html`, s.lienNav]))}
-${col('Solutions', METIERS.map(m => [`/${m.slug}.html`, m.lienNav]))}
+  const reseaux = RESEAUX.length ? `
+      <ul class="pdp__soc" aria-label="Nos réseaux">
+${RESEAUX.map(([cle, url, nom]) =>
+  `        <li><a href="${url}" target="_blank" rel="noopener" aria-label="${nom}">${ICO_RESEAU[cle]}</a></li>`).join('\n')}
+      </ul>` : '';
+
+  return `<footer class="pdp">
+  <div class="container">
+    <div class="pdp__cols">
+${col('Services', [
+    ...SERVICES.map(s => [`/${s.slug}.html`, s.lienNav]),
+    ['/outils-commercants.html', 'Outils commerçants']
+  ])}
 ${col('Villes', n1.map(v => [`/${v.slug}.html`, v.villeCourt || v.ville]))}
 ${col('Secteurs', SECTEURS.map(s => [`/${s.slug}.html`, s.lienPied]))}
 ${col('Ressources', [
@@ -430,49 +431,48 @@ ${col('Ressources', [
     ['/tarifs.html', 'Tarifs'],
     ['/boutique.html', 'Boutique'],
     ['/carte-cadeau.html', 'Carte cadeau'],
-    ['/outils-commercants.html', 'Outils commerçants'],
     ['/mj-form.html', 'Formations IA — MJ FORM'],
     ['/zone-intervention.html', 'Zone d’intervention']
   ])}
 ${col('L’agence', [
-    ['/studio.html', 'Le studio'],
     ['/work.html', 'Réalisations'],
     ['/contact.html', 'Contact'],
     ['/espace-client.html', 'Espace client'],
     ['/index.html#questions', 'Questions fréquentes']
   ])}
-  </div>
+      <div class="pdp__col pdp__col--joindre">
+        <h2>Nous joindre</h2>
+        <address class="pdp__nap">
+          <a href="tel:${TEL_URI}">${TEL_AFF}</a>
+          <a href="mailto:${MAIL}">${MAIL}</a>
+          <span>54 rue Marceau, 34200 Sète</span>
+          <span>Lun — Ven · 9 h à 18 h</span>
+        </address>
+      </div>
+    </div>
 
-  <!-- MOYENS DE PAIEMENT
-       En toutes lettres, pas en logos. Les logos de CB, Visa ou
-       Mastercard sont des marques déposées dont l'usage suppose un
-       accord d'acceptation ; et surtout, afficher un logo Stripe
-       laisserait croire à un paiement en ligne qui n'existe pas encore
-       sur ce site. Ce qui est écrit ici est ce qui se pratique
-       vraiment, et c'est repris de la FAQ. -->
-  <p class="footer__pay">
-    <span>Virement, chèque ou carte</span>
-    <span>Paiement en 2 ou 3 fois, une facture à chaque versement</span>
-    <span>Aucun prélèvement automatique</span>
-  </p>
+    <div class="pdp__m">
+      <a href="/index.html" class="pdp__logo" aria-label="MJ Agency — retour à l’accueil">
+        <span class="dot" aria-hidden="true"></span>MJ <em>Agency</em>
+      </a>${reseaux}
+    </div>
 
-  <!-- RÉSEAUX SOCIAUX — en attente des adresses réelles.
-       La charte demande une rangée de liens sociaux ici. Aucun compte
-       n'est renseigné dans le projet, et une icône qui ne mène nulle
-       part est pire que pas d'icône : elle donne l'impression d'une
-       page morte. Dès que les adresses sont fournies, elles vont ici
-       ET dans le champ sameAs des données structurées de l'accueil,
-       qui porte le même TODO.
-       TODO: <div class="footer__soc">…</div> -->
+    <ul class="pdp__pay" aria-label="Moyens de paiement acceptés">
+${PAIEMENTS.map(([nom, svg]) => `      <li class="pdp__pm"><span class="vh">${nom}</span>${svg}</li>`).join('\n')}
+${PAIEMENTS_MOTS.map(m => `      <li class="pdp__pt">${m}</li>`).join('\n')}
+      <li class="pdp__pn">Paiement en 2 ou 3 fois, sans prélèvement automatique</li>
+    </ul>
 
-  <div class="footer__bottom">
-    <span>© 2026 MJ Agency — 54 rue Marceau, 34200 Sète — SIRET 104&nbsp;629&nbsp;019&nbsp;00019</span>
-    <span class="footer__legal">
+    <nav class="pdp__leg" aria-label="Informations légales">
       <a href="/mentions-legales.html">Mentions légales</a>
-      <a href="/confidentialite.html">Confidentialité</a>
-      <span class="footer__tva">TVA non applicable, art.&nbsp;293&nbsp;B du CGI</span>
-    </span>
-  </div>
+      <a href="/confidentialite.html">Politique de confidentialité</a>
+      <a href="/contact.html">Contact</a>
+    </nav>
+
+    <div class="pdp__bas">
+      <span>© 2026 MJ Agency · 54 rue Marceau, 34200 Sète · SIRET 104&nbsp;629&nbsp;019&nbsp;00019</span>
+      <span>TVA non applicable, art.&nbsp;293&nbsp;B du CGI</span>
+    </div>
   </div>
 </footer>`;
 }

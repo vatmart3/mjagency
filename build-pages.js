@@ -14,10 +14,10 @@ const G = require('./build-locales.js');
    partir de la liste, pour qu'il ne puisse plus diverger du nombre
    d'avis réellement montrés — il l'avait déjà fait une fois. */
 const { AVIS, MOYENNE, MOYENNE_FR, NOTE_AFFICHABLE, LIBELLE_COMPTE, etoiles } = require('./contenu/avis.js');
+const { REALISATIONS, STATUTS } = require('./contenu/realisations.js');
 const { MJFORM } = require('./contenu/chrome');
 const { ICONES } = require('./contenu/icones');
 const { ASSISTANT } = require('./contenu/assistant');
-const { METIERS } = require('./contenu/metiers');
 
 /* Les quatre étapes partagent les pictos de l'accueil. Ce n'est pas
    décoratif : le trait qui relie les étapes est calé sur le centre des
@@ -101,7 +101,7 @@ function bandePhoto(service) {
 }
 
 const {
-  ANNONCE, BARRE_M, VILLES, SECTEURS, SERVICES, GUIDES, OFFRES, OPTIONS, SUR_MESURE, REASSURANCE, LIGNES_DEVIS,
+  ANNONCE, BARRE_M, VILLES, SECTEURS, SERVICES, GUIDES, OFFRES, OPTIONS, SUR_MESURE, REASSURANCE, FAMILLES,
   ETAPES_BASE, carteOffre, parSlug, serviceParSlug, offreParCle, optionParCle,
   NAV, MENU, PIED, SITE, TEL_AFF, TEL_URI, MAIL,
   tete, PIEDS_DE_PAGE, faqLd, crumbLd, blocFaq, bandeAppel, blocOffres, blocPreuve, filAriane,
@@ -559,8 +559,6 @@ function pageTarifs() {
     areaServed: VILLES.filter(v => v.niveau === 1).map(v => ({ '@type': 'City', name: nom(v) }))
   }));
 
-  const carte = o => carteOffre(o, { id: true, resume: true, inclus: o.inclus.length });
-
   return tete({
     url,
     titre: "Tarifs — création de site internet dans l'Hérault | MJ Agency",
@@ -569,48 +567,16 @@ function pageTarifs() {
   }) + `
 <main class="wrap">
 
-  <section class="container" style="padding-top:clamp(130px,18vh,200px);padding-bottom:clamp(28px,4vw,48px)">
-    <div class="stack">
-      <span class="eyebrow reveal">Tarifs</span>
-      <h1 class="display reveal">Le prix est annoncé<br>avant de commencer.</h1>
-      <p class="lead reveal">Et il ne bouge plus. Pas de frais de dossier, pas de supplément découvert en route, pas d’engagement piège. Le site vous appartient.</p>
-    </div>
-  </section>
+${blocFormules({ page: true })}
 
-  <!-- id="offres" : la barre de promotion, la pastille du premier
-       écran et le menu pointent tous vers /tarifs#offres. L'ancre
-       n'existait nulle part sur cette page — le lien arrivait donc en
-       haut de /tarifs, pas sur les offres. Mesuré sur tout le site :
-       309 ancres mortes pour trois cibles absentes, répétées sur les
-       65 pages parce qu'elles vivent dans le menu et le pied. -->
-  <section class="container" id="offres" style="padding-bottom:var(--sec)">
-    <div class="prix reveal">
-${OFFRES.map(carte).join('\n')}
-    </div>
+  <div class="bascule" aria-hidden="true"></div>
 
-    <div class="dv5-clair">
-${blocFeuilleDevis()}
-    </div>
-  </section>
+${blocFamilles()}
 
-  <section class="container pad-y sep" id="options">
-    <div class="sec-head reveal">
-      <span class="eyebrow">En plus, si besoin</span>
-      <h2 class="h2">Les options</h2>
-      <p class="lead">Aucune n’est obligatoire. On vous dit franchement celles qui servent dans votre cas.</p>
-    </div>
-    <div class="compare reveal">
-${OPTIONS.map(o => `      <div class="compare__bloc">
-        <div class="compare__tete">${o.nom} — ${prixTexte(o)}</div>
-        <div class="compare__l"><span>${o.desc}</span></div>
-      </div>`).join('\n')}
-      <div class="compare__bloc">
-        <div class="compare__tete">${SUR_MESURE.nom} — ${SUR_MESURE.prixTexte}</div>
-        <div class="compare__l"><span>${SUR_MESURE.desc}</span></div>
-      </div>
-    </div>
-  </section>
-
+  <!-- Les quatre ancres #essentiel, #vitrine, #boutique et #abonnement
+       vivent ici. Elles étaient sur les cartes du haut ; les cartes ne
+       portent plus que quatre lignes, et « Tout ce qui est compris »
+       doit mener à la liste entière, pas à la carte qu'on vient de lire. -->
   <section class="container pad-y sep" id="compris">
     <div class="sec-head reveal">
       <span class="eyebrow">Le détail</span>
@@ -618,21 +584,12 @@ ${OPTIONS.map(o => `      <div class="compare__bloc">
       <p class="lead">Chaque formule reprend la précédente, et dit ce qu’elle y ajoute.</p>
     </div>
     <div class="compare reveal">
-${OFFRES.map(o => `      <div class="compare__bloc">
+${OFFRES.map(o => `      <div class="compare__bloc" id="${o.cle}">
         <div class="compare__tete">${o.nom} · ${prixTexte(o)}</div>
 ${o.inclus.map(i => `        <div class="compare__l"><span>${i}</span><b>compris</b></div>`).join('\n')}
         <div class="compare__l"><span>Délai annoncé</span><b>${o.delai}</b></div>
         <div class="compare__l"><span>Le site vous appartient</span><b>${o.aVous ? 'au bout de 24 mois' : 'dès la livraison'}</b></div>
       </div>`).join('\n')}
-    </div>
-  </section>
-
-  <section class="container pad-y sep">
-    <div class="sec-head reveal">
-      <span class="eyebrow">Les outils en plus</span>
-      <h2 class="h2">Carte d’avis,<br>carte de fidélité.</h2>
-      <p class="lead">Deux outils simples pour les commerces qui reçoivent du monde.</p>
-      <a href="/outils-commercants.html" class="btn">Les découvrir <span class="arw" aria-hidden="true">↗</span></a>
     </div>
   </section>
 
@@ -1419,74 +1376,10 @@ function pagePanier() {
 ${PIEDS_DE_PAGE}`;
 }
 
-/* =========================================================
-   LES PAGES MÉTIER
-
-   Une par métier réellement servi. Elles rendent le menu « Solutions »
-   possible : sans elles il pointerait dans le vide.
-
-   Le contenu vient des onglets métier de l'ancienne page d'accueil —
-   déjà écrit, déjà relu — qui disparaissaient avec elle. Les photos
-   sont celles qui les illustraient déjà, donc aucun octet de plus.
-   ========================================================= */
-function pageMetier(m) {
-  const url = `${SITE}/${m.slug}`;
-  const offre = offreParCle[m.offre];
-
-  const point = ([t, d]) => `        <li>
-          <span class="met__i" aria-hidden="true">${ICONES.cle}</span>
-          <span><b>${t}</b>${d}</span>
-        </li>`;
-
-  return tete({
-    url, titre: m.titre, desc: m.desc,
-    ld: [crumbLd([['Accueil', '/'], ['Solutions', '/zone-intervention'], [m.nom, `/${m.slug}`]])]
-  }) + `
-<main class="wrap">
-
-  <section class="sur-nuit fond-motif met-hero">
-    <div class="container">
-${filAriane([['Accueil', '/'], ['Solutions', '/zone-intervention'], [m.nom, null]])}
-      <div class="met-hero__in">
-        <div>
-          <span class="eyebrow reveal">Solutions · ${m.nom}</span>
-          <h1 class="display reveal">${m.h1}</h1>
-          <p class="lead reveal">${m.intro}</p>
-          <div class="hero__actions reveal">
-            <a href="/contact.html?offre=${encodeURIComponent(offre ? offre.nom : '')}" class="btn btn--glow" data-devis="${offre ? offre.nom : ''}">Demander mon devis gratuit</a>
-            <a href="/tarifs.html" class="btn">Voir les tarifs</a>
-          </div>
-        </div>
-        <figure class="met-hero__img reveal">
-          <img src="/assets/img/metiers/${m.photo}.webp"
-               srcset="/assets/img/metiers/${m.photo}.webp 1x, /assets/img/metiers/${m.photo}@2x.webp 2x"
-               width="760" height="507" loading="eager" fetchpriority="high" decoding="async"
-               alt="${m.alt}">
-        </figure>
-      </div>
-    </div>
-  </section>
-
-  <section class="container pad-y">
-    <div class="sec-head reveal">
-      <span class="eyebrow">Concrètement</span>
-      <h2 class="h2">Ce qui change<br>pour vous.</h2>
-    </div>
-    <ul class="met-l reveal">
-${m.points.map(point).join('\n')}
-    </ul>
-  </section>
-
-${blocOffres(m.offre)}
-
-${blocPreuve()}
-
-${bandeAppel(`Un site pour votre activité&nbsp;?<br>Parlons-en.`)}
-
-</main>
-${PIEDS_DE_PAGE}`;
-}
-
+/* Les quatre pages métier (« Solutions ») ont été retirées à la demande,
+   avec leur menu. Leurs adresses sont redirigées vers la section « À
+   chaque métier ses besoins » de l'accueil (vercel.json), qui dit la
+   même chose en plus court. */
 function page404() {
   return tete({
     url: `${SITE}/404`,
@@ -1548,129 +1441,100 @@ function tranche(html, debut, fin) {
   return [d === -1 ? i : d, f + fin.length];
 }
 
-const A_LA_MAIN = ['index.html', 'work.html', 'studio.html', 'contact.html'];
+const A_LA_MAIN = ['index.html', 'work.html', 'contact.html'];
 
 /* Deux sections de l'accueil sont générées plutôt qu'écrites à la main :
    les prix, pour qu'ils ne puissent pas diverger de contenu/offres.js, et
    la zone d'intervention, pour qu'elle suive la liste des communes. */
 /* =========================================================
-   LA FEUILLE DE DEVIS
+   LES FORMULES — UNE SEULE CARTE POUR TOUT LE SITE
 
-   CE QU'ELLE REMPLACE
-   -------------------
-   Une rangée de trois colonnes : un pictogramme, un titre en gras, un
-   paragraphe gris. « Devis gratuit », « Paiement en 2 ou 3 fois »,
-   « Pas d'engagement piège ». Le fond était juste ; la forme est celle
-   que produit n'importe quel générateur quand on lui demande « trois
-   arguments rassurants » — et elle se reconnaît au premier coup d'œil.
-   Trois icônes alignées ne disent pas « voici nos conditions », elles
-   disent « voici un gabarit ».
+   L'accueil et /tarifs montraient deux cartes de prix différentes :
+   une carte claire à longue liste d'un côté, une carte étroite à sceau
+   de l'autre. Un site qui présente le même prix de deux façons donne
+   l'impression de deux grilles. Il n'y a plus qu'une fonction, et les
+   deux pages l'appellent.
 
-   CE QU'ELLE EST
-   --------------
-   Un document. Les mêmes engagements, écrits comme ils le seront sur
-   le devis que le client recevra : un libellé, des points de conduite,
-   une valeur. On ne décrit plus le devis, on en montre un morceau.
+   LA CARTE
+   --------
+   Sombre, une lueur bleue qui monte du bas, un bouton blanc. La
+   formule mise en avant porte l'étiquette « La meilleure offre », une
+   lueur plus forte et un liseré clair : trois signaux, dont deux ne
+   dépendent pas de la couleur.
 
-   Et elle se termine sur le bouton. Les conditions sont la dernière
-   chose qu'on lit avant de se décider ; le bouton est donc à côté
-   d'elles, pas trois sections plus bas.
+   Quatre lignes par carte, pas dix. Ce sont les `court` de
+   contenu/offres.js, tirés de la liste complète sans rien y ajouter.
+   La liste entière reste à un clic, sur /tarifs#<formule>.
 
-   OÙ ELLE EST
-   -----------
-   Après les prix, et plus avant. Elle était posée entre le sélecteur
-   de paiement et les cartes : il fallait la traverser pour arriver aux
-   prix, qui sont ce que le visiteur est venu voir.
+   CE QUI N'EST PAS AFFICHÉ, ET POURQUOI
+   -------------------------------------
+   Pas de prix barré. L'offre réelle est « JUSQU'À −30 % » : appliquer
+   30 % aux trois formules ferait du « jusqu'à » un mensonge, et
+   afficher un prix remisé que personne n'a arrêté reviendrait à
+   l'inventer. Le gros prix reste le vrai prix de contenu/offres.js, et
+   une ligne dit que la remise se déduit du devis.
+   TODO: dès que les trois prix remisés sont arrêtés, ils prennent la
+   place du gros prix et le prix actuel passe barré au-dessus.
 
-   C'est une vraie liste de définitions (<dl>), pas des <div> habillés :
-   un lecteur d'écran annonce « Réponse : sous 24 heures ». Les points
-   de conduite sont un décor, tracés en CSS, et ne sont pas lus.
+   Le second onglet ne contient qu'une carte, et c'est exact :
+   l'abonnement n'est pas une quatrième formule, c'est une façon de
+   payer les trois autres.
    ========================================================= */
-function blocFeuilleDevis() {
-  return `      <div class="dv5 reveal">
-        <div class="dv5__f">
-          <p class="dv5__e">Sur votre devis, noir sur blanc</p>
-          <dl class="dv5__l">
-${LIGNES_DEVIS.map(([k, v]) => `            <div><dt>${k}</dt><dd>${v}</dd></div>`).join('\n')}
-          </dl>
-        </div>
-        <div class="dv5__a">
-          <p class="dv5__t">On vous l’écrit<br>avant de commencer.</p>
-          <button type="button" class="btn btn--glow" data-devis>Demander mon devis gratuit</button>
-          <p class="dv5__tel">ou appelez le <a href="tel:${TEL_URI}">${TEL_AFF}</a></p>
-        </div>
-      </div>`;
-}
-
-function blocPrixAccueil() {
-  /* =========================================================
-     S5 · LES OFFRES SUR L'ACCUEIL
-
-     L'accueil ne portait qu'un rappel de prix en quatre lignes, et
-     renvoyait vers /tarifs. La charte Hostinger met les formules en
-     entier ici, avec un sélecteur de mode de paiement : c'est ce qui
-     est appliqué.
-
-     CE QUI N'EST PAS AFFICHÉ, ET POURQUOI
-     -------------------------------------
-     La charte demande un prix barré au-dessus de chaque gros prix.
-     L'offre réelle est « JUSQU'À −30 % » : appliquer 30 % aux trois
-     formules ferait du « jusqu'à » un mensonge, et afficher un prix
-     remisé que personne n'a arrêté reviendrait à l'inventer. Donc le
-     gros prix reste le vrai prix de contenu/offres.js, la remise est
-     annoncée par son étiquette, et une ligne dit où elle s'applique.
-     TODO: dès que les trois prix remisés sont arrêtés, ils prennent
-     la place du gros prix et le prix actuel passe barré au-dessus.
-
-     Le second onglet ne contient qu'une carte, et c'est exact :
-     l'abonnement n'est pas une quatrième formule, c'est une façon de
-     payer les trois autres. Le dire vaut mieux que d'inventer trois
-     mensualités.
-     ========================================================= */
-  const paiement = OFFRES.filter(o => o.cle !== 'abonnement');
-  const abo = OFFRES.find(o => o.cle === 'abonnement');
-
-  const carte = (o, phare) => {
-    const prix = o.prix.toLocaleString('fr-FR').replace(/ | /g, '&nbsp;');
-    const unite = o.unite ? `<span class="c7__u">${o.unite}</span>` : '';
-    return `        <article class="c7${phare ? ' c7--phare' : ''}">
-          <span class="c7__b" data-remise>Jusqu’à &#8722;30&nbsp;%</span>
-          <h3 class="c7__nom">${o.nom}</h3>
+function carteFormule(o, { phare = false, etiquette = false, titre = 'h3' } = {}) {
+  const prix = o.prix.toLocaleString('fr-FR').replace(/ | /g, '&nbsp;');
+  const unite = o.unite ? `<span class="c7__u">${o.unite}</span>` : '';
+  const mensuel = o.cle === 'abonnement';
+  /* « Mise en ligne en identique à la formule choisie » : c'est ce que
+     la carte de l'abonnement affichait, parce que la phrase était
+     écrite pour une durée et que l'abonnement n'en a pas en propre. */
+  const delai = mensuel
+    ? 'Même délai que la formule choisie.'
+    : `Mise en ligne en ${o.delai}.`;
+  return `        <article class="c7${phare ? ' c7--phare' : ''}">
+          ${etiquette ? '<p class="c7__b">La meilleure offre</p>\n          ' : ''}<${titre} class="c7__nom">${o.nom}</${titre}>
           <p class="c7__pour">${o.pour}</p>
           <p class="c7__prix"><span class="c7__des">à partir de</span><b>${prix}</b><span class="c7__dev">&nbsp;€</span>${unite}</p>
-          <p class="c7__rem" data-remise>Remise de fin d’année déduite de votre devis.</p>
-          <a href="/contact?offre=${encodeURIComponent(o.nom)}" class="btn${phare ? ' btn--glow' : ''} c7__cta" data-devis="${o.nom}">Demander mon devis gratuit</a>
-          <p class="c7__it">Ce qui est compris</p>
+          <p class="c7__rem" data-remise>Jusqu’à &#8722;30&nbsp;% en fin d’année, déduits de votre devis.</p>
           <ul class="c7__l">
-${o.inclus.map(i => `            <li>${i}</li>`).join('\n')}
+${o.court.map(i => `            <li>${i}</li>`).join('\n')}
           </ul>
-          <p class="c7__d">Mise en ligne en ${o.delai}.</p>
-          <a href="/tarifs.html#${o.cle}" class="c7__plus">Voir le détail <span class="arw" aria-hidden="true">&#8594;</span></a>
+          <p class="c7__d">${delai}</p>
+          <a href="/tarifs#${o.cle}" class="c7__plus">Tout ce qui est compris <span class="arw" aria-hidden="true">&#8594;</span></a>
+          <a href="/contact?offre=${encodeURIComponent(o.nom)}" class="c7__cta" data-devis="${o.nom}">${mensuel ? 'Choisir l’abonnement' : `Choisir ${o.nom}`}</a>
         </article>`;
-  };
+}
+
+/* `page: true` sur /tarifs : la section ouvre la page, elle porte donc
+   le <h1> et laisse la place de l'en-tête au-dessus d'elle. Sur
+   l'accueil elle suit le premier écran, sombre lui aussi, et s'y colle. */
+function blocFormules({ page = false } = {}) {
+  const paiement = OFFRES.filter(o => o.cle !== 'abonnement');
+  const abo = OFFRES.find(o => o.cle === 'abonnement');
 
   const onglet = (cle, libelle, actif) =>
     `      <button type="button" class="ong5__b${actif ? ' est-actif' : ''}" role="tab"
               id="ong5-${cle}" aria-controls="pan5-${cle}" aria-selected="${actif}"${actif ? '' : ' tabindex="-1"'}>${libelle}</button>`;
 
-  /* PAS de classe .mouv ici, et c'est le point de la section.
+  /* Sur /tarifs les cartes suivent directement le <h1> : leur nom est
+     un <h2>. Un <h3> sauterait un niveau, et un lecteur d'écran qui
+     parcourt les titres y verrait une section manquante. */
+  const titre = page ? 'h2' : 'h3';
 
-     .mouv pose un panneau EN RETRAIT : marges sur les côtés, coins
-     arrondis, marge en haut et en bas. C'est joli pour une section
-     qui flotte au milieu d'une page claire. Ici, la section des prix
-     suit immédiatement le premier écran, qui est noir lui aussi :
-     deux aplats de la même couleur séparés par une gouttière blanche
-     et deux coins arrondis, ça fait un trou au milieu de ce qui
-     devrait être une seule coulée.
+  const tete = page
+    ? `        <span class="eyebrow">Tarifs</span>
+        <h1 class="h2 prix5__h1" id="prix5-t">Le prix est annoncé<br>avant de commencer.</h1>
+        <p class="lead">Et il ne bouge plus. Pas de frais de dossier, pas de supplément découvert en route. Le site vous appartient.</p>`
+    : `        <span class="eyebrow">Nos formules</span>
+        <h2 class="h2" id="prix5-t">Un prix écrit,<br>avant de commencer.</h2>`;
 
-     Elle est donc pleine largeur et collée au bloc du dessus. La
-     respiration vient de son padding intérieur, pas d'une marge
-     extérieure. */
-  return `  <section class="sur-nuit prix5" id="prix" aria-labelledby="prix5-t">
+  /* PAS de classe .mouv ici : la section est pleine largeur, sans
+     marge ni coin arrondi, pour ne faire qu'une coulée avec le bloc
+     sombre qui la précède (le premier écran sur l'accueil, l'en-tête
+     sur /tarifs). La respiration vient de son padding intérieur. */
+  return `  <section class="sur-nuit prix5${page ? ' prix5--page' : ''}" id="${page ? 'offres' : 'prix'}" aria-labelledby="prix5-t">
     <div class="container pad-y">
       <div class="sec-head sec-head--centre reveal">
-        <span class="eyebrow">Nos formules</span>
-        <h2 class="h2" id="prix5-t">Un prix écrit,<br>avant de commencer.</h2>
+${tete}
       </div>
 
       <div class="ong5 reveal" role="tablist" aria-label="Mode de paiement">
@@ -1680,25 +1544,102 @@ ${onglet('a', 'Abonnement mensuel', false)}
 
       <div class="prix5__p" id="pan5-u" role="tabpanel" aria-labelledby="ong5-u">
         <div class="c7l">
-${paiement.map((o, i) => carte(o, i === 1)).join('\n')}
+${paiement.map((o, i) => carteFormule(o, { phare: i === 1, etiquette: i === 1, titre })).join('\n')}
         </div>
       </div>
 
       <div class="prix5__p" id="pan5-a" role="tabpanel" aria-labelledby="ong5-a" hidden>
         <div class="c7l c7l--seule">
-${carte(abo, true)}
+${carteFormule(abo, { phare: true, titre })}
         </div>
         <p class="prix5__n">L’abonnement n’est pas une quatrième formule. C’est une façon
-        de payer les trois autres. Le montant exact dépend de celle que vous choisissez — il
+        de payer les trois autres. Le montant exact dépend de celle que vous choisissez. Il
         est chiffré dans le devis, et il ne bouge plus ensuite.</p>
       </div>
-
-${blocFeuilleDevis()}
-
+${page ? '' : `
       <p class="prix5__l">
-        <a href="/tarifs.html" class="link-t">Comparer les formules ligne par ligne <span class="arw" aria-hidden="true">&#8594;</span></a>
-      </p>
+        <a href="/tarifs" class="link-t">Voir tous nos tarifs <span class="arw" aria-hidden="true">&#8594;</span></a>
+      </p>`}
     </div>
+  </section>`;
+}
+
+const blocPrixAccueil = () => blocFormules();
+
+/* =========================================================
+   TOUS LES TARIFS, PAR FAMILLE
+
+   Une rangée de pastilles, et sous elle les lignes de la famille
+   choisie. C'est un vrai sélecteur d'onglets (role="tablist", flèches,
+   un seul onglet dans l'ordre de tabulation) : le script des onglets de
+   main.js le prend en charge sans une ligne de plus.
+
+   AUCUN PRIX N'EST ÉCRIT ICI. Chaque ligne va chercher sa fiche dans
+   OFFRES ou OPTIONS par sa clé. Une fiche sans prix donne « sur
+   devis » et un bouton pour le demander ; le jour où le prix est
+   renseigné dans contenu/offres.js, la ligne l'affiche d'elle-même.
+
+   Les panneaux fermés portent `hidden`. Sans JavaScript, la règle
+   <noscript> de la tête les rouvre tous : la grille entière se lit de
+   haut en bas, ce qui vaut mieux qu'une seule famille sur six.
+   ========================================================= */
+function blocFamilles() {
+  const fiche = l => {
+    if (l.surMesure) return { nom: SUR_MESURE.nom, desc: SUR_MESURE.desc, prix: null };
+    if (l.offre) {
+      const o = offreParCle[l.offre];
+      return { nom: o.nom, desc: o.resume, prix: o.prix, unite: o.unite, detail: `/tarifs#${o.cle}` };
+    }
+    const o = optionParCle[l.option];
+    return { nom: o.nom, desc: o.desc, prix: o.prix, unite: o.unite };
+  };
+
+  const ligne = l => {
+    const f = fiche(l);
+    const connu = typeof f.prix === 'number';
+    const prix = connu
+      ? `<span class="tf__des">à partir de</span> <b>${euros(f.prix)}&nbsp;€</b>${f.unite ? `<span class="tf__u">${f.unite}</span>` : ''}`
+      : `<b class="tf__sd">Sur devis</b>`;
+    /* Une seule action par ligne. Sans prix, la seule chose utile est
+       de le demander. Avec un prix, on mène à la page qui détaille. */
+    const cible = l.page || f.detail;
+    const action = !connu
+      ? `<a href="/contact?offre=${encodeURIComponent(f.nom)}" class="tf__a" data-devis data-sujet="${f.nom}">Demander le prix<span class="vh"> — ${f.nom}</span></a>`
+      : cible
+        ? `<a href="${cible}" class="tf__a">Voir le détail<span class="vh"> — ${f.nom}</span></a>`
+        : '';
+    return `          <li class="tf__r">
+            <div class="tf__x">
+              <h3 class="tf__n">${f.nom}</h3>
+              <p class="tf__d">${f.desc}</p>
+            </div>
+            <p class="tf__prix">${prix}</p>
+            ${action}
+          </li>`;
+  };
+
+  return `  <section class="container pad-y tf" id="options" aria-labelledby="tf-t">
+    <div class="sec-head sec-head--centre reveal">
+      <span class="eyebrow">Tous nos tarifs</span>
+      <h2 class="h2" id="tf-t">Chaque prestation,<br>et ce qu’elle coûte.</h2>
+      <p class="lead">Choisissez une famille. Quand un prix dépend trop de votre situation pour être affiché, c’est écrit, et on vous le chiffre.</p>
+    </div>
+
+    <div class="tf__o reveal" role="tablist" aria-label="Familles de prestations">
+${FAMILLES.map((f, i) => `      <button type="button" class="tf__b${i === 0 ? ' est-actif' : ''}" role="tab"
+              id="tf-o-${f.cle}" aria-controls="tf-p-${f.cle}" aria-selected="${i === 0}"${i === 0 ? '' : ' tabindex="-1"'}>${f.nom}</button>`).join('\n')}
+    </div>
+
+${FAMILLES.map((f, i) => `    <div class="tf__p" id="tf-p-${f.cle}" role="tabpanel" aria-labelledby="tf-o-${f.cle}"${i === 0 ? '' : ' hidden'}>
+      <div class="tf__c">
+        <p class="tf__i">${f.intro}</p>
+        <ul class="tf__l">
+${f.lignes.map(ligne).join('\n')}
+        </ul>
+      </div>
+    </div>`).join('\n')}
+
+    <p class="tf__m reveal">TVA non applicable, art.&nbsp;293&nbsp;B du CGI. Paiement en 2 ou 3 fois, sans prélèvement automatique.</p>
   </section>`;
 }
 
@@ -1786,139 +1727,177 @@ ${ASSISTANT.map(barre).join('\n')}
    script ne se charge pas.
    ========================================================= */
 /* =========================================================
-   LES AVIS, À CHEVAL SUR LA BASCULE
+   /work · LES AVIS, SUR LE DÉGRADÉ
 
-   POURQUOI ICI, ET POURQUOI À CHEVAL
-   ----------------------------------
-   Deux raisons, et la première n'est pas graphique.
+   Les avis viennent de contenu/avis.js, mot pour mot, et le compte
+   annoncé au-dessus est calculé à partir de la liste : ajouter un avis
+   dans ce fichier suffit.
 
-   1. Ces trois avis Google étaient enterrés sur /work#avis. C'est
-      l'actif le plus crédible de l'agence — trois clients réels, 5 sur
-      5, reproduits mot pour mot — et il fallait cliquer un lien
-      discret au milieu de l'accueil pour le voir. Une entreprise qui a
-      des avis les montre ; les cacher, c'est se priver de la seule
-      chose qu'un visiteur ne peut pas soupçonner d'être du discours
-      commercial.
+   LE DÉGRADÉ NE PORTE AUCUN TEXTE
+   -------------------------------
+   Un fond qui passe du bleu nuit au blanc traverse forcément une zone
+   où ni le blanc ni le bleu nuit ne se lisent : blanc sur #57A6F2
+   donne 2,6:1. La section est donc en trois étages. Le titre et la
+   note sont sur le bleu nuit uni. Le dégradé commence sous eux et ne
+   porte que les cartes, qui sont blanches et opaques. La mention
+   légale est en dessous, sur le blanc.
 
-   2. La bascule du sombre vers le clair était un vide de 300 px. Un
-      dégradé de trois cents pixels sans rien dedans, ça ne fait pas
-      « respiration », ça fait « il manque une section ». Les cartes le
-      remplissent.
-
-   Le dispositif — une rangée de cartes qui chevauche la jointure entre
-   deux sections de couleurs différentes — est celui de la mise en page
-   de référence, qui l'emploie quatre fois. Ce qu'il apporte : l'œil
-   traverse le changement de couleur au lieu de buter dessus. Une page
-   dont chaque section commence et finit net se lit comme une pile de
-   blocs ; une page dont les éléments se recouvrent se lit comme une
-   seule composition. C'est la différence entre un assemblage et un
-   dessin.
-
-   CE QUI N'EST PAS FAIT ICI, ET POURQUOI
-   --------------------------------------
    Pas de balisage aggregateRating. Google considère comme
-   « auto-promotionnels » les avis qu'une entreprise collecte et publie
-   sur son propre site à son propre sujet : pour un LocalBusiness ils
-   ne donnent droit à aucune étoile dans les résultats, et les baliser
-   quand même expose à une action manuelle. Les avis sont donc affichés
-   pour le visiteur, pas déclarés au moteur. Les étoiles qui comptent
-   pour Google sont celles de la fiche Google Business, là où les
-   clients les ont laissées.
+   « auto-promotionnels » les avis qu'une entreprise publie sur son
+   propre site à son propre sujet : pour un LocalBusiness ils ne
+   donnent droit à aucune étoile dans les résultats, et les baliser
+   quand même expose à une action manuelle. Les étoiles qui comptent
+   pour Google sont celles de la fiche Google Business.
    ========================================================= */
-function blocAvisAccueil() {
-  const carte = (a, i) => `        <li class="av5__i">
-          <span class="av5__e" aria-label="${a.note} sur 5">${etoiles(a.note)}</span>
-          <p class="av5__t">&laquo;&nbsp;${a.texte}&nbsp;&raquo;</p>
-          <p class="av5__q">${a.qui} <span>&middot; ${a.source}</span></p>
+function blocAvisWork() {
+  const carte = a => `        <li class="avg__i">
+          <span class="avg__e" aria-label="${a.note} sur 5">${etoiles(a.note)}</span>
+          <p class="avg__t">&laquo;&nbsp;${a.texte}&nbsp;&raquo;</p>
+          <p class="avg__q">${a.qui} <span>&middot; ${a.source}</span></p>
         </li>`;
 
   /* La note ne s'affiche qu'à partir de trois avis : en dessous, une
      moyenne ne veut rien dire. Le fichier des avis tranche, pas ici. */
   const note = NOTE_AFFICHABLE ? `
-      <p class="av5__n">
-        <span class="av5__ne" aria-hidden="true">${etoiles(MOYENNE)}</span>
-        <span><b>${MOYENNE_FR}</b> sur 5 &middot; ${LIBELLE_COMPTE}</span>
-      </p>` : '';
+        <p class="avg__n">
+          <span class="avg__ne" aria-hidden="true">${etoiles(MOYENNE)}</span>
+          <span><b>${MOYENNE_FR}</b> sur 5 &middot; ${LIBELLE_COMPTE}</span>
+        </p>` : '';
 
-  /* LES CARTES SONT LE DERNIER ÉLÉMENT DE LA SECTION, ET C'EST VOULU.
-
-     Premier jet : la mention « reproduits mot pour mot » était placée
-     SOUS les cartes. Le chevauchement ne marchait pas — relevé à 39 px
-     sur un écran d'ordinateur et à MOINS 96 px sur un téléphone, c'est-
-     à-dire que les cartes s'arrêtaient cent pixels avant la bascule.
-     La raison : une marge négative sur les cartes tire vers le haut ce
-     qui les SUIT, et ce qui les suivait était cette mention, pas la
-     bascule. La section gardait donc sa hauteur et rien ne débordait.
-
-     Les cartes closent maintenant la section : leur marge négative
-     réduit la hauteur de la section elle-même, et elles dépassent par
-     le bas, sur la bascule.
-
-     La mention passe au-dessus, et elle y est mieux : elle dit comment
-     les avis ont été recueillis, ce qui se lit avant de les lire, pas
-     après. */
-  return `  <section class="av5" aria-labelledby="av5-t">
-    <div class="container av5__k">
-      <div class="av5__h">
-        <span class="eyebrow">Avis clients</span>
-        <h2 class="h2" id="av5-t">Ce qu&rsquo;ils en disent.</h2>${note}
-        <p class="av5__m">Avis publi&eacute;s sur notre fiche Google et reproduits ici mot
-        pour mot, sans correction. Nous n&rsquo;en modifions ni le contenu ni l&rsquo;ordre.
-        <a href="/work#avis">Voir la page r&eacute;alisations <span class="arw" aria-hidden="true">&#8594;</span></a></p>
-      </div>
-      <ul class="av5__l">
-${AVIS.map(carte).join('\n')}
-      </ul>
-    </div>
-  </section>`;
-}
-
-/* La même source, sur la page réalisations.
-
-   work.html gardait ses trois avis écrits en dur, et le compte annoncé
-   au-dessus l'était aussi. Les deux avaient déjà divergé — « 4 avis »
-   pour trois avis montrés — et le commentaire laissé sur place
-   demandait de penser à corriger les deux ensemble le jour où un
-   quatrième arriverait. Une consigne qu'il faut se rappeler est une
-   consigne qu'on oubliera.
-
-   Les deux pages lisent maintenant contenu/avis.js, et le compte y est
-   calculé. Ajouter un avis dans ce fichier suffit : il apparaît sur
-   l'accueil et sur cette page, et le chiffre suit tout seul. */
-function blocAvisWork() {
-  const carte = a => `          <li class="ruban__avis">
-            <span class="ruban__eto" aria-label="${a.note} sur 5">${etoiles(a.note)}</span>
-            <p class="ruban__txt">&laquo;&nbsp;${a.texte}&nbsp;&raquo;</p>
-            <div class="ruban__qui">${a.qui} <span>&middot; ${a.source}</span></div>
-          </li>`;
-
-  const note = NOTE_AFFICHABLE ? `
-        <div class="ruban__note">
-          <span class="ruban__eto" aria-hidden="true">${etoiles(MOYENNE)}</span>
-          <span class="ruban__chiffre"><b>${MOYENNE_FR}</b> sur 5 &middot; ${LIBELLE_COMPTE}</span>
-        </div>` : '';
-
-  return `  <section class="pad-y sep" id="avis" aria-labelledby="avis-t">
-    <div class="container">
-      <div class="sec-head reveal">
+  return `  <section class="avg" id="avis" aria-labelledby="avis-t">
+    <div class="sur-nuit avg__haut">
+      <div class="container reveal">
         <span class="eyebrow">Avis clients</span>
         <h2 class="h2" id="avis-t">Ce qu&rsquo;ils en disent.</h2>${note}
       </div>
     </div>
+    <div class="avg__fond">
+      <ul class="container avg__l">
+${AVIS.map(carte).join('\n')}
+      </ul>
+    </div>
+    <div class="container">
+      <p class="avg__m">Avis publi&eacute;s sur notre fiche Google et reproduits ici mot pour mot,
+      sans correction. Nous n&rsquo;en modifions ni le contenu ni l&rsquo;ordre.</p>
+    </div>
+  </section>`;
+}
 
-    <div class="ruban" data-ruban>
+/* =========================================================
+   /work · LE BANDEAU DES RÉALISATIONS
+
+   Le haut de la page : un titre, puis les projets qui défilent sur
+   toute la largeur. Chaque vignette vient de contenu/realisations.js.
+
+   Les trois visuels dessinés en HTML (la carte de fidélité, le barbier,
+   l'institut) existaient déjà sur cette page : ils sont repris tels
+   quels, parce qu'une vignette dessinée reste nette à toutes les
+   définitions. Ils sont décoratifs — aria-hidden — et c'est la légende
+   de la vignette qui porte le nom du projet.
+
+   Une vignette sans lien est un <div>, pas un <a href="#"> : un lien
+   qui ne mène nulle part est annoncé comme un lien et déçoit.
+   ========================================================= */
+const VIGNETTES = {
+  fidelite: `<div class="ph ph-fidelite"></div>
+              <div class="fid" aria-hidden="true">
+                <div class="fid__tete">
+                  <span class="fid__nom">Carte de fidélité</span>
+                  <span class="fid__compte">7 / 10</span>
+                </div>
+                <div class="fid__tampons">
+                  <i class="plein"></i><i class="plein"></i><i class="plein"></i><i class="plein"></i>
+                  <i class="plein"></i><i class="plein"></i><i class="plein"></i><i></i><i></i><i></i>
+                </div>
+                <div class="fid__pied"><span></span></div>
+              </div>`,
+  barbier: `<div class="ph ph-barbier"></div>
+              <div class="barb" aria-hidden="true">
+                <div class="barb__enseigne"><i></i></div>
+                <div class="barb__carte">
+                  <div class="barb__tete">
+                    <span class="barb__nom">Dégradé</span>
+                    <span class="barb__lieu">Sète</span>
+                  </div>
+                  <div class="barb__ligne"><em>Dégradé américain</em><b>28 €</b></div>
+                  <div class="barb__ligne"><em>Barbe au coupe-chou</em><b>22 €</b></div>
+                  <div class="barb__creneaux">
+                    <span>9:30</span><span class="pris">10:15</span><span class="libre">11:00</span><span>14:00</span>
+                  </div>
+                </div>
+              </div>`,
+  brume: `<div class="ph ph-brume"></div>
+              <div class="brm" aria-hidden="true">
+                <div class="brm__goutte"></div>
+                <div class="brm__carte">
+                  <div class="brm__tete">
+                    <span class="brm__nom">Brume</span>
+                    <span class="brm__lieu">Balaruc</span>
+                  </div>
+                  <div class="brm__ligne"><em>Soin visage éclat</em><b>60 min</b></div>
+                  <div class="brm__ligne"><em>Rituel corps signature</em><b>90 min</b></div>
+                  <div class="brm__duo">Cabine duo</div>
+                </div>
+              </div>`
+};
+
+function blocPortfolio() {
+  const visuel = r => {
+    if (r.vignette) return VIGNETTES[r.vignette];
+    /* Les deux premières vignettes sont à l'écran dès l'arrivée : elles
+       ne sont pas en chargement différé, sinon elles apparaîtraient
+       après le texte. */
+    const tot = REALISATIONS.indexOf(r) < 2;
+    const img = `<img src="${r.image}.webp" width="1040" height="650" ${tot ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" alt="${r.alt}">`;
+    return r.avif
+      ? `<picture>
+                <source srcset="${r.image}.avif" type="image/avif">
+                ${img}
+              </picture>`
+      : img;
+  };
+
+  const vignette = r => {
+    const externe = r.lien && /^https?:/.test(r.lien);
+    const ouvre = r.lien
+      ? `<a class="pf__a" href="${r.lien}"${externe ? ' target="_blank" rel="noopener"' : ''}>`
+      : `<div class="pf__a">`;
+    const ferme = r.lien ? '</a>' : '</div>';
+    return `          <li class="pf__i">
+            ${ouvre}
+              <div class="pf__v">
+              ${visuel(r)}
+              </div>
+              <div class="pf__x">
+                <span class="pf__n">${r.nom}</span>
+                <span class="pf__s pf__s--${r.statut}">${STATUTS[r.statut]}</span>
+                <span class="pf__g">${r.genre} &middot; ${r.detail}</span>
+                ${r.lien ? `<span class="pf__go">${r.action} <span class="arw" aria-hidden="true">${externe ? '&#8599;' : '&#8594;'}</span></span>` : ''}
+              </div>
+            ${ferme}
+          </li>`;
+  };
+
+  return `  <section class="sur-nuit rea" aria-labelledby="rea-t">
+    <div class="container rea__h">
+      <span class="eyebrow reveal">Réalisations</span>
+      <h1 class="display reveal" id="rea-t">Nos réalisations.</h1>
+      <p class="lead reveal">Tout ce qui défile ici est réellement en ligne. Les projets livrés à des clients, les nôtres, et les sites de démonstration, chacun signalé comme tel.</p>
+    </div>
+
+    <div class="ruban pf" data-ruban data-vitesse="46">
       <div class="ruban__defile">
         <ul class="ruban__piste">
-${AVIS.map(carte).join('\n')}
+${REALISATIONS.map(vignette).join('\n')}
         </ul>
       </div>
     </div>
 
-    <div class="container">
-      <div class="ruban__pied">
-        <p class="ruban__mention">Avis publi&eacute;s sur notre fiche Google et reproduits ici
-        mot pour mot, sans correction. Nous n&rsquo;en modifions ni le contenu ni l&rsquo;ordre.</p>
-      </div>
+    <div class="container rea__b">
+      <button type="button" class="pf__pause" data-ruban-pause aria-pressed="false">
+        <span class="pf__pi" aria-hidden="true"></span>
+        <span data-ruban-libelle>Arrêter le défilement</span>
+      </button>
     </div>
   </section>`;
 }
@@ -2128,58 +2107,6 @@ ${avecPrix.map(resultat).join('\n')}
   </div>`;
 }
 
-/* Les champs du formulaire : l'offre et la ville viennent des données,
-   donc la liste des communes ne peut pas se désynchroniser du site.
-   Les tranches de budget suivent les vrais prix — elles annonçaient
-   « 40 000 € et plus » sur un studio dont l'offre d'entrée est à 690 €. */
-function blocChamps() {
-  const villes = VILLES.slice().sort((a, b) => nom(a).localeCompare(nom(b), 'fr'));
-  const offres = [
-    ...OFFRES.map(o => o.nom),
-    ...SERVICES.map(x => x.nom),
-    "Carte NFC d'avis", 'Carte de fidélité digitale', 'Carte cadeau', 'Autre / je ne sais pas encore'
-  ];
-  return `        <div class="field">
-          <select id="offre" name="offre" aria-label="Ce qui vous intéresse">
-            <option value="">Ce qui vous intéresse</option>
-${offres.map(o => `            <option>${o}</option>`).join('\n')}
-          </select>
-        </div>
-        <div class="field"><input type="text" id="name" name="name" placeholder=" " required><label for="name">Nom complet</label></div>
-        <div class="field"><input type="email" id="email" name="email" placeholder=" " required><label for="email">Email</label></div>
-        <div class="field"><input type="tel" id="tel" name="telephone" placeholder=" " autocomplete="tel"><label for="tel">Téléphone (optionnel)</label></div>
-        <div class="field"><input type="text" id="company" name="company" placeholder=" "><label for="company">Société (optionnel)</label></div>
-        <div class="field">
-          <select id="ville" name="ville" aria-label="Votre commune">
-            <option value="">Votre commune</option>
-${villes.map(v => `            <option>${nom(v)}</option>`).join('\n')}
-            <option>Ailleurs dans l’Hérault</option>
-            <option>Ailleurs en France</option>
-          </select>
-        </div>
-        <div class="field">
-          <select id="budget" name="budget" aria-label="Budget indicatif">
-            <option value="">Budget indicatif</option>
-            <option>Moins de 1 000 €</option>
-            <option>1 000 – 2 000 €</option>
-            <option>2 000 – 4 000 €</option>
-            <option>Plus de 4 000 €</option>
-            <option>Je préfère l’abonnement mensuel</option>
-            <option>Je ne sais pas encore</option>
-          </select>
-        </div>
-        <div class="field">
-          <select id="delai" name="delai" aria-label="Délai souhaité">
-            <option value="">Délai souhaité</option>
-            <option>Dès que possible</option>
-            <option>Dans le mois</option>
-            <option>Dans les trois mois</option>
-            <option>Pas de date arrêtée</option>
-          </select>
-        </div>
-        <div class="field"><textarea id="msg" name="message" placeholder=" "></textarea><label for="msg">Votre projet en quelques mots</label></div>
-`;
-}
 
 /* La fiche d'entreprise de l'accueil. Générée pour que areaServed suive
    la liste réelle des communes — à la main, elle resterait à dix villes.
@@ -2301,7 +2228,11 @@ function recoller() {
       /* Début de balise seulement : la liste des classes du pied a
          changé une fois (ajout de fond-motif) et le marqueur complet a
          cassé le build d'un coup. Le préfixe, lui, ne bouge pas. */
-      ['<footer class="footer', '</footer>', PIED],
+      /* Et maintenant la balise seule : la classe est passée de .footer
+         à .pdp avec le pied clair en colonnes. Troisième fois que ce
+         marqueur change — il n'y a qu'un <footer> par page, c'est donc
+         la balise elle-même qui est l'ancre. */
+      ['<footer', '</footer>', PIED],
       /* L'id, pas la balise. La barre est passée de <div> à <nav> pour
          entrer dans un repère de page, et un marqueur écrit sur le nom
          de balise aurait cessé de la reconnaître d'un coup — le même
@@ -2316,9 +2247,9 @@ function recoller() {
 
     /* Deux sections de l'accueil sont remplies entre balises. */
     const balises = f === 'index.html'
-      ? [['PRIX', blocPrixAccueil()], ['AVIS', blocAvisAccueil()], ['QUIZ', blocQuestionnaire()], ['AUTRES', blocAutresAccueil()], ['ASSIST', blocAssistantAccueil()], ['RESS', blocRessourcesAccueil()], ['ZONE', blocZoneAccueil()], ['LD', blocLdAccueil()]]
-      : f === 'work.html' ? [['AVISW', blocAvisWork()]]
-      : f === 'contact.html' ? [['CHAMPS', blocChamps()]] : [];
+      ? [['PRIX', blocPrixAccueil()], ['QUIZ', blocQuestionnaire()], ['AUTRES', blocAutresAccueil()], ['ASSIST', blocAssistantAccueil()], ['RESS', blocRessourcesAccueil()], ['ZONE', blocZoneAccueil()], ['LD', blocLdAccueil()]]
+      : f === 'work.html' ? [['PORTF', blocPortfolio()], ['AVISW', blocAvisWork()]]
+      : [];
     if (balises.length) {
       for (const [balise, contenu] of balises) {
         /* On cherche la balise sans présumer de son indentation : le bloc
@@ -2384,9 +2315,6 @@ ecrire('mj-form.html', pageMjForm());
    dans les résultats de recherche, et elle porte déjà noindex. */
 ecrire('espace-client.html', pageEspaceClient());
 
-console.log(`  — ${METIERS.length} pages métier`);
-METIERS.forEach(m => ecrire(`${m.slug}.html`, pageMetier(m)));
-
 console.log('  — realisation-couvreur-proximite-34.html');
 ecrire('realisation-couvreur-proximite-34.html', pageCouvreur());
 
@@ -2400,7 +2328,6 @@ const urls = [
   ['/work', 'monthly', '0.9'],
   ['/tarifs', 'monthly', '0.9'],
   ['/zone-intervention', 'monthly', '0.8'],
-  ['/studio', 'monthly', '0.7'],
   ['/contact', 'monthly', '0.8'],
   ['/realisation-couvreur-proximite-34', 'monthly', '0.8'],
   ['/outils-commercants', 'monthly', '0.7'],
@@ -2410,7 +2337,6 @@ const urls = [
   ['/guides/', 'monthly', '0.7'],
   ...GUIDES.map(g => [`/guides/${g.slug}`, 'yearly', '0.6']),
   ...SERVICES.map(s => [`/${s.slug}`, 'monthly', '0.8']),
-  ...METIERS.map(m => [`/${m.slug}`, 'monthly', '0.8']),
   ...SECTEURS.map(s => [`/${s.slug}`, 'monthly', '0.7']),
   ...VILLES.map(v => [`/${v.slug}`, 'monthly', v.niveau === 1 ? '0.8' : '0.6']),
   ['/mentions-legales', 'yearly', '0.3'],

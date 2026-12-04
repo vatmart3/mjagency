@@ -1,0 +1,94 @@
+/* =========================================================
+   MJ AGENCY — Les réalisations
+
+   Ce fichier alimente le bandeau défilant de /work. Une réalisation
+   ajoutée ici apparaît dans le bandeau ; rien d'autre à toucher.
+
+   POUR AJOUTER UN PROJET (site, charte graphique, logo…)
+   ------------------------------------------------------
+   1. Déposer l'image dans assets/img/realisations/, au format .webp,
+      en 16:10 (1040 × 650 px convient). Pour une charte graphique, une
+      planche qui montre le logo, les couleurs et les typographies.
+   2. Copier un bloc ci-dessous et remplir :
+        nom     le nom du client ou du projet
+        genre   ce qu'on a fait : « Site internet », « Identité de
+                marque », « Boutique en ligne »…
+        detail  une ligne : le métier et la commune
+        statut  'client'  un vrai client, projet livré
+                'maison'  un projet de l'agence pour elle-même
+                'demo'    un site de démonstration, sans client derrière
+        image   le chemin de l'image, SANS l'extension
+        alt     ce que montre l'image, pour qui ne la voit pas
+        lien    la page ou le site, ou null s'il n'y a rien à ouvrir
+
+   CE QUI EST INTERDIT DANS CE FICHIER
+   -----------------------------------
+   Inventer un client. Marquer « client » un site de démonstration. La
+   page annonce que tout ce qui s'y trouve est réellement en ligne et
+   que les démonstrations sont signalées : cette phrase n'a de valeur
+   que si elle est vraie.
+
+   `vignette` remplace `image` pour les trois projets dont le visuel
+   est dessiné en HTML (voir VIGNETTES dans build-pages.js). Dès qu'une
+   vraie capture existe, on met `image` et on retire `vignette`.
+   ========================================================= */
+'use strict';
+
+const REALISATIONS = [
+  {
+    cle: 'couvreur',
+    nom: 'Couvreur Proximité 34',
+    genre: 'Site internet',
+    detail: 'Couvreur zingueur à Frontignan',
+    statut: 'client',
+    image: '/assets/img/couvreur-bureau',
+    avif: true,
+    alt: 'Page d’accueil du site Couvreur Proximité 34, couvreur zingueur à Frontignan',
+    lien: '/realisation-couvreur-proximite-34',
+    action: 'Lire l’étude de cas'
+  },
+  {
+    cle: 'vatuone',
+    nom: 'Boucherie Vatuone',
+    genre: 'Programme de fidélité',
+    detail: 'Boucherie, carte de fidélité en ligne',
+    statut: 'client',
+    vignette: 'fidelite',
+    lien: 'https://boucherievatuonefidelite.fr',
+    action: 'Voir le site'
+  },
+  {
+    cle: 'mjform',
+    nom: 'MJ FORM',
+    genre: 'Site et espace stagiaire',
+    detail: 'Nos ateliers d’IA à Sète',
+    statut: 'maison',
+    image: '/assets/img/realisations/mjform',
+    alt: 'Page d’accueil du site MJ FORM, ateliers et formations IA à Sète',
+    lien: '/mj-form',
+    action: 'Découvrir MJ FORM'
+  },
+  {
+    cle: 'degrade',
+    nom: 'Dégradé',
+    genre: 'Site de démonstration',
+    detail: 'Barbier à Sète',
+    statut: 'demo',
+    vignette: 'barbier',
+    lien: null
+  },
+  {
+    cle: 'brume',
+    nom: 'Brume',
+    genre: 'Site de démonstration',
+    detail: 'Institut de soins à Balaruc',
+    statut: 'demo',
+    vignette: 'brume',
+    lien: null
+  }
+];
+
+/* Les libellés des trois statuts. Écrits une fois, ici. */
+const STATUTS = { client: 'Client', maison: 'Projet maison', demo: 'Démo' };
+
+module.exports = { REALISATIONS, STATUTS };

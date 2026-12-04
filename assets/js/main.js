@@ -192,109 +192,8 @@
     }));
   }
 
-  /* ---------------- Booking calendar ---------------- */
-  (function calendar() {
-    const cal = document.querySelector('[data-calendar]');
-    if (!cal) return;
-
-    const monthEl = cal.querySelector('.cal__month');
-    const grid = cal.querySelector('.cal__grid');
-    const slotsBox = document.querySelector('[data-slots]');
-    const slotGrid = slotsBox ? slotsBox.querySelector('.slots__grid') : null;
-    const sumDate = document.querySelector('[data-sum-date]');
-    const sumTime = document.querySelector('[data-sum-time]');
-    const fDate = document.querySelector('input[name="date"]');
-    const fTime = document.querySelector('input[name="time"]');
-
-    const DOW = ['Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam', 'Dim'];
-    const MONTHS = ['Janvier', 'Février', 'Mars', 'Avril', 'Mai', 'Juin',
-                    'Juillet', 'Août', 'Septembre', 'Octobre', 'Novembre', 'Décembre'];
-    const SLOTS = ['09:00', '10:30', '13:00', '14:30', '16:00', '17:30'];
-
-    const today = new Date(); today.setHours(0, 0, 0, 0);
-    const view = new Date(today.getFullYear(), today.getMonth(), 1);
-    let selected = null;
-
-    function render() {
-      monthEl.textContent = MONTHS[view.getMonth()] + ' ' + view.getFullYear();
-      grid.innerHTML = '';
-
-      DOW.forEach(d => {
-        const el = document.createElement('div');
-        el.className = 'cal__dow'; el.textContent = d;
-        grid.appendChild(el);
-      });
-
-      let first = new Date(view.getFullYear(), view.getMonth(), 1).getDay();
-      first = (first === 0) ? 6 : first - 1;              // semaine commençant lundi
-      for (let i = 0; i < first; i++) {
-        const el = document.createElement('div');
-        el.className = 'cal__day empty';
-        grid.appendChild(el);
-      }
-
-      const days = new Date(view.getFullYear(), view.getMonth() + 1, 0).getDate();
-      for (let d = 1; d <= days; d++) {
-        const date = new Date(view.getFullYear(), view.getMonth(), d);
-        const dow = date.getDay();
-        const cell = document.createElement('button');
-        cell.type = 'button';
-        cell.className = 'cal__day';
-        cell.textContent = d;
-
-        if (date < today || dow === 0 || dow === 6) {
-          cell.classList.add('disabled');
-          cell.disabled = true;
-        } else {
-          cell.classList.add('avail');
-          cell.setAttribute('data-cursor', 'Choisir');
-        }
-        if (selected && date.getTime() === selected.getTime()) cell.classList.add('selected');
-
-        cell.addEventListener('click', () => { selected = date; render(); buildSlots(date); });
-        grid.appendChild(cell);
-      }
-    }
-
-    function buildSlots(date) {
-      if (!slotGrid) return;
-      slotsBox.hidden = false;
-      slotGrid.innerHTML = '';
-
-      const label = date.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' });
-      if (sumDate) sumDate.textContent = label.charAt(0).toUpperCase() + label.slice(1);
-      if (sumTime) sumTime.textContent = '—';
-      if (fDate) fDate.value = date.toISOString().slice(0, 10);
-      if (fTime) fTime.value = '';
-
-      SLOTS.forEach((s, i) => {
-        const b = document.createElement('button');
-        b.type = 'button'; b.className = 'slot'; b.textContent = s;
-        b.setAttribute('data-cursor', 'Réserver');
-        if ((date.getDate() + i) % 5 === 0) { b.classList.add('disabled'); b.disabled = true; }
-        b.addEventListener('click', () => {
-          slotGrid.querySelectorAll('.slot').forEach(x => x.classList.remove('selected'));
-          b.classList.add('selected');
-          if (sumTime) sumTime.textContent = s;
-          if (fTime) fTime.value = s;
-        });
-        slotGrid.appendChild(b);
-      });
-    }
-
-    cal.querySelector('[data-prev]').addEventListener('click', () => {
-      const min = new Date(today.getFullYear(), today.getMonth(), 1);
-      if (view > min) { view.setMonth(view.getMonth() - 1); render(); }
-    });
-    cal.querySelector('[data-next]').addEventListener('click', () => {
-      view.setMonth(view.getMonth() + 1); render();
-    });
-
-    render();
-  })();
-
   /* =========================================================
-     FORMULAIRE DE RÉSERVATION
+     LES FORMULAIRES
 
      La demande part vers /api/contact — une fonction serverless du
      projet, qui la relaie à Resend. Aucune clé ne transite ici : c'est
@@ -308,47 +207,20 @@
   const POINT_ENVOI    = '/api/contact';
   const DESTINATAIRE   = 'mjagency.officiel@gmail.com';   // boîte qui reçoit, et repli mailto
 
-  document.querySelectorAll('form[data-demo]').forEach(form => {
+  /* LE FORMULAIRE DE CONTACT
 
-    /* Les pages services, villes et tarifs arrivent ici avec ?offre= ou
-       ?ville= : le visiteur a déjà dit ce qui l'intéresse, lui redemander
-       serait lui faire répéter. On ne sélectionne que si la valeur existe
-       vraiment dans la liste, sinon le champ reste vide. */
-    (function preremplir() {
-      let q;
-      try { q = new URLSearchParams(location.search); } catch (e) { return; }
-      [['offre', 'offre'], ['ville', 'ville']].forEach(([param, champ]) => {
-        const v = q.get(param);
-        if (!v) return;
-        const sel = form.querySelector(`select[name="${champ}"]`);
-        if (!sel) return;
-        const trouve = [...sel.options].find(o => o.value === v || o.textContent.trim() === v);
-        if (trouve) sel.value = trouve.value || trouve.textContent.trim();
-      });
+     Il demandait de choisir une date dans un calendrier, puis un
+     créneau, puis dix champs. Il en reste cinq : prénom, nom, email,
+     téléphone, message. Le calendrier et son code sont partis avec.
 
-      /* ?profil= vient du questionnaire de l'accueil. Il n'a pas de
-         champ à lui — en créer un pour quatre mots serait un champ de
-         plus à remplir. Il ouvre donc le message, et seulement s'il
-         est vide : on n'écrase jamais ce que quelqu'un a déjà tapé. */
-      const profils = {
-        commerce:     'Je tiens un commerce de proximité.',
-        artisan:      'Je suis artisan du bâtiment.',
-        restaurant:   'Je tiens un restaurant ou un café.',
-        independant:  'Je suis indépendant / en profession libérale.',
-        autre:        ''
-      };
-      const p = q.get('profil');
-      const phrase = p && Object.prototype.hasOwnProperty.call(profils, p) ? profils[p] : '';
-      if (!phrase) return;
-      const zone = form.querySelector('textarea[name="message"]');
-      if (!zone || zone.value.trim()) return;
-      const offre = q.get('offre');
-      zone.value = phrase + (offre ? ' Le questionnaire m\u2019a orienté vers la formule ' + offre + '.' : '');
-    })();
-
+     Écrire à quelqu'un ne devrait pas demander de prendre rendez-vous
+     avec lui. Et la demande de devis, qui est l'action principale du
+     site, a sa propre fenêtre, plus courte encore. */
+  document.querySelectorAll('form[data-message]').forEach(form => {
     const msg = form.querySelector('.form-msg');
     const btn = form.querySelector('button[type="submit"]');
     const btnTexte = btn ? btn.innerHTML : '';
+    const val = n => ((form.querySelector(`[name="${n}"]`) || {}).value || '').trim();
 
     function afficher(texte, etat, html) {
       if (!msg) return;
@@ -357,49 +229,32 @@
       if (html) msg.innerHTML = html; else msg.textContent = texte;
     }
 
-    function champs() {
-      const val = n => (form.querySelector(`[name="${n}"]`) || {}).value || '';
-      const date = document.querySelector('[data-sum-date]');
-      const time = document.querySelector('[data-sum-time]');
-      return {
-        nom: val('name'), email: val('email'), societe: val('company'),
-        telephone: val('telephone'), offre: val('offre'), ville: val('ville'),
-        delai: val('delai'), budget: val('budget'), message: val('message'),
-        date: date ? date.textContent : '', heure: time ? time.textContent : ''
-      };
-    }
-
-    function corpsTexte(c) {
-      return [
-        `Nom : ${c.nom}`,
-        `Email : ${c.email}`,
-        c.telephone ? `Téléphone : ${c.telephone}` : null,
-        c.societe ? `Société : ${c.societe}` : null,
-        c.offre ? `Offre : ${c.offre}` : null,
-        c.ville ? `Commune : ${c.ville}` : null,
-        c.budget ? `Budget : ${c.budget}` : null,
-        c.delai ? `Délai souhaité : ${c.delai}` : null,
-        `Rendez-vous souhaité : ${c.date} à ${c.heure}`,
-        '',
-        'Projet :',
-        c.message || '(non renseigné)'
-      ].filter(Boolean).join('\n');
-    }
+    /* Les anciennes adresses /contact?offre=… et ?ville=… existent
+       encore, comme secours des boutons de devis quand le script ne
+       tourne pas. Si quelqu'un arrive ici avec, on ouvre son message
+       par ce qu'il avait choisi — sans jamais écraser ce qu'il a tapé. */
+    try {
+      const q = new URLSearchParams(location.search);
+      const zone = form.querySelector('textarea[name="message"]');
+      const sujet = [q.get('offre'), q.get('ville')].filter(Boolean).join(', ');
+      if (zone && !zone.value.trim() && sujet) zone.value = 'Au sujet de ' + sujet + '.\n';
+    } catch (e) { /* adresse illisible : rien à préremplir */ }
 
     form.addEventListener('submit', async e => {
       e.preventDefault();
-
-      // Piège à robots : rempli, c'est un automate.
       const piege = form.querySelector('[name="site"]');
-      if (piege && piege.value) return;
+      if (piege && piege.value) return;                     // automate
 
-      const c = champs();
-      if (!c.heure || c.heure === '—') {
-        afficher('Choisissez une date et un créneau avant de confirmer.', 'erreur');
-        return;
+      const c = { prenom: val('prenom'), nom: val('nom'), email: val('email'),
+                  telephone: val('telephone'), message: val('message') };
+
+      for (const [champ, texte] of [['prenom', 'Indiquez votre prénom.'], ['nom', 'Indiquez votre nom.']]) {
+        if (!c[champ]) { afficher(texte, 'erreur'); form.querySelector(`[name="${champ}"]`).focus(); return; }
       }
-
-      const sujet = `Demande de rendez-vous — ${c.nom} (${c.date} ${c.heure})`;
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(c.email)) {
+        afficher('Vérifiez votre adresse email.', 'erreur'); form.querySelector('[name="email"]').focus(); return;
+      }
+      if (!c.message) { afficher('Écrivez votre message.', 'erreur'); form.querySelector('[name="message"]').focus(); return; }
 
       if (btn) { btn.disabled = true; btn.textContent = 'Envoi…'; }
       afficher('Envoi en cours…', 'info');
@@ -408,39 +263,35 @@
         const rep = await fetch(POINT_ENVOI, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-          body: JSON.stringify({
-            nom: c.nom, email: c.email, societe: c.societe,
-            telephone: c.telephone, offre: c.offre, ville: c.ville, delai: c.delai,
-            budget: c.budget, message: c.message,
-            date: c.date, heure: c.heure,
-            site: (piege && piege.value) || ''   // le piège est vérifié aussi côté serveur
-          })
+          body: JSON.stringify({ type: 'message', ...c, site: '' })
         });
         const data = await rep.json().catch(() => ({}));
         if (!rep.ok || !data.ok) {
-          // Une réponse sans JSON exploitable veut presque toujours dire que
-          // la route n'a pas été déployée : on le nomme, plutôt que de laisser
-          // toutes les pannes se ressembler.
           const err = new Error(data.error || `HTTP ${rep.status}`);
           err.code = data.code || (rep.status === 404 ? 'ROUTE-ABSENTE' : 'HTTP-' + rep.status);
           throw err;
         }
-
-        afficher(`Merci ${c.nom} — votre demande pour le ${c.date} à ${c.heure} est bien partie. Nous confirmons par email sous 24 h.`, 'ok');
+        afficher(`Merci ${c.prenom}, votre message est bien parti. Nous vous répondons sous 24 h.`, 'ok');
         form.reset();
       } catch (err) {
-        // On ne prétend jamais que c'est envoyé : on donne une porte de sortie,
-        // avec la demande déjà rédigée pour que rien ne soit à ressaisir. Le
-        // code sert à nommer la panne sans avoir à ouvrir les journaux.
-        const lien = `mailto:${DESTINATAIRE}?subject=${encodeURIComponent(sujet)}&body=${encodeURIComponent(corpsTexte(c))}`;
+        /* On ne prétend jamais que c'est envoyé : on donne une porte de
+           sortie, avec le message déjà rédigé pour que rien ne soit à
+           ressaisir. Le numéro est lu dans la page, pas réécrit ici. */
+        const corps = [`Prénom : ${c.prenom}`, `Nom : ${c.nom}`, `Email : ${c.email}`,
+          c.telephone ? `Téléphone : ${c.telephone}` : null, '', c.message].filter(v => v !== null).join('\n');
+        const lien = `mailto:${DESTINATAIRE}?subject=${encodeURIComponent('Message — ' + c.prenom + ' ' + c.nom)}` +
+          `&body=${encodeURIComponent(corps)}`;
+        const tel = document.querySelector('a[href^="tel:"]');
+        const telAff = tel ? ((tel.textContent.match(/[\d ][\d .]{8,}/) || [''])[0].trim() || 'téléphone') : '';
         const code = err.code || 'RESEAU';
         afficher(null, 'erreur',
-          `L'envoi a échoué. <a href="${lien}">Envoyez-la depuis votre messagerie</a> ` +
-          `— tout est déjà rempli — ou appelez le <a href="tel:+33611718368">06 11 71 83 68</a>. ` +
-          `<small class="form-msg__ref">réf. ${code}</small>`);
-        console.warn('Formulaire :', code, err);
+          `L'envoi a échoué. <a href="${lien}">Envoyez-le depuis votre messagerie</a>, tout est déjà rempli` +
+          (tel ? `, ou appelez le <a href="${tel.getAttribute('href')}">${telAff}</a>` : '') +
+          `. <small class="form-msg__ref">réf. ${code}</small>`);
+        console.warn('Contact :', code, err);
       } finally {
         if (btn) { btn.disabled = false; btn.innerHTML = btnTexte; }
+        if (msg && msg.classList.contains('form-msg--erreur') && btn) btn.focus({ preventScroll: true });
       }
     });
   });
@@ -524,7 +375,7 @@
         const code = err.code || 'RESEAU';
         dire(null, 'erreur',
           "L'envoi a échoué. <a href=\"" + lien + "\">Envoyez-la depuis votre messagerie</a> "
-          + '— tout est déjà rempli — ou appelez le <a href="tel:+33611718368">06 11 71 83 68</a>. '
+          + '— tout est déjà rempli — ou appelez le <a href="tel:+33647571370">06 47 57 13 70</a>. '
           + '<small class="form-msg__ref">réf. ' + code + '</small>');
         console.warn('Accès espace projet :', code, err);
       } finally {
@@ -782,51 +633,82 @@
     });
   })();
 
-  /* ---------------- Bandeau d'avis ----------------
+  /* ---------------- Bandeaux défilants ----------------
+     Le bandeau des réalisations, et tout autre [data-ruban] de la page.
+
      On duplique la liste pour que le raccord soit invisible, et on mesure
      la largeur réelle d'un exemplaire plus une gouttière : c'est de cette
      distance exacte que la piste doit glisser. Un pourcentage serait faux
      d'une demi-gouttière et le raccord sauterait à chaque tour.
 
-     La durée se déduit de la distance, pas l'inverse : ajouter un avis
-     allonge le bandeau sans accélérer la lecture. */
-  (function ruban() {
-    const boite = document.querySelector('[data-ruban]');
-    if (!boite) return;
-    const defile = boite.querySelector('.ruban__defile');
-    const piste  = boite.querySelector('.ruban__piste');
-    if (!defile || !piste || !piste.children.length) return;
+     UN DOUBLON NE SUFFIT PAS TOUJOURS. Cinq vignettes font 2 300 px ; sur
+     un écran de 2 560 px, la piste et son unique copie laissent un trou
+     à droite en fin de tour. On ajoute donc autant de copies qu'il en
+     faut pour couvrir la largeur de l'écran, et on recompte au
+     redimensionnement.
 
-    const VITESSE = 55;                      // pixels par seconde
+     La durée se déduit de la distance, pas l'inverse : ajouter une
+     vignette allonge le bandeau sans l'accélérer.
 
-    if (reduced) {
-      // Pas de duplication : on lirait deux fois les mêmes avis, et le
-      // doublon serait annoncé aux lecteurs d'écran.
-      defile.style.animation = 'none';
-      return;
-    }
+     Un contenu qui bouge tout seul plus de cinq secondes doit pouvoir
+     être arrêté (WCAG 2.2.2). Le survol et le focus le font déjà, mais
+     ni l'un ni l'autre n'existe au doigt : d'où le bouton
+     [data-ruban-pause], cherché dans la section du bandeau. */
+  (function rubans() {
+    document.querySelectorAll('[data-ruban]').forEach(boite => {
+      const defile = boite.querySelector('.ruban__defile');
+      const piste  = boite.querySelector('.ruban__piste');
+      if (!defile || !piste || !piste.children.length) return;
 
-    const copie = piste.cloneNode(true);
-    copie.setAttribute('aria-hidden', 'true');
-    // Le doublon n'est là que pour l'œil : il ne doit pas être atteignable
-    // au clavier, sinon la tabulation traverse deux fois les mêmes liens.
-    copie.querySelectorAll('a, button').forEach(n => n.setAttribute('tabindex', '-1'));
-    defile.appendChild(copie);
+      const VITESSE = +boite.dataset.vitesse || 55;       // pixels par seconde
+      const bouton = (boite.closest('section') || document).querySelector('[data-ruban-pause]');
 
-    function mesurer() {
-      const gouttiere = parseFloat(getComputedStyle(defile).columnGap) || 0;
-      const d = piste.getBoundingClientRect().width + gouttiere;
-      if (!d) return;
-      defile.style.setProperty('--decalage', d.toFixed(2) + 'px');
-      defile.style.setProperty('--duree', (d / VITESSE).toFixed(2) + 's');
-    }
-    mesurer();
+      if (reduced) {
+        // Pas de duplication : on lirait deux fois la même chose, et le
+        // doublon serait annoncé aux lecteurs d'écran. Le bandeau devient
+        // une rangée que l'on fait défiler soi-même, et le bouton de pause
+        // n'a plus rien à arrêter.
+        defile.style.animation = 'none';
+        if (bouton) bouton.hidden = true;
+        return;
+      }
 
-    // Les largeurs bougent au redimensionnement et quand la police système
-    // remplace celle du rendu initial : on remesure dans les deux cas.
-    let t = null;
-    addEventListener('resize', () => { clearTimeout(t); t = setTimeout(mesurer, 150); }, { passive: true });
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(mesurer);
+      function copier() {
+        const copie = piste.cloneNode(true);
+        copie.setAttribute('aria-hidden', 'true');
+        // Le doublon n'est là que pour l'œil : il ne doit pas être atteignable
+        // au clavier, sinon la tabulation traverse deux fois les mêmes liens.
+        copie.querySelectorAll('a, button').forEach(n => n.setAttribute('tabindex', '-1'));
+        copie.querySelectorAll('[id]').forEach(n => n.removeAttribute('id'));
+        defile.appendChild(copie);
+      }
+
+      function mesurer() {
+        const gouttiere = parseFloat(getComputedStyle(defile).columnGap) || 0;
+        const d = piste.getBoundingClientRect().width + gouttiere;
+        if (!d) return;
+        const voulues = Math.max(1, Math.ceil(innerWidth / d));
+        while (defile.children.length - 1 < voulues) copier();
+        defile.style.setProperty('--decalage', d.toFixed(2) + 'px');
+        defile.style.setProperty('--duree', (d / VITESSE).toFixed(2) + 's');
+      }
+      mesurer();
+
+      // Les largeurs bougent au redimensionnement et quand la police système
+      // remplace celle du rendu initial : on remesure dans les deux cas.
+      let t = null;
+      addEventListener('resize', () => { clearTimeout(t); t = setTimeout(mesurer, 150); }, { passive: true });
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(mesurer);
+
+      if (bouton) {
+        const libelle = bouton.querySelector('[data-ruban-libelle]') || bouton;
+        bouton.addEventListener('click', () => {
+          const arrete = boite.classList.toggle('est-arrete');
+          bouton.setAttribute('aria-pressed', arrete ? 'true' : 'false');
+          libelle.textContent = arrete ? 'Relancer le défilement' : 'Arrêter le défilement';
+        });
+      }
+    });
   })();
 
   (function revelerTitres() {
@@ -1982,6 +1864,9 @@
 
     pilules.forEach(p => p.addEventListener('click', ev => {
       ev.preventDefault();
+      /* L'entrée « Assistant » du menu mobile : le menu se referme
+         d'abord, sinon le panneau s'ouvrirait derrière lui. */
+      if (p.closest('.mobile-menu') && typeof closeMenu === 'function') closeMenu();
       if (ouvert()) fermer(true); else ouvrir(p);
     }));
     fermerB.addEventListener('click', () => fermer(true));
@@ -2312,7 +2197,7 @@
         btn.disabled = false; btn.innerHTML = avant;
         if (msg) {
           msg.classList.add('show', 'form-msg--erreur');
-          msg.textContent = 'L’envoi n’a pas abouti. Appelez-nous au 06 11 71 83 68, ' +
+          msg.textContent = 'L’envoi n’a pas abouti. Appelez-nous au 06 47 57 13 70, ' +
                             'ou écrivez à mjagency.officiel@gmail.com.';
         }
       }

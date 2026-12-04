@@ -20,6 +20,15 @@ const OFFRES = [
     pour: "Vous démarrez, ou vous n'avez encore rien en ligne.",
     resume: "Une page, mais une vraie. Tout ce qu'un client cherche avant d'appeler.",
     delai: '2 à 3 semaines',
+    /* La version courte, pour la carte. Quatre lignes tirées de la liste
+       « inclus » juste en dessous, sans rien y ajouter : la carte résume,
+       le détail complet reste sur /tarifs#compris. */
+    court: [
+      "Une page sur mesure",
+      "Nom de domaine et e-mail professionnel",
+      "Fiche Google Business",
+      "Hébergement de la première année"
+    ],
     inclus: [
       "Une page sur mesure, dessinée pour votre activité — pas un modèle recoloré",
       "Votre nom de domaine réservé et configuré",
@@ -38,6 +47,12 @@ const OFFRES = [
     pour: "Vous avez plusieurs prestations, ou plusieurs communes à couvrir.",
     resume: "Cinq à huit pages, une par chose que vous vendez. C'est ce qui vous fait sortir sur Google.",
     delai: '3 à 4 semaines',
+    court: [
+      "5 à 8 pages sur mesure",
+      "Une page par prestation et par commune",
+      "Textes rédigés à partir d'un entretien",
+      "Tout ce que contient Essentiel"
+    ],
     inclus: [
       "5 à 8 pages sur mesure, structurées pour le référencement local",
       "Une page par prestation et par commune importante",
@@ -56,6 +71,12 @@ const OFFRES = [
     pour: "Vous voulez vendre en ligne, livrer ou faire retirer sur place.",
     resume: "Une boutique qui vous appartient, sans commission sur vos ventes.",
     delai: '6 à 8 semaines',
+    court: [
+      "Boutique et fiches produits sur mesure",
+      "Paiement en ligne, sans commission",
+      "Livraison, retrait en magasin, ou les deux",
+      "Tout ce que contient Vitrine"
+    ],
     inclus: [
       "Boutique en ligne sur mesure, catalogue et fiches produits",
       "Paiement en ligne sécurisé, sans commission prélevée par nous",
@@ -75,6 +96,12 @@ const OFFRES = [
     pour: "Vous préférez étaler la dépense plutôt que de sortir la somme d'un coup.",
     resume: "Aucun frais de mise en service. Au bout de 24 mois, le site est à vous.",
     delai: 'identique à la formule choisie',
+    court: [
+      "Aucun frais au démarrage",
+      "Hébergement, domaine et entretien compris",
+      "Corrections et petites évolutions comprises",
+      "Le site vous appartient au bout de 24 mois"
+    ],
     inclus: [
       "Aucun frais au démarrage",
       "Le site, l'hébergement, le nom de domaine et l'entretien compris",
@@ -126,24 +153,57 @@ const REASSURANCE = [
    "Le site vous appartient. Vous partez avec les fichiers, le domaine et les accès, quand vous voulez."]
 ];
 
-/* LES LIGNES DU DEVIS
+/* =========================================================
+   TOUS LES TARIFS, RANGÉS PAR FAMILLE
 
-   Les trois engagements ci-dessus, redits sous la forme où un client
-   les lira vraiment : des lignes sur un devis. Un libellé, une valeur.
+   C'est ce que lit le sélecteur à pastilles de /tarifs. Il ne contient
+   AUCUN prix : chaque ligne désigne une offre ou une option par sa clé,
+   et le prix affiché est celui de la fiche d'origine, plus haut dans ce
+   fichier. Un tarif ne peut donc pas exister en deux exemplaires.
 
-   Ces six lignes ne disent RIEN de plus que REASSURANCE — chacune en
-   découpe un morceau. C'est voulu, et c'est la règle pour en ajouter :
-   une ligne n'a sa place ici que si la phrase correspondante figure
-   déjà plus haut, c'est-à-dire si elle est vraie pour toutes les
-   formules. « Engagement : aucun » n'y est pas, par exemple, parce que
-   l'abonnement engage un an. */
-const LIGNES_DEVIS = [
-  ['Devis', 'gratuit'],
-  ['Réponse', 'sous 24 h'],
-  ['Prix', 'ferme, écrit après le premier échange'],
-  ['Règlement', 'en 2 ou 3 fois, une facture à chaque versement'],
-  ['Prélèvement automatique', 'aucun'],
-  ['Le site, le domaine, les accès', 'à vous']
+   Une ligne dont la fiche a `prix: null` s'affiche « sur devis » — on
+   ne devine pas un tarif. Le jour où le prix est renseigné plus haut,
+   la ligne le reprend toute seule.
+
+   `page` est le lien vers la page qui détaille la prestation, quand
+   elle existe. Pas de page, pas de lien.
+   ========================================================= */
+const FAMILLES = [
+  { cle: 'sites', nom: 'Sites internet',
+    intro: "Trois formules, et le prix d'une page de plus.",
+    lignes: [
+      { offre: 'essentiel', page: '/creation-site-vitrine' },
+      { offre: 'vitrine', page: '/creation-site-vitrine' },
+      { offre: 'boutique', page: '/creation-boutique-en-ligne' },
+      { option: 'page-sup' }
+    ] },
+  { cle: 'mensuel', nom: 'Abonnement',
+    intro: "Le même site, payé au mois plutôt qu'en une fois.",
+    lignes: [
+      { offre: 'abonnement' },
+      { option: 'entretien' }
+    ] },
+  { cle: 'marque', nom: 'Identité de marque',
+    intro: "Le logo et tout ce qui va avec.",
+    lignes: [
+      { option: 'identite', page: '/identite-de-marque' }
+    ] },
+  { cle: 'visibilite', nom: 'Référencement',
+    intro: "Pour qu'on vous trouve sur Google, dans votre commune.",
+    lignes: [
+      { option: 'seo-local', page: '/referencement-local' }
+    ] },
+  { cle: 'commerce', nom: 'Outils commerçants',
+    intro: "Deux objets posés près de la caisse.",
+    lignes: [
+      { option: 'nfc-avis', page: '/outils-commercants#avis' },
+      { option: 'fidelite', page: '/outils-commercants#fidelite' }
+    ] },
+  { cle: 'sur-mesure', nom: 'Sur mesure',
+    intro: "Quand le besoin sort du cadre.",
+    lignes: [
+      { surMesure: true }
+    ] }
 ];
 
-module.exports = { OFFRES, OPTIONS, SUR_MESURE, REASSURANCE, LIGNES_DEVIS };
+module.exports = { OFFRES, OPTIONS, SUR_MESURE, REASSURANCE, FAMILLES };
