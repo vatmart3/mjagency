@@ -780,7 +780,7 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 /* ---------- Zone d'intervention ---------- */
 .zone{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s4)}
 .zone__title{font-size:var(--t-petit);font-weight:600;color:var(--black);margin-bottom:var(--s2)}
-.towns{list-style:none;display:flex;flex-wrap:wrap;gap:var(--s1)}
+.towns{list-style:none;display:flex;flex-wrap:wrap;gap:10px}   /* 8 px : deux rangs de pastilles se touchaient presque */
 .towns li{font-size:var(--t-petit);color:var(--dark-gray);background:var(--light-gray);border-radius:980px;padding:8px 16px;transition:background .2s}
 .towns li a{display:block;margin:-8px -16px;padding:8px 16px;color:inherit}
 .zone__note{margin-top:var(--s2);font-size:var(--t-petit);color:var(--gray)}
@@ -3328,7 +3328,7 @@ main > section:first-of-type .rs > *{
 
 /* ---------- La rangée de pastilles ---------- */
 .pastilles{
-  display:flex;flex-wrap:wrap;align-items:center;gap:9px;
+  display:flex;flex-wrap:wrap;align-items:center;gap:12px;
   margin-top:var(--s6);
 }
 .pastilles__t{
@@ -5042,7 +5042,7 @@ main > section:first-of-type .rs > *{
 @media (max-width:560px){
   .rech{
     height:auto;flex-wrap:wrap;border-radius:20px;
-    padding:0 6px 6px;row-gap:0;column-gap:10px;
+    padding:0 6px 6px;row-gap:4px;column-gap:10px;
   }
   .rech__i{margin-left:10px}
   .rech__q{flex:1 1 60%;padding:17px 8px 17px 0}
@@ -5266,6 +5266,12 @@ main > section:first-of-type .rs > *{
   border:1px solid rgba(255,255,255,.14);
 }
 .prix5 .ong5{display:flex;width:max-content;max-width:100%}
+/* L'écart entre le sélecteur et les cartes. Il n'y en avait AUCUN : le
+   bas du sélecteur touchait le haut de la carte du milieu, à 0 px. Du
+   temps des cartes claires, l'étiquette de remise dépassait de 11 px
+   au-dessus d'elles et donnait l'illusion d'un espace ; les cartes
+   sombres n'ont plus rien qui dépasse, et le défaut est apparu. */
+.prix5__p{margin-top:var(--s4)}
 .ong5__b{
   appearance:none;border:0;cursor:pointer;background:none;
   padding:11px 22px;border-radius:var(--pilule);
@@ -5484,7 +5490,7 @@ main > section:first-of-type .rs > *{
   font-size:13px;line-height:1.5;color:#4D5864;
 }
 @media (max-width:720px){
-  .tf__o{justify-content:flex-start;gap:8px}
+  .tf__o{justify-content:flex-start;gap:10px}
   .tf__b{padding:10px 16px;font-size:14.5px}
   /* Le prix passe sous le nom, l'action sous le prix : trois colonnes
      ne tiennent pas dans 340 px sans que le texte touche le prix. */
@@ -6019,7 +6025,7 @@ main > section:first-of-type .rs > *{
    même bouton. */
 @media (max-width:900px){
   .assec__h{grid-template-columns:1fr}
-  .abl{flex-direction:column;align-items:stretch;min-height:0;gap:8px}
+  .abl{flex-direction:column;align-items:stretch;min-height:0;gap:12px}
   /* flex:none, et c'est le correctif d'un vrai défaut. Les barres
      héritaient de « flex:1 1 0 » : dans une rangée, cela les rend
      égales en largeur ; dans une colonne sans hauteur fixée, une base
@@ -6174,7 +6180,15 @@ main > section:first-of-type .rs > *{
 .cc__x{grid-column:1 / -1;max-width:60ch}
 .cc__g{border:0;margin:0 0 var(--s4);padding:0}
 .cc__l{padding:0;margin:0 0 12px;font-family:var(--titre);font-size:16px;font-weight:700}
-.cc__m{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.cc__m{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+/* Les champs de la carte cadeau étaient empilés à 0 px les uns des
+   autres, et leur fond presque blanc sur une page blanche ne laissait
+   voir aucun contour : trois champs se lisaient comme trois lignes de
+   texte. Ce formulaire n'a pas la classe .form, qui porte l'écart
+   partout ailleurs. Un écart entre les champs, et un contour. */
+.cc__g .field + .field{margin-top:12px}
+.cc__f .field input,.cc__f .field textarea{border-color:rgba(10,37,64,.24);background:#FFFFFF}
+.cc__f .field input:focus,.cc__f .field textarea:focus{border-color:var(--violet-btn)}
 .cc__mb{
   appearance:none;cursor:pointer;min-height:44px;padding:0 18px;
   border-radius:var(--pilule);border:1px solid rgba(10,37,64,.2);
@@ -6184,7 +6198,7 @@ main > section:first-of-type .rs > *{
 }
 .cc__mb:hover{border-color:var(--violet-btn)}
 .cc__mb.est-pris{background:var(--violet-btn);border-color:var(--violet-btn);color:#FFFFFF}
-.cc__n{margin:0;font-size:13px;line-height:1.5;color:#4D5864}
+.cc__n{margin:10px 0 0;font-size:13px;line-height:1.5;color:#4D5864}
 .cc__ok{width:100%;justify-content:center}
 
 .cc__ap{position:sticky;top:calc(118px + var(--bandeau-h,0px))}
