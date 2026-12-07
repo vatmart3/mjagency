@@ -603,6 +603,116 @@ ${PIEDS_DE_PAGE}`;
 }
 
 /* =========================================================
+   SERVICES — TOUT CE QU'ON FAIT, SUR UNE PAGE
+
+   C'est la page vers laquelle mène « Services » dans le menu. Elle ne
+   dit rien qui ne soit déjà dit ailleurs : chaque ligne reprend le nom
+   d'une page service ou d'une option de contenu/offres.js, son prix
+   quand il existe (« sur devis » sinon, jamais un prix deviné), et
+   mène à la page qui en parle en détail.
+
+   Une liste en lignes plutôt qu'une grille de cartes : on la lit de
+   haut en bas comme une carte de restaurant, le prix aligné à droite.
+   ========================================================= */
+function pageServices() {
+  const url = `${SITE}/services`;
+  const svc = slug => SERVICES.find(x => x.slug === slug);
+  const prixDe = s => {
+    const p = s.offre ? offreParCle[s.offre] : s.optionCle ? optionParCle[s.optionCle] : null;
+    return p && prixConnu(p) ? prixTexte(p) : '';
+  };
+  const LIGNES = {
+    'creation-site-vitrine':     'Dire qui vous êtes, ce que vous faites, et pourquoi vous choisir.',
+    'creation-boutique-en-ligne':'Vendre en ligne sans commission sur chaque commande.',
+    'refonte-site-internet':     'Reprendre votre site sans perdre vos adresses ni votre référencement.',
+    'referencement-local':       'Sortir quand on cherche votre métier près de chez vous.',
+    'fiche-google-business':     'L’encadré que Google montre avant votre site.',
+    'identite-de-marque':        'Un logo, des couleurs, et de quoi tenir dans le temps.'
+  };
+  const ICO = {
+    'creation-site-vitrine': 'vitrine', 'creation-boutique-en-ligne': 'boutique',
+    'refonte-site-internet': 'refonte', 'referencement-local': 'local',
+    'fiche-google-business': 'fiche', 'identite-de-marque': 'marque'
+  };
+  const deService = slug => { const s = svc(slug); return { href: `/${slug}.html`, ico: ICO[slug], nom: s.nom.replace(/^Création de /, '').replace(/^./, c => c.toUpperCase()), ligne: LIGNES[slug], prix: prixDe(s) }; };
+  const opt = cle => optionParCle[cle];
+  const abo = offreParCle.abonnement;
+
+  const GROUPES = [
+    ['Votre site internet', 'On le dessine pour votre activité, il vous appartient.', [
+      deService('creation-site-vitrine'),
+      deService('creation-boutique-en-ligne'),
+      deService('refonte-site-internet'),
+      abo ? { href: '/tarifs.html#abonnement', ico: 'tarif', nom: 'Site en abonnement', ligne: 'Sans frais de départ, et le site est à vous au bout de 24 mois.', prix: prixTexte(abo) } : null
+    ]],
+    ['Être trouvé sur Google', 'Ce que voient les gens qui cherchent votre métier à côté de chez eux.', [
+      deService('referencement-local'),
+      deService('fiche-google-business')
+    ]],
+    ['Votre image', 'Qu’on vous reconnaisse, sur la vitrine comme sur l’écran.', [
+      deService('identite-de-marque')
+    ]],
+    ['Faire revenir vos clients', 'Des outils simples, posés au comptoir.', [
+      { href: '/outils-commercants.html#avis', ico: 'nfc', nom: opt('nfc-avis').nom.replace(/'/g, '’'), ligne: 'Le client approche son téléphone, l’avis s’ouvre.', prix: prixConnu(opt('nfc-avis')) ? prixTexte(opt('nfc-avis')) : 'Sur devis' },
+      { href: '/outils-commercants.html#fidelite', ico: 'fidelite', nom: opt('fidelite').nom.replace(/'/g, '’'), ligne: 'Des tampons sur le téléphone, sans carton qui se perd.', prix: prixConnu(opt('fidelite')) ? prixTexte(opt('fidelite')) : 'Sur devis' }
+    ]],
+    ['Aller plus loin', 'Quand le besoin sort du cadre, ou que vous voulez apprendre.', [
+      { href: '/contact.html', ico: 'code', nom: SUR_MESURE.nom, ligne: 'Réservation, espace client, connexion à votre caisse, site multilingue.', prix: 'Sur devis' },
+      { href: '/mj-form.html', ico: 'formation', nom: 'Formations IA — MJ FORM', ligne: 'Des ateliers à Sète pour se servir de l’IA dans son commerce.', prix: '' }
+    ]]
+  ];
+
+  let n = 0;
+  const ligne = l => {
+    n++;
+    return `        <li><a href="${l.href}" class="svl">
+          <span class="svl__n" aria-hidden="true">${String(n).padStart(2, '0')}</span>
+          <span class="svl__i" aria-hidden="true">${ICONES[l.ico] || ''}</span>
+          <span class="svl__x"><span class="svl__t">${l.nom}</span><span class="svl__d">${l.ligne}</span></span>
+          <span class="svl__p">${l.prix ? l.prix.replace(/^à partir de /, '<small>dès</small> ') : '<small>Voir</small>'}</span>
+          <span class="svl__f" aria-hidden="true">&#8594;</span>
+        </a></li>`;
+  };
+
+  const ld = {
+    '@context': 'https://schema.org', '@type': 'ItemList', name: 'Les services de MJ Agency',
+    itemListElement: GROUPES.flatMap(g => g[2]).filter(Boolean).map((l, i) => ({ '@type': 'ListItem', position: i + 1, name: brut(l.nom), url: `${SITE}${l.href.replace(/\.html/, '')}` }))
+  };
+
+  return tete({
+    url,
+    titre: 'Nos services — sites, Google, identité, outils | MJ Agency',
+    desc: "Tous les services de MJ Agency à Sète : site vitrine, boutique en ligne, refonte, référencement local, fiche Google, identité de marque, cartes NFC et fidélité. Prix affichés.",
+    ld: [ld, crumbLd([['Accueil', `${SITE}/`], ['Services', url]])]
+  }) + `
+<main class="wrap">
+
+  <section class="container" style="padding-top:clamp(130px,18vh,200px);padding-bottom:clamp(28px,4vw,48px)">
+${filAriane([['Accueil', '/'], ['Services', null]])}
+    <div class="stack">
+      <span class="eyebrow reveal">Nos services</span>
+      <h1 class="display reveal">Tout ce qu’on fait,<br>et à quel prix.</h1>
+      <p class="lead reveal">Un site, être trouvé sur Google, une image qui vous ressemble, des outils pour faire revenir vos clients. Choisissez ce dont vous avez besoin, on vous dit le reste.</p>
+    </div>
+  </section>
+
+${GROUPES.map(([titre, sous, lignes], gi) => `  <section class="container svg-gr${gi ? ' sep' : ''}" aria-labelledby="svg-${gi}">
+    <div class="svg-gr__h reveal">
+      <h2 class="h3" id="svg-${gi}">${titre}</h2>
+      <p>${sous}</p>
+    </div>
+    <ul class="svl-l reveal">
+${lignes.filter(Boolean).map(ligne).join('\n')}
+    </ul>
+  </section>`).join('\n\n')}
+
+${bandeAppel('Vous ne savez pas<br>par où commencer&nbsp;?')}
+
+</main>
+${PIEDS_DE_PAGE}`;
+}
+
+/* =========================================================
    NOTRE MÉTHODE
 
    Rien d'inventé : les quatre étapes sont celles que décrit chaque
@@ -1914,77 +2024,98 @@ const VIGNETTES = {
               </div>`
 };
 
-function blocPortfolio() {
-  const visuel = r => {
+/* =========================================================
+   LES RÉALISATIONS EN ANNEAU 3D
+
+   Les projets sont posés sur un anneau vu de l'extérieur, incliné, qui
+   tourne tout seul : la carte du milieu est de face, celles des côtés
+   s'éloignent en courbe. Fond en dégradé des bleus de la maison.
+
+   Comment ça tourne : un seul élément animé (l'anneau, rotateY), les
+   cartes sont placées une fois pour toutes autour de lui. C'est une
+   transformation pure, que le navigateur confie à la carte graphique.
+   L'anneau s'arrête quand il sort de l'écran (main.js), au survol et au
+   clavier pour qu'on puisse cliquer, et avec le bouton « Arrêter ».
+   Mouvement réduit demandé par le système : pas d'anneau, une simple
+   rangée qu'on fait défiler.
+
+   Il faut au moins une dizaine de cartes pour fermer l'anneau : les
+   projets sont donc répétés, et les copies sont cachées aux lecteurs
+   d'écran et au clavier. On n'ajoute aucun projet pour faire nombre.
+   ========================================================= */
+function blocAnneau({ niveau = 'h2', accueil = false } = {}) {
+  const N_MIN = 10;
+  const tours = Math.max(1, Math.ceil(N_MIN / REALISATIONS.length));
+  const cartes = [];
+  for (let t = 0; t < tours; t++) REALISATIONS.forEach(r => cartes.push({ r, copie: t > 0 }));
+  const n = cartes.length;
+
+  const visuel = (r, copie) => {
     if (r.vignette) return VIGNETTES[r.vignette];
-    /* Les deux premières vignettes sont à l'écran dès l'arrivée : elles
-       ne sont pas en chargement différé, sinon elles apparaîtraient
-       après le texte. */
-    const tot = REALISATIONS.indexOf(r) < 2;
-    /* Deux tailles, et le navigateur choisit. La vignette fait 272 px
-       sur un téléphone et au plus 500 px sur un grand écran : `sizes`
-       le lui dit, pour qu'il n'aille pas chercher la grande par défaut.
-       Pas d'AVIF ici : sur un téléphone ralenti, son décodage coûtait
-       plus que ce que son poids faisait gagner — la première vignette
-       est le plus grand élément de l'écran, c'est elle qui fixe le LCP. */
-    return `<img src="${r.image}.webp"
-                   srcset="${r.image}-640.webp 640w, ${r.image}.webp 1040w"
-                   sizes="(max-width:800px) 272px, (max-width:1470px) 34vw, 500px"
-                   width="1040" height="650" ${tot ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" alt="${r.alt}">`;
+    return `<img src="${r.image}.webp" srcset="${r.image}-640.webp 640w, ${r.image}.webp 1040w"
+                   sizes="(max-width:700px) 72vw, 520px" width="1040" height="650" loading="lazy" decoding="async" alt="${copie ? '' : r.alt}">`;
   };
-
-  const vignette = r => {
+  const carte = ({ r, copie }, i) => {
     const externe = r.lien && /^https?:/.test(r.lien);
+    const cache = copie ? ' tabindex="-1"' : '';
     const ouvre = r.lien
-      ? `<a class="pf__a" href="${r.lien}"${externe ? ' target="_blank" rel="noopener"' : ''}>`
-      : `<div class="pf__a">`;
-    const ferme = r.lien ? '</a>' : '</div>';
-    return `          <li class="pf__i">
-            ${ouvre}
-              <div class="pf__v">
-              ${visuel(r)}
-              </div>
-              <div class="pf__x">
-                <span class="pf__n">${r.nom}</span>
-                <span class="pf__s pf__s--${r.statut}">${STATUTS[r.statut]}</span>
-                <span class="pf__g">${r.genre} &middot; ${r.detail}</span>
-                ${r.lien ? `<span class="pf__go">${r.action} <span class="arw" aria-hidden="true">${externe ? '&#8599;' : '&#8594;'}</span></span>` : ''}
-              </div>
-            ${ferme}
-          </li>`;
+      ? `<a class="pf3__a" href="${r.lien}"${externe ? ' target="_blank" rel="noopener"' : ''}${cache}>`
+      : `<div class="pf3__a">`;
+    return `        <li class="pf3__c" style="--i:${i}"${copie ? ' aria-hidden="true"' : ''}>
+          ${ouvre}
+            <div class="pf__v">
+              ${visuel(r, copie)}
+            </div>
+            <span class="pf3__l"><b>${r.nom}</b><span>${r.genre} &middot; ${STATUTS[r.statut]}</span></span>
+          ${r.lien ? '</a>' : '</div>'}
+        </li>`;
   };
 
-  return `  <section class="sur-nuit rea" aria-labelledby="rea-t">
-    <div class="container rea__h">
+  return `  <section class="pf3" aria-labelledby="pf3-t">
+    <div class="container pf3__h">
       <span class="eyebrow reveal">Réalisations</span>
-      <h1 class="display reveal" id="rea-t">Nos réalisations.</h1>
-      <p class="lead reveal">Tout ce qui défile ici est réellement en ligne. Les projets livrés à des clients, les nôtres, et les sites de démonstration, chacun signalé comme tel.</p>
+      <${niveau} class="${niveau === 'h1' ? 'display' : 'h2'} reveal" id="pf3-t">${accueil ? 'Ce qu’on a mis en ligne.' : 'Nos réalisations.'}</${niveau}>
+      <p class="lead reveal">Tout ce qui tourne ici est réellement en ligne&nbsp;: les projets livrés à des clients, les nôtres, et les sites de démonstration, chacun signalé comme tel.</p>
     </div>
 
-    <div class="ruban pf" data-ruban data-vitesse="46">
-      <div class="ruban__defile">
-        <ul class="ruban__piste">
-${REALISATIONS.map(vignette).join('\n')}
+    <div class="pf3__scene" data-pf3>
+      <div class="pf3__incl">
+        <ul class="pf3__anneau" style="--n:${n}" aria-label="Nos réalisations">
+${cartes.map(carte).join('\n')}
         </ul>
       </div>
     </div>
 
-    <div class="container rea__b">
-      <button type="button" class="pf__pause" data-ruban-pause aria-pressed="false">
+    <div class="container pf3__b">
+      <button type="button" class="pf3__pause" data-pf3-pause aria-pressed="false">
         <span class="pf__pi" aria-hidden="true"></span>
-        <span data-ruban-libelle>Arrêter le défilement</span>
+        <span data-pf3-libelle>Arrêter le défilement</span>
       </button>
+      ${accueil ? '<a href="/work.html" class="pf3__tout">Toutes nos réalisations <span class="arw" aria-hidden="true">&#8594;</span></a>' : ''}
     </div>
   </section>`;
 }
 
+function blocPortfolio() { return blocAnneau({ niveau: 'h1' }); }
+
+/* =========================================================
+   « À LIRE AVANT DE CHOISIR » : DES PANNEAUX QUI S'OUVRENT
+
+   Un panneau par guide, côte à côte. Celui qu'on survole ou qu'on
+   atteint au clavier s'élargit et montre son résumé ; les autres
+   gardent leur numéro et leur titre, lisibles à plat (pas de texte
+   tourné à 90°). Sur téléphone, ils sont empilés et tous ouverts.
+   ========================================================= */
 function blocRessourcesAccueil() {
-  const carte = g => `        <li class="rs">
-          <a href="/guides/${g.slug}">
-            <span class="rs__e">Guide · ${g.lecture}</span>
-            <span class="rs__t">${g.titre}</span>
-            <span class="rs__d">${g.resume}</span>
-            <span class="rs__f" aria-hidden="true">&#8599;</span>
+  const panneau = (g, i) => `        <li class="gx__i${i === 0 ? ' est-ouvert' : ''}">
+          <a href="/guides/${g.slug}" class="gx__a">
+            <span class="gx__n" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span>
+            <span class="gx__x">
+              <span class="gx__m">Guide · ${g.lecture} de lecture</span>
+              <span class="gx__t">${g.titre}</span>
+              <span class="gx__d">${g.resume}</span>
+              <span class="gx__f">Lire le guide <span class="arw" aria-hidden="true">&#8594;</span></span>
+            </span>
           </a>
         </li>`;
 
@@ -1996,9 +2127,61 @@ function blocRessourcesAccueil() {
       </div>
       <a href="/guides" class="btn">Tous les guides <span class="arw" aria-hidden="true">&#8594;</span></a>
     </div>
-    <ul class="rsl reveal">
-${GUIDES.map(carte).join('\n')}
+    <ul class="gx reveal" data-gx>
+${GUIDES.map(panneau).join('\n')}
     </ul>
+  </section>`;
+}
+
+/* =========================================================
+   « COMMENT ÇA SE PASSE » : LES QUATRE ÉTAPES À PARCOURIR
+
+   Des onglets (role="tablist") : la liste des étapes à gauche, le
+   détail de l'étape choisie à droite. Les étapes avancent seules
+   toutes les sept secondes, avec une barre qui montre le temps qui
+   reste, tant que la section est à l'écran et qu'on n'y touche pas.
+   Dès qu'on clique, qu'on survole ou qu'on navigue au clavier, c'est
+   le visiteur qui mène. Mouvement réduit : pas d'avance automatique.
+
+   Le texte est celui des pages services (ETAPES_BASE) ; la ligne
+   « À la fin » le résume, sans rien ajouter.
+   ========================================================= */
+function blocMethodeAccueil() {
+  const FIN = [
+    'Un prix ferme et écrit.',
+    'La structure du site, décidée ensemble.',
+    'Votre site, à voir sur une adresse privée.',
+    'Votre site en ligne, et vous savez le modifier.'
+  ];
+  const onglet = ([t], i) => `        <button type="button" class="mt__b${i === 0 ? ' est-actif' : ''}" role="tab" id="mt-b${i}" aria-controls="mt-p${i}" aria-selected="${i === 0}"${i === 0 ? '' : ' tabindex="-1"'}>
+          <span class="mt__no">0${i + 1}</span>
+          <span class="mt__nom">${t}</span>
+          <span class="mt__barre" aria-hidden="true"><span></span></span>
+        </button>`;
+  const panneau = ([t, d], i) => `        <div class="mt__p" role="tabpanel" id="mt-p${i}" aria-labelledby="mt-b${i}"${i === 0 ? '' : ' hidden'}>
+          <span class="mt__ico" aria-hidden="true">${ICONES[PICTOS_ETAPES[i]]}</span>
+          <span class="mt__etape">Étape ${i + 1} sur ${ETAPES_BASE.length}</span>
+          <h3 class="mt__t">${t}</h3>
+          <p class="mt__d">${d}</p>
+          <p class="mt__fin"><b>À la fin</b> ${FIN[i]}</p>
+        </div>`;
+
+  return `  <section class="mouv" aria-labelledby="mt-titre">
+    <div class="container pad-y sep">
+      <div class="sec-head reveal">
+        <span class="eyebrow">Comment ça se passe</span>
+        <h2 class="h2" id="mt-titre">Quatre étapes,<br>zéro surprise.</h2>
+        <p class="lead">Un devis clair, un calendrier annoncé, une équipe disponible. <a href="/methode">La méthode en détail</a></p>
+      </div>
+      <div class="mt reveal" data-mt>
+        <div class="mt__l" role="tablist" aria-label="Les quatre étapes">
+${ETAPES_BASE.map(onglet).join('\n')}
+        </div>
+        <div class="mt__droite">
+${ETAPES_BASE.map(panneau).join('\n')}
+        </div>
+      </div>
+    </div>
   </section>`;
 }
 
@@ -2323,7 +2506,7 @@ function recoller() {
 
     /* Deux sections de l'accueil sont remplies entre balises. */
     const balises = f === 'index.html'
-      ? [['PRIX', blocPrixAccueil()], ['QUIZ', blocQuestionnaire()], ['AUTRES', blocAutresAccueil()], ['ASSIST', blocAssistantAccueil()], ['RESS', blocRessourcesAccueil()], ['ZONE', blocZoneAccueil()], ['LD', blocLdAccueil()]]
+      ? [['PRIX', blocPrixAccueil()], ['QUIZ', blocQuestionnaire()], ['PF3', blocAnneau({ accueil: true })], ['METH', blocMethodeAccueil()], ['RESS', blocRessourcesAccueil()], ['ZONE', blocZoneAccueil()], ['LD', blocLdAccueil()]]
       : f === 'work.html' ? [['PORTF', blocPortfolio()], ['AVISW', blocAvisWork()]]
       : [];
     if (balises.length) {
@@ -2382,6 +2565,7 @@ SERVICES.forEach(s => ecrire(`${s.slug}.html`, pageService(s)));
 console.log('  — tarifs, outils-commercants, 404, mj-form, espace-client');
 ecrire('tarifs.html', pageTarifs());
 ecrire('methode.html', pageMethode());
+ecrire('services.html', pageServices());
 ecrire('boutique.html', pageBoutique());
 ecrire('carte-cadeau.html', pageCarteCadeau());
 ecrire('panier.html', pagePanier());
@@ -2416,6 +2600,7 @@ const urls = [
   ...SERVICES.map(s => [`/${s.slug}`, 'monthly', '0.8']),
   ...SECTEURS.map(s => [`/${s.slug}`, 'monthly', '0.7']),
   ...VILLES.map(v => [`/${v.slug}`, 'monthly', v.niveau === 1 ? '0.8' : '0.6']),
+  ['/services', 'monthly', '0.8'],
   ['/methode', 'monthly', '0.6'],
   ['/mentions-legales', 'yearly', '0.3'],
   ['/confidentialite', 'yearly', '0.3']

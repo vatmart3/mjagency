@@ -46,3 +46,15 @@ prendre la plus grande disponible en sachant ce qu'il prend.
 40 à 83 Ko selon la version — contre 115 à 255 Ko pour la photographie
 qu'elle remplace. Un dégradé lisse se compresse beaucoup mieux qu'un
 étal de figues. C'est autant de gagné sur le premier affichage.
+
+## port-phare (premier écran de l'accueil, depuis le 7 décembre 2026)
+
+- Fichier fourni par l'agence (2000 × 1333 px, JPEG qualité ~92).
+- Lieu : port de pêche avec phare de pierre. Les chalutiers portent
+  l'immatriculation « ML » (quartier maritime de Molfetta, Italie) :
+  ce n'est PAS Sète. Ne jamais la légender comme Sète.
+- Licence : à confirmer par l'agence (origine de la photo).
+- Variantes : port-phare-2000.webp (qualité 92), port-phare-1280.webp
+  (qualité 90). SSIM 0,994 avec l'original.
+- Pour un rendu parfaitement net sur les très grands écrans et les
+  téléphones en portrait, remplacer par l'original en 3000 px ou plus.

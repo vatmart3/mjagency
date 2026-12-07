@@ -2247,6 +2247,84 @@
   if (document.readyState === 'complete') boot();
   else addEventListener('load', boot);
 
+  /* ---------- Les étapes : onglets qui avancent seuls ----------
+     Avance toutes les sept secondes tant que la section est à l'écran
+     et que le visiteur n'y touche pas. Le premier clic, survol ou
+     appui clavier rend la main pour de bon. */
+  document.querySelectorAll('[data-mt]').forEach(bloc => {
+    const onglets = [...bloc.querySelectorAll('[role="tab"]')];
+    const panneaux = onglets.map(b => document.getElementById(b.getAttribute('aria-controls')));
+    const DUREE = 7000;
+    let actif = 0, minuteur = null, auto = !matchMedia('(prefers-reduced-motion: reduce)').matches, visible = false;
+    function montrer(i, focus) {
+      actif = (i + onglets.length) % onglets.length;
+      onglets.forEach((b, k) => {
+        const oui = k === actif;
+        b.classList.toggle('est-actif', oui);
+        b.setAttribute('aria-selected', String(oui));
+        b.tabIndex = oui ? 0 : -1;
+        panneaux[k].hidden = !oui;
+      });
+      if (focus) onglets[actif].focus();
+      /* Sur téléphone les étapes forment une bande qui défile : on y
+         amène l'étape active, sans faire bouger la page. */
+      const bande = onglets[actif].parentElement;
+      if (bande.scrollWidth > bande.clientWidth + 2) bande.scrollTo({ left: onglets[actif].offsetLeft - bande.offsetLeft - 8, behavior: 'smooth' });
+      relancer();
+    }
+    function relancer() {
+      clearTimeout(minuteur);
+      bloc.classList.remove('mt--avance');
+      if (!auto || !visible) return;
+      void bloc.offsetWidth;                   /* redémarre l'animation de la barre */
+      bloc.classList.add('mt--avance');
+      minuteur = setTimeout(() => montrer(actif + 1), DUREE);
+    }
+    const reprendreLaMain = () => { if (auto) { auto = false; relancer(); } };
+    bloc.style.setProperty('--mt-duree', DUREE / 1000 + 's');
+    onglets.forEach((b, i) => {
+      b.addEventListener('click', () => { reprendreLaMain(); montrer(i); });
+      b.addEventListener('keydown', e => {
+        const k = e.key === 'ArrowDown' || e.key === 'ArrowRight' ? 1 : e.key === 'ArrowUp' || e.key === 'ArrowLeft' ? -1 : 0;
+        if (e.key === 'Home' || e.key === 'End') { e.preventDefault(); reprendreLaMain(); montrer(e.key === 'Home' ? 0 : onglets.length - 1, true); }
+        else if (k) { e.preventDefault(); reprendreLaMain(); montrer(actif + k, true); }
+      });
+    });
+    bloc.addEventListener('pointerenter', reprendreLaMain);
+    bloc.addEventListener('focusin', reprendreLaMain);
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(e => { visible = e[0].isIntersecting; relancer(); }, { threshold: 0.35 }).observe(bloc);
+    }
+  });
+
+  /* ---------- Les guides : le panneau survolé s'ouvre ---------- */
+  document.querySelectorAll('[data-gx]').forEach(liste => {
+    const items = [...liste.children];
+    const ouvrir = li => items.forEach(x => x.classList.toggle('est-ouvert', x === li));
+    items.forEach(li => {
+      li.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') ouvrir(li); });
+      li.addEventListener('focusin', () => ouvrir(li));
+    });
+  });
+
+  /* ---------- L'anneau des réalisations ----------
+     Il tourne seul. On l'arrête quand il sort de l'écran (rien à
+     calculer pour personne), et le bouton l'arrête pour de bon : un
+     mouvement de plus de cinq secondes doit pouvoir être stoppé. */
+  document.querySelectorAll('.pf3').forEach(sec => {
+    const scene = sec.querySelector('[data-pf3]');
+    const bouton = sec.querySelector('[data-pf3-pause]');
+    const libelle = sec.querySelector('[data-pf3-libelle]');
+    if ('IntersectionObserver' in window && scene) {
+      new IntersectionObserver(e => sec.classList.toggle('pf3--vu', e[0].isIntersecting)).observe(scene);
+    } else sec.classList.add('pf3--vu');
+    if (bouton) bouton.addEventListener('click', () => {
+      const arrete = sec.classList.toggle('pf3--pause');
+      bouton.setAttribute('aria-pressed', String(arrete));
+      if (libelle) libelle.textContent = arrete ? 'Relancer le défilement' : 'Arrêter le défilement';
+    });
+  });
+
   /* ---------- La mesure d'audience ----------
      Combien de visites, quelles pages, d'où viennent les visiteurs, et
      combien cliquent sur « devis », « appeler » ou « écrire ».

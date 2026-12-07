@@ -57,7 +57,12 @@ const REALISATIONS = [
     detail: 'Boucherie, carte de fidélité en ligne',
     statut: 'client',
     vignette: 'fidelite',
-    lien: 'https://boucherievatuonefidelite.fr',
+    /* Le site du programme ne répond plus depuis décembre 2026 (sa base
+       de données a disparu). Plus de lien tant qu'il n'est pas réparé :
+       un visiteur qui clique sur une réalisation en panne en conclut
+       que nos sites tombent en panne. Remettre l'adresse ensuite :
+       https://boucherievatuonefidelite.fr — action « Voir le site ». */
+    lien: null,
     action: 'Voir le site'
   },
   {

@@ -48,6 +48,8 @@
 <link rel="preload" as="font" type="font/woff2" crossorigin
       href="/assets/fonts/dmsans-latin.woff2">
 <link rel="preload" href="/assets/fonts/dmsans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" type="image/webp" fetchpriority="high" media="(max-width: 700px) and (orientation: portrait)" href="/assets/img/hero/port-phare-portrait.webp">
+<link rel="preload" as="image" type="image/webp" fetchpriority="high" media="not all and (max-width: 700px) and (orientation: portrait)" imagesizes="(max-aspect-ratio: 3/2) 150vh, 100vw" imagesrcset="/assets/img/hero/port-phare-1280.webp 1280w, /assets/img/hero/port-phare-2000.webp 2000w">
 <link rel="stylesheet" href="/assets/css/style.min.css">
 
 <noscript><style>
@@ -115,118 +117,13 @@
 
   <nav class="nav__links" aria-label="Navigation principale">
 
-    <div class="nav__sous nav__sous--mega">
-      <button type="button" class="nav__sous-b" aria-expanded="false" aria-controls="mega-services">
-        Services <span class="nav__chev" aria-hidden="true"></span>
-      </button>
-      <div class="mega" id="mega-services">
-        <div class="mega__g">
-        <a href="/creation-site-vitrine" class="mega__c">
-          <span class="mega__i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.5" y="4" width="19" height="16" rx="2.5"/><path d="M2.5 8.5h19"/><circle cx="5.6" cy="6.2" r=".55" fill="currentColor"/><circle cx="7.9" cy="6.2" r=".55" fill="currentColor"/></svg></span>
-          <span class="mega__x">
-            <span class="mega__t">Site vitrine</span>
-            <span class="mega__d">Trois à six pages, en ligne en trois semaines.</span>
-          </span>
-        </a>
-        <a href="/creation-boutique-en-ligne" class="mega__c">
-          <span class="mega__i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 8h16l-1.2 11.2a1.6 1.6 0 0 1-1.6 1.4H6.8a1.6 1.6 0 0 1-1.6-1.4Z"/><path d="M8.6 10.6V7a3.4 3.4 0 0 1 6.8 0v3.6"/></svg></span>
-          <span class="mega__x">
-            <span class="mega__t">Boutique en ligne</span>
-            <span class="mega__d">Vendre en ligne sans commission sur chaque colis.</span>
-          </span>
-        </a>
-        <a href="/refonte-site-internet" class="mega__c">
-          <span class="mega__i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 11a8 8 0 0 0-13.6-5.1L3.5 8.5"/><path d="M3.5 4.3v4.2h4.2"/><path d="M4 13a8 8 0 0 0 13.6 5.1l2.9-2.6"/><path d="M20.5 19.7v-4.2h-4.2"/></svg></span>
-          <span class="mega__x">
-            <span class="mega__t">Refonte</span>
-            <span class="mega__d">Garder vos adresses et votre référencement.</span>
-          </span>
-        </a>
-        <a href="/referencement-local" class="mega__c">
-          <span class="mega__i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21.2s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z"/><circle cx="12" cy="10.1" r="2.6"/></svg></span>
-          <span class="mega__x">
-            <span class="mega__t">Référencement local</span>
-            <span class="mega__d">Apparaître quand on vous cherche à côté de chez vous.</span>
-          </span>
-        </a>
-        <a href="/fiche-google-business" class="mega__c">
-          <span class="mega__i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3.5" width="18" height="17" rx="3"/><path d="m12 8.2 1.5 3 3.3.5-2.4 2.3.6 3.3-3-1.6-3 1.6.6-3.3-2.4-2.3 3.3-.5Z"/></svg></span>
-          <span class="mega__x">
-            <span class="mega__t">Fiche Google</span>
-            <span class="mega__d">La fiche que Google montre avant votre site.</span>
-          </span>
-        </a>
-        <a href="/identite-de-marque" class="mega__c">
-          <span class="mega__i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="8.4" cy="8.4" r="4.9"/><circle cx="15.6" cy="15.6" r="4.9"/></svg></span>
-          <span class="mega__x">
-            <span class="mega__t">Identité de marque</span>
-            <span class="mega__d">Un logo, des couleurs, et de quoi tenir dans le temps.</span>
-          </span>
-        </a>
-        </div>
-        <div class="mega__pied">
-        <a href="/outils-commercants#avis" class="mega__c">
-          <span class="mega__i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.5" y="5.5" width="19" height="13" rx="2.5"/><rect x="5.5" y="9" width="4.5" height="3.6" rx="1"/><path d="M14.6 9.6a4 4 0 0 1 0 4.8M17.2 7.8a7 7 0 0 1 0 8.4"/></svg></span>
-          <span class="mega__x">
-            <span class="mega__t">Carte NFC d’avis Google</span>
-            <span class="mega__d">Le client approche son téléphone, l’avis s’ouvre.</span>
-          </span>
-        </a>
-        <a href="/outils-commercants#fidelite" class="mega__c">
-          <span class="mega__i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><circle cx="7" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="17" cy="12" r="1.5"/></svg></span>
-          <span class="mega__x">
-            <span class="mega__t">Carte de fidélité digitale <span class="badge-neuf">Nouveau</span></span>
-            <span class="mega__d">Dix tampons, sans carton qui se perd.</span>
-          </span>
-        </a>
-        </div>
-      </div>
-    </div>
-
-    <!-- Le menu « Solutions » et ses quatre pages métier ont été retirés
-         à la demande. Ce qu'ils disaient tient maintenant dans la
-         section « À chaque métier ses besoins » de l'accueil, vers
-         laquelle les anciennes adresses sont redirigées. -->
+    <!-- « Services » est une page, plus un menu déroulant : tous les
+         services y sont présentés, avec leur prix quand il existe.
+         « Ressources » a quitté la barre à la demande ; les guides, MJ
+         FORM et la zone restent dans le pied de page. -->
+    <a href="/services">Services</a>
     <a href="/work">Réalisations</a>
     <a href="/tarifs">Tarifs</a>
-
-    <div class="nav__sous nav__sous--mega">
-      <button type="button" class="nav__sous-b" aria-expanded="false" aria-controls="mega-ressources">
-        Ressources <span class="nav__chev" aria-hidden="true"></span>
-      </button>
-      <div class="mega mega--court" id="mega-ressources">
-        <div class="mega__g mega__g--2">
-        <a href="/guides" class="mega__c">
-          <span class="mega__i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 6.4S10 4.6 6.6 4.6c-1.4 0-2.4.3-3.1.6v13c.7-.3 1.7-.6 3.1-.6 3.4 0 5.4 1.8 5.4 1.8"/><path d="M12 6.4s2-1.8 5.4-1.8c1.4 0 2.4.3 3.1.6v13c-.7-.3-1.7-.6-3.1-.6-3.4 0-5.4 1.8-5.4 1.8"/><path d="M12 6.4v13"/></svg></span>
-          <span class="mega__x">
-            <span class="mega__t">Guides</span>
-            <span class="mega__d">Ce qu’il faut savoir avant de signer, écrit sans jargon.</span>
-          </span>
-        </a>
-        <a href="/mj-form" class="mega__c">
-          <span class="mega__i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4 2.8 8.4 12 12.8l9.2-4.4L12 4Z"/><path d="M6.4 10.5v4.9c0 1.6 2.5 2.9 5.6 2.9s5.6-1.3 5.6-2.9v-4.9"/><path d="M21.2 8.4v5.2"/></svg></span>
-          <span class="mega__x">
-            <span class="mega__t">Formations IA — MJ FORM</span>
-            <span class="mega__d">Des ateliers IA à Sète, pour s’en servir vraiment.</span>
-          </span>
-        </a>
-        <a href="/zone-intervention" class="mega__c">
-          <span class="mega__i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 6.6 6-2.2 6 2.2 6-2.2v12.9l-6 2.2-6-2.2-6 2.2Z"/><path d="M9 4.4v12.9M15 6.6v12.9"/></svg></span>
-          <span class="mega__x">
-            <span class="mega__t">Zone d’intervention</span>
-            <span class="mega__d">Les communes où l’on se déplace, et jusqu’où.</span>
-          </span>
-        </a>
-        <a href="/index#carte-cadeau" class="mega__c">
-          <span class="mega__i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.8" y="9.2" width="18.4" height="11.4" rx="2"/><path d="M2.8 13.4h18.4M12 9.2v11.4"/><path d="M12 9.2S10.6 4 8.2 4a2.2 2.2 0 0 0 0 5.2Z"/><path d="M12 9.2S13.4 4 15.8 4a2.2 2.2 0 0 1 0 5.2Z"/></svg></span>
-          <span class="mega__x">
-            <span class="mega__t">Carte cadeau</span>
-            <span class="mega__d">Offrir un audit, ou le site entier.</span>
-          </span>
-        </a>
-        </div>
-      </div>
-    </div>
 
     <!-- « Le studio » : page retirée. « Contact » : il est dans le pied
          de page, et chaque écran porte déjà le bouton de devis. -->
@@ -267,34 +164,10 @@
 </header>
 
 <nav class="mobile-menu" aria-label="Menu mobile">
-  <a href="/work" class="mobile-menu__l"><small>01</small>Réalisations</a>
-  <a href="/tarifs" class="mobile-menu__l"><small>02</small>Tarifs</a>
-
-  <details class="mobile-menu__pli">
-    <summary><small>03</small>Services <span class="mobile-menu__chev" aria-hidden="true"></span></summary>
-    <div class="mobile-menu__sous">
-      <a href="/creation-site-vitrine">Site vitrine</a>
-      <a href="/creation-boutique-en-ligne">Boutique en ligne</a>
-      <a href="/refonte-site-internet">Refonte</a>
-      <a href="/referencement-local">Référencement local</a>
-      <a href="/fiche-google-business">Fiche Google</a>
-      <a href="/identite-de-marque">Identité de marque</a>
-      <a href="/outils-commercants#avis">Carte NFC d’avis Google</a>
-      <a href="/outils-commercants#fidelite">Carte de fidélité digitale</a>
-    </div>
-  </details>
-
-  <details class="mobile-menu__pli">
-    <summary><small>04</small>Ressources <span class="mobile-menu__chev" aria-hidden="true"></span></summary>
-    <div class="mobile-menu__sous">
-      <a href="/guides">Guides</a>
-      <a href="/mj-form">Formations IA — MJ FORM</a>
-      <a href="/zone-intervention">Zone d’intervention</a>
-      <a href="/index#carte-cadeau">Carte cadeau</a>
-    </div>
-  </details>
-
-  <a href="/espace-client" class="mobile-menu__l"><small>05</small>Espace client</a>
+  <a href="/services" class="mobile-menu__l"><small>01</small>Services</a>
+  <a href="/work" class="mobile-menu__l"><small>02</small>Réalisations</a>
+  <a href="/tarifs" class="mobile-menu__l"><small>03</small>Tarifs</a>
+  <a href="/espace-client" class="mobile-menu__l"><small>04</small>Espace client</a>
 
   <a href="tel:+33647571370" class="mobile-menu__tel">06 47 57 13 70</a>
   <a href="/boutique" class="mobile-menu__a">Boutique</a>
@@ -308,105 +181,66 @@
 
 <main class="wrap">
 
-  <!-- HERO -->
-  <!-- Le hero est un bloc PLEINE LARGEUR sur fond vert nuit, aux coins
-       bas franchement arrondis. C'est la signature de la mise en page de
-       référence : le premier écran est un aplat sombre qui s'arrête en
-       courbe, et la page claire commence dessous. -->
   <!-- =============================================================
-       S3 · LE PREMIER ÉCRAN
+       LE PREMIER ÉCRAN : LA PHOTO EN PLEIN ÉCRAN
        =============================================================
-       Plus de photographie ici : le fond est le vert nuit de la
-       maison, traversé par un halo violet qui monte du bas. Le choix
-       vient du client, qui a tranché entre les deux.
+       La photo occupe tout l'écran sous la barre d'offre ; le menu est
+       posé dessus, transparent et en blanc, et redevient la barre
+       blanche dès qu'on défile (classe nav--descendu, posée par
+       main.js). Mise en page reprise d'un grand éditeur de sites : un
+       très grand titre à gauche, un seul bouton, et trois repères en
+       bas d'écran.
 
-       L'illustration du port n'est pas perdue pour autant : elle a
-       repris sa place plus bas, dans la section qui parle du
-       territoire — là où une image de lieu a un sens.
+       LA PHOTO
+       Fournie par l'agence. Ce n'est PAS une vue de Sète : les
+       chalutiers sont immatriculés « ML », le quartier maritime de
+       Molfetta, en Italie. Aucun texte ne la présente donc comme Sète
+       ni comme un lieu précis. Voir assets/img/hero/SOURCES.md.
+       Servie sans perte visible : le JPEG d'origine (2000 px) tel quel,
+       et deux WebP de même définition à qualité 92 et 90 (indice de
+       similarité 0,994 avec l'original).
 
-       Le titre est en 84 px au maximum et non 96 : mesuré, à 96 px la
-       troisième ligne poussait la pastille hors de l'écran sur un
-       portable de 900 px de haut. Un titre qu'on ne peut pas lire en
-       entier n'est pas un grand titre.
-
-       Ce qui a quitté le premier écran : les trois gages et le lien
-       vers les avis. Ils n'ont pas disparu, ils ont rejoint le bandeau
-       de confiance juste en dessous, qui est fait pour ça. Le premier
-       écran ne porte plus qu'une promesse, un prix et deux boutons.
+       LES TROIS REPÈRES DU BAS
+       Ce sont des faits déjà écrits ailleurs sur le site (contenu/
+       offres.js, REASSURANCE) : le prix d'entrée, le délai de réponse
+       et le paiement en plusieurs fois. Pas de compteur de clients ni
+       de note inventée.
        ============================================================= -->
-  <!-- =============================================================
-       LE PREMIER ÉCRAN : L'OFFRE, ET RIEN D'AUTRE
-       =============================================================
-       Le client a demandé qu'il n'y ait « presque pas de titre » :
-       la remise en très grand, et on défile.
+  <section class="hp" aria-labelledby="hp-t">
+    <picture class="hp__img">
+      <source type="image/webp" media="(max-width: 700px) and (orientation: portrait)" srcset="/assets/img/hero/port-phare-portrait.webp 900w" sizes="100vw">
+      <source type="image/webp" sizes="(max-aspect-ratio: 3/2) 150vh, 100vw"
+              srcset="/assets/img/hero/port-phare-1280.webp 1280w, /assets/img/hero/port-phare-2000.webp 2000w">
+      <img src="/assets/img/hero/port-phare.jpg" width="2000" height="1333" fetchpriority="high" decoding="async"
+           alt="Port de pêche au lever du jour, un phare de pierre et des chalutiers à quai">
+    </picture>
+    <div class="hp__voile" aria-hidden="true"></div>
 
-       Ce qui reste, et pourquoi :
+    <div class="hp__in container">
+      <a href="/tarifs#offres" class="hp__offre" data-hp-offre hidden>
+        <span class="hp__offre-e">Offre de fin d’année</span>
+        <span class="hp__offre-t">Jusqu’à &#8722;30&nbsp;% sur la création de votre site</span>
+        <span class="hp__offre-c" aria-hidden="true">jusqu’à &#8722;30&nbsp;%</span>
+        <span class="hp__offre-f">jusqu’au 31&nbsp;décembre</span>
+      </a>
+      <script>/* La pastille suit la barre d'offre : même date, et elle disparaît avec elle. */(function(){var p=document.querySelector('[data-hp-offre]'),b=document.getElementById('annonce');if(!p||!b)return;var f=Date.parse(b.getAttribute('data-fin')||'');if(f&&f<Date.now())return;p.hidden=false})();</script>
 
-       — un H1. Il en faut un, et il doit porter les mots qu'on tape
-         pour nous trouver. Il est donc là, mais petit : c'est le
-         chiffre qui occupe l'écran, pas la phrase. Le H1 CONTIENT le
-         chiffre — « Création de site internet à Sète » et « −30 % »
-         sont deux parties du même titre, pas deux éléments voisins.
-         Un moteur lit la phrase entière, l'œil ne voit que le nombre.
-
-       — le compte à rebours. Il était dans la barre du haut ; il
-         descend ici, où il a du sens, et reste là-haut pour les
-         autres pages.
-
-       — un indice de défilement. Un écran qui ne contient qu'un
-         chiffre ne dit pas qu'il y a une suite.
-
-       CE QUI N'EST PAS ÉCRIT « BLACK FRIDAY », ET POURQUOI
-       Le Black Friday 2026 était le 27 novembre. Nous sommes en
-       décembre, et l'offre du site court jusqu'au 31. Garder
-       l'étiquette après coup est précisément ce que la répression des
-       fraudes regarde sur les opérations de ce type. Le traitement
-       graphique est celui qui était demandé ; le mot est celui qui est
-       vrai, et il vient de contenu/chrome.js.
-       ============================================================= -->
-  <section class="hero-bloc sur-nuit hero-nuit hero-offre">
-    <div class="hero-halo" aria-hidden="true"></div>
-
-    <div class="hero container">
-    <div class="hero__txt">
-      <h1 class="ho">
-        <span class="ho__k">Création de site internet à Sète et dans l’Hérault</span>
-        <span class="ho__sur" data-remise>Offre de fin d’année</span>
-        <span class="ho__n" data-remise>&#8722;30&nbsp;%</span>
-      </h1>
-
-      <p class="ho__d" data-remise>sur la création de votre site,<br>jusqu’au 31&nbsp;décembre</p>
-
-      <!-- Le compte à rebours. Rempli par le script depuis la même
-           date que la barre du haut : une seule source, donc jamais
-           deux dates différentes sur le même écran. -->
-      <p class="ho__cd" data-compte-hero hidden aria-live="off"></p>
-      <script>/* Rempli avant le premier affichage : ouvert plus tard par main.js, il poussait tout le bas du premier écran. */(function(){var h=document.querySelector('[data-compte-hero]'),b=document.getElementById('annonce');if(!h||!b||b.hidden)return;var f=Date.parse(b.getAttribute('data-fin')||''),n=Math.floor((f-Date.now())/60000);if(!(n>0))return;h.innerHTML='<b>'+Math.floor(n/1440)+'</b><span>j</span><b>'+Math.floor(n%1440/60)+'</b><span>h</span><b>'+(n%60)+'</b><span>min</span><span>restants</span>';h.hidden=false})();</script>
-
-      <div class="hero__actions">
-        <!-- UNE action, pas deux. Il y avait ici « Profiter de l'offre »,
-             qui emmenait sur la page des tarifs, et « Demander mon audit
-             gratuit », qui ouvrait une fenêtre : deux boutons de même
-             poids, deux vocabulaires, et le premier éloignait le
-             visiteur de l'endroit où il venait de se décider. Le bouton
-             ouvre maintenant la demande de devis sur place ; les prix
-             sont juste dessous, et le second lien y descend. -->
-        <button type="button" class="btn btn--glow" data-devis>Demander mon devis gratuit</button>
-        <a href="#prix" class="btn">Voir les formules</a>
+      <h1 class="hp__t" id="hp-t">Des sites internet qui font venir vos clients.</h1>
+      <p class="hp__d">Agence web à Sète. On crée votre site, on vous rend visible sur Google, et le site vous appartient.</p>
+      <div class="hp__a">
+        <button type="button" class="hp__btn" data-devis>Demander mon devis gratuit</button>
       </div>
-
-      <p class="ho__f">Agence web à Sète · Prix annoncé avant de commencer · Un seul interlocuteur</p>
-    </div>
+      <p class="hp__n">Réponse sous 24&nbsp;h. Sans engagement.</p>
     </div>
 
-    <!-- Le nom accessible CONTIENT le texte visible. Première version :
-         « Voir la suite de la page » pour un lien qui affiche « Les
-         formules » — exactement la faute corrigée la veille sur le lien
-         Connexion. Quelqu'un qui pilote à la voix dit ce qu'il lit. -->
-    <a href="#prix" class="ho__plus" aria-label="Les formules, plus bas dans la page">
-      <span class="ho__plus-t">Les formules</span>
-      <span class="ho__plus-f" aria-hidden="true"></span>
-    </a>
+    <div class="hp__bas container">
+      <ul class="hp__faits">
+        <li><b>dès 690&nbsp;€</b><span>un site sur mesure, prix écrit avant de commencer</span></li>
+        <li><b>24&nbsp;h</b><span>pour recevoir votre devis gratuit</span></li>
+        <li><b>2 ou 3 fois</b><span>pour payer, sans prélèvement automatique</span></li>
+      </ul>
+      <p class="hp__ou">Installés au 54 rue Marceau, à Sète. On se déplace dans tout l’Hérault.</p>
+    </div>
   </section>
 
   <!-- PRIX — bloc généré par build-pages.js, ne pas éditer à la main -->
@@ -817,63 +651,6 @@
     </div>
   </section>
 
-  <!-- OUTILS : CARROUSEL
-       Quatre cartes, flèches + glissement au doigt + clavier. Le
-       défilement natif fait le travail (scroll-snap) : pas de
-       bibliothèque, pas de hauteur calculée en JavaScript, et ça
-       fonctionne même si le script ne se charge pas — on glisse.
-
-       Ce sont quatre choses qui existent vraiment. Le brief demandait
-       « Agents IA » ; il n'y a pas de page ni d'offre d'agents IA dans
-       le projet, et on n'annonce pas un service qu'on ne vend pas. La
-       carte cadeau prend sa place : elle existe, elle est demandée, et
-       elle revient ici hors saison. -->
-  <section class="container pad-y sep" id="outils" aria-labelledby="outils-t">
-    <div class="sec-head sec-head--rang reveal">
-      <div>
-        <span class="eyebrow">Pour les commerces</span>
-        <h2 class="h2" id="outils-t">Nos outils pour faire<br>revenir vos clients.</h2>
-      </div>
-      <div class="carrou__fleches">
-        <button type="button" class="carrou__f" data-carrou="-1" aria-label="Carte précédente">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.5 5-7 7 7 7"/></svg>
-        </button>
-        <button type="button" class="carrou__f" data-carrou="1" aria-label="Carte suivante">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9.5 5 7 7-7 7"/></svg>
-        </button>
-      </div>
-    </div>
-
-    <div class="carrou reveal">
-      <ul class="carrou__p" tabindex="0" aria-label="Nos outils, liste glissante">
-        <li class="outil-c">
-          <span class="outil-c__i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.5" y="5.5" width="19" height="13" rx="2.5"/><rect x="5.5" y="9" width="4.5" height="3.6" rx="1"/><path d="M14.6 9.6a4 4 0 0 1 0 4.8M17.2 7.8a7 7 0 0 1 0 8.4"/></svg></span>
-          <h3 class="outil-c__t">Carte NFC d’avis Google</h3>
-          <p class="outil-c__d">Posée près de la caisse. Le client approche son téléphone, votre page d’avis s’ouvre. Dix secondes, pas de recherche.</p>
-          <a href="/outils-commercants#avis" class="link-t">Voir la carte <span class="arw" aria-hidden="true">&#8599;</span></a>
-        </li>
-        <li class="outil-c">
-          <span class="outil-c__i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><circle cx="7" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="17" cy="12" r="1.5"/></svg></span>
-          <h3 class="outil-c__t">Carte de fidélité digitale <span class="badge-neuf">Nouveau</span></h3>
-          <p class="outil-c__d">Dix tampons sur le téléphone, rien à installer. Le carton qui se perd au fond d’un sac, c’est fini.</p>
-          <a href="/outils-commercants#fidelite" class="link-t">Voir la carte <span class="arw" aria-hidden="true">&#8599;</span></a>
-        </li>
-        <li class="outil-c">
-          <span class="outil-c__i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.8" y="9.2" width="18.4" height="11.4" rx="2"/><path d="M2.8 13.4h18.4M12 9.2v11.4"/><path d="M12 9.2S10.6 4 8.2 4a2.2 2.2 0 0 0 0 5.2Z"/><path d="M12 9.2S13.4 4 15.8 4a2.2 2.2 0 0 1 0 5.2Z"/></svg></span>
-<h3 class="outil-c__t" id="carte-cadeau">Carte cadeau</h3>
-          <p class="outil-c__d">Offrir un audit, ou le site entier. Pour l’associé qui repousse depuis deux ans, ou le parent qui vient d’ouvrir.</p>
-          <a href="#carte-cadeau" class="link-t">Offrir une carte <span class="arw" aria-hidden="true">&#8599;</span></a>
-        </li>
-        <li class="outil-c">
-          <span class="outil-c__i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4 2.8 8.4 12 12.8l9.2-4.4L12 4Z"/><path d="M6.4 10.5v4.9c0 1.6 2.5 2.9 5.6 2.9s5.6-1.3 5.6-2.9v-4.9"/><path d="M21.2 8.4v5.2"/></svg></span>
-          <h3 class="outil-c__t">Formations IA — MJ FORM</h3>
-          <p class="outil-c__d">Des ateliers à Sète pour s’en servir vraiment dans son commerce, pas pour en parler.</p>
-          <a href="/mj-form" class="link-t">Voir les ateliers <span class="arw" aria-hidden="true">&#8599;</span></a>
-        </li>
-      </ul>
-    </div>
-  </section>
-
   <!-- QUIZ — bloc généré par build-pages.js, ne pas éditer à la main -->
   <section class="container quest" aria-labelledby="quest-t">
     <div class="quest__b reveal">
@@ -1051,237 +828,254 @@
     </div>
   </section>
 
-  <!-- ÉTUDES DE CAS
-       La charte demande « chiffre clé en gros ([RÉSULTAT RÉEL]) ». Il
-       n'existe aucun résultat mesuré dans le projet : le seul nombre
-       qu'on trouve sur la page couvreur est « 30 pages », qui décrit le
-       livrable et non son effet. Un « +180 % de demandes » inventé est
-       la chose la plus facile à écrire et la plus coûteuse à défendre.
+  <!-- PF3 — bloc généré par build-pages.js, ne pas éditer à la main -->
+  <section class="pf3" aria-labelledby="pf3-t">
+    <div class="container pf3__h">
+      <span class="eyebrow reveal">Réalisations</span>
+      <h2 class="h2 reveal" id="pf3-t">Ce qu’on a mis en ligne.</h2>
+      <p class="lead reveal">Tout ce qui tourne ici est réellement en ligne&nbsp;: les projets livrés à des clients, les nôtres, et les sites de démonstration, chacun signalé comme tel.</p>
+    </div>
 
-       Les cartes portent donc ce qui est vrai — le métier, la commune,
-       ce qui a été livré — et l'emplacement du chiffre attend le vôtre.
-       TODO: remplacer <span class="cas__todo"> par <b class="cas__n">
-       quand vous aurez un chiffre mesuré (appels, devis, position
-       Google, panier moyen — n'importe lequel, du moment qu'il est
-       relevé et pas estimé). -->
-  <section class="mouv" aria-labelledby="cas-t">
-    <div class="container pad-y">
-      <div class="sec-head sec-head--rang reveal">
-        <div>
-          <span class="eyebrow">Études de cas</span>
-          <h2 class="h2" id="cas-t">Ce qu’on a livré,<br>et pour qui.</h2>
-        </div>
-        <a href="/work" class="btn">Toutes les réalisations <span class="arw" aria-hidden="true">&#8599;</span></a>
-      </div>
-
-      <div class="cas">
-        <a href="/realisation-couvreur-proximite-34" class="cas__c reveal">
-          <span class="cas__viz cas__viz--couvreur" aria-hidden="true">
-            <img src="/assets/img/couvreur-bureau.webp" width="640" height="400" loading="lazy" decoding="async" alt="">
-          </span>
-          <span class="cas__e">Étude de cas</span>
-          <span class="cas__t">Couvreur Proximité&nbsp;34</span>
-          <!-- L'emplacement du chiffre clé. Il était rempli par une
-               étiquette « TODO : chiffre clé » — qui s'affichait aux
-               visiteurs, sur la page d'accueil, en production. Un
-               pense-bête destiné à l'agence n'a rien à faire dans la
-               page : il est maintenant dans ce commentaire, invisible
-               au visiteur et toujours là pour nous.
-               TODO: <b class="cas__n">+ xx %</b><span class="cas__nl">ce que
-               le chiffre mesure</span> — un chiffre RELEVÉ, pas estimé. -->
-          <span class="cas__d">Couvreur zingueur à Frontignan. Trente pages, une par commune d’intervention, et un formulaire de devis qui arrive sur le téléphone.</span>
-        </a>
-
-        <a href="https://boucherievatuonefidelite.fr" target="_blank" rel="noopener" class="cas__c reveal">
-          <span class="cas__viz" aria-hidden="true">
-            <span class="fid-mini">
-              <span class="fid-mini__t">Carte de fidélité</span>
-              <span class="fid-mini__p"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><u></u><u></u><u></u></span>
-              <span class="fid-mini__b"><em></em></span>
-            </span>
-          </span>
-          <span class="cas__e">Étude de cas</span>
-          <span class="cas__t">Boucherie Vatuone</span>
-          <!-- L'emplacement du chiffre clé. Il était rempli par une
-               étiquette « TODO : chiffre clé » — qui s'affichait aux
-               visiteurs, sur la page d'accueil, en production. Un
-               pense-bête destiné à l'agence n'a rien à faire dans la
-               page : il est maintenant dans ce commentaire, invisible
-               au visiteur et toujours là pour nous.
-               TODO: <b class="cas__n">+ xx %</b><span class="cas__nl">ce que
-               le chiffre mesure</span> — un chiffre RELEVÉ, pas estimé. -->
-          <span class="cas__d">Programme de fidélité en ligne, sans application à installer. Le client scanne, le compteur monte, la récompense tombe toute seule.</span>
-        </a>
-
-        <a href="/work" class="cas__c cas__c--plus reveal">
-          <span class="cas__viz cas__viz--plus" aria-hidden="true">
-            <span class="plus-m"><i></i><i></i><i></i><i></i></span>
-            <span class="plus-n">+</span>
-          </span>
-          <span class="cas__e">La suite</span>
-          <span class="cas__t">Les projets en cours</span>
-          <span class="cas__d">Deux sites de démonstration et les chantiers du moment. On met la page à jour à chaque livraison.</span>
-          <span class="link-t">Voir la page <span class="arw" aria-hidden="true">&#8599;</span></span>
-        </a>
+    <div class="pf3__scene" data-pf3>
+      <div class="pf3__incl">
+        <ul class="pf3__anneau" style="--n:10" aria-label="Nos réalisations">
+        <li class="pf3__c" style="--i:0">
+          <a class="pf3__a" href="/realisation-couvreur-proximite-34">
+            <div class="pf__v">
+              <img src="/assets/img/realisations/couvreur.webp" srcset="/assets/img/realisations/couvreur-640.webp 640w, /assets/img/realisations/couvreur.webp 1040w"
+                   sizes="(max-width:700px) 72vw, 520px" width="1040" height="650" loading="lazy" decoding="async" alt="Page d’accueil du site Couvreur Proximité 34, couvreur zingueur à Frontignan">
+            </div>
+            <span class="pf3__l"><b>Couvreur Proximité 34</b><span>Site internet &middot; Client</span></span>
+          </a>
+        </li>
+        <li class="pf3__c" style="--i:1">
+          <div class="pf3__a">
+            <div class="pf__v">
+              <div class="ph ph-fidelite"></div>
+              <div class="fid" aria-hidden="true">
+                <div class="fid__tete">
+                  <span class="fid__nom">Carte de fidélité</span>
+                  <span class="fid__compte">7 / 10</span>
+                </div>
+                <div class="fid__tampons">
+                  <i class="plein"></i><i class="plein"></i><i class="plein"></i><i class="plein"></i>
+                  <i class="plein"></i><i class="plein"></i><i class="plein"></i><i></i><i></i><i></i>
+                </div>
+                <div class="fid__pied"><span></span></div>
+              </div>
+            </div>
+            <span class="pf3__l"><b>Boucherie Vatuone</b><span>Programme de fidélité &middot; Client</span></span>
+          </div>
+        </li>
+        <li class="pf3__c" style="--i:2">
+          <a class="pf3__a" href="/mj-form">
+            <div class="pf__v">
+              <img src="/assets/img/realisations/mjform.webp" srcset="/assets/img/realisations/mjform-640.webp 640w, /assets/img/realisations/mjform.webp 1040w"
+                   sizes="(max-width:700px) 72vw, 520px" width="1040" height="650" loading="lazy" decoding="async" alt="Page d’accueil du site MJ FORM, ateliers et formations IA à Sète">
+            </div>
+            <span class="pf3__l"><b>MJ FORM</b><span>Site et espace stagiaire &middot; Projet maison</span></span>
+          </a>
+        </li>
+        <li class="pf3__c" style="--i:3">
+          <div class="pf3__a">
+            <div class="pf__v">
+              <div class="ph ph-barbier"></div>
+              <div class="barb" aria-hidden="true">
+                <div class="barb__enseigne"><i></i></div>
+                <div class="barb__carte">
+                  <div class="barb__tete">
+                    <span class="barb__nom">Dégradé</span>
+                    <span class="barb__lieu">Sète</span>
+                  </div>
+                  <div class="barb__ligne"><em>Dégradé américain</em><b>28 €</b></div>
+                  <div class="barb__ligne"><em>Barbe au coupe-chou</em><b>22 €</b></div>
+                  <div class="barb__creneaux">
+                    <span>9:30</span><span class="pris">10:15</span><span class="libre">11:00</span><span>14:00</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <span class="pf3__l"><b>Dégradé</b><span>Site de démonstration &middot; Démo</span></span>
+          </div>
+        </li>
+        <li class="pf3__c" style="--i:4">
+          <div class="pf3__a">
+            <div class="pf__v">
+              <div class="ph ph-brume"></div>
+              <div class="brm" aria-hidden="true">
+                <div class="brm__goutte"></div>
+                <div class="brm__carte">
+                  <div class="brm__tete">
+                    <span class="brm__nom">Brume</span>
+                    <span class="brm__lieu">Balaruc</span>
+                  </div>
+                  <div class="brm__ligne"><em>Soin visage éclat</em><b>60 min</b></div>
+                  <div class="brm__ligne"><em>Rituel corps signature</em><b>90 min</b></div>
+                  <div class="brm__duo">Cabine duo</div>
+                </div>
+              </div>
+            </div>
+            <span class="pf3__l"><b>Brume</b><span>Site de démonstration &middot; Démo</span></span>
+          </div>
+        </li>
+        <li class="pf3__c" style="--i:5" aria-hidden="true">
+          <a class="pf3__a" href="/realisation-couvreur-proximite-34" tabindex="-1">
+            <div class="pf__v">
+              <img src="/assets/img/realisations/couvreur.webp" srcset="/assets/img/realisations/couvreur-640.webp 640w, /assets/img/realisations/couvreur.webp 1040w"
+                   sizes="(max-width:700px) 72vw, 520px" width="1040" height="650" loading="lazy" decoding="async" alt="">
+            </div>
+            <span class="pf3__l"><b>Couvreur Proximité 34</b><span>Site internet &middot; Client</span></span>
+          </a>
+        </li>
+        <li class="pf3__c" style="--i:6" aria-hidden="true">
+          <div class="pf3__a">
+            <div class="pf__v">
+              <div class="ph ph-fidelite"></div>
+              <div class="fid" aria-hidden="true">
+                <div class="fid__tete">
+                  <span class="fid__nom">Carte de fidélité</span>
+                  <span class="fid__compte">7 / 10</span>
+                </div>
+                <div class="fid__tampons">
+                  <i class="plein"></i><i class="plein"></i><i class="plein"></i><i class="plein"></i>
+                  <i class="plein"></i><i class="plein"></i><i class="plein"></i><i></i><i></i><i></i>
+                </div>
+                <div class="fid__pied"><span></span></div>
+              </div>
+            </div>
+            <span class="pf3__l"><b>Boucherie Vatuone</b><span>Programme de fidélité &middot; Client</span></span>
+          </div>
+        </li>
+        <li class="pf3__c" style="--i:7" aria-hidden="true">
+          <a class="pf3__a" href="/mj-form" tabindex="-1">
+            <div class="pf__v">
+              <img src="/assets/img/realisations/mjform.webp" srcset="/assets/img/realisations/mjform-640.webp 640w, /assets/img/realisations/mjform.webp 1040w"
+                   sizes="(max-width:700px) 72vw, 520px" width="1040" height="650" loading="lazy" decoding="async" alt="">
+            </div>
+            <span class="pf3__l"><b>MJ FORM</b><span>Site et espace stagiaire &middot; Projet maison</span></span>
+          </a>
+        </li>
+        <li class="pf3__c" style="--i:8" aria-hidden="true">
+          <div class="pf3__a">
+            <div class="pf__v">
+              <div class="ph ph-barbier"></div>
+              <div class="barb" aria-hidden="true">
+                <div class="barb__enseigne"><i></i></div>
+                <div class="barb__carte">
+                  <div class="barb__tete">
+                    <span class="barb__nom">Dégradé</span>
+                    <span class="barb__lieu">Sète</span>
+                  </div>
+                  <div class="barb__ligne"><em>Dégradé américain</em><b>28 €</b></div>
+                  <div class="barb__ligne"><em>Barbe au coupe-chou</em><b>22 €</b></div>
+                  <div class="barb__creneaux">
+                    <span>9:30</span><span class="pris">10:15</span><span class="libre">11:00</span><span>14:00</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <span class="pf3__l"><b>Dégradé</b><span>Site de démonstration &middot; Démo</span></span>
+          </div>
+        </li>
+        <li class="pf3__c" style="--i:9" aria-hidden="true">
+          <div class="pf3__a">
+            <div class="pf__v">
+              <div class="ph ph-brume"></div>
+              <div class="brm" aria-hidden="true">
+                <div class="brm__goutte"></div>
+                <div class="brm__carte">
+                  <div class="brm__tete">
+                    <span class="brm__nom">Brume</span>
+                    <span class="brm__lieu">Balaruc</span>
+                  </div>
+                  <div class="brm__ligne"><em>Soin visage éclat</em><b>60 min</b></div>
+                  <div class="brm__ligne"><em>Rituel corps signature</em><b>90 min</b></div>
+                  <div class="brm__duo">Cabine duo</div>
+                </div>
+              </div>
+            </div>
+            <span class="pf3__l"><b>Brume</b><span>Site de démonstration &middot; Démo</span></span>
+          </div>
+        </li>
+        </ul>
       </div>
     </div>
-  </section>
 
-  <!-- MÉTHODE -->
-  <section class="mouv">
+    <div class="container pf3__b">
+      <button type="button" class="pf3__pause" data-pf3-pause aria-pressed="false">
+        <span class="pf__pi" aria-hidden="true"></span>
+        <span data-pf3-libelle>Arrêter le défilement</span>
+      </button>
+      <a href="/work" class="pf3__tout">Toutes nos réalisations <span class="arw" aria-hidden="true">&#8594;</span></a>
+    </div>
+  </section>
+  <!-- /PF3 -->
+
+  <!-- METH — bloc généré par build-pages.js, ne pas éditer à la main -->
+  <section class="mouv" aria-labelledby="mt-titre">
     <div class="container pad-y sep">
       <div class="sec-head reveal">
         <span class="eyebrow">Comment ça se passe</span>
-        <h2 class="h2">Quatre étapes,<br>zéro surprise.</h2>
-        <p class="lead">Un devis clair, un calendrier annoncé, une équipe disponible. Vous savez où va votre projet à chaque étape. <a href="/methode">La méthode en détail</a></p>
+        <h2 class="h2" id="mt-titre">Quatre étapes,<br>zéro surprise.</h2>
+        <p class="lead">Un devis clair, un calendrier annoncé, une équipe disponible. <a href="/methode">La méthode en détail</a></p>
       </div>
-      <div class="steps reveal">
-        <div class="step"><span class="step__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9 9 0 0 1-4.2-1L3 20l1.2-4.6a8.4 8.4 0 0 1-1-4A8.4 8.4 0 0 1 11.5 3h.6a8.4 8.4 0 0 1 8 8z"/><path d="M8.5 11h7M8.5 14h4"/></svg></span><div class="step__no">01</div><div class="step__name">Écoute</div><p class="step__desc">Un premier échange en visio, par téléphone ou sur place. On découvre votre activité, vos clients et ce qui vous distingue.</p></div>
-        <div class="step"><span class="step__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 9v11"/><path d="M12 13h5M12 16h3"/></svg></span><div class="step__no">02</div><div class="step__name">Conception</div><p class="step__desc">Nous imaginons une maquette et une direction claire pour votre projet. Vous validez avant que la création commence.</p></div>
-        <div class="step"><span class="step__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m8 17-5-5 5-5"/><path d="m16 7 5 5-5 5"/><path d="m13.5 4-3 16"/></svg></span><div class="step__no">03</div><div class="step__name">Création</div><p class="step__desc">Nous construisons votre site et vous suivez son avancée sur un espace privé, mis à jour régulièrement.</p></div>
-        <div class="step"><span class="step__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V7"/><path d="m6.5 12.5 5.5-6 5.5 6"/><path d="M4 20h16"/></svg></span><div class="step__no">04</div><div class="step__name">Mise en ligne</div><p class="step__desc">Nous publions, optimisons votre référencement et vous formons. Vous repartez autonome avec un site prêt à vous apporter des clients.</p></div>
-      </div>
-    </div>
-  </section>
-
-
-
-  <!-- AUTRES — bloc généré par build-pages.js, ne pas éditer à la main -->
-  <section class="container autres" aria-labelledby="autres-t">
-    <div class="sec-head reveal">
-      <span class="eyebrow">Et après le site</span>
-      <h2 class="h2" id="autres-t">Ce qui s’ajoute,<br>quand vous le décidez.</h2>
-      <p class="lead">Rien n’est obligatoire et rien n’est vendu d’avance. Chaque chose
-      ci-dessous existe parce qu’un client nous l’a demandée.</p>
-    </div>
-
-    <div class="autres__l reveal">
-      <a class="ao" href="/refonte-site-internet">
-        <span class="ao__img">
-          <img src="/assets/img/services/refonte-site-internet.webp"
-               srcset="/assets/img/services/refonte-site-internet.webp 640w, /assets/img/services/refonte-site-internet@2x.webp 1280w"
-               sizes="(max-width:760px) 92vw, 25vw"
-               width="640" height="800" loading="lazy" decoding="async" alt="Deux personnes travaillant ensemble sur un ordinateur portable, nuanciers et carnets posés sur la table">
-        </span>
-        <span class="ao__e">Refonte</span>
-        <span class="ao__f" aria-hidden="true">&#8599;</span>
-        <span class="ao__x">
-          <span class="ao__t">Refonte de site internet</span>
-          <span class="ao__d">Votre site existe, il a vieilli, et il vous gêne. On le reprend sans jeter ce qu'il a mis des années à gagner.</span>
-        </span>
-      </a>
-
-      <a class="ao ao--large ao--violet" href="/mj-form">
-        <span class="ao__e ao__e--clair">Formations</span>
-        <span class="ao__f" aria-hidden="true">&#8599;</span>
-        <span class="ao__deco" aria-hidden="true"></span>
-        <span class="ao__x">
-          <span class="ao__t">MJ&nbsp;FORM — apprendre l’IA, à Sète, en vrai</span>
-          <span class="ao__d">Des ateliers en petit groupe ou en tête-à-tête, sur vos propres
-          dossiers. On repart avec quelque chose qui tourne, pas avec des notes.</span>
-        </span>
-      </a>
-
-      <a class="ao" href="/referencement-local">
-        <span class="ao__img">
-          <img src="/assets/img/services/referencement-local.webp"
-               srcset="/assets/img/services/referencement-local.webp 640w, /assets/img/services/referencement-local@2x.webp 1280w"
-               sizes="(max-width:760px) 92vw, 25vw"
-               width="640" height="800" loading="lazy" decoding="async" alt="Rue commerçante d'un centre ancien, devanture bleue d'un petit restaurant">
-        </span>
-        <span class="ao__e">Référencement</span>
-        <span class="ao__f" aria-hidden="true">&#8599;</span>
-        <span class="ao__x">
-          <span class="ao__t">Référencement local</span>
-          <span class="ao__d">Sortir quand quelqu'un tape votre métier suivi du nom de votre commune. C'est la recherche qui amène des clients, pas celle qui flatte.</span>
-        </span>
-      </a>
-
-      <a class="ao ao--sombre" href="/outils-commercants">
-        <span class="ao__e ao__e--clair">En boutique</span>
-        <span class="ao__f" aria-hidden="true">&#8599;</span>
-        <span class="ao__picto" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.5" y="5.5" width="19" height="13" rx="2.5"/><rect x="5.5" y="9" width="4.5" height="3.6" rx="1"/><path d="M14.6 9.6a4 4 0 0 1 0 4.8M17.2 7.8a7 7 0 0 1 0 8.4"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><circle cx="7" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="17" cy="12" r="1.5"/></svg></span>
-        <span class="ao__x">
-          <span class="ao__t">Avis Google et fidélité</span>
-          <span class="ao__d">Une carte posée près de la caisse, et une carte de fidélité
-          qui tient dans le téléphone.</span>
-        </span>
-      </a>
-    </div>
-  </section>
-  <!-- /AUTRES -->
-
-  <!-- ASSIST — bloc généré par build-pages.js, ne pas éditer à la main -->
-  <section class="sur-nuit mouv assec" aria-labelledby="assec-t">
-    <div class="container pad-y">
-      <div class="assec__h reveal">
-        <div>
-          <span class="eyebrow assec__e"><span class="assec__med" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13.4 2.8 4.6 13.4h6.2l-1.2 7.8 8.8-10.6h-6.2Z"/></svg></span>L’assistant</span>
-          <h2 class="h2" id="assec-t">Les cinq questions<br>qu’on nous pose en premier.</h2>
+      <div class="mt reveal" data-mt>
+        <div class="mt__l" role="tablist" aria-label="Les quatre étapes">
+        <button type="button" class="mt__b est-actif" role="tab" id="mt-b0" aria-controls="mt-p0" aria-selected="true">
+          <span class="mt__no">01</span>
+          <span class="mt__nom">Écoute</span>
+          <span class="mt__barre" aria-hidden="true"><span></span></span>
+        </button>
+        <button type="button" class="mt__b" role="tab" id="mt-b1" aria-controls="mt-p1" aria-selected="false" tabindex="-1">
+          <span class="mt__no">02</span>
+          <span class="mt__nom">Conception</span>
+          <span class="mt__barre" aria-hidden="true"><span></span></span>
+        </button>
+        <button type="button" class="mt__b" role="tab" id="mt-b2" aria-controls="mt-p2" aria-selected="false" tabindex="-1">
+          <span class="mt__no">03</span>
+          <span class="mt__nom">Création</span>
+          <span class="mt__barre" aria-hidden="true"><span></span></span>
+        </button>
+        <button type="button" class="mt__b" role="tab" id="mt-b3" aria-controls="mt-p3" aria-selected="false" tabindex="-1">
+          <span class="mt__no">04</span>
+          <span class="mt__nom">Mise en ligne</span>
+          <span class="mt__barre" aria-hidden="true"><span></span></span>
+        </button>
         </div>
-        <div class="assec__d">
-          <p>Les réponses sont écrites, pas calculées. Elles sont là, en bas de chaque
-          page du site, et elles renvoient vers la page qui porte le détail.</p>
-          <button type="button" class="btn assec__b" data-assistant
-                  aria-expanded="false" aria-controls="assistant">Ouvrir l’assistant</button>
+        <div class="mt__droite">
+        <div class="mt__p" role="tabpanel" id="mt-p0" aria-labelledby="mt-b0">
+          <span class="mt__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.5 11.6a7.6 7.6 0 0 1-8.2 7.6 8.6 8.6 0 0 1-2.4-.4l-5.4 1.5 1.5-4.6a7.4 7.4 0 0 1-1.1-4.1 7.6 7.6 0 0 1 8.2-7.6 7.7 7.7 0 0 1 7.4 7.6Z"/></svg></span>
+          <span class="mt__etape">Étape 1 sur 4</span>
+          <h3 class="mt__t">Écoute</h3>
+          <p class="mt__d">Un rendez-vous, chez vous quand c'est possible. On regarde votre activité, vos clients, ce qui marche déjà et ce qui vous manque. À la fin, vous avez un prix ferme et écrit.</p>
+          <p class="mt__fin"><b>À la fin</b> Un prix ferme et écrit.</p>
         </div>
-      </div>
-
-      <div class="abl reveal">
-        <div class="ab est-ouverte" style="--h:100%" data-ab="prix">
-          <button type="button" class="ab__b" aria-expanded="true" aria-controls="abx-prix">
-            <span class="ab__e">Combien</span>
-            <span class="ab__q">Combien coûte un site ?</span>
-          </button>
-          <div class="ab__x" id="abx-prix">
-            <p class="ab__r">Trois formules, de la page unique à la boutique en ligne. Le prix de chacune est écrit sur la page Tarifs — pas « sur demande », pas « à partir de » sans suite. Après le premier échange, vous recevez un chiffre ferme qui ne bouge plus.</p>
-            <a class="ab__f" href="/tarifs">Voir les tarifs <span class="arw" aria-hidden="true">&#8594;</span></a>
-          </div>
+        <div class="mt__p" role="tabpanel" id="mt-p1" aria-labelledby="mt-b1" hidden>
+          <span class="mt__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3.6" width="18" height="16.8" rx="2.4"/><path d="M3 9.2h18M9.2 9.2v11.2"/></svg></span>
+          <span class="mt__etape">Étape 2 sur 4</span>
+          <h3 class="mt__t">Conception</h3>
+          <p class="mt__d">On décide ensemble de la structure. Quelles pages, dans quel ordre, avec quel message. C'est l'étape où l'on gagne ou perd le référencement, bien avant d'écrire une ligne de code.</p>
+          <p class="mt__fin"><b>À la fin</b> La structure du site, décidée ensemble.</p>
         </div>
-        <div class="ab" style="--h:58%" data-ab="delai">
-          <button type="button" class="ab__b" aria-expanded="false" aria-controls="abx-delai">
-            <span class="ab__e">Quand</span>
-            <span class="ab__q">En combien de temps ?</span>
-          </button>
-          <div class="ab__x" id="abx-delai">
-            <p class="ab__r">Cela dépend de la formule, et le délai de chacune est annoncé sur sa fiche. Le retard vient presque toujours des contenus — vos textes, vos photos. On vous aide à les rassembler, c'est compris.</p>
-            <a class="ab__f" href="/tarifs">Voir les délais par formule <span class="arw" aria-hidden="true">&#8594;</span></a>
-          </div>
+        <div class="mt__p" role="tabpanel" id="mt-p2" aria-labelledby="mt-b2" hidden>
+          <span class="mt__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m8.4 8.6-4 3.4 4 3.4M15.6 8.6l4 3.4-4 3.4M13.4 5.4l-2.8 13.2"/></svg></span>
+          <span class="mt__etape">Étape 3 sur 4</span>
+          <h3 class="mt__t">Création</h3>
+          <p class="mt__d">On dessine et on construit. Vous voyez le site avancer sur une adresse privée, et vous dites ce qui ne va pas pendant qu'il est encore facile de le changer.</p>
+          <p class="mt__fin"><b>À la fin</b> Votre site, à voir sur une adresse privée.</p>
         </div>
-        <div class="ab" style="--h:100%" data-ab="zone">
-          <button type="button" class="ab__b" aria-expanded="false" aria-controls="abx-zone">
-            <span class="ab__e">Où</span>
-            <span class="ab__q">Vous vous déplacez ?</span>
-          </button>
-          <div class="ab__x" id="abx-zone">
-            <p class="ab__r">Oui, et sans frais, dans tout le bassin de Thau et l'Hérault. Voir votre local, vos produits et votre façon de travailler change tout au moment de concevoir le site. Ailleurs en France, on travaille entièrement à distance.</p>
-            <a class="ab__f" href="/zone-intervention">Les communes où l’on se déplace <span class="arw" aria-hidden="true">&#8594;</span></a>
-          </div>
+        <div class="mt__p" role="tabpanel" id="mt-p3" aria-labelledby="mt-b3" hidden>
+          <span class="mt__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 16.4V4.2"/><path d="m7.6 8.6 4.4-4.4 4.4 4.4"/><path d="M4.4 15.2v3.2a1.8 1.8 0 0 0 1.8 1.8h11.6a1.8 1.8 0 0 0 1.8-1.8v-3.2"/></svg></span>
+          <span class="mt__etape">Étape 4 sur 4</span>
+          <h3 class="mt__t">Mise en ligne</h3>
+          <p class="mt__d">Nom de domaine, hébergement, fiche Google, adresse e-mail. On s'occupe de tout, et on vous montre comment faire vos modifications.</p>
+          <p class="mt__fin"><b>À la fin</b> Votre site en ligne, et vous savez le modifier.</p>
         </div>
-        <div class="ab" style="--h:76%" data-ab="refonte">
-          <button type="button" class="ab__b" aria-expanded="false" aria-controls="abx-refonte">
-            <span class="ab__e">Mon site</span>
-            <span class="ab__q">J’ai déjà un site, je le perds ?</span>
-          </button>
-          <div class="ab__x" id="abx-refonte">
-            <p class="ab__r">Non. Une refonte reprend ce que le site a mis des années à gagner. Ses adresses, ses positions sur Google, ses contenus qui marchent. Les redirections sont comprises, et c'est précisément ce qui fait qu'une refonte ne vous coûte pas vos visiteurs.</p>
-            <a class="ab__f" href="/refonte-site-internet">Comment se passe une refonte <span class="arw" aria-hidden="true">&#8594;</span></a>
-          </div>
-        </div>
-        <div class="ab" style="--h:100%" data-ab="debut">
-          <button type="button" class="ab__b" aria-expanded="false" aria-controls="abx-debut">
-            <span class="ab__e">Commencer</span>
-            <span class="ab__q">Par où on commence ?</span>
-          </button>
-          <div class="ab__x" id="abx-debut">
-            <p class="ab__r">Par un audit gratuit, ou par trente minutes au téléphone. On regarde ce que vous avez déjà, on dit ce qui manque, et vous décidez ensuite. Rien n'est engagé tant qu'un devis n'est pas signé.</p>
-            <button type="button" class="ab__f" data-audit>Demander l’audit gratuit <span class="arw" aria-hidden="true">&#8594;</span></button>
-          </div>
         </div>
       </div>
     </div>
   </section>
-  <!-- /ASSIST -->
+  <!-- /METH -->
 
   <!-- OUTILS CONNECTÉS — bande défilante
        Deux pistes identiques côte à côte, translatées de -50 % en
@@ -1339,36 +1133,6 @@
     </div>
   </section>
 
-  <!-- =============================================================
-       L'ILLUSTRATION DU PORT
-       =============================================================
-       Elle occupait tout le premier écran. Le client a préféré le fond
-       nuit et le halo ; elle reprend sa place ici, juste avant la
-       section qui parle du territoire — c'est le seul endroit de la
-       page où une image de lieu veut dire quelque chose.
-
-       Avertissement maintenu : C'EST UNE ILLUSTRATION, PAS UNE
-       PHOTOGRAPHIE, et ce n'est pas une vue de Sète. L'eau y est trop
-       lisse et la ville est un composite. Aucun texte ne la présente
-       donc comme une photo ni ne lui attribue un lieu. Le texte parle
-       du Midi, pas d'une commune. Voir assets/img/hero/SOURCES.md.
-
-       loading="lazy" et pas de fetchpriority : elle n'est plus l'image
-       du premier écran, elle ne doit plus se charger en priorité.
-       ============================================================= -->
-  <section class="port" aria-label="Le littoral de l’Hérault">
-    <picture>
-      <source media="(max-width:760px)" sizes="100vw"
-              srcset="/assets/img/hero/port-haut.webp 640w, /assets/img/hero/port-haut@2x.webp 941w">
-      <img src="/assets/img/hero/port.webp" sizes="100vw"
-           srcset="/assets/img/hero/port.webp 1440w, /assets/img/hero/port@2x.webp 1672w"
-           width="1440" height="810" loading="lazy" decoding="async"
-           alt="Illustration d’un port du Midi au coucher du soleil">
-    </picture>
-    <p class="port__l">Un littoral, des villages, et des commerces qu’on trouve
-    encore à pied. C’est pour eux qu’on travaille.</p>
-  </section>
-
   <!-- RESS — bloc généré par build-pages.js, ne pas éditer à la main -->
   <section class="container ress" aria-labelledby="ress-t">
     <div class="sec-head sec-head--rang reveal">
@@ -1378,37 +1142,49 @@
       </div>
       <a href="/guides" class="btn">Tous les guides <span class="arw" aria-hidden="true">&#8594;</span></a>
     </div>
-    <ul class="rsl reveal">
-        <li class="rs">
-          <a href="/guides/combien-coute-un-site-internet-dans-l-herault">
-            <span class="rs__e">Guide · 6 min</span>
-            <span class="rs__t">Combien coûte un site internet dans l'Hérault en 2026 ?</span>
-            <span class="rs__d">Entre une offre à 29 € par mois et un devis à 4 000 €, l'écart n'est pas dans la qualité du design. Il est dans ce que vous achetez. Un service qu'on vous loue, ou un site qui devient le vôtre.</span>
-            <span class="rs__f" aria-hidden="true">&#8599;</span>
+    <ul class="gx reveal" data-gx>
+        <li class="gx__i est-ouvert">
+          <a href="/guides/combien-coute-un-site-internet-dans-l-herault" class="gx__a">
+            <span class="gx__n" aria-hidden="true">01</span>
+            <span class="gx__x">
+              <span class="gx__m">Guide · 6 min de lecture</span>
+              <span class="gx__t">Combien coûte un site internet dans l'Hérault en 2026 ?</span>
+              <span class="gx__d">Entre une offre à 29 € par mois et un devis à 4 000 €, l'écart n'est pas dans la qualité du design. Il est dans ce que vous achetez. Un service qu'on vous loue, ou un site qui devient le vôtre.</span>
+              <span class="gx__f">Lire le guide <span class="arw" aria-hidden="true">&#8594;</span></span>
+            </span>
           </a>
         </li>
-        <li class="rs">
-          <a href="/guides/fiche-google-business-sortir-dans-le-pack-local">
-            <span class="rs__e">Guide · 7 min</span>
-            <span class="rs__t">Fiche Google Business : 10 actions pour sortir dans le pack local</span>
-            <span class="rs__d">Le « pack local », ce sont les trois établissements affichés sur la carte avant tous les autres résultats. Y figurer rapporte souvent plus que dix places gagnées en dessous.</span>
-            <span class="rs__f" aria-hidden="true">&#8599;</span>
+        <li class="gx__i">
+          <a href="/guides/fiche-google-business-sortir-dans-le-pack-local" class="gx__a">
+            <span class="gx__n" aria-hidden="true">02</span>
+            <span class="gx__x">
+              <span class="gx__m">Guide · 7 min de lecture</span>
+              <span class="gx__t">Fiche Google Business : 10 actions pour sortir dans le pack local</span>
+              <span class="gx__d">Le « pack local », ce sont les trois établissements affichés sur la carte avant tous les autres résultats. Y figurer rapporte souvent plus que dix places gagnées en dessous.</span>
+              <span class="gx__f">Lire le guide <span class="arw" aria-hidden="true">&#8594;</span></span>
+            </span>
           </a>
         </li>
-        <li class="rs">
-          <a href="/guides/site-en-location-ou-site-achete">
-            <span class="rs__e">Guide · 6 min</span>
-            <span class="rs__t">Site en location ou site acheté : ce qu'il faut savoir avant de signer</span>
-            <span class="rs__d">Les deux modèles sont légitimes. Ce qui ne l'est pas, c'est de signer sans savoir lequel on signe. Voici les questions à poser avant, pas après.</span>
-            <span class="rs__f" aria-hidden="true">&#8599;</span>
+        <li class="gx__i">
+          <a href="/guides/site-en-location-ou-site-achete" class="gx__a">
+            <span class="gx__n" aria-hidden="true">03</span>
+            <span class="gx__x">
+              <span class="gx__m">Guide · 6 min de lecture</span>
+              <span class="gx__t">Site en location ou site acheté : ce qu'il faut savoir avant de signer</span>
+              <span class="gx__d">Les deux modèles sont légitimes. Ce qui ne l'est pas, c'est de signer sans savoir lequel on signe. Voici les questions à poser avant, pas après.</span>
+              <span class="gx__f">Lire le guide <span class="arw" aria-hidden="true">&#8594;</span></span>
+            </span>
           </a>
         </li>
-        <li class="rs">
-          <a href="/guides/site-internet-artisan-ce-qui-fait-appeler">
-            <span class="rs__e">Guide · 5 min</span>
-            <span class="rs__t">Site d'artisan : ce qui fait vraiment appeler</span>
-            <span class="rs__d">Un client qui cherche un artisan a souvent un problème à régler vite. Il ne lit pas votre site, il le parcourt en quelques secondes pour répondre à trois questions. Voici lesquelles, et comment y répondre.</span>
-            <span class="rs__f" aria-hidden="true">&#8599;</span>
+        <li class="gx__i">
+          <a href="/guides/site-internet-artisan-ce-qui-fait-appeler" class="gx__a">
+            <span class="gx__n" aria-hidden="true">04</span>
+            <span class="gx__x">
+              <span class="gx__m">Guide · 5 min de lecture</span>
+              <span class="gx__t">Site d'artisan : ce qui fait vraiment appeler</span>
+              <span class="gx__d">Un client qui cherche un artisan a souvent un problème à régler vite. Il ne lit pas votre site, il le parcourt en quelques secondes pour répondre à trois questions. Voici lesquelles, et comment y répondre.</span>
+              <span class="gx__f">Lire le guide <span class="arw" aria-hidden="true">&#8594;</span></span>
+            </span>
           </a>
         </li>
     </ul>

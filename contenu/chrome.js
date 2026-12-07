@@ -183,75 +183,18 @@ function nav(actif = '') {
   const lien = (href, texte, cle) =>
     `<a href="${href}"${actif === cle ? ' class="active" aria-current="page"' : ''}>${texte}</a>`;
 
-  /* Une carte de méga-menu : picto, intitulé, une ligne. La ligne n'est
-     pas décorative — c'est elle qui permet de choisir sans ouvrir. */
-  const carte = (href, ico, titre, ligne, neuf = false) =>
-    `        <a href="${href}" class="mega__c">
-          <span class="mega__i">${ICONES[ico]}</span>
-          <span class="mega__x">
-            <span class="mega__t">${titre}${neuf ? ' <span class="badge-neuf">Nouveau</span>' : ''}</span>
-            <span class="mega__d">${ligne}</span>
-          </span>
-        </a>`;
-
-  const LIGNES = {
-    'creation-site-vitrine':    'Trois à six pages, en ligne en trois semaines.',
-    'creation-boutique-en-ligne':'Vendre en ligne sans commission sur chaque colis.',
-    'refonte-site-internet':    'Garder vos adresses et votre référencement.',
-    'referencement-local':      'Apparaître quand on vous cherche à côté de chez vous.',
-    'fiche-google-business':    'La fiche que Google montre avant votre site.',
-    'identite-de-marque':       'Un logo, des couleurs, et de quoi tenir dans le temps.'
-  };
-  const ICO = {
-    'creation-site-vitrine': 'vitrine', 'creation-boutique-en-ligne': 'boutique',
-    'refonte-site-internet': 'refonte', 'referencement-local': 'local',
-    'fiche-google-business': 'fiche', 'identite-de-marque': 'marque'
-  };
-
-  const cartesServices = SERVICES
-    .map(s => carte(`/${s.slug}.html`, ICO[s.slug], s.lienNav, LIGNES[s.slug]))
-    .join('\n');
-
   return `<header class="nav">
   <a href="/index.html" class="nav__logo"><span class="dot"></span> MJ <em>Agency</em></a>
 
   <nav class="nav__links" aria-label="Navigation principale">
 
-    <div class="nav__sous nav__sous--mega">
-      <button type="button" class="nav__sous-b" aria-expanded="false" aria-controls="mega-services">
-        Services <span class="nav__chev" aria-hidden="true"></span>
-      </button>
-      <div class="mega" id="mega-services">
-        <div class="mega__g">
-${cartesServices}
-        </div>
-        <div class="mega__pied">
-${carte('/outils-commercants.html#avis', 'nfc', 'Carte NFC d’avis Google', 'Le client approche son téléphone, l’avis s’ouvre.')}
-${carte('/outils-commercants.html#fidelite', 'fidelite', 'Carte de fidélité digitale', 'Dix tampons, sans carton qui se perd.', true)}
-        </div>
-      </div>
-    </div>
-
-    <!-- Le menu « Solutions » et ses quatre pages métier ont été retirés
-         à la demande. Ce qu'ils disaient tient maintenant dans la
-         section « À chaque métier ses besoins » de l'accueil, vers
-         laquelle les anciennes adresses sont redirigées. -->
+    <!-- « Services » est une page, plus un menu déroulant : tous les
+         services y sont présentés, avec leur prix quand il existe.
+         « Ressources » a quitté la barre à la demande ; les guides, MJ
+         FORM et la zone restent dans le pied de page. -->
+    ${lien('/services.html', 'Services', 'services')}
     ${lien('/work.html', 'Réalisations', 'work')}
     ${lien('/tarifs.html', 'Tarifs', 'tarifs')}
-
-    <div class="nav__sous nav__sous--mega">
-      <button type="button" class="nav__sous-b" aria-expanded="false" aria-controls="mega-ressources">
-        Ressources <span class="nav__chev" aria-hidden="true"></span>
-      </button>
-      <div class="mega mega--court" id="mega-ressources">
-        <div class="mega__g mega__g--2">
-${carte('/guides/index.html', 'guide', 'Guides', 'Ce qu’il faut savoir avant de signer, écrit sans jargon.')}
-${carte('/mj-form.html', 'formation', 'Formations IA — MJ FORM', 'Des ateliers IA à Sète, pour s’en servir vraiment.')}
-${carte('/zone-intervention.html', 'zone', 'Zone d’intervention', 'Les communes où l’on se déplace, et jusqu’où.')}
-${carte('/index.html#carte-cadeau', 'cadeau', 'Carte cadeau', 'Offrir un audit, ou le site entier.')}
-        </div>
-      </div>
-    </div>
 
     <!-- « Le studio » : page retirée. « Contact » : il est dans le pied
          de page, et chaque écran porte déjà le bouton de devis. -->
@@ -301,34 +244,12 @@ ${carte('/index.html#carte-cadeau', 'cadeau', 'Carte cadeau', 'Offrir un audit, 
    fonctionne alors sans script, au clavier comme au doigt, et le
    navigateur gère lui-même aria-expanded. */
 function menuMobile() {
-  const services = SERVICES
-    .map(s => `      <a href="/${s.slug}.html">${s.lienNav}</a>`)
-    .join('\n');
 
   return `<nav class="mobile-menu" aria-label="Menu mobile">
-  <a href="/work.html" class="mobile-menu__l"><small>01</small>Réalisations</a>
-  <a href="/tarifs.html" class="mobile-menu__l"><small>02</small>Tarifs</a>
-
-  <details class="mobile-menu__pli">
-    <summary><small>03</small>Services <span class="mobile-menu__chev" aria-hidden="true"></span></summary>
-    <div class="mobile-menu__sous">
-${services}
-      <a href="/outils-commercants.html#avis">Carte NFC d’avis Google</a>
-      <a href="/outils-commercants.html#fidelite">Carte de fidélité digitale</a>
-    </div>
-  </details>
-
-  <details class="mobile-menu__pli">
-    <summary><small>04</small>Ressources <span class="mobile-menu__chev" aria-hidden="true"></span></summary>
-    <div class="mobile-menu__sous">
-      <a href="/guides/index.html">Guides</a>
-      <a href="/mj-form.html">Formations IA — MJ FORM</a>
-      <a href="/zone-intervention.html">Zone d’intervention</a>
-      <a href="/index.html#carte-cadeau">Carte cadeau</a>
-    </div>
-  </details>
-
-  <a href="/espace-client.html" class="mobile-menu__l"><small>05</small>Espace client</a>
+  <a href="/services.html" class="mobile-menu__l"><small>01</small>Services</a>
+  <a href="/work.html" class="mobile-menu__l"><small>02</small>Réalisations</a>
+  <a href="/tarifs.html" class="mobile-menu__l"><small>03</small>Tarifs</a>
+  <a href="/espace-client.html" class="mobile-menu__l"><small>04</small>Espace client</a>
 
   <a href="tel:${TEL_URI}" class="mobile-menu__tel">${TEL_AFF}</a>
   <a href="/boutique.html" class="mobile-menu__a">Boutique</a>
