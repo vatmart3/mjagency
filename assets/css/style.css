@@ -7893,3 +7893,83 @@ main > .pf3:first-child{padding-top:calc(var(--sec) + 72px)}
 /* Pas de flou d'arrière-plan sur la pastille : sur la photo du premier
    écran il coûtait du rendu au pire moment. Un fond plus dense suffit. */
 .hp__offre{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(10,20,34,.66)}
+
+/* La photo du premier écran se fond dans la section suivante (bleu
+   pâle) : un dégradé sous le texte, sans ligne de coupe. */
+.hp{--fondu:clamp(150px,26vh,280px);min-height:calc(100svh - var(--bandeau-h,0px) + var(--fondu) * .5);padding-bottom:var(--fondu)}
+.hp::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:calc(var(--fondu) + 80px);z-index:-1;pointer-events:none;
+  background:linear-gradient(180deg,rgba(237,244,252,0) 0%,rgba(237,244,252,.35) 35%,rgba(237,244,252,.82) 68%,#EDF4FC 100%)}
+.hp__voile{background:
+    linear-gradient(90deg,rgba(8,18,32,.70) 0%,rgba(8,18,32,.50) 34%,rgba(8,18,32,.12) 62%,rgba(8,18,32,0) 78%),
+    linear-gradient(180deg,rgba(8,18,32,.55) 0%,rgba(8,18,32,0) 18%,rgba(8,18,32,0) 48%,rgba(8,18,32,.42) 70%,rgba(8,18,32,0) 92%)}
+.hp__bas{padding-bottom:12px}
+.hp + .confiance,.hp + * + .confiance{padding-top:clamp(40px,6vw,80px)}
+@media (max-width:900px){
+  .hp__voile{background:linear-gradient(180deg,rgba(8,18,32,.62) 0%,rgba(8,18,32,.38) 30%,rgba(8,18,32,.38) 60%,rgba(8,18,32,.25) 82%,rgba(8,18,32,0) 100%)}
+  .hp__ou{display:block;text-align:left}
+}
+.hp__bas.container{justify-content:flex-end}
+.hp__ou{font-size:14.5px;font-weight:500;color:rgba(255,255,255,.92)}
+@media (max-width:900px){.hp__bas.container{justify-content:flex-start}}
+
+/* =========================================================
+   PAGE SERVICES : LE PREMIER ÉCRAN
+   Une photo plein écran par service. Au survol d'un nom, sa photo
+   remplace la précédente en fondu, le nom passe devant et grandit, les
+   autres s'estompent. Sur un écran tactile, les services s'allument
+   l'un après l'autre (main.js).
+   ========================================================= */
+.sv{position:relative;isolation:isolate;min-height:calc(100svh - var(--bandeau-h,0px));display:flex;align-items:flex-end;color:#FFFFFF;background:#14202C;overflow:hidden}
+.sv__fonds{position:absolute;inset:0;z-index:-1}
+.sv__f{position:absolute;inset:0;opacity:0;transition:opacity .9s cubic-bezier(.2,.8,.2,1)}
+.sv__f img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.06);transition:transform 6s cubic-bezier(.2,.8,.2,1)}
+.sv__f.est-actif{opacity:1}
+.sv__f.est-actif img{transform:scale(1)}
+.sv__voile{position:absolute;inset:0;
+  background:
+    linear-gradient(90deg,rgba(6,14,26,.62) 0%,rgba(6,14,26,.32) 45%,rgba(6,14,26,0) 78%),
+    linear-gradient(180deg,rgba(6,14,26,.50) 0%,rgba(6,14,26,0) 24%,rgba(6,14,26,0) 52%,rgba(6,14,26,.55) 100%)}
+.sv__in{width:100%;padding:calc(52px + clamp(64px,12vh,140px)) clamp(18px,4vw,44px) clamp(32px,6vh,64px)}
+.sv__h{margin:0 0 clamp(14px,2.4vh,24px);font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.82)}
+.sv__l{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:clamp(0px,.5vh,6px)}
+.sv__a{display:inline-flex;align-items:baseline;flex-wrap:wrap;gap:4px 16px;color:#FFFFFF;text-decoration:none;transform-origin:left center;transition:opacity .45s cubic-bezier(.2,.8,.2,1),transform .55s cubic-bezier(.2,.8,.2,1)}
+.sv__t{font-family:var(--titre);font-weight:500;font-size:min(6.4vw,9vh);line-height:1.04;letter-spacing:-.04em;text-shadow:0 2px 24px rgba(0,0,0,.18)}
+.sv__m{font-size:14px;color:rgba(255,255,255,.86);white-space:nowrap}
+.sv__l.a-un-actif .sv__a{opacity:.36}
+.sv__l.a-un-actif .sv__a.est-actif{opacity:1;transform:translateX(14px) scale(1.05)}
+.sv__a:focus-visible{outline:3px solid #FFFFFF;outline-offset:6px;border-radius:8px}
+.sv__bas{display:inline-block;margin-top:clamp(22px,4vh,40px);color:#FFFFFF;font-weight:600;font-size:15px;text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(255,255,255,.5)}
+.sv__bas:hover{text-decoration-color:#FFFFFF}
+.sv-detail{padding-top:clamp(48px,7vw,96px)}
+.sv-detail .h2{margin:var(--s2) 0 var(--s2)}
+.sv-detail .lead{max-width:60ch;margin:0}
+@media (max-width:700px){
+  .sv__t{font-size:clamp(32px,10vw,44px)}
+  .sv__m{font-size:12.5px}
+  .sv__voile{background:linear-gradient(180deg,rgba(6,14,26,.55) 0%,rgba(6,14,26,.25) 35%,rgba(6,14,26,.45) 65%,rgba(6,14,26,.72) 100%)}
+  .sv__l.a-un-actif .sv__a.est-actif{transform:translateX(8px)}
+}
+@media (prefers-reduced-motion:reduce){
+  .sv__f{transition-duration:.01s}
+  .sv__f img{transform:none;transition:none}
+  .sv__a{transition:none}
+  .sv__l.a-un-actif .sv__a.est-actif{transform:none}
+}
+
+/* Le menu transparent posé sur une photo : aussi sur la page Services. */
+body.nav-photo .nav:not(.nav--descendu):not(.open){background:transparent;border-bottom-color:transparent;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+body.nav-photo .nav:not(.nav--descendu):not(.open) .nav__logo,
+body.nav-photo .nav:not(.nav--descendu):not(.open) .nav__logo em,
+body.nav-photo .nav:not(.nav--descendu):not(.open) .nav__links a,
+body.nav-photo .nav:not(.nav--descendu):not(.open) .nav__co,
+body.nav-photo .nav:not(.nav--descendu):not(.open) .nav__tel{color:#FFFFFF;opacity:1}
+body.nav-photo .nav:not(.nav--descendu):not(.open) .nav__links a:hover{color:#FFFFFF;opacity:.78}
+body.nav-photo .nav:not(.nav--descendu):not(.open) .nav__logo .dot{background:#FFFFFF}
+body.nav-photo .nav:not(.nav--descendu):not(.open) .nav__tel{border-color:rgba(255,255,255,.45)}
+body.nav-photo .nav:not(.nav--descendu):not(.open) .nav__co{text-decoration-color:rgba(255,255,255,.5)}
+body.nav-photo .nav:not(.nav--descendu):not(.open) .nav__burger span{background:#FFFFFF}
+body.nav-photo .nav{transition:transform .4s cubic-bezier(.2,.8,.2,1),background-color .3s,border-color .3s,box-shadow .3s}
+.sv__voile{background:
+    linear-gradient(90deg,rgba(6,14,26,.72) 0%,rgba(6,14,26,.42) 48%,rgba(6,14,26,.08) 80%),
+    linear-gradient(180deg,rgba(6,14,26,.50) 0%,rgba(6,14,26,0) 24%,rgba(6,14,26,0) 52%,rgba(6,14,26,.55) 100%)}
+@media (max-width:700px){.sv__voile{background:linear-gradient(180deg,rgba(6,14,26,.6) 0%,rgba(6,14,26,.4) 35%,rgba(6,14,26,.55) 65%,rgba(6,14,26,.78) 100%)}}

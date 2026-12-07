@@ -47,7 +47,6 @@
      qu'à de rares caractères. -->
 <link rel="preload" as="font" type="font/woff2" crossorigin
       href="/assets/fonts/dmsans-latin.woff2">
-<link rel="preload" href="/assets/fonts/dmsans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" type="image/webp" fetchpriority="high" media="(max-width: 700px) and (orientation: portrait)" href="/assets/img/hero/port-phare-portrait.webp">
 <link rel="preload" as="image" type="image/webp" fetchpriority="high" media="not all and (max-width: 700px) and (orientation: portrait)" imagesizes="(max-aspect-ratio: 3/2) 150vh, 100vw" imagesrcset="/assets/img/hero/port-phare-1280.webp 1280w, /assets/img/hero/port-phare-2000.webp 2000w">
 <link rel="stylesheet" href="/assets/css/style.min.css">
@@ -188,8 +187,7 @@
        posé dessus, transparent et en blanc, et redevient la barre
        blanche dès qu'on défile (classe nav--descendu, posée par
        main.js). Mise en page reprise d'un grand éditeur de sites : un
-       très grand titre à gauche, un seul bouton, et trois repères en
-       bas d'écran.
+       très grand titre à gauche, un seul bouton.
 
        LA PHOTO
        Fournie par l'agence. Ce n'est PAS une vue de Sète : les
@@ -200,11 +198,9 @@
        et deux WebP de même définition à qualité 92 et 90 (indice de
        similarité 0,994 avec l'original).
 
-       LES TROIS REPÈRES DU BAS
-       Ce sont des faits déjà écrits ailleurs sur le site (contenu/
-       offres.js, REASSURANCE) : le prix d'entrée, le délai de réponse
-       et le paiement en plusieurs fois. Pas de compteur de clients ni
-       de note inventée.
+       LE BAS DE LA PHOTO
+       Elle se fond dans la section suivante par un dégradé : pas de
+       ligne de coupe entre la photo et la page.
        ============================================================= -->
   <section class="hp" aria-labelledby="hp-t">
     <picture class="hp__img">
@@ -217,14 +213,6 @@
     <div class="hp__voile" aria-hidden="true"></div>
 
     <div class="hp__in container">
-      <a href="/tarifs#offres" class="hp__offre" data-hp-offre hidden>
-        <span class="hp__offre-e">Offre de fin d’année</span>
-        <span class="hp__offre-t">Jusqu’à &#8722;30&nbsp;% sur la création de votre site</span>
-        <span class="hp__offre-c" aria-hidden="true">jusqu’à &#8722;30&nbsp;%</span>
-        <span class="hp__offre-f">jusqu’au 31&nbsp;décembre</span>
-      </a>
-      <script>/* La pastille suit la barre d'offre : même date, et elle disparaît avec elle. */(function(){var p=document.querySelector('[data-hp-offre]'),b=document.getElementById('annonce');if(!p||!b)return;var f=Date.parse(b.getAttribute('data-fin')||'');if(f&&f<Date.now())return;p.hidden=false})();</script>
-
       <h1 class="hp__t" id="hp-t">Des sites internet qui font venir vos clients.</h1>
       <p class="hp__d">Agence web à Sète. On crée votre site, on vous rend visible sur Google, et le site vous appartient.</p>
       <div class="hp__a">
@@ -234,110 +222,87 @@
     </div>
 
     <div class="hp__bas container">
-      <ul class="hp__faits">
-        <li><b>dès 690&nbsp;€</b><span>un site sur mesure, prix écrit avant de commencer</span></li>
-        <li><b>24&nbsp;h</b><span>pour recevoir votre devis gratuit</span></li>
-        <li><b>2 ou 3 fois</b><span>pour payer, sans prélèvement automatique</span></li>
-      </ul>
-      <p class="hp__ou">Installés au 54 rue Marceau, à Sète. On se déplace dans tout l’Hérault.</p>
+      <p class="hp__ou">Installés à Sète.</p>
     </div>
   </section>
 
-  <!-- PRIX — bloc généré par build-pages.js, ne pas éditer à la main -->
-  <section class="sur-nuit prix5" id="prix" aria-labelledby="prix5-t">
-    <div class="container pad-y">
-      <div class="sec-head sec-head--centre reveal">
-        <span class="eyebrow">Nos formules</span>
-        <h2 class="h2" id="prix5-t">Un prix écrit,<br>avant de commencer.</h2>
-      </div>
+  <!-- CONFIANCE LOCALE
+       Les trois points sont tenus par des pages du site, pas par une
+       formule publicitaire : le déplacement est écrit dans les pages
+       secteurs, la propriété du site dans les garanties de la page
+       tarifs, et l'absence de traceur publicitaire est vérifiable — la
+       seule mesure du site est une mesure d'audience anonyme, sans
+       cookie, décrite dans la page de confidentialité.
 
-      <div class="ong5 reveal" role="tablist" aria-label="Mode de paiement">
-      <button type="button" class="ong5__b est-actif" role="tab"
-              id="ong5-u" aria-controls="pan5-u" aria-selected="true">Paiement unique</button>
-      <button type="button" class="ong5__b" role="tab"
-              id="ong5-a" aria-controls="pan5-a" aria-selected="false" tabindex="-1">Abonnement mensuel</button>
-      </div>
+       Ce que je n'ai PAS écrit : « vos données hébergées en Europe ».
+       Vos mentions légales déclarent Vercel comme hébergeur, et la
+       région de déploiement n'est fixée nulle part dans le projet.
+       Annoncer un hébergement européen serait une affirmation
+       invérifiable sur un sujet — le RGPD — où elle se retourne contre
+       vous. Dites-moi la région et je l'ajoute. -->
+  <section class="sur-foret bloc-rond confiance" aria-labelledby="confiance-t">
+    <div class="container confiance__in">
+      <div class="confiance__txt reveal">
+        <span class="eyebrow">D’ici, pour d’ici</span>
+        <h2 class="h2" id="confiance-t">Une agence d’ici,<br>pour les commerces d’ici.</h2>
+        <p class="lead">Le studio est à Sète. Ce n’est pas une adresse sur une carte. C’est la raison pour laquelle on peut passer vous voir.</p>
 
-      <div class="prix5__p" id="pan5-u" role="tabpanel" aria-labelledby="ong5-u">
-        <div class="c7l">
-        <article class="c7">
-          <h3 class="c7__nom">Essentiel</h3>
-          <p class="c7__pour">Vous démarrez, ou vous n'avez encore rien en ligne.</p>
-          <p class="c7__prix"><span class="c7__des">à partir de</span><b>690</b><span class="c7__dev">&nbsp;€</span></p>
-          <p class="c7__rem" data-remise>Jusqu’à &#8722;30&nbsp;% en fin d’année, déduits de votre devis.</p>
-          <ul class="c7__l">
-            <li>Une page sur mesure</li>
-            <li>Nom de domaine et e-mail professionnel</li>
-            <li>Fiche Google Business</li>
-            <li>Hébergement de la première année</li>
-          </ul>
-          <p class="c7__d">Mise en ligne en 2 à 3 semaines.</p>
-          <a href="/tarifs#essentiel" class="c7__plus">Tout ce qui est compris <span class="arw" aria-hidden="true">&#8594;</span></a>
-          <a href="/contact?offre=Essentiel" class="c7__cta" data-devis="Essentiel">Choisir Essentiel</a>
-        </article>
-        <article class="c7 c7--phare">
-          <p class="c7__b">La meilleure offre</p>
-          <h3 class="c7__nom">Vitrine</h3>
-          <p class="c7__pour">Vous avez plusieurs prestations, ou plusieurs communes à couvrir.</p>
-          <p class="c7__prix"><span class="c7__des">à partir de</span><b>1 490</b><span class="c7__dev">&nbsp;€</span></p>
-          <p class="c7__rem" data-remise>Jusqu’à &#8722;30&nbsp;% en fin d’année, déduits de votre devis.</p>
-          <ul class="c7__l">
-            <li>5 à 8 pages sur mesure</li>
-            <li>Une page par prestation et par commune</li>
-            <li>Textes rédigés à partir d'un entretien</li>
-            <li>Tout ce que contient Essentiel</li>
-          </ul>
-          <p class="c7__d">Mise en ligne en 3 à 4 semaines.</p>
-          <a href="/tarifs#vitrine" class="c7__plus">Tout ce qui est compris <span class="arw" aria-hidden="true">&#8594;</span></a>
-          <a href="/contact?offre=Vitrine" class="c7__cta" data-devis="Vitrine">Choisir Vitrine</a>
-        </article>
-        <article class="c7">
-          <h3 class="c7__nom">Boutique</h3>
-          <p class="c7__pour">Vous voulez vendre en ligne, livrer ou faire retirer sur place.</p>
-          <p class="c7__prix"><span class="c7__des">à partir de</span><b>2 990</b><span class="c7__dev">&nbsp;€</span></p>
-          <p class="c7__rem" data-remise>Jusqu’à &#8722;30&nbsp;% en fin d’année, déduits de votre devis.</p>
-          <ul class="c7__l">
-            <li>Boutique et fiches produits sur mesure</li>
-            <li>Paiement en ligne, sans commission</li>
-            <li>Livraison, retrait en magasin, ou les deux</li>
-            <li>Tout ce que contient Vitrine</li>
-          </ul>
-          <p class="c7__d">Mise en ligne en 6 à 8 semaines.</p>
-          <a href="/tarifs#boutique" class="c7__plus">Tout ce qui est compris <span class="arw" aria-hidden="true">&#8594;</span></a>
-          <a href="/contact?offre=Boutique" class="c7__cta" data-devis="Boutique">Choisir Boutique</a>
-        </article>
+        <ul class="confiance__l">
+          <li>
+            <span class="confiance__i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.6 10.4 12 3.6l8.4 6.8"/><path d="M5.6 9v10.2a1.2 1.2 0 0 0 1.2 1.2h10.4a1.2 1.2 0 0 0 1.2-1.2V9"/><path d="M9.8 20.4v-5.6h4.4v5.6"/></svg></span>
+            <span><b>On se déplace chez vous.</b> Premier rendez-vous et livraison sur place, dans tout l’Hérault. Entre les deux, la visio évite de vous faire perdre une demi-journée.</span>
+          </li>
+          <li>
+            <span class="confiance__i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="8" cy="15.8" r="4"/><path d="m10.9 13 8.3-8.3"/><path d="m16.4 7.5 2 2M14.2 9.7l2 2"/></svg></span>
+            <span><b>Vous restez propriétaire.</b> À la fin, les fichiers, le nom de domaine et tous les accès sont à votre nom. Vous partez quand vous voulez, avec tout.</span>
+          </li>
+          <li>
+            <span class="confiance__i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21.2s7.4-3.4 7.4-9V5.6L12 2.8 4.6 5.6v6.6c0 5.6 7.4 9 7.4 9Z"/><path d="m8.8 11.8 2.3 2.3 4.1-4.5"/></svg></span>
+            <span><b>Aucun traceur publicitaire.</b> Ni sur ce site, ni sur les vôtres. Pas de régie, pas de revente de données, et des mentions légales écrites pour être lues.</span>
+          </li>
+        </ul>
+
+        <div class="hero__actions">
+          <button type="button" class="btn btn--glow" data-devis>Demander mon devis gratuit</button>
+          <a href="/zone-intervention" class="link-t">Où l’on se déplace <span class="arw" aria-hidden="true">&#8599;</span></a>
         </div>
       </div>
 
-      <div class="prix5__p" id="pan5-a" role="tabpanel" aria-labelledby="ong5-a" hidden>
-        <div class="c7l c7l--seule">
-        <article class="c7 c7--phare">
-          <h3 class="c7__nom">Abonnement</h3>
-          <p class="c7__pour">Vous préférez étaler la dépense plutôt que de sortir la somme d'un coup.</p>
-          <p class="c7__prix"><span class="c7__des">à partir de</span><b>99</b><span class="c7__dev">&nbsp;€</span><span class="c7__u">/mois</span></p>
-          <p class="c7__rem" data-remise>Jusqu’à &#8722;30&nbsp;% en fin d’année, déduits de votre devis.</p>
-          <ul class="c7__l">
-            <li>Aucun frais au démarrage</li>
-            <li>Hébergement, domaine et entretien compris</li>
-            <li>Corrections et petites évolutions comprises</li>
-            <li>Le site vous appartient au bout de 24 mois</li>
-          </ul>
-          <p class="c7__d">Même délai que la formule choisie.</p>
-          <a href="/tarifs#abonnement" class="c7__plus">Tout ce qui est compris <span class="arw" aria-hidden="true">&#8594;</span></a>
-          <a href="/contact?offre=Abonnement" class="c7__cta" data-devis="Abonnement">Choisir l’abonnement</a>
-        </article>
+      <!-- Les deux visages, pour de vrai. Un site d'agence qui ne montre
+           personne ressemble à tous les autres sites d'agence. -->
+      <div class="confiance__eux reveal">
+        <div class="eux">
+          <span class="eux__photos">
+            <img src="/assets/img/matheis-rond.webp" width="74" height="74" loading="lazy" decoding="async"
+                 alt="Matheis, cofondateur de MJ Agency">
+            <img src="/assets/img/jeremy-rond.webp" width="74" height="74" loading="lazy" decoding="async"
+                 alt="Jérémy, cofondateur de MJ Agency">
+          </span>
+          <p class="eux__d">Matheis et Jérémy. Ce sont les deux personnes qui prendront votre appel, viendront vous voir et feront votre site.</p>
+          <a href="/work" class="link-t">Voir nos réalisations <span class="arw" aria-hidden="true">&#8594;</span></a>
         </div>
-        <p class="prix5__n">L’abonnement n’est pas une quatrième formule. C’est une façon
-        de payer les trois autres. Le montant exact dépend de celle que vous choisissez. Il
-        est chiffré dans le devis, et il ne bouge plus ensuite.</p>
-      </div>
 
-      <p class="prix5__l">
-        <a href="/tarifs" class="link-t">Voir tous nos tarifs <span class="arw" aria-hidden="true">&#8594;</span></a>
-      </p>
+        <!-- L'adresse, et rien d'inventé autour. La colonne s'arrêtait
+             au-dessus d'un grand vide vert ; cette carte le remplit avec
+             la seule chose qui prouve vraiment « une agence d'ici » — où
+             elle se trouve, et quand on peut l'y joindre. Les mêmes
+             valeurs qu'au pied de page et que dans les données
+             structurées : une adresse qui varie d'un endroit à l'autre
+             du site, Google le voit. -->
+        <address class="eux-ici">
+          <span class="eux-ici__t">
+            <span class="eux-ici__i" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21.2s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z"/><circle cx="12" cy="10.1" r="2.6"/></svg></span>
+            Le studio
+          </span>
+          <span class="eux-ici__l">54 rue Marceau</span>
+          <span class="eux-ici__l">34200 Sète</span>
+          <span class="eux-ici__h">Lun — Ven · 9 h à 18 h</span>
+          <a href="tel:+33647571370" class="eux-ici__tel">06 47 57 13 70</a>
+        </address>
+      </div>
     </div>
   </section>
-  <!-- /PRIX -->
+
 
   <!-- =============================================================
        S4 · LE BANDEAU DE CONFIANCE
@@ -751,332 +716,6 @@
   </div>
   <!-- /QUIZ -->
 
-  <!-- CONFIANCE LOCALE
-       Les trois points sont tenus par des pages du site, pas par une
-       formule publicitaire : le déplacement est écrit dans les pages
-       secteurs, la propriété du site dans les garanties de la page
-       tarifs, et l'absence de traceur est vérifiable — il n'y a aucun
-       script de mesure d'audience dans ce projet, le bandeau de
-       consentement le dit déjà.
-
-       Ce que je n'ai PAS écrit : « vos données hébergées en Europe ».
-       Vos mentions légales déclarent Vercel comme hébergeur, et la
-       région de déploiement n'est fixée nulle part dans le projet.
-       Annoncer un hébergement européen serait une affirmation
-       invérifiable sur un sujet — le RGPD — où elle se retourne contre
-       vous. Dites-moi la région et je l'ajoute. -->
-  <section class="sur-foret bloc-rond confiance fond-motif" aria-labelledby="confiance-t">
-    <div class="container confiance__in">
-      <div class="confiance__txt reveal">
-        <span class="eyebrow">D’ici, pour d’ici</span>
-        <h2 class="h2" id="confiance-t">Une agence d’ici,<br>pour les commerces d’ici.</h2>
-        <p class="lead">Le studio est à Sète. Ce n’est pas une adresse sur une carte. C’est la raison pour laquelle on peut passer vous voir.</p>
-
-        <ul class="confiance__l">
-          <li>
-            <span class="confiance__i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.6 10.4 12 3.6l8.4 6.8"/><path d="M5.6 9v10.2a1.2 1.2 0 0 0 1.2 1.2h10.4a1.2 1.2 0 0 0 1.2-1.2V9"/><path d="M9.8 20.4v-5.6h4.4v5.6"/></svg></span>
-            <span><b>On se déplace chez vous.</b> Premier rendez-vous et livraison sur place, dans tout l’Hérault. Entre les deux, la visio évite de vous faire perdre une demi-journée.</span>
-          </li>
-          <li>
-            <span class="confiance__i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="8" cy="15.8" r="4"/><path d="m10.9 13 8.3-8.3"/><path d="m16.4 7.5 2 2M14.2 9.7l2 2"/></svg></span>
-            <span><b>Vous restez propriétaire.</b> À la fin, les fichiers, le nom de domaine et tous les accès sont à votre nom. Vous partez quand vous voulez, avec tout.</span>
-          </li>
-          <li>
-            <span class="confiance__i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21.2s7.4-3.4 7.4-9V5.6L12 2.8 4.6 5.6v6.6c0 5.6 7.4 9 7.4 9Z"/><path d="m8.8 11.8 2.3 2.3 4.1-4.5"/></svg></span>
-            <span><b>Aucun traceur publicitaire.</b> Ni sur ce site, ni sur les vôtres. Pas de régie, pas de revente de données, et des mentions légales écrites pour être lues.</span>
-          </li>
-        </ul>
-
-        <div class="hero__actions">
-          <button type="button" class="btn btn--glow" data-devis>Demander mon devis gratuit</button>
-          <a href="/zone-intervention" class="link-t">Où l’on se déplace <span class="arw" aria-hidden="true">&#8599;</span></a>
-        </div>
-      </div>
-
-      <!-- Les deux visages, pour de vrai. Un site d'agence qui ne montre
-           personne ressemble à tous les autres sites d'agence. -->
-      <div class="confiance__eux reveal">
-        <div class="eux">
-          <span class="eux__photos">
-            <img src="/assets/img/matheis-rond.webp" width="74" height="74" loading="lazy" decoding="async"
-                 alt="Matheis, cofondateur de MJ Agency">
-            <img src="/assets/img/jeremy-rond.webp" width="74" height="74" loading="lazy" decoding="async"
-                 alt="Jérémy, cofondateur de MJ Agency">
-          </span>
-          <p class="eux__d">Matheis et Jérémy. Ce sont les deux personnes qui prendront votre appel, viendront vous voir et feront votre site.</p>
-          <a href="/work" class="link-t">Voir nos réalisations <span class="arw" aria-hidden="true">&#8594;</span></a>
-        </div>
-
-        <!-- L'adresse, et rien d'inventé autour. La colonne s'arrêtait
-             au-dessus d'un grand vide vert ; cette carte le remplit avec
-             la seule chose qui prouve vraiment « une agence d'ici » — où
-             elle se trouve, et quand on peut l'y joindre. Les mêmes
-             valeurs qu'au pied de page et que dans les données
-             structurées : une adresse qui varie d'un endroit à l'autre
-             du site, Google le voit. -->
-        <address class="eux-ici">
-          <span class="eux-ici__t">
-            <span class="eux-ici__i" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21.2s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z"/><circle cx="12" cy="10.1" r="2.6"/></svg></span>
-            Le studio
-          </span>
-          <span class="eux-ici__l">54 rue Marceau</span>
-          <span class="eux-ici__l">34200 Sète</span>
-          <span class="eux-ici__h">Lun — Ven · 9 h à 18 h</span>
-          <a href="tel:+33647571370" class="eux-ici__tel">06 47 57 13 70</a>
-        </address>
-      </div>
-    </div>
-  </section>
-
-  <!-- PF3 — bloc généré par build-pages.js, ne pas éditer à la main -->
-  <section class="pf3" aria-labelledby="pf3-t">
-    <div class="container pf3__h">
-      <span class="eyebrow reveal">Réalisations</span>
-      <h2 class="h2 reveal" id="pf3-t">Ce qu’on a mis en ligne.</h2>
-      <p class="lead reveal">Tout ce qui tourne ici est réellement en ligne&nbsp;: les projets livrés à des clients, les nôtres, et les sites de démonstration, chacun signalé comme tel.</p>
-    </div>
-
-    <div class="pf3__scene" data-pf3>
-      <div class="pf3__incl">
-        <ul class="pf3__anneau" style="--n:10" aria-label="Nos réalisations">
-        <li class="pf3__c" style="--i:0">
-          <a class="pf3__a" href="/realisation-couvreur-proximite-34">
-            <div class="pf__v">
-              <img src="/assets/img/realisations/couvreur.webp" srcset="/assets/img/realisations/couvreur-640.webp 640w, /assets/img/realisations/couvreur.webp 1040w"
-                   sizes="(max-width:700px) 72vw, 520px" width="1040" height="650" loading="lazy" decoding="async" alt="Page d’accueil du site Couvreur Proximité 34, couvreur zingueur à Frontignan">
-            </div>
-            <span class="pf3__l"><b>Couvreur Proximité 34</b><span>Site internet &middot; Client</span></span>
-          </a>
-        </li>
-        <li class="pf3__c" style="--i:1">
-          <div class="pf3__a">
-            <div class="pf__v">
-              <div class="ph ph-fidelite"></div>
-              <div class="fid" aria-hidden="true">
-                <div class="fid__tete">
-                  <span class="fid__nom">Carte de fidélité</span>
-                  <span class="fid__compte">7 / 10</span>
-                </div>
-                <div class="fid__tampons">
-                  <i class="plein"></i><i class="plein"></i><i class="plein"></i><i class="plein"></i>
-                  <i class="plein"></i><i class="plein"></i><i class="plein"></i><i></i><i></i><i></i>
-                </div>
-                <div class="fid__pied"><span></span></div>
-              </div>
-            </div>
-            <span class="pf3__l"><b>Boucherie Vatuone</b><span>Programme de fidélité &middot; Client</span></span>
-          </div>
-        </li>
-        <li class="pf3__c" style="--i:2">
-          <a class="pf3__a" href="/mj-form">
-            <div class="pf__v">
-              <img src="/assets/img/realisations/mjform.webp" srcset="/assets/img/realisations/mjform-640.webp 640w, /assets/img/realisations/mjform.webp 1040w"
-                   sizes="(max-width:700px) 72vw, 520px" width="1040" height="650" loading="lazy" decoding="async" alt="Page d’accueil du site MJ FORM, ateliers et formations IA à Sète">
-            </div>
-            <span class="pf3__l"><b>MJ FORM</b><span>Site et espace stagiaire &middot; Projet maison</span></span>
-          </a>
-        </li>
-        <li class="pf3__c" style="--i:3">
-          <div class="pf3__a">
-            <div class="pf__v">
-              <div class="ph ph-barbier"></div>
-              <div class="barb" aria-hidden="true">
-                <div class="barb__enseigne"><i></i></div>
-                <div class="barb__carte">
-                  <div class="barb__tete">
-                    <span class="barb__nom">Dégradé</span>
-                    <span class="barb__lieu">Sète</span>
-                  </div>
-                  <div class="barb__ligne"><em>Dégradé américain</em><b>28 €</b></div>
-                  <div class="barb__ligne"><em>Barbe au coupe-chou</em><b>22 €</b></div>
-                  <div class="barb__creneaux">
-                    <span>9:30</span><span class="pris">10:15</span><span class="libre">11:00</span><span>14:00</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <span class="pf3__l"><b>Dégradé</b><span>Site de démonstration &middot; Démo</span></span>
-          </div>
-        </li>
-        <li class="pf3__c" style="--i:4">
-          <div class="pf3__a">
-            <div class="pf__v">
-              <div class="ph ph-brume"></div>
-              <div class="brm" aria-hidden="true">
-                <div class="brm__goutte"></div>
-                <div class="brm__carte">
-                  <div class="brm__tete">
-                    <span class="brm__nom">Brume</span>
-                    <span class="brm__lieu">Balaruc</span>
-                  </div>
-                  <div class="brm__ligne"><em>Soin visage éclat</em><b>60 min</b></div>
-                  <div class="brm__ligne"><em>Rituel corps signature</em><b>90 min</b></div>
-                  <div class="brm__duo">Cabine duo</div>
-                </div>
-              </div>
-            </div>
-            <span class="pf3__l"><b>Brume</b><span>Site de démonstration &middot; Démo</span></span>
-          </div>
-        </li>
-        <li class="pf3__c" style="--i:5" aria-hidden="true">
-          <a class="pf3__a" href="/realisation-couvreur-proximite-34" tabindex="-1">
-            <div class="pf__v">
-              <img src="/assets/img/realisations/couvreur.webp" srcset="/assets/img/realisations/couvreur-640.webp 640w, /assets/img/realisations/couvreur.webp 1040w"
-                   sizes="(max-width:700px) 72vw, 520px" width="1040" height="650" loading="lazy" decoding="async" alt="">
-            </div>
-            <span class="pf3__l"><b>Couvreur Proximité 34</b><span>Site internet &middot; Client</span></span>
-          </a>
-        </li>
-        <li class="pf3__c" style="--i:6" aria-hidden="true">
-          <div class="pf3__a">
-            <div class="pf__v">
-              <div class="ph ph-fidelite"></div>
-              <div class="fid" aria-hidden="true">
-                <div class="fid__tete">
-                  <span class="fid__nom">Carte de fidélité</span>
-                  <span class="fid__compte">7 / 10</span>
-                </div>
-                <div class="fid__tampons">
-                  <i class="plein"></i><i class="plein"></i><i class="plein"></i><i class="plein"></i>
-                  <i class="plein"></i><i class="plein"></i><i class="plein"></i><i></i><i></i><i></i>
-                </div>
-                <div class="fid__pied"><span></span></div>
-              </div>
-            </div>
-            <span class="pf3__l"><b>Boucherie Vatuone</b><span>Programme de fidélité &middot; Client</span></span>
-          </div>
-        </li>
-        <li class="pf3__c" style="--i:7" aria-hidden="true">
-          <a class="pf3__a" href="/mj-form" tabindex="-1">
-            <div class="pf__v">
-              <img src="/assets/img/realisations/mjform.webp" srcset="/assets/img/realisations/mjform-640.webp 640w, /assets/img/realisations/mjform.webp 1040w"
-                   sizes="(max-width:700px) 72vw, 520px" width="1040" height="650" loading="lazy" decoding="async" alt="">
-            </div>
-            <span class="pf3__l"><b>MJ FORM</b><span>Site et espace stagiaire &middot; Projet maison</span></span>
-          </a>
-        </li>
-        <li class="pf3__c" style="--i:8" aria-hidden="true">
-          <div class="pf3__a">
-            <div class="pf__v">
-              <div class="ph ph-barbier"></div>
-              <div class="barb" aria-hidden="true">
-                <div class="barb__enseigne"><i></i></div>
-                <div class="barb__carte">
-                  <div class="barb__tete">
-                    <span class="barb__nom">Dégradé</span>
-                    <span class="barb__lieu">Sète</span>
-                  </div>
-                  <div class="barb__ligne"><em>Dégradé américain</em><b>28 €</b></div>
-                  <div class="barb__ligne"><em>Barbe au coupe-chou</em><b>22 €</b></div>
-                  <div class="barb__creneaux">
-                    <span>9:30</span><span class="pris">10:15</span><span class="libre">11:00</span><span>14:00</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <span class="pf3__l"><b>Dégradé</b><span>Site de démonstration &middot; Démo</span></span>
-          </div>
-        </li>
-        <li class="pf3__c" style="--i:9" aria-hidden="true">
-          <div class="pf3__a">
-            <div class="pf__v">
-              <div class="ph ph-brume"></div>
-              <div class="brm" aria-hidden="true">
-                <div class="brm__goutte"></div>
-                <div class="brm__carte">
-                  <div class="brm__tete">
-                    <span class="brm__nom">Brume</span>
-                    <span class="brm__lieu">Balaruc</span>
-                  </div>
-                  <div class="brm__ligne"><em>Soin visage éclat</em><b>60 min</b></div>
-                  <div class="brm__ligne"><em>Rituel corps signature</em><b>90 min</b></div>
-                  <div class="brm__duo">Cabine duo</div>
-                </div>
-              </div>
-            </div>
-            <span class="pf3__l"><b>Brume</b><span>Site de démonstration &middot; Démo</span></span>
-          </div>
-        </li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="container pf3__b">
-      <button type="button" class="pf3__pause" data-pf3-pause aria-pressed="false">
-        <span class="pf__pi" aria-hidden="true"></span>
-        <span data-pf3-libelle>Arrêter le défilement</span>
-      </button>
-      <a href="/work" class="pf3__tout">Toutes nos réalisations <span class="arw" aria-hidden="true">&#8594;</span></a>
-    </div>
-  </section>
-  <!-- /PF3 -->
-
-  <!-- METH — bloc généré par build-pages.js, ne pas éditer à la main -->
-  <section class="mouv" aria-labelledby="mt-titre">
-    <div class="container pad-y sep">
-      <div class="sec-head reveal">
-        <span class="eyebrow">Comment ça se passe</span>
-        <h2 class="h2" id="mt-titre">Quatre étapes,<br>zéro surprise.</h2>
-        <p class="lead">Un devis clair, un calendrier annoncé, une équipe disponible. <a href="/methode">La méthode en détail</a></p>
-      </div>
-      <div class="mt reveal" data-mt>
-        <div class="mt__l" role="tablist" aria-label="Les quatre étapes">
-        <button type="button" class="mt__b est-actif" role="tab" id="mt-b0" aria-controls="mt-p0" aria-selected="true">
-          <span class="mt__no">01</span>
-          <span class="mt__nom">Écoute</span>
-          <span class="mt__barre" aria-hidden="true"><span></span></span>
-        </button>
-        <button type="button" class="mt__b" role="tab" id="mt-b1" aria-controls="mt-p1" aria-selected="false" tabindex="-1">
-          <span class="mt__no">02</span>
-          <span class="mt__nom">Conception</span>
-          <span class="mt__barre" aria-hidden="true"><span></span></span>
-        </button>
-        <button type="button" class="mt__b" role="tab" id="mt-b2" aria-controls="mt-p2" aria-selected="false" tabindex="-1">
-          <span class="mt__no">03</span>
-          <span class="mt__nom">Création</span>
-          <span class="mt__barre" aria-hidden="true"><span></span></span>
-        </button>
-        <button type="button" class="mt__b" role="tab" id="mt-b3" aria-controls="mt-p3" aria-selected="false" tabindex="-1">
-          <span class="mt__no">04</span>
-          <span class="mt__nom">Mise en ligne</span>
-          <span class="mt__barre" aria-hidden="true"><span></span></span>
-        </button>
-        </div>
-        <div class="mt__droite">
-        <div class="mt__p" role="tabpanel" id="mt-p0" aria-labelledby="mt-b0">
-          <span class="mt__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.5 11.6a7.6 7.6 0 0 1-8.2 7.6 8.6 8.6 0 0 1-2.4-.4l-5.4 1.5 1.5-4.6a7.4 7.4 0 0 1-1.1-4.1 7.6 7.6 0 0 1 8.2-7.6 7.7 7.7 0 0 1 7.4 7.6Z"/></svg></span>
-          <span class="mt__etape">Étape 1 sur 4</span>
-          <h3 class="mt__t">Écoute</h3>
-          <p class="mt__d">Un rendez-vous, chez vous quand c'est possible. On regarde votre activité, vos clients, ce qui marche déjà et ce qui vous manque. À la fin, vous avez un prix ferme et écrit.</p>
-          <p class="mt__fin"><b>À la fin</b> Un prix ferme et écrit.</p>
-        </div>
-        <div class="mt__p" role="tabpanel" id="mt-p1" aria-labelledby="mt-b1" hidden>
-          <span class="mt__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3.6" width="18" height="16.8" rx="2.4"/><path d="M3 9.2h18M9.2 9.2v11.2"/></svg></span>
-          <span class="mt__etape">Étape 2 sur 4</span>
-          <h3 class="mt__t">Conception</h3>
-          <p class="mt__d">On décide ensemble de la structure. Quelles pages, dans quel ordre, avec quel message. C'est l'étape où l'on gagne ou perd le référencement, bien avant d'écrire une ligne de code.</p>
-          <p class="mt__fin"><b>À la fin</b> La structure du site, décidée ensemble.</p>
-        </div>
-        <div class="mt__p" role="tabpanel" id="mt-p2" aria-labelledby="mt-b2" hidden>
-          <span class="mt__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m8.4 8.6-4 3.4 4 3.4M15.6 8.6l4 3.4-4 3.4M13.4 5.4l-2.8 13.2"/></svg></span>
-          <span class="mt__etape">Étape 3 sur 4</span>
-          <h3 class="mt__t">Création</h3>
-          <p class="mt__d">On dessine et on construit. Vous voyez le site avancer sur une adresse privée, et vous dites ce qui ne va pas pendant qu'il est encore facile de le changer.</p>
-          <p class="mt__fin"><b>À la fin</b> Votre site, à voir sur une adresse privée.</p>
-        </div>
-        <div class="mt__p" role="tabpanel" id="mt-p3" aria-labelledby="mt-b3" hidden>
-          <span class="mt__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 16.4V4.2"/><path d="m7.6 8.6 4.4-4.4 4.4 4.4"/><path d="M4.4 15.2v3.2a1.8 1.8 0 0 0 1.8 1.8h11.6a1.8 1.8 0 0 0 1.8-1.8v-3.2"/></svg></span>
-          <span class="mt__etape">Étape 4 sur 4</span>
-          <h3 class="mt__t">Mise en ligne</h3>
-          <p class="mt__d">Nom de domaine, hébergement, fiche Google, adresse e-mail. On s'occupe de tout, et on vous montre comment faire vos modifications.</p>
-          <p class="mt__fin"><b>À la fin</b> Votre site en ligne, et vous savez le modifier.</p>
-        </div>
-        </div>
-      </div>
-    </div>
-  </section>
-  <!-- /METH -->
-
   <!-- OUTILS CONNECTÉS — bande défilante
        Deux pistes identiques côte à côte, translatées de -50 % en
        boucle : quand la première a fini de passer, la seconde est
@@ -1191,50 +830,6 @@
   </section>
   <!-- /RESS -->
 
-  <!-- ANCRAGE LOCAL -->
-  <!-- ZONE — bloc généré par build-pages.js, ne pas éditer à la main -->
-  <section class="mouv sur-sable" id="zone">
-    <div class="container pad-y">
-    <div class="split reveal">
-      <div>
-        <span class="eyebrow">Zone d’intervention</span>
-        <h2 class="h2 mt-s">Installés à Sète,<br>au bord de l’étang.</h2>
-        <p class="lead mt-m">Nous nous déplaçons dans tout l’Hérault, sans frais. Voir votre local, vos produits et votre façon de travailler change tout au moment de concevoir le site.</p>
-        <div style="margin-top:var(--s3)"><span class="badge-sete">
-  <svg viewBox="0 0 24 24" aria-hidden="true" fill="none">
-    <path d="M3 17.5h18" stroke="var(--violet)" stroke-width="1.7" stroke-linecap="round"/>
-    <path d="M5 17.5V11l7-5.5 7 5.5v6.5" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
-    <path d="M9.5 17.5v-4h5v4" stroke="var(--violet)" stroke-width="1.7" stroke-linejoin="round"/>
-  </svg>
-  <span><b>Studio sétois</b> · Hérault</span>
-</span></div>
-        <p class="mt-m"><a href="/zone-intervention" class="link-t">Voir les 32 communes <span class="arw" aria-hidden="true">↗</span></a></p>
-      </div>
-      <div>
-        <ul class="towns">
-          <li><a href="/creation-site-internet-sete">Sète</a></li>
-          <li><a href="/creation-site-internet-frontignan-bassin-de-thau">Frontignan</a></li>
-          <li><a href="/creation-site-internet-balaruc-les-bains">Balaruc-les-Bains</a></li>
-          <li><a href="/creation-site-internet-meze">Mèze</a></li>
-          <li><a href="/creation-site-internet-marseillan">Marseillan</a></li>
-          <li><a href="/agence-web-montpellier">Montpellier</a></li>
-          <li><a href="/creation-site-internet-beziers">Béziers</a></li>
-          <li><a href="/agence-web-agde-cap-d-agde">Agde</a></li>
-          <li><a href="/creation-site-internet-pezenas">Pézenas</a></li>
-          <li><a href="/agence-web-bassin-de-thau">Bassin de Thau</a></li>
-          <li><a href="/agence-web-montpellier-metropole">Montpellier Métropole</a></li>
-          <li><a href="/agence-web-biterrois">Biterrois</a></li>
-          <li><a href="/agence-web-agde-pezenas">Agde & Pézenas</a></li>
-          <li><a href="/agence-web-lunellois">Lunellois</a></li>
-          <li><a href="/agence-web-coeur-herault">Cœur d’Hérault</a></li>
-        </ul>
-        <p class="zone__note">Ailleurs en France&nbsp;? Nous travaillons aussi entièrement à distance. Même méthode, même prix.</p>
-      </div>
-    </div>
-    </div>
-  </section>
-  <!-- /ZONE -->
-
   <!-- QUESTIONS FRÉQUENTES -->
   <section class="mouv" id="questions">
     <div class="container pad-y sep">
@@ -1284,84 +879,6 @@
     </div>
   </section>
 
-  <!-- APPEL FINAL
-       Deux colonnes plutôt qu'un bloc centré : à gauche la demande, à
-       droite les trois raisons de ne pas hésiter. Un appel centré ne
-       laisse rien à lire pendant qu'on décide ; celui-ci répond aux
-       objections au moment précis où elles arrivent. -->
-  <section class="sur-nuit bloc-rond appel fond-motif" aria-labelledby="appel-t">
-    <div class="container appel__in reveal">
-      <div class="appel__txt">
-        <span class="eyebrow">Gratuit et sans engagement</span>
-        <h2 class="h2" id="appel-t">Prêt à faire décoller<br>votre commerce&nbsp;?</h2>
-        <p class="lead">Trente minutes au téléphone. On cadre votre besoin, puis vous recevez une proposition claire et un prix ferme.</p>
-        <div class="hero__actions appel__btns">
-          <button type="button" class="btn btn--glow" data-devis>Demander mon devis gratuit</button>
-          <a href="tel:+33647571370" class="btn">06 47 57 13 70</a>
-        </div>
-        <!-- Les communes sont celles de niveau 1 du fichier des villes,
-             celles où l'on se déplace vraiment. Pas une liste élargie
-             pour faire nombre : chacune a sa page sur ce site. -->
-        <p class="appel__ou">
-          <span class="appel__pt" aria-hidden="true"></span>
-          Sète · Frontignan · Balaruc-les-Bains · Mèze · Marseillan · Montpellier —
-          <a href="/zone-intervention">et le reste de l’Hérault</a>
-        </p>
-
-        <!-- LES TROIS POINTS, EN CHIFFRES
-
-             Ils étaient trois cartes bordées — un pictogramme, un titre
-             en gras, une phrase. La même forme que la rangée de
-             réassurances sous les prix, et pour la même raison elle
-             faisait gabarit.
-
-             Les trois engagements tiennent chacun dans un chiffre :
-             vingt-quatre heures, un prix, zéro euro. On les écrit donc
-             en grand, avec une ligne dessous, et rien autour. Ce sont
-             les mêmes engagements qu'avant, mot pour mot dans le fond :
-             réponse sous 24 h ; un prix ferme, écrit, annoncé avant de
-             commencer ; et « si ça ne vous va pas, on s'arrête là, sans
-             frais ». -->
-        <ul class="appel__ch">
-          <li><b>24&nbsp;h</b><span>pour vous répondre, par un vrai échange</span></li>
-          <li><b>1&nbsp;prix</b><span>ferme et écrit, annoncé avant de commencer</span></li>
-          <li><b>0&nbsp;€</b><span>si ça ne vous va pas et qu’on s’arrête là</span></li>
-        </ul>
-      </div>
-
-      <!-- LE BANDEAU FINAL A UN VISAGE.
-
-           « Un seul interlocuteur » est l'argument que ce site répète le
-           plus, et il n'avait aucune preuve : les deux portraits
-           existaient dans le dépôt mais ne paraissaient sur l'accueil
-           qu'en pastilles de 74 px, au milieu d'une autre section.
-
-           Ils sont ici à taille réelle, et ils touchent le bord bas de
-           la page — le dernier dispositif de la mise en page de
-           référence, qui finit sur un bandeau sombre à image pleine
-           hauteur plutôt que sur un bloc de texte.
-
-           Les deux costumes sont noirs : ils se fondent dans le fond de
-           la section et ce sont les visages qui ressortent. Ce n'était
-           pas prémédité, mais c'est ce qui fait tenir le raccord entre
-           une photographie sur fond clair et une bande noire. -->
-      <div class="appel__ph">
-        <p class="appel__ph-t">Vos deux interlocuteurs</p>
-        <div class="appel__ph-d">
-          <figure class="appel__ph-f">
-            <img src="/assets/img/matheis.webp" width="1086" height="1448" loading="lazy" decoding="async"
-                 alt="Mathéïs Farrieux, cofondateur de MJ Agency">
-            <figcaption>Mathéïs</figcaption>
-          </figure>
-          <figure class="appel__ph-f">
-            <img src="/assets/img/jeremy.webp" width="1086" height="1448" loading="lazy" decoding="async"
-                 alt="Jérémy Farrieux, cofondateur de MJ Agency">
-            <figcaption>Jérémy</figcaption>
-          </figure>
-        </div>
-      </div>
-    </div>
-  </section>
 
 </main>
 

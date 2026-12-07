@@ -662,6 +662,17 @@ function pageServices() {
     ]]
   ];
 
+  /* Les six services du premier écran, chacun avec sa photo plein
+     écran (Pexels, voir assets/img/services/SOURCES.md). */
+  const COURT = {
+    'creation-site-vitrine': 'Site internet', 'creation-boutique-en-ligne': 'Vente en ligne',
+    'refonte-site-internet': 'Site internet', 'referencement-local': 'Google',
+    'fiche-google-business': 'Google', 'identite-de-marque': 'Image de marque'
+  };
+  const PLEIN = ['creation-site-vitrine', 'creation-boutique-en-ligne', 'refonte-site-internet',
+    'referencement-local', 'fiche-google-business', 'identite-de-marque']
+    .map(slug => { const d = deService(slug); return { slug, nom: d.nom, prix: d.prix, court: COURT[slug] }; });
+
   let n = 0;
   const ligne = l => {
     n++;
@@ -682,19 +693,43 @@ function pageServices() {
   return tete({
     url,
     titre: 'Nos services — sites, Google, identité, outils | MJ Agency',
+    classeBody: 'nav-photo',
+    prechargement: '<link rel="preload" as="image" type="image/webp" fetchpriority="high" media="(max-width: 700px) and (orientation: portrait)" href="/assets/img/services/grand/creation-site-vitrine-portrait.webp">\n<link rel="preload" as="image" type="image/webp" fetchpriority="high" media="not all and (max-width: 700px) and (orientation: portrait)" imagesizes="100vw" imagesrcset="/assets/img/services/grand/creation-site-vitrine-1440.webp 1440w, /assets/img/services/grand/creation-site-vitrine-2400.webp 2400w">',
     desc: "Tous les services de MJ Agency à Sète : site vitrine, boutique en ligne, refonte, référencement local, fiche Google, identité de marque, cartes NFC et fidélité. Prix affichés.",
     ld: [ld, crumbLd([['Accueil', `${SITE}/`], ['Services', url]])]
   }) + `
 <main class="wrap">
 
-  <section class="container" style="padding-top:clamp(130px,18vh,200px);padding-bottom:clamp(28px,4vw,48px)">
-${filAriane([['Accueil', '/'], ['Services', null]])}
-    <div class="stack">
-      <span class="eyebrow reveal">Nos services</span>
-      <h1 class="display reveal">Tout ce qu’on fait,<br>et à quel prix.</h1>
-      <p class="lead reveal">Un site, être trouvé sur Google, une image qui vous ressemble, des outils pour faire revenir vos clients. Choisissez ce dont vous avez besoin, on vous dit le reste.</p>
+  <section class="sv" aria-labelledby="sv-t" data-sv>
+    <div class="sv__fonds" aria-hidden="true">
+${PLEIN.map((x, k) => {
+    /* Seule la première photo se charge avec la page ; les cinq autres
+       portent leurs adresses en data-* et main.js les pose une fois la
+       page affichée. Sinon les six partent ensemble et retardent la
+       première. */
+    const d = k === 0 ? '' : 'data-';
+    return `      <picture class="sv__f${k === 0 ? ' est-actif' : ''}">
+        <source type="image/webp" media="(max-width: 700px) and (orientation: portrait)" ${d}srcset="/assets/img/services/grand/${x.slug}-portrait.webp">
+        <img ${d}src="/assets/img/services/grand/${x.slug}-1440.webp" ${d}srcset="/assets/img/services/grand/${x.slug}-1440.webp 1440w, /assets/img/services/grand/${x.slug}-2400.webp 2400w"
+             sizes="100vw" width="2400" height="1350" alt=""${k === 0 ? ' fetchpriority="high"' : ''} decoding="async">
+      </picture>`;
+  }).join('\n')}
+      <div class="sv__voile"></div>
+    </div>
+    <div class="sv__in">
+      <h1 class="sv__h" id="sv-t">Nos services</h1>
+      <ul class="sv__l">
+${PLEIN.map((x, k) => `        <li><a href="/${x.slug}.html" class="sv__a" data-i="${k}"><span class="sv__t">${x.nom}</span><span class="sv__m">${x.prix ? x.prix.replace(/^à partir de /, 'dès ') + ' · ' : ''}${x.court}</span></a></li>`).join('\n')}
+      </ul>
+      <a href="#detail" class="sv__bas">Le détail et les prix <span class="arw" aria-hidden="true">&#8595;</span></a>
     </div>
   </section>
+
+  <div class="container sv-detail" id="detail">
+${filAriane([['Accueil', '/'], ['Services', null]])}
+    <h2 class="h2">Le détail, et les prix.</h2>
+    <p class="lead">Un site, être trouvé sur Google, une image qui vous ressemble, des outils pour faire revenir vos clients. Choisissez ce dont vous avez besoin, on vous dit le reste.</p>
+  </div>
 
 ${GROUPES.map(([titre, sous, lignes], gi) => `  <section class="container svg-gr${gi ? ' sep' : ''}" aria-labelledby="svg-${gi}">
     <div class="svg-gr__h reveal">
@@ -2506,7 +2541,7 @@ function recoller() {
 
     /* Deux sections de l'accueil sont remplies entre balises. */
     const balises = f === 'index.html'
-      ? [['PRIX', blocPrixAccueil()], ['QUIZ', blocQuestionnaire()], ['PF3', blocAnneau({ accueil: true })], ['METH', blocMethodeAccueil()], ['RESS', blocRessourcesAccueil()], ['ZONE', blocZoneAccueil()], ['LD', blocLdAccueil()]]
+      ? [['QUIZ', blocQuestionnaire()], ['RESS', blocRessourcesAccueil()], ['LD', blocLdAccueil()]]
       : f === 'work.html' ? [['PORTF', blocPortfolio()], ['AVISW', blocAvisWork()]]
       : [];
     if (balises.length) {

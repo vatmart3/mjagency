@@ -37,7 +37,8 @@
      qu'à de rares caractères. -->
 <link rel="preload" as="font" type="font/woff2" crossorigin
       href="/assets/fonts/dmsans-latin.woff2">
-<link rel="preload" href="/assets/fonts/dmsans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" type="image/webp" fetchpriority="high" media="(max-width: 700px) and (orientation: portrait)" href="/assets/img/services/grand/creation-site-vitrine-portrait.webp">
+<link rel="preload" as="image" type="image/webp" fetchpriority="high" media="not all and (max-width: 700px) and (orientation: portrait)" imagesizes="100vw" imagesrcset="/assets/img/services/grand/creation-site-vitrine-1440.webp 1440w, /assets/img/services/grand/creation-site-vitrine-2400.webp 2400w">
 <link rel="stylesheet" href="/assets/css/style.min.css">
 
 <noscript><style>
@@ -49,7 +50,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList","name":"Les services de MJ Agency","itemListElement":[{"@type":"ListItem","position":1,"name":"Site vitrine","url":"https://www.mjagency.eu/creation-site-vitrine"},{"@type":"ListItem","position":2,"name":"Boutique en ligne","url":"https://www.mjagency.eu/creation-boutique-en-ligne"},{"@type":"ListItem","position":3,"name":"Refonte de site internet","url":"https://www.mjagency.eu/refonte-site-internet"},{"@type":"ListItem","position":4,"name":"Site en abonnement","url":"https://www.mjagency.eu/tarifs#abonnement"},{"@type":"ListItem","position":5,"name":"Référencement local","url":"https://www.mjagency.eu/referencement-local"},{"@type":"ListItem","position":6,"name":"Fiche Google Business","url":"https://www.mjagency.eu/fiche-google-business"},{"@type":"ListItem","position":7,"name":"Identité de marque","url":"https://www.mjagency.eu/identite-de-marque"},{"@type":"ListItem","position":8,"name":"Carte NFC d’avis Google","url":"https://www.mjagency.eu/outils-commercants#avis"},{"@type":"ListItem","position":9,"name":"Carte de fidélité digitale","url":"https://www.mjagency.eu/outils-commercants#fidelite"},{"@type":"ListItem","position":10,"name":"Sur mesure premium","url":"https://www.mjagency.eu/contact"},{"@type":"ListItem","position":11,"name":"Formations IA — MJ FORM","url":"https://www.mjagency.eu/mj-form"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://www.mjagency.eu/"},{"@type":"ListItem","position":2,"name":"Services","item":"https://www.mjagency.eu/services"}]}</script>
 </head>
-<body>
+<body class="nav-photo">
 <aside class="promo" id="annonce" aria-label="Offre en cours" data-fin="2026-12-31T23:59:59+01:00" hidden>
   <div class="promo__in">
     <span class="promo__i" aria-hidden="true">
@@ -137,17 +138,62 @@
 
 <main class="wrap">
 
-  <section class="container" style="padding-top:clamp(130px,18vh,200px);padding-bottom:clamp(28px,4vw,48px)">
+  <section class="sv" aria-labelledby="sv-t" data-sv>
+    <div class="sv__fonds" aria-hidden="true">
+      <picture class="sv__f est-actif">
+        <source type="image/webp" media="(max-width: 700px) and (orientation: portrait)" srcset="/assets/img/services/grand/creation-site-vitrine-portrait.webp">
+        <img src="/assets/img/services/grand/creation-site-vitrine-1440.webp" srcset="/assets/img/services/grand/creation-site-vitrine-1440.webp 1440w, /assets/img/services/grand/creation-site-vitrine-2400.webp 2400w"
+             sizes="100vw" width="2400" height="1350" alt="" fetchpriority="high" decoding="async">
+      </picture>
+      <picture class="sv__f">
+        <source type="image/webp" media="(max-width: 700px) and (orientation: portrait)" data-srcset="/assets/img/services/grand/creation-boutique-en-ligne-portrait.webp">
+        <img data-src="/assets/img/services/grand/creation-boutique-en-ligne-1440.webp" data-srcset="/assets/img/services/grand/creation-boutique-en-ligne-1440.webp 1440w, /assets/img/services/grand/creation-boutique-en-ligne-2400.webp 2400w"
+             sizes="100vw" width="2400" height="1350" alt="" decoding="async">
+      </picture>
+      <picture class="sv__f">
+        <source type="image/webp" media="(max-width: 700px) and (orientation: portrait)" data-srcset="/assets/img/services/grand/refonte-site-internet-portrait.webp">
+        <img data-src="/assets/img/services/grand/refonte-site-internet-1440.webp" data-srcset="/assets/img/services/grand/refonte-site-internet-1440.webp 1440w, /assets/img/services/grand/refonte-site-internet-2400.webp 2400w"
+             sizes="100vw" width="2400" height="1350" alt="" decoding="async">
+      </picture>
+      <picture class="sv__f">
+        <source type="image/webp" media="(max-width: 700px) and (orientation: portrait)" data-srcset="/assets/img/services/grand/referencement-local-portrait.webp">
+        <img data-src="/assets/img/services/grand/referencement-local-1440.webp" data-srcset="/assets/img/services/grand/referencement-local-1440.webp 1440w, /assets/img/services/grand/referencement-local-2400.webp 2400w"
+             sizes="100vw" width="2400" height="1350" alt="" decoding="async">
+      </picture>
+      <picture class="sv__f">
+        <source type="image/webp" media="(max-width: 700px) and (orientation: portrait)" data-srcset="/assets/img/services/grand/fiche-google-business-portrait.webp">
+        <img data-src="/assets/img/services/grand/fiche-google-business-1440.webp" data-srcset="/assets/img/services/grand/fiche-google-business-1440.webp 1440w, /assets/img/services/grand/fiche-google-business-2400.webp 2400w"
+             sizes="100vw" width="2400" height="1350" alt="" decoding="async">
+      </picture>
+      <picture class="sv__f">
+        <source type="image/webp" media="(max-width: 700px) and (orientation: portrait)" data-srcset="/assets/img/services/grand/identite-de-marque-portrait.webp">
+        <img data-src="/assets/img/services/grand/identite-de-marque-1440.webp" data-srcset="/assets/img/services/grand/identite-de-marque-1440.webp 1440w, /assets/img/services/grand/identite-de-marque-2400.webp 2400w"
+             sizes="100vw" width="2400" height="1350" alt="" decoding="async">
+      </picture>
+      <div class="sv__voile"></div>
+    </div>
+    <div class="sv__in">
+      <h1 class="sv__h" id="sv-t">Nos services</h1>
+      <ul class="sv__l">
+        <li><a href="/creation-site-vitrine" class="sv__a" data-i="0"><span class="sv__t">Site vitrine</span><span class="sv__m">dès 1 490 € · Site internet</span></a></li>
+        <li><a href="/creation-boutique-en-ligne" class="sv__a" data-i="1"><span class="sv__t">Boutique en ligne</span><span class="sv__m">dès 2 990 € · Vente en ligne</span></a></li>
+        <li><a href="/refonte-site-internet" class="sv__a" data-i="2"><span class="sv__t">Refonte de site internet</span><span class="sv__m">dès 1 490 € · Site internet</span></a></li>
+        <li><a href="/referencement-local" class="sv__a" data-i="3"><span class="sv__t">Référencement local</span><span class="sv__m">dès 1 490 € · Google</span></a></li>
+        <li><a href="/fiche-google-business" class="sv__a" data-i="4"><span class="sv__t">Fiche Google Business</span><span class="sv__m">dès 690 € · Google</span></a></li>
+        <li><a href="/identite-de-marque" class="sv__a" data-i="5"><span class="sv__t">Identité de marque</span><span class="sv__m">dès 790 € · Image de marque</span></a></li>
+      </ul>
+      <a href="#detail" class="sv__bas">Le détail et les prix <span class="arw" aria-hidden="true">&#8595;</span></a>
+    </div>
+  </section>
+
+  <div class="container sv-detail" id="detail">
     <ul class="fil reveal" aria-label="Fil d’Ariane">
       <li><a href="/">Accueil</a></li>
       <li><span aria-current="page">Services</span></li>
     </ul>
-    <div class="stack">
-      <span class="eyebrow reveal">Nos services</span>
-      <h1 class="display reveal">Tout ce qu’on fait,<br>et à quel prix.</h1>
-      <p class="lead reveal">Un site, être trouvé sur Google, une image qui vous ressemble, des outils pour faire revenir vos clients. Choisissez ce dont vous avez besoin, on vous dit le reste.</p>
-    </div>
-  </section>
+    <h2 class="h2">Le détail, et les prix.</h2>
+    <p class="lead">Un site, être trouvé sur Google, une image qui vous ressemble, des outils pour faire revenir vos clients. Choisissez ce dont vous avez besoin, on vous dit le reste.</p>
+  </div>
 
   <section class="container svg-gr" aria-labelledby="svg-0">
     <div class="svg-gr__h reveal">

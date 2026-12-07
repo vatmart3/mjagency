@@ -239,7 +239,7 @@ const SCHEMA_SITE = {
   publisher: { '@id': SITE + '/#agence' }
 };
 
-function tete({ url, titre, desc, geo, placename, ld = [] }) {
+function tete({ url, titre, desc, geo, placename, ld = [], classeBody = '', prechargement = '' }) {
   return `<!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -281,13 +281,12 @@ function tete({ url, titre, desc, geo, placename, ld = [] }) {
      deux fois. Seul le latin est préchargé — le latin étendu ne sert
      qu'à de rares caractères. -->
 <link rel="preload" as="font" type="font/woff2" crossorigin
-      href="/assets/fonts/dmsans-latin.woff2">
-<link rel="preload" href="/assets/fonts/dmsans-latin.woff2" as="font" type="font/woff2" crossorigin>
+      href="/assets/fonts/dmsans-latin.woff2">${prechargement ? '\n' + prechargement : ''}
 <link rel="stylesheet" href="/assets/css/style.css">
 ${SANS_SCRIPT}
 ${[SCHEMA_SITE, ...ld].map(o => `<script type="application/ld+json">${JSON.stringify(o)}</script>`).join('\n')}
 </head>
-<body>
+<body${classeBody ? ` class="${classeBody}"` : ''}>
 ${ANNONCE}
 
 ${NAV}

@@ -2297,6 +2297,45 @@
     }
   });
 
+  /* ---------- Page Services : la photo suit le nom survolé ----------
+     Souris : le nom survolé (ou atteint au clavier) allume sa photo.
+     Écran tactile, sans survol : les services s'allument l'un après
+     l'autre tant que la section est à l'écran. Mouvement réduit : pas
+     d'enchaînement automatique. */
+  document.querySelectorAll('[data-sv]').forEach(sec => {
+    const fonds = [...sec.querySelectorAll('.sv__f')];
+    const liens = [...sec.querySelectorAll('.sv__a')];
+    const liste = sec.querySelector('.sv__l');
+    if (!liste || !liens.length) return;
+    /* Les photos 2 à 6 arrivent une fois la page affichée. */
+    const poser = () => sec.querySelectorAll('[data-srcset], [data-src]').forEach(e => {
+      if (e.dataset.srcset) { e.srcset = e.dataset.srcset; e.removeAttribute('data-srcset'); }
+      if (e.dataset.src) { e.src = e.dataset.src; e.removeAttribute('data-src'); }
+    });
+    if (document.readyState === 'complete') setTimeout(poser, 300);
+    else addEventListener('load', () => setTimeout(poser, 300), { once: true });
+    let actif = 0, minuteur = null;
+    const montrer = i => {
+      actif = i;
+      fonds.forEach((f, k) => f.classList.toggle('est-actif', k === i));
+      liens.forEach((a, k) => a.classList.toggle('est-actif', k === i));
+      liste.classList.add('a-un-actif');
+    };
+    const arreter = () => { clearInterval(minuteur); minuteur = null; };
+    liens.forEach((a, i) => {
+      a.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { arreter(); montrer(i); } });
+      a.addEventListener('focus', () => { arreter(); montrer(i); });
+    });
+    liste.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') liste.classList.remove('a-un-actif'); });
+    const auto = matchMedia('(hover: none)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (auto && 'IntersectionObserver' in window) {
+      new IntersectionObserver(e => {
+        arreter();
+        if (e[0].isIntersecting) { montrer(actif); minuteur = setInterval(() => montrer((actif + 1) % liens.length), 3200); }
+      }, { threshold: 0.4 }).observe(sec);
+    }
+  });
+
   /* ---------- Les guides : le panneau survolé s'ouvre ---------- */
   document.querySelectorAll('[data-gx]').forEach(liste => {
     const items = [...liste.children];
