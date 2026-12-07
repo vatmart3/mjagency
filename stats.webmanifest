@@ -1,0 +1,15 @@
+{
+  "name": "MJ Agency — Tableau de bord",
+  "short_name": "MJ Stats",
+  "description": "Visites et demandes reçues sur mjagency.eu, en direct.",
+  "lang": "fr",
+  "start_url": "/stats",
+  "scope": "/stats",
+  "display": "standalone",
+  "background_color": "#EDF4FC",
+  "theme_color": "#0071E3",
+  "icons": [
+    { "src": "/assets/img/app/icone-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "/assets/img/app/icone-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

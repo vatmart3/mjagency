@@ -1,7 +1,7 @@
 /* =========================================================
    MJ AGENCY — Les guides
 
-   Trois articles qui répondent à des questions que les gens tapent
+   Quatre articles qui répondent à des questions que les gens tapent
    vraiment avant de choisir un prestataire.
 
    Règle tenue d'un bout à l'autre : on explique un modèle économique,
@@ -177,6 +177,63 @@ const GUIDES = [
          "Vérifiez que le nom de domaine est à votre nom. Toujours.",
          "Calculez sur trois ans, jamais sur un mois.",
          "Et demandez ce qu'il reste à la fin. Si la réponse est gênante, elle est quand même la réponse."
+       ]]
+    ]
+  },
+  {
+    slug: 'site-internet-artisan-ce-qui-fait-appeler',
+    titre: "Site d'artisan : ce qui fait vraiment appeler",
+    titreSeo: "Site internet d'artisan : ce qui fait appeler | MJ Agency",
+    desc: "Plombier, électricien, couvreur, menuisier… Ce qu'un client cherche sur le site d'un artisan avant d'appeler, dans l'ordre, et ce qui le fait repartir.",
+    date: '2026-12-07',
+    resume: "Un client qui cherche un artisan a souvent un problème à régler vite. Il ne lit pas votre site, il le parcourt en quelques secondes pour répondre à trois questions. Voici lesquelles, et comment y répondre.",
+    lecture: '5 min',
+    service: 'creation-site-vitrine',
+    corps: [
+      ["Ce que cherche quelqu'un qui a besoin d'un artisan",
+       [
+         "La plupart des visites sur le site d'un artisan commencent par une recherche du type « couvreur Sète » ou « électricien près de moi ». La personne a une fuite, une panne, un chantier à lancer. Elle ouvre deux ou trois sites, et elle appelle celui qui la rassure le plus vite.",
+         "Elle cherche trois choses, presque toujours dans cet ordre. Est-ce que vous faites ce dont j'ai besoin. Est-ce que vous intervenez chez moi. Comment je vous joins, tout de suite.",
+         "Tout le reste, l'histoire de l'entreprise, les valeurs, la galerie de quarante photos, vient après. Ce n'est pas inutile, mais ce n'est pas ce qui déclenche l'appel."
+       ]],
+      ["Le numéro, visible et cliquable partout",
+       [
+         "Sur téléphone, le numéro doit être un bouton qu'on touche pour appeler, pas un texte qu'on recopie. Il doit être visible dès l'arrivée sur la page, sans faire défiler, et rester accessible pendant la lecture.",
+         "Un numéro de portable est souvent préférable à un fixe qui sonne dans un atelier vide. Indiquez aussi quand vous êtes joignable. Un client qui sait que vous rappelez dans la journée attend, un client qui ne sait pas appelle le suivant.",
+         "Si vous ne pouvez pas décrocher sur un chantier, un formulaire court en complément du téléphone récupère les demandes que vous auriez perdues. Trois ou quatre champs suffisent."
+       ]],
+      ["Vos prestations, nommées comme le client les cherche",
+       [
+         "Le client ne tape pas « solutions d'étanchéité ». Il tape « réparation fuite toiture » ou « remplacement tuiles ». Vos pages doivent employer ses mots, pas ceux du catalogue d'un fournisseur.",
+         "Une page par prestation importante vaut mieux qu'une liste dans une seule page. Chaque page peut alors répondre précisément à une recherche, dire ce que comprend l'intervention, et montrer un chantier de ce type.",
+         "Et dites aussi ce que vous ne faites pas. Un client qui sait d'emblée que vous ne faites pas le dépannage d'urgence le week-end ne vous appellera pas pour rien, et celui qui reste sait qu'il est au bon endroit."
+       ]],
+      ["Votre zone d'intervention, écrite noir sur blanc",
+       [
+         "« Je me déplace dans la région » ne rassure personne. Écrivez la liste des communes où vous intervenez, ou au minimum les principales et un rayon. Le client cherche le nom de sa ville sur la page, et Google aussi.",
+         "Si vous intervenez dans plusieurs villes importantes, une page par secteur, avec ses propres exemples de chantiers, aide à sortir dans les recherches locales de chacune. À condition que chaque page dise quelque chose de vrai et de propre à ce secteur, pas le même texte avec un autre nom de ville."
+       ]],
+      ["Des preuves plutôt que des promesses",
+       [
+         "« Travail soigné », « artisan sérieux », « devis gratuit » figurent sur tous les sites. Ils ne distinguent personne. Ce qui distingue, ce sont des preuves.",
+         "Des photos de vos vrais chantiers, avant et après, avec la ville et le type de travaux. Vos avis Google, avec un lien vers la fiche pour qu'on puisse les vérifier. Vos assurances et qualifications réelles, avec leur numéro quand c'est possible.",
+         "N'affichez jamais un logo de label, de partenaire ou de collectivité que vous n'avez pas. Le client qui vérifie et ne trouve rien ne vous appellera pas, et l'affichage d'une qualification qu'on n'a pas est une pratique commerciale trompeuse."
+       ]],
+      ["Un site rapide sur téléphone",
+       [
+         "La plupart des recherches d'artisan se font sur un téléphone, souvent dehors, parfois avec une connexion moyenne. Un site qui met plusieurs secondes à s'afficher perd une partie de ses visiteurs avant même qu'ils aient lu une ligne.",
+         "Les causes habituelles sont connues. Des photos trop lourdes, des animations inutiles, des extensions empilées au fil des années. Une photo de chantier n'a pas besoin de peser plusieurs mégaoctets pour être nette sur un écran de téléphone.",
+         "Testez votre propre site sur votre téléphone, en 4G, comme un client. C'est le test le plus simple et le plus honnête."
+       ]],
+      ["Ce qui fait repartir",
+       [
+         "Un numéro introuvable ou non cliquable. Une page d'accueil qui parle de l'entreprise au lieu de parler du problème du client. Aucune ville mentionnée. Des photos de banque d'images reconnaissables. Un formulaire de quinze champs. Une dernière actualité datée d'il y a plusieurs années, qui fait se demander si l'entreprise existe encore.",
+         "Aucun de ces défauts n'est coûteux à corriger. Ils sont simplement invisibles pour celui qui connaît son site par cœur, et immédiatement visibles pour celui qui le découvre."
+       ]],
+      ["Par où commencer",
+       [
+         "Ouvrez votre site sur votre téléphone et chronométrez combien de temps il vous faut pour trouver le numéro, la liste des communes et une photo d'un vrai chantier. Si l'une des trois manque ou prend plus de quelques secondes, c'est la première chose à corriger.",
+         "Si vous voulez un regard extérieur, nous relisons gratuitement le site d'un artisan sur ces points et vous envoyons ce que nous changerions, sans engagement."
        ]]
     ]
   }

@@ -15,6 +15,11 @@
   par la fonction « site » de Supabase, qui vérifie le code à chaque
   appel. Cette page ne contient elle-même aucune donnée.
 -->
+<link rel="manifest" href="/stats.webmanifest">
+<link rel="apple-touch-icon" href="/assets/img/app/icone-180.png">
+<meta name="theme-color" content="#0071E3">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="MJ Stats">
 <link rel="stylesheet" href="/assets/vendor/leaflet/leaflet.css">
 <script src="/assets/vendor/leaflet/leaflet.js" defer></script>
 <style>
@@ -117,6 +122,8 @@ details.chiffres summary{cursor:pointer;color:var(--bleu-t);font-weight:600}
 .etat--non{color:var(--alerte)}
 .type{display:inline-block;font-size:12px;font-weight:600;background:var(--pale);color:var(--bleu-t);border-radius:999px;padding:2px 10px;white-space:nowrap}
 .msg{color:var(--gris);font-size:13px;max-width:360px;white-space:pre-wrap;margin-top:4px}
+.parcours{margin-top:6px;padding:8px 10px;background:#F4F8FD;border-radius:8px;font-size:13px;color:var(--gris);max-width:420px}
+.parcours b{display:block;color:var(--encre);font-size:13px}
 .chargement main.tdb{opacity:.55;transition:opacity .2s}
 .pied{color:var(--gris);font-size:12px;margin-top:32px}
 
@@ -146,6 +153,10 @@ details.chiffres summary{cursor:pointer;color:var(--bleu-t);font-weight:600}
 .flux li.neuf{animation:neuf 2.4s ease-out}
 @keyframes neuf{0%{background:#E3F0FF}100%{background:transparent}}
 .maj{font-size:12px;color:var(--gris);margin:0}
+.alertes{margin-top:16px;padding-top:16px;border-top:1px solid var(--grille)}
+.alertes h3{font-size:14px;margin:0 0 4px}
+.alertes .sous{margin-bottom:12px}
+.alertes__b{display:flex;gap:8px;flex-wrap:wrap}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--encre);color:#fff;border-radius:999px;padding:12px 20px;font-size:14px;font-weight:600;
        box-shadow:0 10px 30px -10px rgba(0,0,0,.4);z-index:1000}
 
@@ -226,6 +237,15 @@ details.chiffres summary{cursor:pointer;color:var(--bleu-t);font-weight:600}
       </div>
       <div class="auj" id="auj"></div>
       <ul class="presents" id="presents" aria-label="Visiteurs en ligne"></ul>
+      <div class="alertes" id="alertes">
+        <h3>Alertes sur cet appareil</h3>
+        <p class="sous" id="alertes-t">Recevez une notification à chaque nouvelle demande, même tableau de bord fermé.</p>
+        <div class="alertes__b">
+          <button type="button" class="b b--p" id="alertes-on" hidden>Activer les alertes</button>
+          <button type="button" class="b" id="alertes-essai" hidden>Envoyer une alerte d’essai</button>
+          <button type="button" class="b" id="alertes-off" hidden>Couper sur cet appareil</button>
+        </div>
+      </div>
     </section>
     <section class="carte" aria-labelledby="t-flux">
       <h2 id="t-flux">Activité en direct</h2>
@@ -333,6 +353,7 @@ details.chiffres summary{cursor:pointer;color:var(--bleu-t);font-weight:600}
     $('#entree').hidden = true; $('#tdb').hidden = false; $('#commandes').hidden = false;
     if (derniers) courbe(derniers.par_jour || []);
     initCarte();
+    initAlertes();
     boucle();
     document.querySelectorAll('[data-jours]').forEach(b => b.setAttribute('aria-pressed', String(Number(b.dataset.jours) === jours)));
   }
@@ -371,6 +392,9 @@ details.chiffres summary{cursor:pointer;color:var(--bleu-t);font-weight:600}
   /* ---------- Rendu ---------- */
   const NOMS_TYPE = { message: 'Message', devis: 'Devis', panier: 'Panier', audit: 'Audit', acces: 'Accès espace' };
   const NOMS_ACTION = { devis: 'Bouton « devis »', appel: 'Appel téléphonique', email: 'Clic sur l’email', contact: 'Lien vers Contact', tarifs: 'Lien vers Tarifs', 'réseau social': 'Réseau social' };
+  const NOMS_SOURCE = { 'fiche-google': 'Fiche Google', instagram: 'Instagram', 'carte-nfc': 'Carte NFC', 'carte-visite': 'Carte de visite',
+    'google.com': 'Recherche Google', 'google.fr': 'Recherche Google', 'bing.com': 'Bing', 'l.instagram.com': 'Instagram', 'facebook.com': 'Facebook', 'm.facebook.com': 'Facebook', 'l.facebook.com': 'Facebook' };
+  const nomSource = x => NOMS_SOURCE[x] || x;
   const NOMS_APP = { mobile: 'Téléphone', tablette: 'Tablette', ordinateur: 'Ordinateur', inconnu: 'Inconnu' };
   const jourCourt = d => new Date(d + 'T12:00:00').toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' });
   const jourLong = d => new Date(d + 'T12:00:00').toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' });
@@ -397,7 +421,7 @@ details.chiffres summary{cursor:pointer;color:var(--bleu-t);font-weight:600}
 
     courbe(s.par_jour || []);
     barres('#pages', (s.pages || []).map(x => [x.page === '/' ? 'Accueil' : x.page, x.vues]), 'Aucune page vue sur la période.');
-    barres('#sources', (s.sources || []).map(x => [x.source, x.visites]), 'Aucune visite sur la période.');
+    barres('#sources', (s.sources || []).map(x => [nomSource(x.source) + (x.demandes ? ` · ${fr(x.demandes)} demande${x.demandes > 1 ? 's' : ''}` : ''), x.visites]), 'Aucune visite sur la période.');
     barres('#actions', (s.actions || []).map(x => [NOMS_ACTION[x.action] || x.action || 'Autre', x.n]), 'Aucun clic de contact sur la période.');
     barres('#appareils', (s.appareils || []).map(x => [NOMS_APP[x.appareil] || x.appareil, x.visites]), 'Aucune visite sur la période.');
     tableDemandes(s.dernieres || []);
@@ -458,7 +482,7 @@ details.chiffres summary{cursor:pointer;color:var(--bleu-t);font-weight:600}
     $('#presents').replaceChildren(...(pres.length ? pres.map(x => el('li', {},
       el('span', { class: 'pg', title: x.page, text: nomPage(x.page) }),
       el('span', { class: 'dp', text: depuis(x.depuis_s || 0) }),
-      el('span', { class: 'ou', text: [lieu(x), NOMS_APP[x.appareil] || null, x.source ? 'venu de ' + x.source : null].filter(Boolean).join(' · ') })))
+      el('span', { class: 'ou', text: [lieu(x), NOMS_APP[x.appareil] || null, x.source ? 'venu de ' + nomSource(x.source) : null].filter(Boolean).join(' · ') })))
       : [el('li', { style: 'background:transparent;padding:0' }, el('span', { class: 'ou', text: 'Dès que quelqu’un ouvre le site, il apparaît ici.' }))]));
 
     const flux = d.flux || [];
@@ -494,6 +518,61 @@ details.chiffres summary{cursor:pointer;color:var(--bleu-t);font-weight:600}
     const remettre = () => { document.title = titre; removeEventListener('focus', remettre); };
     if (document.hasFocus()) setTimeout(remettre, 6000); else addEventListener('focus', remettre);
   }
+
+  /* ---------- Les alertes sur téléphone (Web Push) ----------
+     Le téléphone s'abonne ici ; le serveur lui écrit à chaque demande.
+     Sur iPhone, Apple n'autorise les notifications qu'aux sites ajoutés
+     à l'écran d'accueil : on le dit plutôt que d'afficher un bouton qui
+     ne marcherait pas. */
+  const VAPID = 'BFGUnmdBeJdoNpM3O4hnBdRsulBl9VLKdZLQplxnC2RVn0TlMv_vc56Sq5N7RNk186RsjvnuFO-7w9fwU_lmODA';
+  const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const installee = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  const pushPossible = 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
+  let enregistrement = null;
+  const cleVapid = () => { const b = atob(VAPID.replace(/-/g, '+').replace(/_/g, '/')); return Uint8Array.from(b, c => c.charCodeAt(0)); };
+  const nomAppareil = () => ios ? (/iPad/.test(navigator.userAgent) ? 'iPad' : 'iPhone') : /Android/.test(navigator.userAgent) ? 'Android' : 'Ordinateur';
+  function etatAlertes(texte, on, essai, off) {
+    $('#alertes-t').textContent = texte;
+    $('#alertes-on').hidden = !on; $('#alertes-essai').hidden = !essai; $('#alertes-off').hidden = !off;
+  }
+  async function initAlertes() {
+    if (!pushPossible) {
+      etatAlertes(ios && !installee
+        ? 'Sur iPhone : touchez Partager, puis « Sur l’écran d’accueil ». Ouvrez ensuite MJ Stats depuis l’icône et revenez ici pour activer les alertes.'
+        : 'Ce navigateur ne sait pas recevoir de notifications.', false, false, false);
+      return;
+    }
+    try {
+      enregistrement = await navigator.serviceWorker.register('/stats-sw.js', { scope: '/stats' });
+      const ab = await enregistrement.pushManager.getSubscription();
+      if (ab && Notification.permission === 'granted') etatAlertes('Alertes activées sur cet appareil.', false, true, true);
+      else if (Notification.permission === 'denied') etatAlertes('Les notifications sont bloquées pour ce site dans les réglages du navigateur.', false, false, false);
+      else etatAlertes('Recevez une notification à chaque nouvelle demande, même tableau de bord fermé.', true, false, false);
+    } catch (e) { etatAlertes('Impossible de préparer les alertes sur ce navigateur.', false, false, false); }
+  }
+  async function appel(route, corps) {
+    const r = await fetch(FN + route, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.assign({ code }, corps)) });
+    return r.json().catch(() => ({}));
+  }
+  $('#alertes-on').addEventListener('click', async () => {
+    try {
+      const perm = await Notification.requestPermission();
+      if (perm !== 'granted') { etatAlertes('Autorisation refusée : les alertes restent coupées.', true, false, false); return; }
+      const ab = await enregistrement.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: cleVapid() });
+      const j = await appel('/abonner', { abonnement: ab.toJSON(), appareil: nomAppareil() });
+      if (!j.ok) throw new Error(j.code);
+      etatAlertes('Alertes activées sur cet appareil.', false, true, true);
+    } catch (e) { etatAlertes('L’activation n’a pas abouti. Réessayez dans un instant.', true, false, false); }
+  });
+  $('#alertes-essai').addEventListener('click', async () => {
+    const j = await appel('/essai', {});
+    $('#alertes-t').textContent = j.ok ? `Alerte d’essai envoyée à ${j.envoyes} appareil${j.envoyes > 1 ? 's' : ''}.` : 'L’envoi a échoué.';
+  });
+  $('#alertes-off').addEventListener('click', async () => {
+    const ab = enregistrement && await enregistrement.pushManager.getSubscription();
+    if (ab) { await appel('/desabonner', { endpoint: ab.endpoint }); await ab.unsubscribe(); }
+    etatAlertes('Alertes coupées sur cet appareil.', true, false, false);
+  });
 
   /* ---------- La carte ----------
      Aucune tuile chargée depuis un serveur tiers : le fond est dessiné à
@@ -651,7 +730,11 @@ details.chiffres summary{cursor:pointer;color:var(--bleu-t);font-weight:600}
           d.offre ? el('div', { text: 'Formule : ' + d.offre }) : null,
           d.societe ? el('div', { text: 'Société : ' + d.societe }) : null,
           d.lien ? el('div', {}, 'Site : ', el('a', { href: /^https?:\/\//.test(d.lien) ? d.lien : '#', rel: 'noopener noreferrer', target: '_blank', text: d.lien })) : null,
-          d.page ? el('div', { style: 'color:var(--gris);font-size:13px', text: 'Depuis ' + d.page }) : null,
+          d.parcours ? el('div', { class: 'parcours' },
+            el('b', { text: 'Venu de ' + (d.parcours.source ? nomSource(d.parcours.source) : 'accès direct') }),
+            [d.parcours.ville, d.parcours.appareil ? (NOMS_APP[d.parcours.appareil] || d.parcours.appareil) : null, d.parcours.arrive ? 'arrivé à ' + d.parcours.arrive : null].filter(Boolean).join(' · '),
+            (d.parcours.pages || []).length ? el('div', { text: 'A lu : ' + d.parcours.pages.map(x => x === '/' ? 'Accueil' : x).join(' → ') }) : null)
+          : d.page ? el('div', { style: 'color:var(--gris);font-size:13px', text: 'Depuis ' + d.page }) : null,
           d.message ? el('div', { class: 'msg', text: d.message }) : null);
         return el('tr', {},
           el('td', { style: 'white-space:nowrap', text: d.quand }),

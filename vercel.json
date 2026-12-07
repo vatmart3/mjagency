@@ -32,6 +32,26 @@
       "source": "/studio",
       "destination": "/",
       "permanent": true
+    },
+    {
+      "source": "/g",
+      "destination": "/?src=fiche-google",
+      "permanent": false
+    },
+    {
+      "source": "/i",
+      "destination": "/?src=instagram",
+      "permanent": false
+    },
+    {
+      "source": "/n",
+      "destination": "/?src=carte-nfc",
+      "permanent": false
+    },
+    {
+      "source": "/c",
+      "destination": "/?src=carte-visite",
+      "permanent": false
     }
   ],
   "headers": [
@@ -62,6 +82,19 @@
         {
           "key": "Cache-Control",
           "value": "no-store"
+        }
+      ]
+    },
+    {
+      "source": "/stats-sw.js",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        },
+        {
+          "key": "Service-Worker-Allowed",
+          "value": "/stats"
         }
       ]
     }

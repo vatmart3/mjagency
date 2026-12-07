@@ -1,5 +1,5 @@
 /* =========================================================
-   MJ AGENCY — Les trois routes serveur du site
+   MJ AGENCY — Les routes serveur du site
 
      POST /site/contact   une demande (devis, message, panier, audit,
                           accès espace projet). Elle est d'abord rangée
@@ -14,6 +14,19 @@
                           code d'accès.
      POST /site/direct    qui est sur le site en ce moment, et les
                           derniers événements (même code).
+     POST /site/rapport   le résumé de la semaine, envoyé le lundi par
+                          la tâche planifiée de la base (secret en base).
+
+   Réglages lus dans la table site_reglages (modifiables sans redéployer) :
+     mail_from        expéditeur une fois le domaine vérifié chez Resend ;
+                      tant qu'il est vide, pas d'accusé de réception
+     mail_to          destinataire, si différent de la boîte de l'agence
+     vapid_public     clé publique des notifications (Web Push)
+     vapid_prive      clé privée correspondante (JWK)
+     rapport_secret   secret attendu par /site/rapport
+
+   Les appareils abonnés aux alertes sont dans site_abonnements
+   (POST /site/abonner, /site/desabonner, /site/essai — avec le code).
 
    Ce code tourne chez Supabase (Paris). Les secrets — la clé Resend
    notamment — sont dans les secrets du projet, jamais ici :
@@ -23,6 +36,7 @@
      MAIL_TO          facultatif, destinataire si différent
    ========================================================= */
 import { createClient } from 'npm:@supabase/supabase-js@2.45.4';
+import { pousser } from './push.ts';
 
 const ORIGINES = new Set([
   'https://www.mjagency.eu',
@@ -77,6 +91,50 @@ async function lire(req: Request): Promise<Record<string, unknown>> {
   catch { return {}; }
 }
 
+/* Les réglages, relus au plus une fois par minute. */
+let reglagesCache: { t: number; v: Record<string, string> } | null = null;
+async function reglages(): Promise<Record<string, string>> {
+  if (reglagesCache && Date.now() - reglagesCache.t < 60000) return reglagesCache.v;
+  const { data } = await base.from('site_reglages').select('cle, valeur')
+    .in('cle', ['mail_from', 'mail_to', 'vapid_public', 'vapid_prive', 'rapport_secret']);
+  const v: Record<string, string> = {};
+  for (const l of data || []) if (l.valeur) v[l.cle] = String(l.valeur);
+  reglagesCache = { t: Date.now(), v };
+  return v;
+}
+
+/* L'alerte sur téléphone, par Web Push, vers chaque appareil abonné
+   depuis le tableau de bord. Elle ne contient AUCUNE donnée du
+   prospect : le type de demande et le lien du tableau de bord. Le
+   détail se lit dans /stats, derrière le code. */
+async function alerter(titre: string, texte: string, tag = 'mj') {
+  const R = await reglages();
+  if (!R.vapid_public || !R.vapid_prive) return { envoyes: 0 };
+  const { data: abos } = await base.from('site_abonnements').select('endpoint, p256dh, auth');
+  let envoyes = 0;
+  await Promise.all((abos || []).map(async ab => {
+    try {
+      const st = await pousser(ab, { titre, texte, tag, url: '/stats' }, JSON.parse(R.vapid_prive), R.vapid_public, 'https://www.mjagency.eu');
+      if (st === 404 || st === 410) await base.from('site_abonnements').delete().eq('endpoint', ab.endpoint);
+      else if (st >= 200 && st < 300) envoyes++;
+      else console.error('push', st, new URL(ab.endpoint).host);
+    } catch (e) { console.error('push injoignable', String(e)); }
+  }));
+  return { envoyes, abonnes: (abos || []).length };
+}
+
+async function envoyerMail(cle: string, corps: Record<string, unknown>) {
+  const rep = await fetch('https://api.resend.com/emails', {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${cle}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify(corps),
+    signal: AbortSignal.timeout(8000),
+  });
+  return rep;
+}
+
+const NOMS_TYPE: Record<string, string> = { devis: 'devis', message: 'message', panier: 'panier à chiffrer', audit: 'audit offert', acces: 'accès espace projet' };
+
 /* ---------------------------------------------------------------
    CONTACT
    --------------------------------------------------------------- */
@@ -93,6 +151,7 @@ async function contact(req: Request) {
     lien: coupe(b.lien, MAX.lien), siret: coupe(b.siret, MAX.siret).replace(/[^0-9]/g, ''),
     panier: coupe(b.panier, MAX.panier), page: coupe(b.page, MAX.page),
     date: coupe(b.date, 40), heure: coupe(b.heure, 20),
+    session: coupe(b.session, 24).replace(/[^a-z0-9]/gi, ''),
   };
 
   if (!estEmail(c.email)) return json(req, { ok: false, error: 'Email invalide', code: 'EMAIL' }, 400);
@@ -135,6 +194,7 @@ async function contact(req: Request) {
     telephone: c.telephone || null, societe: c.societe || null, offre: c.offre || null,
     ville: c.ville || null, lien: c.lien || null, siret: c.siret || null,
     message: messageRange || null, panier: c.panier || null, page: c.page || null,
+    session: c.session || null,
   }).select('id').single();
   if (errBase) console.error('Base', errBase.message);
 
@@ -169,20 +229,20 @@ async function contact(req: Request) {
   <p style="margin:0;white-space:pre-wrap">${echappe(blocTexte)}</p>
 </div>`;
 
+  /* L'alerte sur téléphone part en parallèle de l'email. */
+  const alerte = alerter('Nouvelle demande sur mjagency.eu', `Type : ${NOMS_TYPE[type] || type}. Touchez pour la lire.`, 'demande');
+
+  const R = await reglages();
+  const expediteur = Deno.env.get('MAIL_FROM') || R.mail_from || EXPEDITEUR_PAR_DEFAUT;
   let envoye = false, erreur = '';
   const cle = Deno.env.get('RESEND_API_KEY');
   if (!cle) erreur = 'CLE-ABSENTE';
   else {
     try {
-      const rep = await fetch('https://api.resend.com/emails', {
-        method: 'POST',
-        headers: { Authorization: `Bearer ${cle}`, 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          from: Deno.env.get('MAIL_FROM') || EXPEDITEUR_PAR_DEFAUT,
-          to: [Deno.env.get('MAIL_TO') || DESTINATAIRE_PAR_DEFAUT],
-          reply_to: c.email, subject: sujet, text: texte, html,
-        }),
-        signal: AbortSignal.timeout(8000),
+      const rep = await envoyerMail(cle, {
+        from: expediteur,
+        to: [Deno.env.get('MAIL_TO') || R.mail_to || DESTINATAIRE_PAR_DEFAUT],
+        reply_to: c.email, subject: sujet, text: texte, html,
       });
       envoye = rep.ok;
       if (!rep.ok) {
@@ -199,6 +259,34 @@ async function contact(req: Request) {
   if (ligne) {
     await base.from('site_demandes').update({ mail_envoye: envoye, mail_erreur: erreur || null }).eq('id', ligne.id);
   }
+
+  /* L'accusé de réception au prospect. Il ne part que depuis un domaine
+     vérifié : l'adresse d'essai de Resend ne sait écrire qu'au titulaire
+     du compte. Les délais sont ceux que le site annonce déjà. */
+  if (cle && expediteur !== EXPEDITEUR_PAR_DEFAUT && (ligne || envoye)) {
+    const qui = c.prenom || c.nom.split(' ')[0] || '';
+    const delai = type === 'audit' ? 'Votre audit vous arrive sous 48 h.'
+      : type === 'panier' ? 'Nous vous envoyons un devis ferme sous 24 h ouvrées.'
+      : type === 'acces' ? 'Nous ouvrons votre accès et revenons vers vous par email.'
+      : 'Nous vous répondons sous 24 h.';
+    const lignesAccuse = [
+      `Bonjour${qui ? ' ' + qui : ''},`, '',
+      'Nous avons bien reçu votre demande, merci.', delai, '',
+      'Si c’est urgent, appelez-nous au 06 47 57 13 70.', '',
+      'Jérémy et Mathéïs', 'MJ Agency — 54 rue Marceau, 34200 Sète', 'https://www.mjagency.eu',
+    ];
+    try {
+      const a = await envoyerMail(cle, {
+        from: expediteur, to: [c.email],
+        reply_to: Deno.env.get('MAIL_TO') || R.mail_to || DESTINATAIRE_PAR_DEFAUT,
+        subject: 'Nous avons bien reçu votre demande — MJ Agency',
+        text: lignesAccuse.join('\n'),
+        html: `<div style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;font-size:15px;line-height:1.6;color:#1D1D1F">${lignesAccuse.map(l => l ? `<p style="margin:0">${echappe(l)}</p>` : '<p style="margin:0">&nbsp;</p>').join('')}</div>`,
+      });
+      if (!a.ok) console.error('Accusé', a.status, (await a.text().catch(() => '')).slice(0, 200));
+    } catch (e) { console.error('Accusé non parti', String(e)); }
+  }
+  await alerte;
 
   /* La demande compte comme reçue si elle est rangée OU partie par email.
      Ni l'un ni l'autre : on le dit, et le site propose d'écrire directement. */
@@ -311,6 +399,86 @@ async function stats(req: Request) {
   return json(req, { ok: true, stats: data });
 }
 
+/* ---------------------------------------------------------------
+   LES APPAREILS QUI REÇOIVENT LES ALERTES
+   --------------------------------------------------------------- */
+const POINTS_PUSH = /^https:\/\/([a-z0-9-]+\.)*(push\.apple\.com|fcm\.googleapis\.com|googleapis\.com|push\.services\.mozilla\.com|notify\.windows\.com|wcqkvuhcyemubqjlchdg\.supabase\.co)\//;
+
+async function abonner(req: Request) {
+  const b = await lire(req);
+  const refus = await codeValide(req, b);
+  if (refus) return refus;
+  const a = (b.abonnement || {}) as { endpoint?: string; keys?: { p256dh?: string; auth?: string } };
+  const endpoint = coupe(a.endpoint, 600), p256dh = coupe(a.keys?.p256dh, 200), auth = coupe(a.keys?.auth, 100);
+  if (!POINTS_PUSH.test(endpoint) || !/^[\w-]{40,}$/.test(p256dh) || !/^[\w-]{10,}$/.test(auth)) return json(req, { ok: false, code: 'ABONNEMENT' }, 400);
+  await base.from('site_abonnements').upsert({ endpoint, p256dh, auth, appareil: coupe(b.appareil, 80) || null });
+  return json(req, { ok: true });
+}
+
+async function desabonner(req: Request) {
+  const b = await lire(req);
+  const refus = await codeValide(req, b);
+  if (refus) return refus;
+  await base.from('site_abonnements').delete().eq('endpoint', coupe(b.endpoint, 600));
+  return json(req, { ok: true });
+}
+
+async function essai(req: Request) {
+  const b = await lire(req);
+  const refus = await codeValide(req, b);
+  if (refus) return refus;
+  const r = await alerter('Alerte d’essai', 'Les nouvelles demandes s’afficheront comme ceci.', 'essai');
+  return json(req, { ok: true, ...r });
+}
+
+/* Un faux service de push, pour vérifier de bout en bout que le message
+   part bien chiffré et signé. Il ne garde rien. */
+function sonde(req: Request) {
+  const enc = req.headers.get('content-encoding'), auth = req.headers.get('authorization') || '';
+  const bon = enc === 'aes128gcm' && /^vapid t=[\w-]+\.[\w-]+\.[\w-]+, k=[\w-]{80,}$/.test(auth);
+  return new Response(null, { status: bon ? 201 : 400 });
+}
+
+/* ---------------------------------------------------------------
+   LE RÉSUMÉ DE LA SEMAINE
+   Appelé le lundi matin par la tâche planifiée de la base, qui joint le
+   secret rangé dans site_reglages. Par email si la clé Resend est là,
+   et toujours en notification sur téléphone si l'alerte est réglée.
+   --------------------------------------------------------------- */
+async function rapport(req: Request) {
+  const b = await lire(req);
+  const R = await reglages();
+  if (!R.rapport_secret || coupe(b.secret, 128) !== R.rapport_secret) return json(req, { ok: false, code: 'SECRET' }, 401);
+  const { data: s, error } = await base.rpc('site_stats', { jours: 7 });
+  if (error || !s) return json(req, { ok: false, code: 'BASE' }, 500);
+  const t = s.totaux || {};
+  const fr = (n: unknown) => Number(n || 0).toLocaleString('fr-FR');
+  const top = (l: { page?: string; vues?: number; source?: string; visites?: number; ville?: string }[], k: string, v: string, n = 5) =>
+    (l || []).slice(0, n).map(x => `  · ${(x as Record<string, unknown>)[k] === '/' ? 'Accueil' : (x as Record<string, unknown>)[k]} : ${fr((x as Record<string, unknown>)[v])}`).join('\n') || '  (rien cette semaine)';
+  const texte = [
+    'Votre site, les 7 derniers jours', '',
+    `Visites : ${fr(t.visites)}`, `Pages vues : ${fr(t.vues)}`, `Demandes reçues : ${fr(t.demandes)}`,
+    `Clics « devis » : ${fr(t.clics_devis)} · appels : ${fr(t.appels)} · emails : ${fr(t.emails)}`, '',
+    'Pages les plus lues', top(s.pages, 'page', 'vues'), '',
+    'D’où viennent les visiteurs', top(s.sources, 'source', 'visites'), '',
+    'Villes', top(s.villes, 'ville', 'visites'), '',
+    'Le détail : https://www.mjagency.eu/stats',
+  ].join('\n');
+
+  await alerter('Votre semaine sur mjagency.eu', `${fr(t.visites)} visites · ${fr(t.demandes)} demandes · ${fr(t.clics_devis)} clics « devis »`, 'semaine');
+
+  const cle = Deno.env.get('RESEND_API_KEY');
+  if (!cle) return json(req, { ok: true, email: false, code: 'CLE-ABSENTE' });
+  const rep = await envoyerMail(cle, {
+    from: Deno.env.get('MAIL_FROM') || R.mail_from || EXPEDITEUR_PAR_DEFAUT,
+    to: [Deno.env.get('MAIL_TO') || R.mail_to || DESTINATAIRE_PAR_DEFAUT],
+    subject: `Votre semaine : ${fr(t.visites)} visites, ${fr(t.demandes)} demandes`,
+    text: texte,
+    html: `<pre style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;font-size:15px;line-height:1.6;color:#1D1D1F;white-space:pre-wrap">${echappe(texte)}</pre>`,
+  });
+  return json(req, { ok: rep.ok, email: rep.ok });
+}
+
 Deno.serve(async (req: Request) => {
   if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: entetes(req) });
   const chemin = new URL(req.url).pathname.replace(/\/+$/, '');
@@ -323,6 +491,11 @@ Deno.serve(async (req: Request) => {
     if (chemin.endsWith('/mesure')) return await mesure(req);
     if (chemin.endsWith('/stats')) return await stats(req);
     if (chemin.endsWith('/direct')) return await direct(req);
+    if (chemin.endsWith('/rapport')) return await rapport(req);
+    if (chemin.endsWith('/abonner')) return await abonner(req);
+    if (chemin.endsWith('/desabonner')) return await desabonner(req);
+    if (chemin.endsWith('/essai')) return await essai(req);
+    if (chemin.endsWith('/sonde-push')) return sonde(req);
   } catch (e) {
     console.error('Erreur', String(e));
     return json(req, { ok: false, code: 'SERVEUR' }, 500);

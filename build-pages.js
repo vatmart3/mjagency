@@ -1789,7 +1789,7 @@ ${ASSISTANT.map(barre).join('\n')}
 /* =========================================================
    S12 · LE CARROUSEL DES RESSOURCES
 
-   Trois guides, et trois seulement : ce sont ceux qui existent. La
+   Les guides qui existent, et eux seuls. La
    charte en met cinq ou six, la dernière coupée par le bord de
    l'écran pour montrer qu'il y en a d'autres. Avec trois cartes, cette
    coupe mentirait sur la taille de la bibliothèque.

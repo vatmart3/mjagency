@@ -205,6 +205,10 @@
      sortantes), le repli propose d'écrire directement.
      ========================================================= */
   const FONCTIONS      = 'https://wcqkvuhcyemubqjlchdg.supabase.co/functions/v1/site';
+  /* Le numéro de visite de la mesure d'audience (voir « mesure », plus
+     bas), joint à la demande : le tableau de bord peut alors dire d'où
+     venait la personne et quelles pages elle a lues avant d'écrire. */
+  const sessionMesure = () => { try { return sessionStorage.getItem('mj-s') || ''; } catch (e) { return ''; } };
   const POINT_ENVOI    = FONCTIONS + '/contact';
   const DESTINATAIRE   = 'mjagency.officiel@gmail.com';   // boîte qui reçoit, et repli mailto
 
@@ -264,7 +268,7 @@
         const rep = await fetch(POINT_ENVOI, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-          body: JSON.stringify({ page: location.pathname, type: 'message', ...c, site: '' })
+          body: JSON.stringify({ page: location.pathname, session: sessionMesure(), type: 'message', ...c, site: '' })
         });
         const data = await rep.json().catch(() => ({}));
         if (!rep.ok || !data.ok) {
@@ -359,7 +363,7 @@
         const rep = await fetch(POINT_ENVOI, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-          body: JSON.stringify(Object.assign({ page: location.pathname, type: 'acces', site: '' }, c))
+          body: JSON.stringify(Object.assign({ page: location.pathname, session: sessionMesure(), type: 'acces', site: '' }, c))
         });
         const data = await rep.json().catch(() => ({}));
         if (!rep.ok || !data.ok) {
@@ -997,7 +1001,7 @@
           const rep = await fetch(POINT_ENVOI, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-            body: JSON.stringify({ page: location.pathname, type: 'audit', email, lien, site: '' })
+            body: JSON.stringify({ page: location.pathname, session: sessionMesure(), type: 'audit', email, lien, site: '' })
           });
           const data = await rep.json().catch(() => ({}));
           if (!rep.ok || !data.ok) {
@@ -1189,7 +1193,7 @@
                le sujet du bouton s'il en portait un (une commune, un
                service, un outil). C'est ce qui évite de rappeler
                quelqu'un en lui demandant de quoi il voulait parler. */
-            body: JSON.stringify({ page: location.pathname, type: 'devis', nom, email, telephone, offre, site: '',
+            body: JSON.stringify({ page: location.pathname, session: sessionMesure(), type: 'devis', nom, email, telephone, offre, site: '',
               message: ['Page : ' + location.pathname, sujet ? 'À propos de : ' + sujet : '']
                 .filter(Boolean).join('\n') })
           });
@@ -2161,7 +2165,7 @@
         const r = await fetch(POINT_ENVOI, {
           method: 'POST', headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
-            page: location.pathname, type: 'panier', panier: texte,
+            page: location.pathname, session: sessionMesure(), type: 'panier', panier: texte,
             nom: d.get('nom'), email: d.get('email'), telephone: d.get('telephone'),
             societe: d.get('societe'), message: d.get('message'), site: d.get('site')
           })
@@ -2287,6 +2291,13 @@
         if (!/(^|\.)mjagency\.eu$/.test(h)) source = h;
       }
     } catch (e) { /* referrer illisible */ }
+    /* La source vaut pour toute la visite : sans cela, la deuxième page
+       lue, arrivée depuis le site lui-même, compterait en « accès direct ». */
+    try {
+      const gardee = sessionStorage.getItem('mj-src');
+      if (gardee !== null) source = gardee || source;
+      else sessionStorage.setItem('mj-src', source);
+    } catch (e) { /* stockage bloqué */ }
 
     /* La ville approximative, donnée par l'hébergeur (/api/geo) une fois
        par onglet. Jamais l'adresse IP : seulement pays, ville et le
