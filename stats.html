@@ -289,7 +289,7 @@ details.chiffres summary{cursor:pointer;color:var(--bleu-t);font-weight:600}
       ['Visites', fr(visites), ''],
       ['Pages vues', fr(t.vues), visites ? (t.vues / visites).toLocaleString('fr-FR', { maximumFractionDigits: 1 }) + ' par visite' : ''],
       ['Demandes reçues', fr(demandes), ''],
-      ['Taux de contact', visites ? (100 * demandes / visites).toLocaleString('fr-FR', { maximumFractionDigits: 1 }) + ' %' : '—', 'demandes pour 100 visites'],
+      ['Taux de contact', visites ? (100 * demandes / visites).toLocaleString('fr-FR', { maximumFractionDigits: 1 }) + ' %' : '—', 'part des visites avec une demande'],
       ['Clics « devis »', fr(t.clics_devis), ''],
       ['Appels', fr(t.appels), 'clics sur le numéro'],
     ];
