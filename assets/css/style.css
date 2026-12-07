@@ -7610,3 +7610,46 @@ a.pf__a:hover .pf__go{text-decoration-color:currentColor}
   border-color:#0071E3;
   box-shadow:0 1px 2px rgba(0,40,96,.05), 0 6px 16px -8px rgba(0,113,227,.22);
 }
+
+/* =========================================================
+   LES LIENS SOUS LES VIDÉOS
+
+   Les paquets de cartes portaient chacun trois liens vers les pages
+   de détail ; ils étaient partis avec eux. Ils reviennent sous la
+   vidéo, en une liste de trois lignes dans une seule carte blanche :
+   un titre, une phrase, une flèche. Une seule carte plutôt que trois :
+   trois cartes empilées sous une vidéo font une colonne de boîtes, une
+   liste à filets se lit d'un coup.
+
+   Chaque ligne fait au moins 56 px de haut : une cible confortable au
+   doigt, et le lien entier est cliquable, pas seulement la flèche.
+   ========================================================= */
+.fvid-c{display:flex;flex-direction:column;gap:16px;width:100%;max-width:540px;margin-inline:auto}
+.fvid-c .feature__viz.fvid{max-width:none;margin:0}
+@media (max-width:980px){ .fvid-c{max-width:440px;margin-top:var(--s4)} }
+.fvl{
+  list-style:none;margin:0;padding:6px;
+  background:#FFFFFF;border:1px solid rgba(0,40,96,.12);border-radius:var(--radius-l);
+  box-shadow:var(--ombre-pose);
+}
+.fvl li + li{border-top:1px solid rgba(0,40,96,.08)}
+.fvl__a{
+  appearance:none;border:0;background:none;width:100%;cursor:pointer;
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  min-height:56px;padding:12px 14px;border-radius:14px;
+  text-align:left;text-decoration:none;color:#1D1D1F;font:inherit;
+  transition:background .2s var(--ease);
+}
+.fvl__a:hover{background:#EDF4FC}
+.fvl__a:focus-visible{outline:3px solid #0071E3;outline-offset:-3px}
+.fvl__x{min-width:0}
+.fvl__x b{display:block;font-family:var(--titre);font-size:15.5px;font-weight:700;line-height:1.3}
+.fvl__x span{display:block;margin-top:3px;font-size:14px;line-height:1.4;color:#4D5864}
+.fvl__f{
+  flex:none;width:34px;height:34px;border-radius:50%;
+  display:grid;place-items:center;
+  background:#EDF4FC;color:#0066CC;font-size:15px;
+  transition:background .2s var(--ease),color .2s var(--ease),transform .2s var(--ease);
+}
+.fvl__a:hover .fvl__f{background:#0071E3;color:#FFFFFF;transform:translateX(2px)}
+@media (prefers-reduced-motion:reduce){ .fvl__a,.fvl__f{transition:none} .fvl__a:hover .fvl__f{transform:none} }
