@@ -6360,7 +6360,10 @@ main > section:first-of-type .rs > *{
 .sur-nuit .c7,
 .sur-nuit .rs > a,
 .prix5 .c7{
-  box-shadow:var(--ombre-nuit), 0 24px 60px -28px rgba(0,0,0,.85);
+  /* L'ombre « de nuit » (70 px de flou, noir à 90 %) était faite pour
+     détacher une carte d'un fond sombre. Sur le bleu pâle elle faisait
+     un halo gris autour de chaque carte de prix. Ombre de contact. */
+  box-shadow:var(--ombre-pose);
 }
 
 /* La carte mise en avant. Sur fond noir, une carte sombre se fondait
@@ -6381,7 +6384,7 @@ main > section:first-of-type .rs > *{
 }
 .bq:hover{transform:translateY(-4px);box-shadow:var(--ombre-flot)}
 .rs > a:hover,
-.ao:hover{box-shadow:var(--ombre-nuit), 0 36px 84px -34px rgba(0,0,0,.95)}
+.ao:hover{box-shadow:var(--ombre-leve)}
 @media (prefers-reduced-motion:reduce){
   .bq,.rs > a,.ao,.cas__c{transition:none}
   .bq:hover{transform:none}
@@ -6899,138 +6902,6 @@ main > section:first-of-type .rs > *{
 .pop--devis .btn--glow{font-weight:700}
 
 /* =========================================================
-   LE PAQUET DE CARTES
-
-   LE NOM. Le composant s'appelle .paq et pas .pq, qui était le premier
-   choix : .pq existe déjà plus haut dans cette feuille (« Pourquoi MJ
-   Agency », un bloc qu'aucune page n'affiche plus mais dont les règles
-   sont restées). Les deux se sont additionnées sans rien signaler —
-   un trait bleu de 2 px au-dessus des cartes, un display:flex et un
-   padding-top venus de nulle part. C'est le trait qui a trahi la
-   collision, sur capture. Une classe à deux lettres dans une feuille
-   de sept mille lignes est un nom déjà pris.
-
-   Trois cartes : une devant, deux derrière, plus petites, qui
-   dépassent de chaque côté. À chaque battement, celle de devant part à
-   gauche et passe derrière ; celle de droite vient devant ; celle de
-   gauche traverse, cachée, jusqu'à droite.
-
-   TOUT LE MOUVEMENT EST UN TRANSFORM
-   Les trois places ne diffèrent que par translateX et scale. Aucune
-   largeur, aucune position ne change : le navigateur ne recalcule
-   jamais la mise en page, il déplace trois calques. C'est la règle de
-   ce site depuis le début, et c'est ce qui fait qu'un téléphone
-   d'entrée de gamme tient le mouvement sans saccade.
-
-   LE Z-INDEX CHANGE AU TIERS DE LA COURSE, PAS AU DÉBUT
-   C'est le détail qui fait que les cartes se croisent au lieu de se
-   téléporter. Un z-index ne s'anime pas : il bascule d'un coup. S'il
-   bascule au départ, la carte qui s'en va disparaît sous l'autre avant
-   d'avoir bougé. Avec un délai de 0,26 s sur une course de 0,8 s, elle
-   a le temps de s'écarter, puis l'autre lui passe devant.
-
-   L'opacité des cartes du fond (.86) leur donne le léger voile de
-   distance ; un filtre de luminosité aurait fait la même chose en
-   obligeant le navigateur à repeindre chaque image à chaque trame.
-   ========================================================= */
-.paq{
-  position:relative;width:100%;max-width:540px;margin-inline:auto;
-  aspect-ratio:10 / 11;
-}
-.paq__c{list-style:none;margin:0;padding:0;position:absolute;inset:0 0 10% 0}
-.paq__i{
-  position:absolute;top:0;left:21%;width:58%;height:100%;
-  border-radius:var(--radius);overflow:hidden;
-  background:#E7EDF4;
-  box-shadow:var(--ombre-flot);
-  transition:transform .8s cubic-bezier(.22,.8,.24,1),
-             opacity .8s cubic-bezier(.22,.8,.24,1),
-             z-index 0s linear .26s;
-  will-change:transform;
-  cursor:pointer;
-}
-.paq__i img{display:block;width:100%;height:100%;object-fit:cover}
-.paq__i[data-pos="0"]{transform:translateX(0) scale(1);z-index:3;opacity:1;cursor:default}
-.paq__i[data-pos="1"]{transform:translateX(44%) scale(.84);z-index:2;opacity:.86}
-.paq__i[data-pos="2"]{transform:translateX(-44%) scale(.84);z-index:1;opacity:.86}
-
-/* L'étiquette. Dans la mise en page de référence c'est une invite de
-   saisie posée à cheval sur le bas des cartes ; ici c'est un lien, qui
-   dit ce que la carte de devant représente et y mène. Les trois liens
-   occupent la même case de grille : ils ont donc tous la hauteur du
-   plus long, et la boîte ne saute pas quand le texte change. */
-.paq__l{
-  position:absolute;left:50%;bottom:0;z-index:5;
-  width:min(84%,400px);transform:translateX(-50%);
-  display:grid;
-}
-.paq__a{
-  grid-area:1 / 1;
-  display:flex;align-items:center;justify-content:space-between;gap:14px;
-  padding:12px 12px 12px 18px;
-  background:#FFFFFF;border:1.5px solid #0071E3;border-radius:16px;
-  box-shadow:0 2px 6px rgba(0,52,112,.06), 0 18px 40px -16px rgba(0,52,112,.28);
-  text-decoration:none;color:#1D1D1F;
-  /* Les deux liens qui ne sont pas devant sont retirés pour de bon —
-     visibility:hidden les sort aussi de l'ordre de tabulation, ce que
-     opacity:0 seul ne ferait pas : on tomberait au clavier sur un lien
-     invisible. Le retard sur visibility laisse le fondu se terminer. */
-  opacity:0;visibility:hidden;
-  transition:opacity .35s var(--ease), visibility 0s linear .35s;
-}
-.paq__a.on{opacity:1;visibility:visible;transition:opacity .4s var(--ease) .2s, visibility 0s}
-.paq__x{min-width:0}
-.paq__x b{display:block;font-family:var(--titre);font-size:15.5px;font-weight:700;line-height:1.25}
-.paq__x span{display:block;margin-top:2px;font-size:13.5px;line-height:1.35;color:#4D5864}
-.paq__f{
-  flex:none;width:36px;height:36px;border-radius:10px;
-  display:grid;place-items:center;
-  background:#0071E3;color:#FFFFFF;font-size:17px;
-  transition:transform .2s var(--ease);
-}
-.paq__a:hover .paq__f{transform:translateX(3px)}
-
-/* Le bouton de pause. Un mouvement qui dure plus de cinq secondes et
-   démarre tout seul doit pouvoir être arrêté par celui qui le regarde
-   (WCAG 2.2.2) : la pause au survol ne suffit pas, elle n'existe ni au
-   clavier ni sur un écran tactile. Deux barres, qui deviennent un
-   triangle quand c'est en pause — dessinées en CSS, sans image. */
-.paq__p{
-  position:absolute;top:8px;right:0;z-index:6;
-  width:34px;height:34px;border-radius:50%;
-  border:1px solid rgba(10,37,64,.18);background:rgba(255,255,255,.92);
-  cursor:pointer;display:grid;place-items:center;padding:0;
-}
-.paq__p[hidden]{display:none}
-.paq__p::before{
-  content:"";display:block;width:10px;height:11px;
-  border-inline:3px solid #0071E3;
-}
-.paq__p[aria-pressed="true"]::before{
-  width:0;height:0;border-inline:0;
-  border-left:10px solid #0071E3;border-block:6px solid transparent;
-  margin-left:3px;
-}
-
-@media (max-width:980px){
-  .paq{max-width:440px;margin-top:var(--s4)}
-}
-@media (prefers-reduced-motion:reduce){
-  .paq__i,.paq__a{transition:none}
-}
-
-/* Le paquet n'a pas de cadre. .feature__viz en posait un — coins
-   arrondis, ombre, overflow:hidden — parce qu'il contenait une
-   photographie pleine boîte. Trois cartes qui flottent dans un cadre,
-   c'est un diaporama dans une vignette ; sans cadre, ce sont des objets
-   posés sur la page. La double classe sert à passer par-dessus la règle
-   de téléphone, qui redonne à .feature__viz un format 16/10. */
-.feature__viz.paq{
-  overflow:visible;box-shadow:none;border-radius:0;background:none;
-  aspect-ratio:10 / 11;
-}
-
-/* =========================================================
    L'ASSISTANT A PRIS LA PLACE DE « UNE QUESTION ? »
 
    La pilule de l'en-tête a été retirée ; celle du bas de l'écran porte
@@ -7502,34 +7373,6 @@ a.pf__a:hover .pf__go{text-decoration-color:currentColor}
 .appel:not(:has(.appel__ph)){padding-bottom:var(--sec)}
 
 /* =========================================================
-   LE PAQUET DE CARTES : L'ÉTIQUETTE SOUS LES PHOTOS, PAS DESSUS
-
-   L'étiquette (« Enseigne et devanture → ») était posée en position
-   absolue au bas du paquet, et les photos s'arrêtaient à 10 % du bas.
-   10 % d'une boîte de 540 px font 54 px ; l'étiquette en mesure 62 à
-   70 selon le texte. Elle mordait donc sur la photo de devant, ou la
-   touchait à 2 px près selon la largeur de l'écran.
-
-   Les deux ne se calculent plus l'un par rapport à l'autre. Le paquet
-   devient une colonne : les photos en haut, avec leur propre
-   proportion, puis l'étiquette, dans le flux, 24 px plus bas. Quelle
-   que soit la longueur du texte, l'écart reste le même.
-   ========================================================= */
-.paq,
-.feature__viz.paq{
-  aspect-ratio:auto;
-  display:flex;flex-direction:column;align-items:center;gap:24px;
-}
-.paq__c{
-  position:relative;inset:auto;width:100%;
-  aspect-ratio:10 / 9.9;          /* la zone des photos d'avant : 10 de large, 90 % de 11 */
-}
-.paq__l{
-  position:relative;left:auto;bottom:auto;transform:none;
-  width:min(84%,400px);
-}
-
-/* =========================================================
    L'EN-TÊTE SUR UNE SEULE LIGNE
 
    « Services » et « Ressources » étaient 2 px plus bas que
@@ -7715,4 +7558,55 @@ a.pf__a:hover .pf__go{text-decoration-color:currentColor}
 .rea::before{
   background:radial-gradient(50% 50% at 50% 50%,
     rgba(0,113,227,.14) 0%, rgba(0,113,227,.05) 42%, rgba(0,113,227,0) 72%);
+}
+
+/* =========================================================
+   LES VIDÉOS DE « TROIS LEVIERS »
+
+   Elles prennent la place exacte des anciens paquets de cartes :
+   528 × 613 sur ordinateur (proportion 528 / 613), pleine largeur de
+   colonne sur téléphone. Le cadre est celui de .feature__viz, le même
+   que les autres visuels du site : coins arrondis, ombre moyenne. La
+   double classe passe par-dessus la règle de téléphone qui remet
+   .feature__viz en 16/10.
+
+   À l'apparition, la vidéo passe de 1,03 à 1 en même temps que le
+   bloc se révèle (.reveal.in) : le même geste que le reste de la page,
+   un peu plus lent parce que l'image est grande.
+   ========================================================= */
+.feature__viz.fvid{
+  position:relative;width:100%;max-width:540px;margin-inline:auto;
+  aspect-ratio:528 / 613;
+  border-radius:var(--radius-l);box-shadow:var(--shadow-m);
+  overflow:hidden;background:#EDF4FC;
+}
+.fvid video{
+  display:block;width:100%;height:100%;object-fit:cover;
+  transform:scale(1.03);
+  transition:transform 1.2s var(--ease);
+}
+.reveal.in .fvid video,.fvid.in video{transform:none}
+@media (max-width:980px){ .feature__viz.fvid{max-width:440px;margin-top:var(--s4)} }
+@media (prefers-reduced-motion:reduce){ .fvid video{transform:none;transition:none} }
+
+/* =========================================================
+   LES CARTES DE PRIX : MOINS D'OMBRE
+
+   Chaque carte portait une grande ombre portée (jusqu'à 70 px de flou)
+   et une lueur bleue qui débordait sous elle : posées côte à côte, les
+   trois cartes baignaient dans un halo gris-bleu. Il ne reste qu'une
+   ombre de contact, à peine visible, et la lueur est retirée. La
+   meilleure offre se distingue par son contour bleu et son étiquette,
+   pas par une ombre plus lourde.
+   ========================================================= */
+.c7{box-shadow:0 1px 2px rgba(0,40,96,.05), 0 4px 12px -6px rgba(0,40,96,.10)}
+.c7--phare{box-shadow:0 1px 2px rgba(0,40,96,.05), 0 6px 16px -8px rgba(0,113,227,.22)}
+.c7::after,.c7--phare::after{display:none}
+.c7--phare .c7__cta{box-shadow:none}
+/* Plus précis que « .prix5 .c7 », pour passer devant : la meilleure
+   offre garde son contour bleu de 2 px et une ombre de contact à peine
+   teintée, pas de lueur ni d'ombre noire. */
+.prix5 .c7--phare,.sur-nuit .c7--phare,.c7.c7--phare{
+  border-color:#0071E3;
+  box-shadow:0 1px 2px rgba(0,40,96,.05), 0 6px 16px -8px rgba(0,113,227,.22);
 }

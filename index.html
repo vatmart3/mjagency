@@ -601,30 +601,17 @@
     </div>
 
 
-    <!-- LES PAQUETS DE CARTES
+    <!-- LES VIDÉOS
 
-         Chaque bloc portait une photographie fixe. Il porte maintenant
-         un paquet de trois cartes qui se battent toutes les trois
-         secondes — celle de devant part à gauche et passe derrière,
-         celle de droite vient devant — avec, posée sur le bas, une
-         étiquette qui change avec la carte et mène à sa page. C'est le
-         dispositif de la section « Build / Grow / Manage » de la mise
-         en page de référence.
-
-         Ce sont des photographies, pas des maquettes de sites : les
-         dessins de sites avaient été retirés de cette section à la
-         demande, et ils n'y reviennent pas par la bande.
-
-         Les images sont des portraits découpés exprès
-         (assets/img/paquet), et non les grandes photographies
-         recadrées à l'affichage : une carte n'en montre que le tiers
-         central, et les charger entières aurait fait télécharger trois
-         fois plus de pixels qu'on n'en voit. Neuf cartes, 220 Ko en
-         tout, chargées à l'approche.
-
-         Sans JavaScript, ou si le visiteur a demandé moins de
-         mouvement, le paquet reste posé : trois cartes, l'étiquette de
-         la première. Rien ne manque, rien ne bouge. -->
+         Chaque bloc portait un paquet de trois photographies qui
+         tournaient. Il porte maintenant une courte vidéo muette, en
+         boucle (Mixkit, licence « Stock Video Free License », usage
+         commercial autorisé). Fichiers dans /videos : 1080p en WebM et
+         MP4, 720p pour le téléphone, et une affiche .webp tirée de la
+         première seconde. L'affiche est posée par le script à l'approche
+         de la section (data-poster) : posée d'emblée dans le HTML, elle
+         se téléchargeait au chargement de la page et retardait le
+         premier écran — LCP mobile mesuré de 3,15 à 3,62 s. -->
     <div class="features">
       <article class="feature reveal" id="creez">
         <div class="feature__txt">
@@ -638,46 +625,18 @@
           </ul>
           <a href="/creation-site-vitrine" class="btn mt-m">Découvrir nos sites <span class="arw" aria-hidden="true">&#8599;</span></a>
         </div>
-        <div class="feature__viz paq" data-paquet>
-          <ul class="paq__c">
-            <li class="paq__i" data-pos="0">
-              <img src="/assets/img/paquet/vitrine.webp"
-                   srcset="/assets/img/paquet/vitrine.webp 480w, /assets/img/paquet/vitrine@2x.webp 642w"
-                   sizes="(max-width:760px) 56vw, 320px"
-                   width="480" height="640" loading="lazy" decoding="async"
-                   alt="Devanture d’une épicerie de quartier, étals de fruits sur le trottoir">
-            </li>
-            <li class="paq__i" data-pos="1">
-              <img src="/assets/img/paquet/boutique.webp"
-                   srcset="/assets/img/paquet/boutique.webp 480w, /assets/img/paquet/boutique@2x.webp 642w"
-                   sizes="(max-width:760px) 56vw, 320px"
-                   width="480" height="640" loading="lazy" decoding="async"
-                   alt="Un colis en cours de préparation sur une table">
-            </li>
-            <li class="paq__i" data-pos="2">
-              <img src="/assets/img/paquet/refonte.webp"
-                   srcset="/assets/img/paquet/refonte.webp 480w, /assets/img/paquet/refonte@2x.webp 642w"
-                   sizes="(max-width:760px) 56vw, 320px"
-                   width="480" height="640" loading="lazy" decoding="async"
-                   alt="Deux personnes choisissent des teintes sur un nuancier, devant un ordinateur portable">
-            </li>
-          </ul>
-          <div class="paq__l">
-            <a href="/creation-site-vitrine" class="paq__a on">
-              <span class="paq__x"><b>Site vitrine</b><span>Dire qui vous êtes, et pourquoi vous choisir</span></span>
-              <span class="paq__f" aria-hidden="true">&#8594;</span>
-            </a>
-            <a href="/creation-boutique-en-ligne" class="paq__a">
-              <span class="paq__x"><b>Boutique en ligne</b><span>Vendre sans commission sur vos ventes</span></span>
-              <span class="paq__f" aria-hidden="true">&#8594;</span>
-            </a>
-            <a href="/refonte-site-internet" class="paq__a">
-              <span class="paq__x"><b>Refonte de site</b><span>Le reprendre sans jeter ce qu’il a gagné</span></span>
-              <span class="paq__f" aria-hidden="true">&#8594;</span>
-            </a>
-          </div>
-          <button type="button" class="paq__p" aria-pressed="false" hidden
-                  aria-label="Mettre en pause le défilement des cartes"></button>
+        <!-- Une vidéo décorative : la section dit tout en texte, la vidéo ne
+             fait que l'illustrer. Elle ne se lit que visible à l'écran, jamais
+             sous prefers-reduced-motion (l'affiche reste), et ne charge rien
+             avant d'être lancée (preload="none"). Le 720p est servi en premier
+             aux écrans de 768 px et moins. -->
+        <div class="feature__viz fvid">
+          <video muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback
+                 data-poster="/videos/sites-web.webp" width="930" height="1080" aria-hidden="true" data-fvid>
+            <source src="/videos/sites-web-720.mp4" type="video/mp4" media="(max-width: 768px)">
+            <source src="/videos/sites-web.webm" type='video/webm; codecs="vp9"'>
+            <source src="/videos/sites-web.mp4" type="video/mp4">
+          </video>
         </div>
         </article>
 
@@ -692,46 +651,18 @@
             <li>Fichiers sources, ils vous appartiennent</li>
           </ul>
         </div>
-        <div class="feature__viz paq" data-paquet>
-          <ul class="paq__c">
-            <li class="paq__i" data-pos="0">
-              <img src="/assets/img/paquet/charte.webp"
-                   srcset="/assets/img/paquet/charte.webp 480w, /assets/img/paquet/charte@2x.webp 642w"
-                   sizes="(max-width:760px) 56vw, 320px"
-                   width="480" height="640" loading="lazy" decoding="async"
-                   alt="Planche de présentation d’un logo posée sur un bureau">
-            </li>
-            <li class="paq__i" data-pos="1">
-              <img src="/assets/img/paquet/enseigne.webp"
-                   srcset="/assets/img/paquet/enseigne.webp 480w, /assets/img/paquet/enseigne@2x.webp 630w"
-                   sizes="(max-width:760px) 56vw, 320px"
-                   width="480" height="640" loading="lazy" decoding="async"
-                   alt="Devanture bleue d’une boutique, menu écrit à la craie sur la vitre">
-            </li>
-            <li class="paq__i" data-pos="2">
-              <img src="/assets/img/paquet/devanture.webp"
-                   srcset="/assets/img/paquet/devanture.webp 480w, /assets/img/paquet/devanture@2x.webp 642w"
-                   sizes="(max-width:760px) 56vw, 320px"
-                   width="480" height="640" loading="lazy" decoding="async"
-                   alt="Façade d’un restaurant, store bleu portant son nom">
-            </li>
-          </ul>
-          <div class="paq__l">
-            <a href="/identite-de-marque" class="paq__a on">
-              <span class="paq__x"><b>Logo et charte graphique</b><span>Livrés avec leurs fichiers sources</span></span>
-              <span class="paq__f" aria-hidden="true">&#8594;</span>
-            </a>
-            <a href="/identite-de-marque" class="paq__a">
-              <span class="paq__x"><b>Enseigne et devanture</b><span>La même image dehors et en ligne</span></span>
-              <span class="paq__f" aria-hidden="true">&#8594;</span>
-            </a>
-            <a href="/identite-de-marque" class="paq__a">
-              <span class="paq__x"><b>Cartes, enseigne, véhicules</b><span>Une seule charte, sur tous vos supports</span></span>
-              <span class="paq__f" aria-hidden="true">&#8594;</span>
-            </a>
-          </div>
-          <button type="button" class="paq__p" aria-pressed="false" hidden
-                  aria-label="Mettre en pause le défilement des cartes"></button>
+        <!-- Une vidéo décorative : la section dit tout en texte, la vidéo ne
+             fait que l'illustrer. Elle ne se lit que visible à l'écran, jamais
+             sous prefers-reduced-motion (l'affiche reste), et ne charge rien
+             avant d'être lancée (preload="none"). Le 720p est servi en premier
+             aux écrans de 768 px et moins. -->
+        <div class="feature__viz fvid">
+          <video muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback
+                 data-poster="/videos/identite-marque.webp" width="930" height="1080" aria-hidden="true" data-fvid>
+            <source src="/videos/identite-marque-720.mp4" type="video/mp4" media="(max-width: 768px)">
+            <source src="/videos/identite-marque.webm" type='video/webm; codecs="vp9"'>
+            <source src="/videos/identite-marque.mp4" type="video/mp4">
+          </video>
         </div>
         </article>
 
@@ -755,46 +686,18 @@
           <a href="/referencement-local" class="btn mt-m">Voir le référencement local <span class="arw" aria-hidden="true">&#8599;</span></a>
         </div>
 
-        <div class="feature__viz paq" data-paquet>
-          <ul class="paq__c">
-            <li class="paq__i" data-pos="0">
-              <img src="/assets/img/paquet/fiche.webp"
-                   srcset="/assets/img/paquet/fiche.webp 480w, /assets/img/paquet/fiche@2x.webp 642w"
-                   sizes="(max-width:760px) 56vw, 320px"
-                   width="480" height="640" loading="lazy" decoding="async"
-                   alt="Une commerçante prend une commande au téléphone derrière son comptoir">
-            </li>
-            <li class="paq__i" data-pos="1">
-              <img src="/assets/img/paquet/local.webp"
-                   srcset="/assets/img/paquet/local.webp 480w, /assets/img/paquet/local@2x.webp 630w"
-                   sizes="(max-width:760px) 56vw, 320px"
-                   width="480" height="640" loading="lazy" decoding="async"
-                   alt="Un cuisinier de dos, au travail dans sa cuisine">
-            </li>
-            <li class="paq__i" data-pos="2">
-              <img src="/assets/img/paquet/avis.webp"
-                   srcset="/assets/img/paquet/avis.webp 480w, /assets/img/paquet/avis@2x.webp 630w"
-                   sizes="(max-width:760px) 56vw, 320px"
-                   width="480" height="640" loading="lazy" decoding="async"
-                   alt="Établi et outils dans un atelier de menuiserie">
-            </li>
-          </ul>
-          <div class="paq__l">
-            <a href="/fiche-google-business" class="paq__a on">
-              <span class="paq__x"><b>Fiche Google Business</b><span>Remplie, pas seulement créée</span></span>
-              <span class="paq__f" aria-hidden="true">&#8594;</span>
-            </a>
-            <a href="/referencement-local" class="paq__a">
-              <span class="paq__x"><b>Référencement local</b><span>Une page par commune où vous intervenez</span></span>
-              <span class="paq__f" aria-hidden="true">&#8594;</span>
-            </a>
-            <a href="/outils-commercants#avis" class="paq__a">
-              <span class="paq__x"><b>Avis clients</b><span>Demandés au bon moment, pas quémandés</span></span>
-              <span class="paq__f" aria-hidden="true">&#8594;</span>
-            </a>
-          </div>
-          <button type="button" class="paq__p" aria-pressed="false" hidden
-                  aria-label="Mettre en pause le défilement des cartes"></button>
+        <!-- Une vidéo décorative : la section dit tout en texte, la vidéo ne
+             fait que l'illustrer. Elle ne se lit que visible à l'écran, jamais
+             sous prefers-reduced-motion (l'affiche reste), et ne charge rien
+             avant d'être lancée (preload="none"). Le 720p est servi en premier
+             aux écrans de 768 px et moins. -->
+        <div class="feature__viz fvid">
+          <video muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback
+                 data-poster="/videos/visibilite-locale.webp" width="930" height="1080" aria-hidden="true" data-fvid>
+            <source src="/videos/visibilite-locale-720.mp4" type="video/mp4" media="(max-width: 768px)">
+            <source src="/videos/visibilite-locale.webm" type='video/webm; codecs="vp9"'>
+            <source src="/videos/visibilite-locale.mp4" type="video/mp4">
+          </video>
         </div>
         </article>
     </div>

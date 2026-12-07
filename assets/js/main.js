@@ -1292,81 +1292,62 @@
   })();
 
   /* =========================================================
-     LES PAQUETS DE CARTES
+     LES VIDÉOS DE « TROIS LEVIERS »
 
-     Trois cartes par paquet ; data-pos dit où chacune se trouve :
-     0 devant, 1 à droite, 2 à gauche. Un battement ne fait que changer
-     ces trois chiffres — tout le mouvement est dans la feuille de
-     style, en transform. Le script ne touche à aucune dimension.
+     Trois vidéos décoratives, muettes, en boucle. Elles ne tournent
+     que lorsqu'elles sont réellement à l'écran : à 30 % visibles,
+     lecture ; en dessous, pause. Une vidéo qui tourne hors de l'écran
+     use la batterie et la bande passante pour personne.
 
-     Le sens : devant → gauche, droite → devant, gauche → droite. Celle
-     qui traverse de gauche à droite le fait derrière les deux autres.
+     preload="none" : rien n'est téléchargé avant la première lecture,
+     et l'affiche (.webp, 25 à 35 Ko) seulement à l'approche.
 
-     QUAND ÇA NE BOUGE PAS
-     — si le visiteur a demandé moins de mouvement : jamais. Le paquet
-       reste posé, l'étiquette de la première carte affichée ;
-     — hors de l'écran : un minuteur qui tourne pour une section qu'on
-       ne regarde pas use la batterie pour rien ;
-     — quand l'onglet est en arrière-plan ;
-     — sous la souris ou sous le focus clavier : on ne retire pas une
-       étiquette à quelqu'un qui est en train de la lire ou de la viser ;
-     — quand le bouton de pause est enfoncé, et alors définitivement.
+     Sous prefers-reduced-motion, aucune lecture : l'affiche reste, et
+     la vidéo n'est jamais téléchargée.
+
+     play() renvoie une promesse qui peut être rejetée (économie
+     d'énergie sur iOS, onglet en arrière-plan) : on l'ignore, l'affiche
+     reste affichée, et la page ne lève pas d'erreur.
      ========================================================= */
-  (function paquets() {
-    const tous = document.querySelectorAll('[data-paquet]');
-    if (!tous.length) return;
-    const calme = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const SUIVANT = { 0: '2', 1: '0', 2: '1' };
+  (function videos() {
+    const vs = [...document.querySelectorAll('video[data-fvid]')];
+    if (!vs.length) return;
 
-    tous.forEach(p => {
-      const cartes = [...p.querySelectorAll('.paq__i')];
-      const liens  = [...p.querySelectorAll('.paq__a')];
-      const pause  = p.querySelector('.paq__p');
-      if (cartes.length !== 3) return;
+    /* L'affiche n'est pas dans le HTML : elle s'y trouvait, et ses trois
+       images (82 Ko) se téléchargeaient avec le premier écran, dont
+       elles retardaient l'affichage sur mobile. Elle est posée quand la
+       section approche, à un écran de distance — y compris sous
+       prefers-reduced-motion, où elle est tout ce qu'on voit. */
+    const poser = v => { if (v.dataset.poster && !v.poster) v.poster = v.dataset.poster; };
+    if ('IntersectionObserver' in window) {
+      const proche = new IntersectionObserver(es => es.forEach(e => {
+        if (e.isIntersecting) { poser(e.target); proche.unobserve(e.target); }
+      }), { rootMargin: '900px 0px' });
+      vs.forEach(v => proche.observe(v));
+    } else vs.forEach(poser);
 
-      function battre() {
-        cartes.forEach(c => { c.dataset.pos = SUIVANT[c.dataset.pos]; });
-        const devant = cartes.findIndex(c => c.dataset.pos === '0');
-        liens.forEach((l, i) => l.classList.toggle('on', i === devant));
+    if (reduced || !('IntersectionObserver' in window)) return;
+
+    const visibles = new Set();
+    const jouer = v => { const p = v.play(); if (p && p.catch) p.catch(() => {}); };
+
+    const io = new IntersectionObserver(entrees => entrees.forEach(e => {
+      const v = e.target;
+      if (e.isIntersecting && e.intersectionRatio >= 0.3) {
+        visibles.add(v);
+        if (!document.hidden) jouer(v);
+      } else {
+        visibles.delete(v);
+        v.pause();
       }
+    }), { threshold: [0, 0.3] });
+    vs.forEach(v => io.observe(v));
 
-      /* Toucher une carte du fond l'amène devant : deux battements au
-         plus. Ça marche aussi sans animation automatique. */
-      cartes.forEach(c => c.addEventListener('click', () => {
-        let garde = 0;
-        while (c.dataset.pos !== '0' && garde++ < 2) battre();
-      }));
-
-      if (calme) return;
-
-      let visible = false, retenu = false, arrete = false, minuteur = 0;
-      function regler() {
-        clearInterval(minuteur); minuteur = 0;
-        if (visible && !retenu && !arrete && !document.hidden) minuteur = setInterval(battre, 3000);
-      }
-
-      if ('IntersectionObserver' in window) {
-        new IntersectionObserver(es => { visible = es[0].isIntersecting; regler(); },
-          { threshold: .35 }).observe(p);
-      } else { visible = true; regler(); }
-
-      p.addEventListener('pointerenter', () => { retenu = true; regler(); });
-      p.addEventListener('pointerleave', () => { retenu = false; regler(); });
-      p.addEventListener('focusin',  () => { retenu = true; regler(); });
-      p.addEventListener('focusout', () => { retenu = false; regler(); });
-      document.addEventListener('visibilitychange', regler);
-
-      if (pause) {
-        pause.hidden = false;
-        pause.addEventListener('click', () => {
-          arrete = !arrete;
-          pause.setAttribute('aria-pressed', String(arrete));
-          pause.setAttribute('aria-label', arrete
-            ? 'Relancer le défilement des cartes'
-            : 'Mettre en pause le défilement des cartes');
-          regler();
-        });
-      }
+    /* Onglet en arrière-plan : tout s'arrête ; au retour, seules les
+       vidéos encore visibles reprennent. */
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) vs.forEach(v => v.pause());
+      else visibles.forEach(jouer);
     });
   })();
 
