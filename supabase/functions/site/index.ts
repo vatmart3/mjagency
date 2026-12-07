@@ -12,6 +12,8 @@
                           consentement au sens de la CNIL.
      POST /site/stats     les chiffres du tableau de bord, contre le
                           code d'accès.
+     POST /site/direct    qui est sur le site en ce moment, et les
+                          derniers événements (même code).
 
    Ce code tourne chez Supabase (Paris). Les secrets — la clé Resend
    notamment — sont dans les secrets du projet, jamais ici :
@@ -206,30 +208,69 @@ async function contact(req: Request) {
 
 /* ---------------------------------------------------------------
    MESURE D'AUDIENCE
+
+   t = vue | clic     un événement compté
+   t = ping           « toujours là » : l'onglet est visible (30 s)
+   t = fin            l'onglet se ferme : on n'est plus « en ligne »
+
+   La ville vient de /api/geo (Vercel) : jamais l'adresse IP.
    --------------------------------------------------------------- */
 const ACTIONS = /^[a-z0-9:_\-\/ .àâçéèêëîïôûùüÿ]{1,80}$/i;
+const VILLE = /^[\p{L}\p{M}0-9 .'’\-()]{1,80}$/u;
+const nombre = (v: unknown, max: number) => {
+  const n = Number(v);
+  return v !== null && v !== '' && Number.isFinite(n) && Math.abs(n) <= max ? Math.round(n * 100) / 100 : null;
+};
+
 async function mesure(req: Request) {
   const o = req.headers.get('origin') || '';
   if (!ORIGINES.has(o)) return new Response(null, { status: 204 });
   const b = await lire(req);
   const type = coupe(b.t, 8);
-  if (!['vue', 'clic', 'envoi'].includes(type)) return new Response(null, { status: 204, headers: entetes(req) });
+  if (!['vue', 'clic', 'envoi', 'ping', 'fin'].includes(type)) return new Response(null, { status: 204, headers: entetes(req) });
+  const session = coupe(b.s, 24).replace(/[^a-z0-9]/gi, '') || null;
+
+  if (type === 'fin') {
+    /* Pas d'effacement immédiat : « fin » arrive aussi quand on change de
+       page. On vieillit la présence pour qu'elle sorte du direct dans 15 s,
+       sauf si la page suivante la rafraîchit d'ici là. */
+    if (session) await base.from('site_presence').update({ vu_le: new Date(Date.now() - 60000).toISOString() }).eq('session', session);
+    return new Response(null, { status: 204, headers: entetes(req) });
+  }
+
   let page = coupe(b.p, MAX.page);
   if (!page.startsWith('/')) page = '/';
   page = page.replace(/[?#].*$/, '') || '/';
-  const session = coupe(b.s, 24).replace(/[^a-z0-9]/gi, '') || null;
   const source = coupe(b.r, 120).replace(/[^\w.\-: ]/g, '') || null;
   const appareil = ['mobile', 'tablette', 'ordinateur'].includes(String(b.d)) ? String(b.d) : null;
   const action = coupe(b.a, 80);
-  await base.from('site_evenements').insert({
-    type, page, session, source, appareil,
-    action: action && ACTIONS.test(action) ? action : null,
-  });
-  /* La page de confidentialité promet 13 mois de conservation : environ
-     une mesure sur deux cents fait le ménage, sans tâche planifiée. */
+  const pays = /^[A-Z]{2}$/.test(String(b.pays || '')) ? String(b.pays) : null;
+  const region = coupe(b.region, 16).replace(/[^A-Z0-9-]/gi, '') || null;
+  const villeBrute = coupe(b.ville, 80);
+  const ville = villeBrute && VILLE.test(villeBrute) ? villeBrute : null;
+  const lat = nombre(b.lat, 90), lon = nombre(b.lon, 180);
+
+  if (type !== 'ping') {
+    await base.from('site_evenements').insert({
+      type, page, session, source, appareil,
+      action: action && ACTIONS.test(action) ? action : null,
+      pays, region, ville, lat, lon,
+    });
+  }
+
+  /* La présence : créée à la première vue, rafraîchie ensuite. L'heure
+     d'arrivée ne bouge pas, pour pouvoir dire « depuis 4 min ». */
+  if (session) {
+    const maj = { page, vu_le: new Date().toISOString(), appareil, ...(pays ? { pays } : {}), ...(ville ? { ville, lat, lon } : {}), ...(source ? { source } : {}) };
+    const { data: deja } = await base.from('site_presence').update(maj).eq('session', session).select('session');
+    if (!deja || !deja.length) await base.from('site_presence').insert({ session, ...maj });
+  }
+
+  /* Le ménage, sans tâche planifiée : 13 mois pour les mesures (c'est ce
+     que promet la page de confidentialité), un jour pour les présences. */
   if (Math.random() < 0.005) {
-    const limite = new Date(Date.now() - 395 * 86400000).toISOString();
-    await base.from('site_evenements').delete().lt('cree_le', limite);
+    await base.from('site_evenements').delete().lt('cree_le', new Date(Date.now() - 395 * 86400000).toISOString());
+    await base.from('site_presence').delete().lt('vu_le', new Date(Date.now() - 86400000).toISOString());
   }
   return new Response(null, { status: 204, headers: entetes(req) });
 }
@@ -237,10 +278,8 @@ async function mesure(req: Request) {
 /* ---------------------------------------------------------------
    TABLEAU DE BORD
    --------------------------------------------------------------- */
-async function stats(req: Request) {
-  const b = await lire(req);
+async function codeValide(req: Request, b: Record<string, unknown>): Promise<Response | null> {
   const code = coupe(b.code, 64);
-  const jours = Math.max(1, Math.min(366, Number(b.jours) || 30));
   if (!code) return json(req, { ok: false, code: 'CODE' }, 401);
   const { data: bon, error } = await base.rpc('site_code_valide', { code });
   if (error) { console.error('Code', error.message); return json(req, { ok: false, code: 'BASE' }, 500); }
@@ -248,6 +287,25 @@ async function stats(req: Request) {
     await new Promise(r => setTimeout(r, 800));   // freine les essais en série
     return json(req, { ok: false, code: 'CODE' }, 401);
   }
+  return null;
+}
+
+/* Le direct : qui est là, ce qui vient de se passer. Appelé toutes les
+   dix secondes par le tableau de bord, donc volontairement léger. */
+async function direct(req: Request) {
+  const b = await lire(req);
+  const refus = await codeValide(req, b);
+  if (refus) return refus;
+  const { data, error } = await base.rpc('site_direct');
+  if (error) { console.error('Direct', error.message); return json(req, { ok: false, code: 'BASE' }, 500); }
+  return json(req, { ok: true, direct: data });
+}
+
+async function stats(req: Request) {
+  const b = await lire(req);
+  const jours = Math.max(1, Math.min(366, Number(b.jours) || 30));
+  const refus = await codeValide(req, b);
+  if (refus) return refus;
   const { data, error: e2 } = await base.rpc('site_stats', { jours });
   if (e2) { console.error('Stats', e2.message); return json(req, { ok: false, code: 'BASE' }, 500); }
   return json(req, { ok: true, stats: data });
@@ -264,6 +322,7 @@ Deno.serve(async (req: Request) => {
     if (chemin.endsWith('/contact')) return await contact(req);
     if (chemin.endsWith('/mesure')) return await mesure(req);
     if (chemin.endsWith('/stats')) return await stats(req);
+    if (chemin.endsWith('/direct')) return await direct(req);
   } catch (e) {
     console.error('Erreur', String(e));
     return json(req, { ok: false, code: 'SERVEUR' }, 500);

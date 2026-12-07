@@ -15,6 +15,8 @@
   par la fonction « site » de Supabase, qui vérifie le code à chaque
   appel. Cette page ne contient elle-même aucune donnée.
 -->
+<link rel="stylesheet" href="/assets/vendor/leaflet/leaflet.css">
+<script src="/assets/vendor/leaflet/leaflet.js" defer></script>
 <style>
 @font-face{font-family:'DM Sans';font-style:normal;font-weight:100 1000;font-display:swap;src:url('/assets/fonts/dmsans-latin.woff2') format('woff2')}
 :root{
@@ -118,6 +120,54 @@ details.chiffres summary{cursor:pointer;color:var(--bleu-t);font-weight:600}
 .chargement main.tdb{opacity:.55;transition:opacity .2s}
 .pied{color:var(--gris);font-size:12px;margin-top:32px}
 
+/* Le direct */
+.direct{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:12px;margin-bottom:12px}
+.live{display:flex;align-items:center;gap:14px;margin-bottom:4px}
+.live__n{font-size:44px;font-weight:700;letter-spacing:-.03em;line-height:1}
+.live__t{font-size:14px;color:var(--gris);line-height:1.35}
+.live__t b{color:var(--encre);display:block;font-size:15px}
+.point{position:relative;width:12px;height:12px;border-radius:50%;background:var(--ok);flex:none}
+.point::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid var(--ok);opacity:0;animation:onde 2s ease-out infinite}
+.point--off{background:#B8C0CC}.point--off::after{display:none}
+@keyframes onde{0%{transform:scale(.5);opacity:.7}100%{transform:scale(1.5);opacity:0}}
+.auj{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--gris);margin:12px 0 16px;padding-top:12px;border-top:1px solid var(--grille)}
+.auj b{color:var(--encre);font-size:16px}
+.presents{list-style:none;margin:0;padding:0;display:grid;gap:8px;max-height:280px;overflow:auto}
+.presents li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;font-size:14px;padding:10px 12px;background:#F7FAFD;border-radius:10px}
+.presents .pg{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.presents .ou{color:var(--gris);font-size:13px}
+.presents .dp{color:var(--gris);font-size:13px;text-align:right;white-space:nowrap}
+.flux{list-style:none;margin:0;padding:0;max-height:392px;overflow:auto}
+.flux li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;padding:8px 0;border-bottom:1px solid var(--grille);font-size:14px}
+.flux li:last-child{border-bottom:0}
+.flux time{color:var(--gris);font-size:13px}
+.flux .q{color:var(--gris);font-size:13px}
+.flux .clic b{color:var(--bleu-t)}
+.flux li.neuf{animation:neuf 2.4s ease-out}
+@keyframes neuf{0%{background:#E3F0FF}100%{background:transparent}}
+.maj{font-size:12px;color:var(--gris);margin:0}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--encre);color:#fff;border-radius:999px;padding:12px 20px;font-size:14px;font-weight:600;
+       box-shadow:0 10px 30px -10px rgba(0,0,0,.4);z-index:1000}
+
+/* La carte */
+.carte-geo{position:relative;height:440px;border-radius:12px;overflow:hidden;background:#F4F8FC;border:1px solid var(--grille)}
+.carte-geo .leaflet-container{background:#F4F8FC;font:inherit}
+#geo{position:absolute;inset:0}
+.zooms{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}
+.zooms .b{min-height:34px;font-size:13px}
+.legende{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--gris);margin:12px 0 0}
+.legende span{display:inline-flex;align-items:center;gap:6px}
+.legende i{width:12px;height:12px;border-radius:50%;display:inline-block}
+.geo-grille{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);gap:20px;align-items:start}
+.leaflet-tooltip.bulle{background:#fff;border:1px solid var(--trait);border-radius:10px;box-shadow:0 6px 20px -8px rgba(0,40,96,.25);color:var(--encre);font:13px/1.4 'DM Sans',system-ui,sans-serif;padding:6px 10px}
+.leaflet-tooltip.bulle b{font-size:14px}
+.pulse{animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{0%,100%{stroke-opacity:.9;stroke-width:2}50%{stroke-opacity:.25;stroke-width:9}}
+
+@media (max-width:900px){
+  .direct,.geo-grille{grid-template-columns:1fr}
+  .carte-geo{height:340px}
+}
 @media (max-width:640px){
   .tuile dd{font-size:24px}
   .titre h1{font-size:22px}
@@ -129,7 +179,7 @@ details.chiffres summary{cursor:pointer;color:var(--bleu-t);font-weight:600}
   .tab--cartes td:nth-child(3){font-weight:700}
   .msg{max-width:none}
 }
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media (prefers-reduced-motion:reduce){*,*::after{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
@@ -161,9 +211,51 @@ details.chiffres summary{cursor:pointer;color:var(--bleu-t);font-weight:600}
   </form>
 </section>
 
-<main class="tdb cadre" id="tdb" hidden aria-live="polite">
+<main class="tdb cadre" id="tdb" hidden>
   <div class="titre"><h1>Votre site, en chiffres</h1><p id="periode-txt"></p></div>
   <div id="avis-mail"></div>
+
+  <div class="direct">
+    <section class="carte" aria-labelledby="t-direct">
+      <h2 id="t-direct">En direct</h2>
+      <p class="maj" id="maj">Connexion…</p>
+      <div class="live" style="margin-top:16px">
+        <span class="point point--off" id="point" aria-hidden="true"></span>
+        <span class="live__n" id="en-ligne">0</span>
+        <span class="live__t" role="status" id="en-ligne-t"><b>personne sur le site</b>en ce moment</span>
+      </div>
+      <div class="auj" id="auj"></div>
+      <ul class="presents" id="presents" aria-label="Visiteurs en ligne"></ul>
+    </section>
+    <section class="carte" aria-labelledby="t-flux">
+      <h2 id="t-flux">Activité en direct</h2>
+      <p class="sous">Les 25 derniers passages et clics, du plus récent au plus ancien.</p>
+      <ul class="flux" id="flux"></ul>
+    </section>
+  </div>
+
+  <section class="carte" style="margin-bottom:12px" aria-labelledby="t-geo">
+    <h2 id="t-geo">D'où se connectent vos visiteurs</h2>
+    <p class="sous">Ville approximative de connexion. Les points bleus cumulent la période choisie, les verts sont les visiteurs en ligne maintenant.</p>
+    <div class="geo-grille">
+      <div>
+        <div class="zooms" role="group" aria-label="Zoom de la carte">
+          <button type="button" class="b" data-zoom="herault">Hérault</button>
+          <button type="button" class="b" data-zoom="france">France</button>
+          <button type="button" class="b" data-zoom="monde">Monde</button>
+        </div>
+        <div class="carte-geo"><div id="geo" role="img" aria-label="Carte des villes de connexion"></div></div>
+        <p class="legende"><span><i style="background:rgba(0,113,227,.35);border:2px solid #0071E3"></i>Visites sur la période</span><span><i style="background:#1E7F4F;border:2px solid #fff;box-shadow:0 0 0 1px #1E7F4F"></i>En ligne maintenant</span></p>
+      </div>
+      <div>
+        <h3 style="font-size:14px;margin:0 0 12px">Villes</h3>
+        <div id="villes"></div>
+        <h3 style="font-size:14px;margin:24px 0 12px">Pays</h3>
+        <div id="pays"></div>
+      </div>
+    </div>
+  </section>
+
   <dl class="tuiles" id="tuiles"></dl>
 
   <section class="carte" aria-labelledby="t-courbe">
@@ -186,13 +278,14 @@ details.chiffres summary{cursor:pointer;color:var(--bleu-t);font-weight:600}
     <div class="defile" id="demandes"></div>
   </section>
 
-  <p class="pied">Mesure sans cookie ni adresse IP : aucun visiteur n'est suivi d'un jour à l'autre. Les robots et vos propres visites (si vous l'avez choisi) ne sont pas comptés.</p>
+  <p class="pied">Mesure sans cookie, et sans adresse IP enregistrée : la ville est déduite par l'hébergeur au moment de la visite, puis seule la ville est gardée. Aucun visiteur n'est suivi d'un jour à l'autre. Les robots et vos propres visites (si vous l'avez choisi) ne sont pas comptés. Fonds de carte : IGN et INSEE (Licence Ouverte), Natural Earth.</p>
 </main>
 
 <script>
 (() => {
   'use strict';
-  const POINT = 'https://wcqkvuhcyemubqjlchdg.supabase.co/functions/v1/site/stats';
+  const FN = 'https://wcqkvuhcyemubqjlchdg.supabase.co/functions/v1/site';
+  const POINT = FN + '/stats';
   const $ = s => document.querySelector(s);
   const fr = n => Number(n || 0).toLocaleString('fr-FR');
   let jours = 30, code = '', derniers = null;
@@ -217,8 +310,8 @@ details.chiffres summary{cursor:pointer;color:var(--bleu-t);font-weight:600}
   }
   const svg = (tag, attrs) => { const e = document.createElementNS('http://www.w3.org/2000/svg', tag); for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v); return e; };
 
-  async function charger() {
-    document.body.classList.add('chargement');
+  async function charger(discret) {
+    if (discret !== true) document.body.classList.add('chargement');
     try {
       const r = await fetch(POINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ code, jours }) });
       const j = await r.json().catch(() => ({}));
@@ -239,10 +332,12 @@ details.chiffres summary{cursor:pointer;color:var(--bleu-t);font-weight:600}
   function ouvrir() {
     $('#entree').hidden = true; $('#tdb').hidden = false; $('#commandes').hidden = false;
     if (derniers) courbe(derniers.par_jour || []);
+    initCarte();
+    boucle();
     document.querySelectorAll('[data-jours]').forEach(b => b.setAttribute('aria-pressed', String(Number(b.dataset.jours) === jours)));
   }
   function sortir(message) {
-    stock.vider(); code = '';
+    stock.vider(); code = ''; clearTimeout(tic);
     $('#tdb').hidden = true; $('#commandes').hidden = true; $('#entree').hidden = false;
     $('#err').textContent = message || '';
     $('#code').value = ''; $('#code').focus();
@@ -265,7 +360,7 @@ details.chiffres summary{cursor:pointer;color:var(--bleu-t);font-weight:600}
     }
   });
   $('#sortir').addEventListener('click', () => sortir());
-  $('#actualiser').addEventListener('click', charger);
+  $('#actualiser').addEventListener('click', () => { charger(); boucle(); });
   document.querySelectorAll('[data-jours]').forEach(b => b.addEventListener('click', () => {
     jours = Number(b.dataset.jours);
     try { localStorage.setItem('mj-tdb-j', String(jours)); } catch (e) {}
@@ -306,6 +401,161 @@ details.chiffres summary{cursor:pointer;color:var(--bleu-t);font-weight:600}
     barres('#actions', (s.actions || []).map(x => [NOMS_ACTION[x.action] || x.action || 'Autre', x.n]), 'Aucun clic de contact sur la période.');
     barres('#appareils', (s.appareils || []).map(x => [NOMS_APP[x.appareil] || x.appareil, x.visites]), 'Aucune visite sur la période.');
     tableDemandes(s.dernieres || []);
+    const nomPays = c => { try { return new Intl.DisplayNames(['fr'], { type: 'region' }).of(c); } catch (e) { return c; } };
+    barres('#villes', (s.villes || []).slice(0, 10).map(x => [x.ville + (x.pays && x.pays !== 'FR' ? ' (' + x.pays + ')' : ''), x.visites]), 'Pas encore de ville connue sur la période.');
+    barres('#pays', (s.pays || []).map(x => [nomPays(x.pays), x.visites]), 'Pas encore de pays connu sur la période.');
+    villesCarte = s.villes || [];
+    dessinerVilles();
+  }
+
+  /* ---------- Le direct ----------
+     Toutes les dix secondes tant que l'onglet est visible : qui est sur
+     le site, ce qui vient de s'y passer. Les chiffres de la période sont
+     rechargés une fois par minute, et aussitôt qu'une demande arrive. */
+  let tic = null, tours = 0, derniereDemande = null, premierFlux = true;
+  const vus = new Set();
+  const depuis = sec => sec < 60 ? 'à l’instant' : sec < 3600 ? `depuis ${Math.floor(sec / 60)} min` : `depuis ${Math.floor(sec / 3600)} h ${String(Math.floor(sec % 3600 / 60)).padStart(2, '0')}`;
+  const nomPage = p => p === '/' ? 'Accueil' : p;
+  const lieu = x => [x.ville, x.pays && x.pays !== 'FR' ? x.pays : null].filter(Boolean).join(', ') || 'Ville inconnue';
+
+  async function direct() {
+    try {
+      const r = await fetch(FN + '/direct', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ code }) });
+      if (r.status === 401) { sortir('Code incorrect.'); return; }
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok || !j.ok) throw new Error(j.code || r.status);
+      afficherDirect(j.direct);
+    } catch (e) {
+      $('#maj').textContent = 'Connexion perdue, nouvel essai dans 10 secondes…';
+    }
+  }
+
+  function boucle() {
+    clearTimeout(tic);
+    if (!code || $('#tdb').hidden || document.visibilityState !== 'visible') return;
+    direct().finally(() => {
+      tours++;
+      if (tours % 6 === 0) charger(true);
+      tic = setTimeout(boucle, 10000);
+    });
+  }
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { charger(true); boucle(); } else clearTimeout(tic); });
+
+  function afficherDirect(d) {
+    $('#maj').textContent = `Actualisé à ${d.maintenant} · toutes les 10 secondes`;
+    const n = d.en_ligne || 0;
+    $('#en-ligne').textContent = fr(n);
+    $('#point').classList.toggle('point--off', !n);
+    const phrase = n === 0 ? 'personne sur le site' : n === 1 ? 'personne sur le site' : 'personnes sur le site';
+    const t = $('#en-ligne-t');
+    if (t.dataset.n !== String(n)) { t.dataset.n = String(n); t.replaceChildren(el('b', { text: phrase }), 'en ce moment'); }
+
+    const a = d.aujourdhui || {};
+    $('#auj').replaceChildren(el('span', {}, 'Aujourd’hui '), el('span', {}, el('b', { text: fr(a.visites) }), ' visites'),
+      el('span', {}, el('b', { text: fr(a.vues) }), ' pages vues'), el('span', {}, el('b', { text: fr(a.demandes) }), ' demandes'));
+
+    const pres = d.presents || [];
+    $('#presents').replaceChildren(...(pres.length ? pres.map(x => el('li', {},
+      el('span', { class: 'pg', title: x.page, text: nomPage(x.page) }),
+      el('span', { class: 'dp', text: depuis(x.depuis_s || 0) }),
+      el('span', { class: 'ou', text: [lieu(x), NOMS_APP[x.appareil] || null, x.source ? 'venu de ' + x.source : null].filter(Boolean).join(' · ') })))
+      : [el('li', { style: 'background:transparent;padding:0' }, el('span', { class: 'ou', text: 'Dès que quelqu’un ouvre le site, il apparaît ici.' }))]));
+
+    const flux = d.flux || [];
+    const aujd = new Date().toLocaleDateString('fr-FR', { day: '2-digit', month: '2-digit' });
+    $('#flux').replaceChildren(...(flux.length ? flux.map(x => {
+      const cle = [x.jour, x.heure, x.type, x.page, x.action].join('|');
+      const neuf = !premierFlux && !vus.has(cle);
+      vus.add(cle);
+      const quoi = x.type === 'clic'
+        ? el('span', { class: 'clic' }, el('b', { text: NOMS_ACTION[x.action] || 'Clic' }), ' sur ', nomPage(x.page))
+        : el('span', {}, 'Lit ', el('b', { text: nomPage(x.page) }));
+      return el('li', { class: neuf ? 'neuf' : null },
+        el('time', { text: x.jour === aujd ? x.heure.slice(0, 5) : x.jour }),
+        el('span', {}, quoi, el('div', { class: 'q', text: [lieu(x), NOMS_APP[x.appareil] || null].filter(Boolean).join(' · ') })));
+    }) : [el('li', {}, el('span', {}), el('span', { class: 'q', text: 'Aucune activité pour l’instant.' }))]));
+    premierFlux = false;
+
+    if (derniereDemande !== null && d.derniere_demande && d.derniere_demande !== derniereDemande) {
+      prevenir('Nouvelle demande reçue');
+      charger(true);
+    }
+    derniereDemande = d.derniere_demande || 0;
+    presentsCarte = pres;
+    dessinerLive();
+  }
+
+  function prevenir(texte) {
+    const t = el('div', { class: 'toast', role: 'status', text: texte });
+    document.body.append(t);
+    const titre = document.title;
+    document.title = '● ' + texte;
+    setTimeout(() => { t.remove(); }, 6000);
+    const remettre = () => { document.title = titre; removeEventListener('focus', remettre); };
+    if (document.hasFocus()) setTimeout(remettre, 6000); else addEventListener('focus', remettre);
+  }
+
+  /* ---------- La carte ----------
+     Aucune tuile chargée depuis un serveur tiers : le fond est dessiné à
+     partir des contours des départements (IGN) et des pays (Natural
+     Earth), servis par le site lui-même. */
+  let carte = null, coucheVilles = null, coucheLive = null, villesCarte = [], presentsCarte = [];
+  const ZONES = {
+    herault: [[43.2, 2.55], [43.98, 4.2]],
+    france: [[41.3, -5.2], [51.1, 9.6]],
+    monde: [[-50, -150], [72, 160]]
+  };
+  function initCarte() {
+    if (carte) { carte.invalidateSize(); return; }
+    if (!window.L) {
+      if (document.readyState !== 'complete') addEventListener('load', initCarte, { once: true });
+      return;
+    }
+    const tactile = matchMedia('(pointer: coarse)').matches;
+    carte = L.map('geo', { zoomSnap: 0.25, minZoom: 1.5, maxZoom: 11, scrollWheelZoom: false, dragging: !tactile, tap: false, worldCopyJump: false });
+    carte.attributionControl.setPrefix(false);
+    carte.attributionControl.addAttribution('IGN, INSEE · Natural Earth');
+    carte.fitBounds(ZONES.france);
+    coucheVilles = L.layerGroup();
+    coucheLive = L.layerGroup();
+    Promise.all([
+      fetch('/assets/carte/monde.json').then(r => r.json()),
+      fetch('/assets/carte/departements.json').then(r => r.json())
+    ]).then(([monde, dep]) => {
+      L.geoJSON(monde, { interactive: false, style: { color: '#D3DBE6', weight: 0.8, fillColor: '#E9EEF4', fillOpacity: 1 } }).addTo(carte);
+      L.geoJSON(dep, { interactive: false, style: f => ({ color: '#C3CEDC', weight: 0.7, fillColor: f.properties.c === '34' ? '#DCE9F9' : '#FBFCFE', fillOpacity: 1 }) }).addTo(carte);
+    }).catch(() => {}).finally(() => {
+      coucheVilles.addTo(carte); coucheLive.addTo(carte);
+      dessinerVilles(); dessinerLive();
+    });
+    document.querySelectorAll('[data-zoom]').forEach(b => b.addEventListener('click', () => {
+      carte.flyToBounds(ZONES[b.dataset.zoom], { duration: matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 0.6 });
+    }));
+    addEventListener('resize', () => carte && carte.invalidateSize());
+  }
+
+  function bulle(...lignes) { return el('div', {}, ...lignes.map((l, i) => i ? el('div', { text: l }) : el('b', { text: l }))); }
+
+  function dessinerVilles() {
+    if (!coucheVilles) return;
+    coucheVilles.clearLayers();
+    const max = Math.max(1, ...villesCarte.map(v => v.visites));
+    villesCarte.filter(v => v.lat != null && v.lon != null).forEach(v => {
+      L.circleMarker([v.lat, v.lon], { radius: 5 + 15 * Math.sqrt(v.visites / max), color: '#0071E3', weight: 2, fillColor: '#0071E3', fillOpacity: 0.28 })
+        .bindTooltip(bulle(lieu(v), `${fr(v.visites)} visite${v.visites > 1 ? 's' : ''} sur la période`), { className: 'bulle', direction: 'top', offset: [0, -6] })
+        .addTo(coucheVilles);
+    });
+  }
+
+  function dessinerLive() {
+    if (!coucheLive) return;
+    coucheLive.clearLayers();
+    presentsCarte.filter(x => x.lat != null && x.lon != null).forEach(x => {
+      L.circleMarker([x.lat, x.lon], { radius: 11, color: '#1E7F4F', weight: 2, fill: false, className: 'pulse', interactive: false }).addTo(coucheLive);
+      L.circleMarker([x.lat, x.lon], { radius: 6, color: '#FFFFFF', weight: 2, fillColor: '#1E7F4F', fillOpacity: 1 })
+        .bindTooltip(bulle(lieu(x), `En ligne · ${nomPage(x.page)}`, [NOMS_APP[x.appareil], depuis(x.depuis_s || 0)].filter(Boolean).join(' · ')), { className: 'bulle', direction: 'top', offset: [0, -6] })
+        .addTo(coucheLive);
+    });
   }
 
   function barres(sel, lignes, vide) {

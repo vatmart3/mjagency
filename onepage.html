@@ -4157,8 +4157,22 @@
       }
     } catch (e) { /* referrer illisible */ }
 
+    /* La ville approximative, donnée par l'hébergeur (/api/geo) une fois
+       par onglet. Jamais l'adresse IP : seulement pays, ville et le
+       centre de la ville, arrondi au kilomètre. */
+    let geo = null;
+    try { geo = JSON.parse(sessionStorage.getItem('mj-g') || 'null'); } catch (e) { geo = null; }
+    const geoPret = geo ? Promise.resolve(geo) : Promise.race([
+      fetch('/api/geo', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null),
+      new Promise(r => setTimeout(() => r(null), 1500))
+    ]).then(g => {
+      geo = g && typeof g === 'object' ? { pays: g.pays || '', region: g.region || '', ville: g.ville || '', lat: g.lat, lon: g.lon } : {};
+      try { sessionStorage.setItem('mj-g', JSON.stringify(geo)); } catch (e) {}
+      return geo;
+    });
+
     function envoyer(t, action) {
-      const corps = JSON.stringify({ t, p: location.pathname, s: session, r: source, d: appareil, a: action || '' });
+      const corps = JSON.stringify(Object.assign({ t, p: location.pathname, s: session, r: source, d: appareil, a: action || '' }, geo || {}));
       /* text/plain : une requête « simple », sans aller-retour CORS préalable. */
       try {
         if (navigator.sendBeacon && navigator.sendBeacon(POINT, new Blob([corps], { type: 'text/plain' }))) return;
@@ -4166,7 +4180,22 @@
       fetch(POINT, { method: 'POST', body: corps, keepalive: true, mode: 'no-cors', headers: { 'Content-Type': 'text/plain' } }).catch(() => {});
     }
 
-    envoyer('vue');
+    geoPret.then(() => envoyer('vue'));
+
+    /* « Toujours là » : toutes les 30 secondes tant que l'onglet est au
+       premier plan, pour que le tableau de bord sache qui est en ligne.
+       Rien quand l'onglet est caché ; « fin » quand on le quitte. */
+    let battement = null;
+    const battre = () => {
+      clearInterval(battement);
+      if (document.visibilityState === 'visible') battement = setInterval(() => envoyer('ping'), 30000);
+    };
+    battre();
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') { envoyer('ping'); battre(); }
+      else clearInterval(battement);
+    });
+    addEventListener('pagehide', () => { clearInterval(battement); envoyer('fin'); });
 
     document.addEventListener('click', e => {
       const el = e.target.closest && e.target.closest('a, button');

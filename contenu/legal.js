@@ -218,10 +218,14 @@ const CONFIDENTIALITE = [
       <p>Pour savoir quelles pages sont lues et si le site remplit son rôle, nous
       comptons les visites nous-mêmes, sans outil tiers. À chaque page, le site
       envoie la <b>page lue</b>, le <b>site d’où vous arrivez</b> (son nom seul),
-      le <b>type d’écran</b> (téléphone, tablette ou ordinateur) et, le cas échéant,
-      le fait que vous avez cliqué sur un bouton de contact.</p>
-      <p>Ce qui n’est <b>pas</b> collecté : ni cookie, ni adresse IP, ni empreinte de
-      votre navigateur. Pour compter une visite une seule fois, un numéro tiré au
+      le <b>type d’écran</b> (téléphone, tablette ou ordinateur), la <b>ville
+      approximative</b> de votre connexion et, le cas échéant, le fait que vous avez
+      cliqué sur un bouton de contact. Tant que la page est ouverte et visible, un
+      signal toutes les 30 secondes indique que la visite se poursuit.</p>
+      <p>La ville est déduite par notre hébergeur au moment de la visite, à partir de
+      la connexion&nbsp;; nous ne recevons que le nom de la ville, le pays et le centre
+      de la ville (au kilomètre près). Ce qui n’est <b>pas</b> collecté : ni cookie,
+      ni adresse IP, ni empreinte de votre navigateur. Pour compter une visite une seule fois, un numéro tiré au
       hasard est gardé <b>le temps de l’onglet</b> (il disparaît à sa fermeture) :
       il ne permet pas de vous reconnaître d’une visite à l’autre ni de vous
       identifier.</p>
