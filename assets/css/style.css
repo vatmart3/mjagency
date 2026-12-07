@@ -7415,3 +7415,88 @@ a.pf__a:hover .pf__go{text-decoration-color:currentColor}
   .avg__l{grid-template-columns:1fr;max-width:560px}
   .avg__i{padding:24px 22px}
 }
+
+/* =========================================================
+   ESPACEMENTS — LA PASSE STRICTE
+
+   Un audit mesure maintenant l'ENCRE du texte et l'air réellement
+   visible entre deux éléments, sur les 62 pages à 360, 768 et 1440 px,
+   avec des seuils de mise en page plutôt que de collision : 12 px
+   entre deux blocs de texte, 16 px entre un texte et un bouton ou une
+   carte, 12 px entre deux cartes, 24 px entre un contenu et le bord
+   d'une bande de couleur. Chaque règle ci-dessous corrige un cas
+   relevé ; la valeur mesurée avant correction est notée.
+   ========================================================= */
+
+/* Le compte à rebours de l'offre : « 24j 13h 0min ». Le chiffre et son
+   unité étaient à 2 px, l'unité et le chiffre suivant à 7 px : on
+   lisait « 24j13h ». L'unité colle à son chiffre (une fine espace),
+   et chaque couple est séparé du suivant par une vraie espace. */
+.promo__in{gap:10px 14px}
+.promo__cd{gap:0;padding:4px 12px}
+.promo__cd b{margin-right:3px}
+.promo__cd i{margin-right:10px}
+.promo__cd i:last-child{margin-right:0}
+
+/* Les étapes « Comment ça se passe », sur téléphone : le numéro « 02 »
+   touchait le rond de l'icône (0 px). La colonne de gauche était bien
+   déclarée avec 24 px d'écart, mais la règle « .step.arrive » qui remet
+   l'écart à zéro, plus précise, l'annulait. On reprend la même précision. */
+@media (max-width:860px){
+  .step,.step.arrive{column-gap:var(--s3)}
+}
+
+/* L'étiquette de l'assistant, puis son titre : 6,9 px. */
+.assec__e{margin-bottom:18px}
+
+/* Les en-têtes de page écrits sans .stack ni .sec-head : l'étiquette,
+   le titre et le chapô y étaient empilés sans aucun écart — 6 px entre
+   le titre et le chapô de /boutique et de /carte-cadeau. */
+:is(.bq-hero, .cc__x, .pn) > .eyebrow{display:block;margin-bottom:16px}
+:is(.bq-hero, .cc__x, .pn) > .display + .lead{margin-top:22px}
+.mjf__pour .eyebrow{display:block;margin-bottom:14px}
+
+/* Les rangées de pastilles qui passent à la ligne : 10 px entre deux
+   rangs, 12 désormais, comme partout ailleurs. */
+.towns,.tf__o,.cc__m{row-gap:12px}
+
+/* Le sélecteur « Paiement unique / Abonnement mensuel » : 4 px entre
+   les deux onglets dans leur gouttière. */
+.ong5{gap:6px}
+
+/* Le champ de l'audit sur téléphone : le champ et son bouton forment
+   une seule carte, mais à 4 px l'un de l'autre ils se touchaient. */
+@media (max-width:560px){ .rech{row-gap:8px} }
+
+/* Les petites cartes « Autres offres » (203 px de large à 1440) :
+   l'étiquette « Référencement » et la flèche ronde étaient à 0 px. La
+   carte entière est un lien ; la flèche n'est qu'un rappel, et elle
+   s'efface quand la carte est trop étroite pour les deux. */
+.ao{container-type:inline-size}
+@container (max-width:260px){ .ao__f{display:none} }
+
+/* Pied de page : la mention « Paiement en 2 ou 3 fois » passait à
+   11,6 px sous les logos de paiement. */
+.pdp__pay{row-gap:14px}
+
+/* Carte cadeau : la note sous le montant, à 14,8 px du champ. */
+.cc__n{margin-top:14px}
+
+/* Études de cas : l'étiquette au-dessus du titre. */
+.cas__e{margin-bottom:6px}
+
+/* Outils commerçants : le badge « Nouveau » du titre et la description. */
+.outil-c__t{margin-bottom:4px}
+
+/* Pages villes : « à partir de » au-dessus du prix (11,4 px). */
+.offre__amorce{display:block;margin-bottom:4px}
+
+/* L'assistant ouvert : la réponse sous la question (14,8 px). */
+.ab__r{margin-top:14px}
+
+/* Le bandeau final de /mj-form reprend celui de l'accueil, mais sans
+   les deux portraits. Sur l'accueil, la marge basse est nulle EXPRÈS :
+   les photos sont posées sur le bord du bandeau. Ici il n'y a pas de
+   photo, et les deux encarts du bas touchaient le bord (0 px) — ils
+   débordaient même de 33 px sous la bande bleue. */
+.appel:not(:has(.appel__ph)){padding-bottom:var(--sec)}
