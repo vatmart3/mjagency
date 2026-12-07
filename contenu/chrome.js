@@ -76,6 +76,7 @@ function annonce() {
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
   </button>
 </aside>
+<script>/* Ouvert ici, avant le premier affichage, et non par main.js une fois la page peinte : sinon tout le contenu descend d'un cran au chargement. */(function(){var b=document.getElementById('annonce');if(!b)return;try{if(localStorage.getItem('mj-annonce-fermee')==='1')return}catch(e){}var f=Date.parse(b.getAttribute('data-fin')||'');if(f&&f<Date.now())return;b.hidden=false;var c=b.querySelector('[data-compte]');if(c&&f){var n=Math.floor((f-Date.now())/60000),q=function(k,v){var e=c.querySelector('[data-cd-'+k+']');if(e)e.textContent=v};q('j',Math.floor(n/1440));q('h',Math.floor(n%1440/60));q('m',n%60);c.hidden=false}document.documentElement.style.setProperty('--bandeau-h',b.offsetHeight+'px')})();</script>
 <!-- /annonce -->`;
 }
 
@@ -436,6 +437,7 @@ ${col('Ressources', [
   ])}
 ${col('L’agence', [
     ['/work.html', 'Réalisations'],
+    ['/methode.html', 'Notre méthode'],
     ['/contact.html', 'Contact'],
     ['/espace-client.html', 'Espace client'],
     ['/index.html#questions', 'Questions fréquentes']

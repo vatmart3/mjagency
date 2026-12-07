@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Tableau de bord privé de MJ Agency.">
+<meta name="referrer" content="no-referrer">
+<title>Tableau de bord — MJ Agency</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23FFFFFF'/%3E%3Ctext x='50' y='68' font-family='Arial' font-weight='700' font-size='54' fill=%27%230071E3%27 text-anchor='middle'%3EMJ%3C/text%3E%3C/svg%3E">
+<!--
+  Le tableau de bord de mjagency.eu : visites, pages, sources, clics et
+  demandes reçues. Hors du plan du site, interdit aux moteurs, et rien
+  ne s'affiche sans le code : les chiffres et les demandes sont servis
+  par la fonction « site » de Supabase, qui vérifie le code à chaque
+  appel. Cette page ne contient elle-même aucune donnée.
+-->
+<style>
+@font-face{font-family:'DM Sans';font-style:normal;font-weight:100 1000;font-display:swap;src:url('/assets/fonts/dmsans-latin.woff2') format('woff2')}
+:root{
+  --fond:#FFFFFF; --pale:#EDF4FC; --bleu:#0071E3; --bleu-t:#0066CC; --bleu-h:#0053A6;
+  --encre:#1D1D1F; --gris:#6E6E73; --trait:#E3E8EF; --grille:#EEF1F5;
+  --ok:#1E7F4F; --alerte:#B3261E; --rayon:14px;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--pale);color:var(--encre);font:16px/1.5 'DM Sans',system-ui,-apple-system,'Segoe UI',sans-serif;font-variant-numeric:tabular-nums}
+a{color:var(--bleu-t)}
+a:hover{color:var(--bleu-h)}
+:focus-visible{outline:2px solid var(--bleu);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.cadre{max-width:1180px;margin:0 auto;padding:0 16px}
+
+/* En-tête */
+.haut{background:var(--fond);border-bottom:1px solid var(--trait)}
+.haut .cadre{display:flex;align-items:center;gap:16px;min-height:64px;flex-wrap:wrap;padding-block:10px}
+.marque{font-weight:800;letter-spacing:-.02em;font-size:18px;color:var(--encre);text-decoration:none}
+.marque span{color:var(--gris);font-weight:500;margin-left:8px}
+.haut__d{margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+
+/* Boutons et champs */
+.b{appearance:none;border:1px solid var(--trait);background:var(--fond);color:var(--encre);font:inherit;font-size:14px;font-weight:600;
+   min-height:40px;padding:0 14px;border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:background .15s,border-color .15s}
+.b:hover{border-color:#C9D3E0;background:#F7F9FC}
+.b--p{background:var(--bleu);border-color:var(--bleu);color:#fff}
+.b--p:hover{background:var(--bleu-h);border-color:var(--bleu-h)}
+.b[aria-pressed="true"]{background:var(--encre);border-color:var(--encre);color:#fff}
+.periode{display:inline-flex;gap:4px;background:var(--pale);border-radius:999px;padding:4px}
+.periode .b{min-height:34px;border:0;background:transparent}
+.periode .b[aria-pressed="true"]{background:var(--fond);color:var(--encre);box-shadow:0 1px 2px rgba(0,40,96,.12)}
+
+/* Connexion */
+.entree{min-height:calc(100vh - 65px);display:grid;place-items:center;padding:40px 16px}
+.entree form{background:var(--fond);border-radius:20px;padding:32px;width:100%;max-width:400px;box-shadow:0 1px 2px rgba(0,40,96,.05),0 12px 32px -16px rgba(0,40,96,.18)}
+.entree .h-entree{font-size:24px;letter-spacing:-.02em;margin:0 0 8px}
+.entree p{margin:0 0 24px;color:var(--gris);font-size:15px}
+label{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
+input[type=password],input[type=text]{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:1px solid #C9D3E0;border-radius:10px;background:#fff;color:var(--encre)}
+input[type=password]:focus,input[type=text]:focus{border-color:var(--bleu);outline:none;box-shadow:0 0 0 3px rgba(0,113,227,.18)}
+.coche{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:14px;color:var(--gris);margin:16px 0 0}
+.coche input{margin:3px 0 0;width:16px;height:16px;accent-color:var(--bleu)}
+.entree .b--p{width:100%;justify-content:center;min-height:48px;font-size:16px;margin-top:24px}
+.err{color:var(--alerte);font-size:14px;margin:12px 0 0;min-height:1.5em}
+
+/* Tableau de bord */
+main.tdb{padding-block:32px 64px}
+.titre{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:24px}
+.titre h1{font-size:28px;letter-spacing:-.02em;margin:0}
+.titre p{margin:0;color:var(--gris);font-size:14px}
+.avis{background:#FFF7E6;border:1px solid #F2D9A6;color:#5C4200;border-radius:12px;padding:12px 16px;font-size:14px;margin-bottom:24px}
+.avis b{color:#3D2C00}
+.tuiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:24px}
+.tuile{background:var(--fond);border-radius:var(--rayon);padding:16px 18px}
+.tuile dt{font-size:13px;color:var(--gris);font-weight:500}
+.tuile dd{margin:4px 0 0;font-size:30px;font-weight:700;letter-spacing:-.02em;line-height:1.15}
+.tuile small{display:block;font-size:12px;color:var(--gris);margin-top:2px}
+.carte{background:var(--fond);border-radius:var(--rayon);padding:20px;min-width:0}
+.carte h2{font-size:16px;margin:0 0 4px;letter-spacing:-.01em}
+.carte .sous{font-size:13px;color:var(--gris);margin:0 0 16px}
+.grille2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:12px;margin-top:12px}
+.vide{color:var(--gris);font-size:14px;margin:8px 0}
+
+/* Courbe */
+.courbe{position:relative}
+.courbe svg{display:block;width:100%;height:auto;overflow:visible}
+.courbe .axe{font-size:11px;fill:var(--gris)}
+.info{position:absolute;pointer-events:none;background:var(--fond);border:1px solid var(--trait);border-radius:10px;padding:8px 12px;font-size:13px;
+      box-shadow:0 6px 20px -8px rgba(0,40,96,.25);min-width:150px;opacity:0;transition:opacity .1s;z-index:2}
+.info.vu{opacity:1}
+.info .j{color:var(--gris);font-size:12px;margin-bottom:4px}
+.info .l{display:flex;align-items:center;gap:8px;white-space:nowrap}
+.info .l i{display:inline-block;width:12px;height:2px;border-radius:1px}
+.info .l b{font-size:14px}
+.info .l span{color:var(--gris)}
+details.chiffres{margin-top:12px;font-size:14px}
+details.chiffres summary{cursor:pointer;color:var(--bleu-t);font-weight:600}
+
+/* Barres */
+.barres{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.barres li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;font-size:14px}
+.barres .n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.barres .v{font-weight:700}
+.barres .r{grid-column:1/-1;height:8px;background:var(--grille);border-radius:4px;overflow:hidden}
+.barres .r i{display:block;height:100%;background:var(--bleu);border-radius:0 4px 4px 0;min-width:2px}
+
+/* Tables */
+.tab{width:100%;border-collapse:collapse;font-size:14px}
+.tab th{text-align:left;font-size:12px;color:var(--gris);font-weight:600;padding:8px 10px;border-bottom:1px solid var(--trait);white-space:nowrap}
+.tab td{padding:10px;border-bottom:1px solid var(--grille);vertical-align:top}
+.tab td.num,.tab th.num{text-align:right}
+.defile{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.etat{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:600;white-space:nowrap}
+.etat--ok{color:var(--ok)}
+.etat--non{color:var(--alerte)}
+.type{display:inline-block;font-size:12px;font-weight:600;background:var(--pale);color:var(--bleu-t);border-radius:999px;padding:2px 10px;white-space:nowrap}
+.msg{color:var(--gris);font-size:13px;max-width:360px;white-space:pre-wrap;margin-top:4px}
+.chargement main.tdb{opacity:.55;transition:opacity .2s}
+.pied{color:var(--gris);font-size:12px;margin-top:32px}
+
+@media (max-width:640px){
+  .tuile dd{font-size:24px}
+  .titre h1{font-size:22px}
+  .entree form{padding:24px}
+  .tab--cartes thead{display:none}
+  .tab--cartes tr{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:14px 0;border-bottom:1px solid var(--trait)}
+  .tab--cartes td{display:block;padding:0;border:0}
+  .tab--cartes td:nth-child(3),.tab--cartes td:nth-child(4),.tab--cartes td:nth-child(5){grid-column:1/-1}
+  .tab--cartes td:nth-child(3){font-weight:700}
+  .msg{max-width:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="haut">
+  <div class="cadre">
+    <a class="marque" href="/">MJ Agency<span>Tableau de bord</span></a>
+    <div class="haut__d" id="commandes" hidden>
+      <div class="periode" role="group" aria-label="Période">
+        <button type="button" class="b" data-jours="7" aria-pressed="false">7 jours</button>
+        <button type="button" class="b" data-jours="30" aria-pressed="true">30 jours</button>
+        <button type="button" class="b" data-jours="90" aria-pressed="false">90 jours</button>
+      </div>
+      <button type="button" class="b" id="actualiser">Actualiser</button>
+      <button type="button" class="b" id="sortir">Se déconnecter</button>
+    </div>
+  </div>
+</header>
+
+<section class="entree" id="entree">
+  <form id="f-code" novalidate>
+    <h2 class="h-entree">Accès réservé</h2>
+    <p>Les visites et les demandes reçues sur mjagency.eu.</p>
+    <label for="code">Code d'accès</label>
+    <input type="password" id="code" name="code" autocomplete="current-password" required spellcheck="false" autocapitalize="off">
+    <label class="coche"><input type="checkbox" id="garder"> Rester connecté sur cet appareil</label>
+    <label class="coche"><input type="checkbox" id="exclure" checked> Ne pas compter mes propres visites sur ce navigateur</label>
+    <button type="submit" class="b b--p">Ouvrir le tableau de bord</button>
+    <p class="err" id="err" role="alert"></p>
+  </form>
+</section>
+
+<main class="tdb cadre" id="tdb" hidden aria-live="polite">
+  <div class="titre"><h1>Votre site, en chiffres</h1><p id="periode-txt"></p></div>
+  <div id="avis-mail"></div>
+  <dl class="tuiles" id="tuiles"></dl>
+
+  <section class="carte" aria-labelledby="t-courbe">
+    <h2 id="t-courbe">Visites par jour</h2>
+    <p class="sous">Une visite = un onglet ouvert sur le site, quel que soit le nombre de pages lues.</p>
+    <div class="courbe" id="courbe"></div>
+    <details class="chiffres"><summary>Voir les chiffres jour par jour</summary><div class="defile" id="table-jours"></div></details>
+  </section>
+
+  <div class="grille2">
+    <section class="carte" aria-labelledby="t-pages"><h2 id="t-pages">Pages les plus vues</h2><p class="sous">Pages vues sur la période</p><div id="pages"></div></section>
+    <section class="carte" aria-labelledby="t-sources"><h2 id="t-sources">D'où viennent les visiteurs</h2><p class="sous">Visites par site d'origine</p><div id="sources"></div></section>
+    <section class="carte" aria-labelledby="t-actions"><h2 id="t-actions">Ce qu'ils font</h2><p class="sous">Clics sur les boutons qui mènent à un contact</p><div id="actions"></div></section>
+    <section class="carte" aria-labelledby="t-app"><h2 id="t-app">Sur quel écran</h2><p class="sous">Visites par type d'appareil</p><div id="appareils"></div></section>
+  </div>
+
+  <section class="carte" style="margin-top:12px" aria-labelledby="t-dem">
+    <h2 id="t-dem">Demandes reçues</h2>
+    <p class="sous">Les 30 dernières de la période — toutes sont gardées, même quand l'email n'est pas parti.</p>
+    <div class="defile" id="demandes"></div>
+  </section>
+
+  <p class="pied">Mesure sans cookie ni adresse IP : aucun visiteur n'est suivi d'un jour à l'autre. Les robots et vos propres visites (si vous l'avez choisi) ne sont pas comptés.</p>
+</main>
+
+<script>
+(() => {
+  'use strict';
+  const POINT = 'https://wcqkvuhcyemubqjlchdg.supabase.co/functions/v1/site/stats';
+  const $ = s => document.querySelector(s);
+  const fr = n => Number(n || 0).toLocaleString('fr-FR');
+  let jours = 30, code = '', derniers = null;
+
+  const stock = {
+    lire() { try { return sessionStorage.getItem('mj-tdb') || localStorage.getItem('mj-tdb') || ''; } catch (e) { return ''; } },
+    ecrire(v, garder) { try { (garder ? localStorage : sessionStorage).setItem('mj-tdb', v); } catch (e) {} },
+    vider() { try { sessionStorage.removeItem('mj-tdb'); localStorage.removeItem('mj-tdb'); } catch (e) {} }
+  };
+  try { jours = Number(localStorage.getItem('mj-tdb-j')) || 30; } catch (e) {}
+
+  /* Petit constructeur d'éléments : tout le texte passe par textContent,
+     jamais par innerHTML — les noms et messages viennent des visiteurs. */
+  function el(tag, attrs, ...enfants) {
+    const e = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs || {})) {
+      if (v == null || v === false) continue;
+      if (k === 'class') e.className = v; else if (k === 'text') e.textContent = v; else e.setAttribute(k, v);
+    }
+    for (const c of enfants.flat()) if (c != null) e.append(c instanceof Node ? c : document.createTextNode(String(c)));
+    return e;
+  }
+  const svg = (tag, attrs) => { const e = document.createElementNS('http://www.w3.org/2000/svg', tag); for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v); return e; };
+
+  async function charger() {
+    document.body.classList.add('chargement');
+    try {
+      const r = await fetch(POINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ code, jours }) });
+      const j = await r.json().catch(() => ({}));
+      if (r.status === 401) { sortir('Code incorrect.'); return false; }
+      if (!r.ok || !j.ok) throw new Error(j.code || 'HTTP ' + r.status);
+      derniers = j.stats;
+      afficher(j.stats);
+      return true;
+    } catch (e) {
+      $('#err').textContent = 'Le serveur ne répond pas. Réessayez dans un instant.';
+      if (!$('#tdb').hidden) $('#periode-txt').textContent = 'Impossible d’actualiser pour l’instant.';
+      return false;
+    } finally {
+      document.body.classList.remove('chargement');
+    }
+  }
+
+  function ouvrir() {
+    $('#entree').hidden = true; $('#tdb').hidden = false; $('#commandes').hidden = false;
+    if (derniers) courbe(derniers.par_jour || []);
+    document.querySelectorAll('[data-jours]').forEach(b => b.setAttribute('aria-pressed', String(Number(b.dataset.jours) === jours)));
+  }
+  function sortir(message) {
+    stock.vider(); code = '';
+    $('#tdb').hidden = true; $('#commandes').hidden = true; $('#entree').hidden = false;
+    $('#err').textContent = message || '';
+    $('#code').value = ''; $('#code').focus();
+  }
+
+  $('#f-code').addEventListener('submit', async e => {
+    e.preventDefault();
+    const v = $('#code').value.trim();
+    if (!v) { $('#err').textContent = 'Saisissez le code.'; $('#code').focus(); return; }
+    code = v; $('#err').textContent = '';
+    const bouton = e.submitter || $('#f-code button');
+    bouton.disabled = true; bouton.textContent = 'Vérification…';
+    const ok = await charger();
+    bouton.disabled = false; bouton.textContent = 'Ouvrir le tableau de bord';
+    if (ok) {
+      stock.ecrire(code, $('#garder').checked);
+      try { if ($('#exclure').checked) localStorage.setItem('mj-mesure', 'non'); } catch (e2) {}
+      ouvrir();
+      $('#tdb h1').setAttribute('tabindex', '-1'); $('#tdb h1').focus({ preventScroll: true });
+    }
+  });
+  $('#sortir').addEventListener('click', () => sortir());
+  $('#actualiser').addEventListener('click', charger);
+  document.querySelectorAll('[data-jours]').forEach(b => b.addEventListener('click', () => {
+    jours = Number(b.dataset.jours);
+    try { localStorage.setItem('mj-tdb-j', String(jours)); } catch (e) {}
+    document.querySelectorAll('[data-jours]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    charger();
+  }));
+
+  /* ---------- Rendu ---------- */
+  const NOMS_TYPE = { message: 'Message', devis: 'Devis', panier: 'Panier', audit: 'Audit', acces: 'Accès espace' };
+  const NOMS_ACTION = { devis: 'Bouton « devis »', appel: 'Appel téléphonique', email: 'Clic sur l’email', contact: 'Lien vers Contact', tarifs: 'Lien vers Tarifs', 'réseau social': 'Réseau social' };
+  const NOMS_APP = { mobile: 'Téléphone', tablette: 'Tablette', ordinateur: 'Ordinateur', inconnu: 'Inconnu' };
+  const jourCourt = d => new Date(d + 'T12:00:00').toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' });
+  const jourLong = d => new Date(d + 'T12:00:00').toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' });
+
+  function afficher(s) {
+    const t = s.totaux || {};
+    const visites = t.visites || 0, demandes = t.demandes || 0;
+    $('#periode-txt').textContent = `${s.jours} derniers jours · mis à jour à ${new Date().toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })}`;
+
+    const tuiles = [
+      ['Visites', fr(visites), ''],
+      ['Pages vues', fr(t.vues), visites ? (t.vues / visites).toLocaleString('fr-FR', { maximumFractionDigits: 1 }) + ' par visite' : ''],
+      ['Demandes reçues', fr(demandes), ''],
+      ['Taux de contact', visites ? (100 * demandes / visites).toLocaleString('fr-FR', { maximumFractionDigits: 1 }) + ' %' : '—', 'demandes pour 100 visites'],
+      ['Clics « devis »', fr(t.clics_devis), ''],
+      ['Appels', fr(t.appels), 'clics sur le numéro'],
+    ];
+    $('#tuiles').replaceChildren(...tuiles.map(([a, b, c]) => el('div', { class: 'tuile' }, el('dt', { text: a }), el('dd', { text: b }), c ? el('small', { text: c }) : null)));
+
+    const ratees = (s.dernieres || []).filter(d => !d.mail_envoye).length;
+    $('#avis-mail').replaceChildren(ratees ? el('p', { class: 'avis' },
+      el('b', { text: `${ratees} demande${ratees > 1 ? 's' : ''} n’${ratees > 1 ? 'ont' : 'a'} pas été envoyée${ratees > 1 ? 's' : ''} par email. ` }),
+      'Elles sont bien gardées ci-dessous. Pour recevoir les prochaines dans votre boîte, ajoutez la clé Resend dans Supabase (Edge Functions → Secrets → RESEND_API_KEY).') : '');
+
+    courbe(s.par_jour || []);
+    barres('#pages', (s.pages || []).map(x => [x.page === '/' ? 'Accueil' : x.page, x.vues]), 'Aucune page vue sur la période.');
+    barres('#sources', (s.sources || []).map(x => [x.source, x.visites]), 'Aucune visite sur la période.');
+    barres('#actions', (s.actions || []).map(x => [NOMS_ACTION[x.action] || x.action || 'Autre', x.n]), 'Aucun clic de contact sur la période.');
+    barres('#appareils', (s.appareils || []).map(x => [NOMS_APP[x.appareil] || x.appareil, x.visites]), 'Aucune visite sur la période.');
+    tableDemandes(s.dernieres || []);
+  }
+
+  function barres(sel, lignes, vide) {
+    const zone = $(sel);
+    if (!lignes.length) { zone.replaceChildren(el('p', { class: 'vide', text: vide })); return; }
+    const max = Math.max(...lignes.map(l => l[1]), 1);
+    zone.replaceChildren(el('ul', { class: 'barres' }, lignes.map(([n, v]) =>
+      el('li', {}, el('span', { class: 'n', title: n, text: n }), el('span', { class: 'v', text: fr(v) }),
+        el('span', { class: 'r', 'aria-hidden': 'true' }, el('i', { style: `width:${(100 * v / max).toFixed(1)}%` }))))));
+  }
+
+  function courbe(d) {
+    const zone = $('#courbe');
+    zone.replaceChildren();
+    $('#table-jours').replaceChildren(el('table', { class: 'tab' },
+      el('thead', {}, el('tr', {}, el('th', { text: 'Jour' }), el('th', { class: 'num', text: 'Visites' }), el('th', { class: 'num', text: 'Pages vues' }), el('th', { class: 'num', text: 'Demandes' }))),
+      el('tbody', {}, d.slice().reverse().map(x => el('tr', {}, el('td', { text: jourLong(x.jour) }), el('td', { class: 'num', text: fr(x.visites) }), el('td', { class: 'num', text: fr(x.vues) }), el('td', { class: 'num', text: fr(x.demandes) }))))));
+    if (!d.length) return;
+
+    const W = Math.max(280, Math.round(zone.clientWidth || 760)), H = W < 600 ? 200 : 260, g = 36, dr = 8, h = 12, b = 26;
+    const max = Math.max(4, ...d.map(x => x.visites));
+    const pas = Math.pow(10, Math.floor(Math.log10(max))); const haut = Math.ceil(max / pas) * pas;
+    const X = i => g + (d.length === 1 ? (W - g - dr) / 2 : i * (W - g - dr) / (d.length - 1));
+    const Y = v => h + (H - h - b) * (1 - v / haut);
+    const s = svg('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': `Visites par jour, ${d.length} jours, maximum ${fr(Math.max(...d.map(x => x.visites)))}` });
+
+    for (let k = 0; k <= 4; k++) {
+      const v = haut * k / 4, y = Y(v);
+      s.append(svg('line', { x1: g, x2: W - dr, y1: y, y2: y, stroke: k ? '#EEF1F5' : '#C9D3E0', 'stroke-width': 1 }));
+      const t = svg('text', { x: g - 8, y: y + 4, 'text-anchor': 'end', class: 'axe' }); t.textContent = fr(Math.round(v)); s.append(t);
+    }
+    const nbEtiq = Math.min(d.length, innerWidth < 600 ? 4 : 7);
+    for (let k = 0; k < nbEtiq; k++) {
+      const i = Math.round(k * (d.length - 1) / Math.max(1, nbEtiq - 1));
+      const t = svg('text', { x: X(i), y: H - 6, 'text-anchor': k === 0 ? 'start' : k === nbEtiq - 1 ? 'end' : 'middle', class: 'axe' });
+      t.textContent = jourCourt(d[i].jour); s.append(t);
+    }
+    const pts = d.map((x, i) => `${X(i).toFixed(1)},${Y(x.visites).toFixed(1)}`);
+    s.append(svg('path', { d: `M${X(0)},${Y(0)} L${pts.join(' L')} L${X(d.length - 1)},${Y(0)} Z`, fill: 'rgba(0,113,227,.10)' }));
+    s.append(svg('path', { d: 'M' + pts.join(' L'), fill: 'none', stroke: '#0071E3', 'stroke-width': 2, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }));
+
+    const ligne = svg('line', { y1: h, y2: H - b, stroke: '#1D1D1F', 'stroke-width': 1, 'stroke-dasharray': '3 3', opacity: 0 });
+    const point = svg('circle', { r: 5, fill: '#0071E3', stroke: '#fff', 'stroke-width': 2, opacity: 0 });
+    s.append(ligne, point);
+    const zoneTouche = svg('rect', { x: g, y: 0, width: W - g - dr, height: H - b, fill: 'transparent', tabindex: 0, 'aria-label': 'Parcourir les jours avec les flèches' });
+    s.append(zoneTouche);
+    zone.append(s);
+
+    const info = el('div', { class: 'info', role: 'status' });
+    zone.append(info);
+    let courant = d.length - 1;
+    function montrer(i) {
+      courant = i;
+      const x = d[i], px = X(i), py = Y(x.visites);
+      ligne.setAttribute('x1', px); ligne.setAttribute('x2', px); ligne.setAttribute('opacity', .35);
+      point.setAttribute('cx', px); point.setAttribute('cy', py); point.setAttribute('opacity', 1);
+      info.replaceChildren(el('div', { class: 'j', text: jourLong(x.jour) }),
+        el('div', { class: 'l' }, el('i', { style: 'background:#0071E3' }), el('b', { text: fr(x.visites) }), el('span', { text: 'visites' })),
+        el('div', { class: 'l' }, el('i', { style: 'background:transparent' }), el('b', { text: fr(x.vues) }), el('span', { text: 'pages vues' })),
+        el('div', { class: 'l' }, el('i', { style: 'background:transparent' }), el('b', { text: fr(x.demandes) }), el('span', { text: 'demandes' })));
+      const r = s.getBoundingClientRect(), k = r.width / W;
+      const gauche = px * k + 14, large = info.offsetWidth || 160;
+      info.style.left = (gauche + large > r.width ? px * k - large - 14 : gauche) + 'px';
+      info.style.top = Math.max(0, py * k - 40) + 'px';
+      info.classList.add('vu');
+    }
+    function cacher() { info.classList.remove('vu'); ligne.setAttribute('opacity', 0); point.setAttribute('opacity', 0); }
+    s.addEventListener('pointermove', e => {
+      const r = s.getBoundingClientRect(), x = (e.clientX - r.left) * W / r.width;
+      const i = Math.max(0, Math.min(d.length - 1, Math.round((x - g) / ((W - g - dr) / Math.max(1, d.length - 1)))));
+      montrer(i);
+    });
+    s.addEventListener('pointerleave', cacher);
+    zoneTouche.addEventListener('focus', () => montrer(courant));
+    zoneTouche.addEventListener('blur', cacher);
+    zoneTouche.addEventListener('keydown', e => {
+      if (e.key === 'ArrowLeft') { e.preventDefault(); montrer(Math.max(0, courant - 1)); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); montrer(Math.min(d.length - 1, courant + 1)); }
+    });
+  }
+
+  function tableDemandes(liste) {
+    const zone = $('#demandes');
+    if (!liste.length) { zone.replaceChildren(el('p', { class: 'vide', text: 'Aucune demande sur la période.' })); return; }
+    zone.replaceChildren(el('table', { class: 'tab tab--cartes' },
+      el('thead', {}, el('tr', {}, ['Reçue le', 'Type', 'Qui', 'Contact', 'Détail', 'Email'].map(x => el('th', { text: x })))),
+      el('tbody', {}, liste.map(d => {
+        const qui = [d.prenom, d.nom].filter(Boolean).join(' ') || '—';
+        const contact = el('td', {},
+          d.email ? el('div', {}, el('a', { href: 'mailto:' + d.email, text: d.email })) : null,
+          d.telephone ? el('div', {}, el('a', { href: 'tel:' + d.telephone.replace(/[^\d+]/g, ''), text: d.telephone })) : null);
+        const detail = el('td', {},
+          d.offre ? el('div', { text: 'Formule : ' + d.offre }) : null,
+          d.societe ? el('div', { text: 'Société : ' + d.societe }) : null,
+          d.lien ? el('div', {}, 'Site : ', el('a', { href: /^https?:\/\//.test(d.lien) ? d.lien : '#', rel: 'noopener noreferrer', target: '_blank', text: d.lien })) : null,
+          d.page ? el('div', { style: 'color:var(--gris);font-size:13px', text: 'Depuis ' + d.page }) : null,
+          d.message ? el('div', { class: 'msg', text: d.message }) : null);
+        return el('tr', {},
+          el('td', { style: 'white-space:nowrap', text: d.quand }),
+          el('td', {}, el('span', { class: 'type', text: NOMS_TYPE[d.type] || d.type })),
+          el('td', { text: qui }), contact, detail,
+          el('td', {}, d.mail_envoye ? el('span', { class: 'etat etat--ok' }, '✓ ', 'Envoyé') : el('span', { class: 'etat etat--non' }, '✕ ', 'Non envoyé')));
+      }))));
+  }
+
+  /* Reprise de session */
+  code = stock.lire();
+  if (code) charger().then(ok => { if (ok) ouvrir(); });
+  else $('#code').focus();
+  let tempo;
+  addEventListener('resize', () => { clearTimeout(tempo); tempo = setTimeout(() => { if (derniers && !$('#tdb').hidden) courbe(derniers.par_jour || []); }, 250); });
+})();
+</script>
+</body>
+</html>

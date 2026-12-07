@@ -195,16 +195,17 @@
   /* =========================================================
      LES FORMULAIRES
 
-     La demande part vers /api/contact — une fonction serverless du
-     projet, qui la relaie à Resend. Aucune clé ne transite ici : c'est
-     tout l'intérêt par rapport à un service appelé depuis le navigateur,
-     où la clé est lisible dans le code source de la page.
+     La demande part vers la fonction « site » hébergée chez Supabase
+     (Paris). Elle range d'abord la demande dans la base — elle ne peut
+     donc plus se perdre, même si l'email ne part pas — puis l'envoie
+     par Resend. Aucune clé ne transite ici : elle vit dans les secrets
+     du projet Supabase.
 
-     Cette route n'existe que sur le site déployé. Ouvert en fichier
-     local, ou dans un aperçu qui bloque les requêtes sortantes, l'appel
-     échoue — le repli propose alors d'écrire directement.
+     Si l'appel échoue (hors ligne, aperçu qui bloque les requêtes
+     sortantes), le repli propose d'écrire directement.
      ========================================================= */
-  const POINT_ENVOI    = '/api/contact';
+  const FONCTIONS      = 'https://wcqkvuhcyemubqjlchdg.supabase.co/functions/v1/site';
+  const POINT_ENVOI    = FONCTIONS + '/contact';
   const DESTINATAIRE   = 'mjagency.officiel@gmail.com';   // boîte qui reçoit, et repli mailto
 
   /* LE FORMULAIRE DE CONTACT
@@ -263,7 +264,7 @@
         const rep = await fetch(POINT_ENVOI, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-          body: JSON.stringify({ type: 'message', ...c, site: '' })
+          body: JSON.stringify({ page: location.pathname, type: 'message', ...c, site: '' })
         });
         const data = await rep.json().catch(() => ({}));
         if (!rep.ok || !data.ok) {
@@ -358,7 +359,7 @@
         const rep = await fetch(POINT_ENVOI, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-          body: JSON.stringify(Object.assign({ type: 'acces', site: '' }, c))
+          body: JSON.stringify(Object.assign({ page: location.pathname, type: 'acces', site: '' }, c))
         });
         const data = await rep.json().catch(() => ({}));
         if (!rep.ok || !data.ok) {
@@ -996,7 +997,7 @@
           const rep = await fetch(POINT_ENVOI, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-            body: JSON.stringify({ type: 'audit', email, lien, site: '' })
+            body: JSON.stringify({ page: location.pathname, type: 'audit', email, lien, site: '' })
           });
           const data = await rep.json().catch(() => ({}));
           if (!rep.ok || !data.ok) {
@@ -1188,7 +1189,7 @@
                le sujet du bouton s'il en portait un (une commune, un
                service, un outil). C'est ce qui évite de rappeler
                quelqu'un en lui demandant de quoi il voulait parler. */
-            body: JSON.stringify({ type: 'devis', nom, email, telephone, offre, site: '',
+            body: JSON.stringify({ page: location.pathname, type: 'devis', nom, email, telephone, offre, site: '',
               message: ['Page : ' + location.pathname, sujet ? 'À propos de : ' + sujet : '']
                 .filter(Boolean).join('\n') })
           });
@@ -2157,10 +2158,10 @@
       btn.disabled = true; btn.textContent = 'Envoi…';
       if (msg) { msg.classList.remove('form-msg--erreur'); msg.textContent = ''; }
       try {
-        const r = await fetch('/api/contact', {
+        const r = await fetch(POINT_ENVOI, {
           method: 'POST', headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
-            type: 'panier', panier: texte,
+            page: location.pathname, type: 'panier', panier: texte,
             nom: d.get('nom'), email: d.get('email'), telephone: d.get('telephone'),
             societe: d.get('societe'), message: d.get('message'), site: d.get('site')
           })
@@ -2241,4 +2242,74 @@
 
   if (document.readyState === 'complete') boot();
   else addEventListener('load', boot);
+
+  /* ---------- La mesure d'audience ----------
+     Combien de visites, quelles pages, d'où viennent les visiteurs, et
+     combien cliquent sur « devis », « appeler » ou « écrire ».
+
+     Ce qui n'est PAS collecté : ni cookie, ni adresse IP, ni empreinte
+     du navigateur. Le seul identifiant est un tirage au hasard gardé le
+     temps de l'onglet (sessionStorage) : il sert à compter une visite
+     une fois, pas à reconnaître quelqu'un d'un jour sur l'autre. C'est
+     ce qui permet de se passer du bandeau de consentement (exemption
+     CNIL de la mesure d'audience).
+
+     Ne compte que sur mjagency.eu. Le tableau de bord propose de ne
+     plus compter ses propres visites (mj-mesure = non). */
+  (function mesure() {
+    let regle = '';
+    try { regle = localStorage.getItem('mj-mesure') || ''; } catch (e) { /* stockage bloqué */ }
+    if (regle === 'non') return;
+    if (!/(^|\.)mjagency\.eu$/.test(location.hostname) && regle !== 'test') return;
+    if (navigator.webdriver && regle !== 'test') return;
+
+    const POINT = FONCTIONS + '/mesure';
+    let session = '';
+    try {
+      session = sessionStorage.getItem('mj-s') || '';
+      if (!session) {
+        session = Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
+        sessionStorage.setItem('mj-s', session);
+      }
+    } catch (e) { session = ''; }
+
+    const l = innerWidth;
+    const appareil = l < 768 ? 'mobile' : l < 1100 ? 'tablette' : 'ordinateur';
+
+    /* La source : le paramètre utm_source s'il y en a un (une publication
+       Instagram, une carte NFC…), sinon le site d'où l'on arrive. */
+    let source = '';
+    try {
+      const q = new URLSearchParams(location.search);
+      source = q.get('utm_source') || q.get('src') || '';
+      if (!source && document.referrer) {
+        const h = new URL(document.referrer).hostname.replace(/^www\./, '');
+        if (!/(^|\.)mjagency\.eu$/.test(h)) source = h;
+      }
+    } catch (e) { /* referrer illisible */ }
+
+    function envoyer(t, action) {
+      const corps = JSON.stringify({ t, p: location.pathname, s: session, r: source, d: appareil, a: action || '' });
+      /* text/plain : une requête « simple », sans aller-retour CORS préalable. */
+      try {
+        if (navigator.sendBeacon && navigator.sendBeacon(POINT, new Blob([corps], { type: 'text/plain' }))) return;
+      } catch (e) { /* on retombe sur fetch */ }
+      fetch(POINT, { method: 'POST', body: corps, keepalive: true, mode: 'no-cors', headers: { 'Content-Type': 'text/plain' } }).catch(() => {});
+    }
+
+    envoyer('vue');
+
+    document.addEventListener('click', e => {
+      const el = e.target.closest && e.target.closest('a, button');
+      if (!el) return;
+      const href = el.getAttribute('href') || '';
+      const action = el.hasAttribute('data-devis') ? 'devis'
+        : href.startsWith('tel:') ? 'appel'
+        : href.startsWith('mailto:') ? 'email'
+        : /instagram\.com|facebook\.com|linkedin\.com|tiktok\.com/.test(href) ? 'réseau social'
+        : /^\/(contact|tarifs)(#|$)/.test(href) ? href.replace(/#.*$/, '').slice(1)
+        : '';
+      if (action) envoyer('clic', action);
+    }, { capture: true, passive: true });
+  })();
 })();

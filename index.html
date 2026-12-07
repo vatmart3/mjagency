@@ -47,6 +47,7 @@
      qu'à de rares caractères. -->
 <link rel="preload" as="font" type="font/woff2" crossorigin
       href="/assets/fonts/dmsans-latin.woff2">
+<link rel="preload" href="/assets/fonts/dmsans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/style.min.css">
 
 <noscript><style>
@@ -106,6 +107,7 @@
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
   </button>
 </aside>
+<script>/* Ouvert ici, avant le premier affichage, et non par main.js une fois la page peinte : sinon tout le contenu descend d'un cran au chargement. */(function(){var b=document.getElementById('annonce');if(!b)return;try{if(localStorage.getItem('mj-annonce-fermee')==='1')return}catch(e){}var f=Date.parse(b.getAttribute('data-fin')||'');if(f&&f<Date.now())return;b.hidden=false;var c=b.querySelector('[data-compte]');if(c&&f){var n=Math.floor((f-Date.now())/60000),q=function(k,v){var e=c.querySelector('[data-cd-'+k+']');if(e)e.textContent=v};q('j',Math.floor(n/1440));q('h',Math.floor(n%1440/60));q('m',n%60);c.hidden=false}document.documentElement.style.setProperty('--bandeau-h',b.offsetHeight+'px')})();</script>
 <!-- /annonce -->
 
 <header class="nav">
@@ -379,6 +381,7 @@
            date que la barre du haut : une seule source, donc jamais
            deux dates différentes sur le même écran. -->
       <p class="ho__cd" data-compte-hero hidden aria-live="off"></p>
+      <script>/* Rempli avant le premier affichage : ouvert plus tard par main.js, il poussait tout le bas du premier écran. */(function(){var h=document.querySelector('[data-compte-hero]'),b=document.getElementById('annonce');if(!h||!b||b.hidden)return;var f=Date.parse(b.getAttribute('data-fin')||''),n=Math.floor((f-Date.now())/60000);if(!(n>0))return;h.innerHTML='<b>'+Math.floor(n/1440)+'</b><span>j</span><b>'+Math.floor(n%1440/60)+'</b><span>h</span><b>'+(n%60)+'</b><span>min</span><span>restants</span>';h.hidden=false})();</script>
 
       <div class="hero__actions">
         <!-- UNE action, pas deux. Il y avait ici « Profiter de l'offre »,
@@ -1130,7 +1133,7 @@
       <div class="sec-head reveal">
         <span class="eyebrow">Comment ça se passe</span>
         <h2 class="h2">Quatre étapes,<br>zéro surprise.</h2>
-        <p class="lead">Un devis clair, un calendrier annoncé, une équipe disponible. Vous savez où va votre projet à chaque étape.</p>
+        <p class="lead">Un devis clair, un calendrier annoncé, une équipe disponible. Vous savez où va votre projet à chaque étape. <a href="/methode">La méthode en détail</a></p>
       </div>
       <div class="steps reveal">
         <div class="step"><span class="step__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9 9 0 0 1-4.2-1L3 20l1.2-4.6a8.4 8.4 0 0 1-1-4A8.4 8.4 0 0 1 11.5 3h.6a8.4 8.4 0 0 1 8 8z"/><path d="M8.5 11h7M8.5 14h4"/></svg></span><div class="step__no">01</div><div class="step__name">Écoute</div><p class="step__desc">Un premier échange en visio, par téléphone ou sur place. On découvre votre activité, vos clients et ce qui vous distingue.</p></div>
@@ -1633,6 +1636,7 @@
         <h2>L’agence</h2>
         <ul>
           <li><a href="/work">Réalisations</a></li>
+          <li><a href="/methode">Notre méthode</a></li>
           <li><a href="/contact">Contact</a></li>
           <li><a href="/espace-client">Espace client</a></li>
           <li><a href="/index#questions">Questions fréquentes</a></li>

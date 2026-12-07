@@ -82,6 +82,7 @@ function pageLegale({ slug, titre, desc, h1, chapo, corps }, NAV, MENU, PIED, BA
 <meta property="og:image" content="${SITE}/assets/img/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23FFFFFF'/%3E%3Ctext x='50' y='68' font-family='Arial' font-weight='700' font-size='54' fill=%27%230071E3%27 text-anchor='middle'%3EMJ%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="/assets/fonts/dmsans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/style.css">
 
 <noscript><style>.reveal,.rs>*{opacity:1!important;transform:none!important}.masque>span,.hero__title .line>span{transform:none!important}</style></noscript>
@@ -178,10 +179,11 @@ const MENTIONS = [
 
 const CONFIDENTIALITE = [
   ['En deux lignes', `
-      <p>Ce site n’utilise <b>aucun outil de mesure d’audience</b> et ne contient
-      <b>aucun traceur publicitaire</b>. Il conserve seulement deux informations
-      techniques dans votre navigateur. Votre choix sur le bandeau, et le fait
-      de vous avoir déjà proposé notre audit offert. Les seules données personnelles
+      <p>Ce site ne contient <b>aucun cookie</b> et <b>aucun traceur publicitaire</b>.
+      Il compte ses visites de façon anonyme, sans adresse IP ni identifiant qui
+      vous suive d’un jour à l’autre, et garde deux informations techniques dans
+      votre navigateur. Votre choix sur le bandeau, et le fait de vous avoir déjà
+      proposé notre audit offert. Les seules données personnelles
       que nous recevons sont celles que vous nous transmettez volontairement, par le
       formulaire de contact, par la demande de devis ou par la demande d’audit.</p>`],
 
@@ -212,10 +214,27 @@ const CONFIDENTIALITE = [
       <p>Aucune autre donnée n’est collectée. Nous ne recueillons ni votre adresse IP
       à des fins de suivi, ni votre historique de navigation.</p>`],
 
+  ['Mesure d’audience', `
+      <p>Pour savoir quelles pages sont lues et si le site remplit son rôle, nous
+      comptons les visites nous-mêmes, sans outil tiers. À chaque page, le site
+      envoie la <b>page lue</b>, le <b>site d’où vous arrivez</b> (son nom seul),
+      le <b>type d’écran</b> (téléphone, tablette ou ordinateur) et, le cas échéant,
+      le fait que vous avez cliqué sur un bouton de contact.</p>
+      <p>Ce qui n’est <b>pas</b> collecté : ni cookie, ni adresse IP, ni empreinte de
+      votre navigateur. Pour compter une visite une seule fois, un numéro tiré au
+      hasard est gardé <b>le temps de l’onglet</b> (il disparaît à sa fermeture) :
+      il ne permet pas de vous reconnaître d’une visite à l’autre ni de vous
+      identifier.</p>
+      <p>Cette mesure sert uniquement à produire des statistiques anonymes pour
+      notre propre usage. Elle entre dans l’exemption de consentement prévue par la
+      CNIL pour la mesure d’audience. Les données sont effacées au bout de
+      <b>13 mois</b>.</p>`],
+
   ['Ce qui reste dans votre navigateur', `
       <p>Trois valeurs, et seulement trois. Ce ne sont pas des cookies. Elles ne
       sont pas envoyées au serveur, elles ne quittent jamais votre appareil et elles
-      ne permettent pas de vous identifier.</p>
+      ne permettent pas de vous identifier. S’y ajoute, le temps de l’onglet, le
+      numéro de visite décrit plus haut.</p>
       <ul>
         <li><b>mj-cookies</b> — votre réponse au bandeau, «&nbsp;oui&nbsp;» ou «&nbsp;non&nbsp;».
         Elle est enregistrée dans les deux cas. Sans elle, nous ne pourrions pas
@@ -239,12 +258,15 @@ const CONFIDENTIALITE = [
       proposition ou un audit de votre site.</p>`],
 
   ['Qui d’autre y a accès', `
-      <p>Pour acheminer votre message, nous faisons appel à des sous-traitants</p>
+      <p>Pour recevoir et acheminer votre message, nous faisons appel à des sous-traitants</p>
       <ul>
-        <li><b>Vercel Inc.</b> — hébergement du site et de la fonction qui reçoit le formulaire.</li>
+        <li><b>Vercel Inc.</b> — hébergement des pages du site.</li>
+        <li><b>Supabase Inc.</b> — réception du formulaire et conservation de votre
+        demande, sur des serveurs situés à <b>Paris</b>. C’est aussi là que sont
+        comptées les visites.</li>
         <li><b>Resend</b> (Plus Five Five, Inc.) — acheminement du courriel vers notre boîte.</li>
       </ul>
-      <p>Ces deux prestataires sont établis aux États-Unis. Les transferts s’effectuent
+      <p>Ces trois prestataires sont établis aux États-Unis. Les transferts s’effectuent
       sur la base des <b>clauses contractuelles types</b> de la Commission européenne
       et, le cas échéant, du <b>cadre de protection des données UE–États-Unis</b>.
       Aucun autre destinataire ne reçoit vos données.</p>`],
@@ -268,9 +290,9 @@ const CONFIDENTIALITE = [
 
   ['Cookies', `
       <p>Aucun cookie n’est déposé sur votre appareil, ni par nous ni par un tiers.
-      Le site ne conserve rien dans le stockage local de votre navigateur. C’est la
-      raison pour laquelle aucune bannière de consentement ne vous est présentée.
-      Il n’y a rien à consentir.</p>`],
+      Le stockage de votre navigateur ne garde que les valeurs techniques décrites
+      plus haut, et la mesure d’audience est exemptée de consentement. Le bandeau
+      ne vous demande votre accord que pour la fenêtre d’audit offert.</p>`],
 
   ['Sécurité', `
       <p>Le site est servi exclusivement en HTTPS. Les clés d’accès aux services

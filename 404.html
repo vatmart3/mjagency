@@ -37,6 +37,7 @@
      qu'à de rares caractères. -->
 <link rel="preload" as="font" type="font/woff2" crossorigin
       href="/assets/fonts/dmsans-latin.woff2">
+<link rel="preload" href="/assets/fonts/dmsans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/style.min.css">
 
 <noscript><style>
@@ -62,6 +63,7 @@
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
   </button>
 </aside>
+<script>/* Ouvert ici, avant le premier affichage, et non par main.js une fois la page peinte : sinon tout le contenu descend d'un cran au chargement. */(function(){var b=document.getElementById('annonce');if(!b)return;try{if(localStorage.getItem('mj-annonce-fermee')==='1')return}catch(e){}var f=Date.parse(b.getAttribute('data-fin')||'');if(f&&f<Date.now())return;b.hidden=false;var c=b.querySelector('[data-compte]');if(c&&f){var n=Math.floor((f-Date.now())/60000),q=function(k,v){var e=c.querySelector('[data-cd-'+k+']');if(e)e.textContent=v};q('j',Math.floor(n/1440));q('h',Math.floor(n%1440/60));q('m',n%60);c.hidden=false}document.documentElement.style.setProperty('--bandeau-h',b.offsetHeight+'px')})();</script>
 <!-- /annonce -->
 
 <header class="nav">
@@ -368,6 +370,7 @@
         <h2>L’agence</h2>
         <ul>
           <li><a href="/work">Réalisations</a></li>
+          <li><a href="/methode">Notre méthode</a></li>
           <li><a href="/contact">Contact</a></li>
           <li><a href="/espace-client">Espace client</a></li>
           <li><a href="/index#questions">Questions fréquentes</a></li>

@@ -64,6 +64,12 @@ const AVIS = [
    On n'affiche jamais une moyenne pour moins de trois avis : sur un ou
    deux avis elle ne veut rien dire, et un « 5,0 sur 5 · 1 avis » fait
    plus de mal que pas de note du tout. */
+/* Le lien « Laisser un avis » de la fiche Google Business : dans la
+   fiche, « Demander des avis » → copier le lien (g.page/r/… ). Tant
+   qu'il est vide, le bouton n'apparaît nulle part : un bouton qui mène
+   au mauvais endroit est pire que pas de bouton. */
+const LIEN_AVIS_GOOGLE = '';
+
 const NOMBRE = AVIS.length;
 const MOYENNE = NOMBRE ? AVIS.reduce((s, a) => s + a.note, 0) / NOMBRE : 0;
 const MOYENNE_FR = MOYENNE.toFixed(1).replace('.', ',');
@@ -80,4 +86,4 @@ const LIBELLE_COMPTE =
    un mensonge visuel. */
 const etoiles = n => '★'.repeat(Math.round(n));
 
-module.exports = { AVIS, NOMBRE, MOYENNE, MOYENNE_FR, NOTE_AFFICHABLE, LIBELLE_COMPTE, etoiles };
+module.exports = { LIEN_AVIS_GOOGLE, AVIS, NOMBRE, MOYENNE, MOYENNE_FR, NOTE_AFFICHABLE, LIBELLE_COMPTE, etoiles };

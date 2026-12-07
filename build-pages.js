@@ -13,7 +13,7 @@ const G = require('./build-locales.js');
 /* Les avis ont leur propre fichier : le compte affiché y est calculé à
    partir de la liste, pour qu'il ne puisse plus diverger du nombre
    d'avis réellement montrés — il l'avait déjà fait une fois. */
-const { AVIS, MOYENNE, MOYENNE_FR, NOTE_AFFICHABLE, LIBELLE_COMPTE, etoiles } = require('./contenu/avis.js');
+const { LIEN_AVIS_GOOGLE, AVIS, MOYENNE, MOYENNE_FR, NOTE_AFFICHABLE, LIBELLE_COMPTE, etoiles } = require('./contenu/avis.js');
 const { REALISATIONS, STATUTS } = require('./contenu/realisations.js');
 const { MJFORM } = require('./contenu/chrome');
 const { ICONES } = require('./contenu/icones');
@@ -489,6 +489,7 @@ ${offre.inclus.map(i => `        <div class="compare__l"><span>${i}</span><b>com
     <div class="sec-head reveal">
       <span class="eyebrow">Comment ça se passe</span>
       <h2 class="h2">Quatre étapes,<br>zéro surprise.</h2>
+      <p class="lead"><a href="/methode.html">La méthode en détail, avec les délais</a></p>
     </div>
     <div class="steps reveal">
 ${ETAPES_BASE.map(([t, d], i) => `      <div class="step"><span class="step__ico" aria-hidden="true">${ICONES[PICTOS_ETAPES[i]]}</span><div class="step__no">0${i + 1}</div><h3 class="step__name">${t}</h3><p class="step__desc">${d}</p></div>`).join('\n')}
@@ -596,6 +597,77 @@ ${o.inclus.map(i => `        <div class="compare__l"><span>${i}</span><b>compris
 ${blocFaq(FAQ_PRIX, 'Questions sur les prix', `Ce qu’on nous demande<br>avant de signer.`)}
 
 ${bandeAppel('Un devis gratuit,<br>sous 24 heures.')}
+
+</main>
+${PIEDS_DE_PAGE}`;
+}
+
+/* =========================================================
+   NOTRE MÉTHODE
+
+   Rien d'inventé : les quatre étapes sont celles que décrit chaque
+   page service (ETAPES_BASE), les délais sont ceux des fiches d'offre,
+   et les engagements sont ceux qui accompagnent la grille de prix.
+   Le jour où un de ces textes change, cette page suit.
+   ========================================================= */
+function pageMethode() {
+  const url = `${SITE}/methode`;
+  const avecDelai = OFFRES.filter(o => o.delai && !/identique/.test(o.delai));
+  const howTo = {
+    '@context': 'https://schema.org', '@type': 'HowTo',
+    name: 'La méthode MJ Agency pour créer votre site',
+    step: ETAPES_BASE.map(([t, d], i) => ({ '@type': 'HowToStep', position: i + 1, name: t, text: brut(d) }))
+  };
+  return tete({
+    url,
+    titre: 'Notre méthode — quatre étapes, un prix ferme | MJ Agency',
+    desc: "Écoute, conception, création, mise en ligne : comment MJ Agency construit votre site, en combien de temps, et ce qui est écrit avant de commencer.",
+    ld: [howTo, crumbLd([['Accueil', `${SITE}/`], ['Notre méthode', url]])]
+  }) + `
+<main class="wrap">
+
+  <section class="container" style="padding-top:clamp(130px,18vh,200px);padding-bottom:clamp(28px,4vw,48px)">
+${filAriane([['Accueil', '/'], ['Notre méthode', null]])}
+    <div class="stack">
+      <span class="eyebrow reveal">Notre méthode</span>
+      <h1 class="display reveal">Quatre étapes,<br>zéro surprise.</h1>
+      <p class="lead reveal">Le déroulé est le même pour un site d’une page ou une boutique. Ce qui change, c’est ce qu’on met dans chaque étape — et le temps qu’elle prend.</p>
+    </div>
+  </section>
+
+  <section class="container" style="padding-bottom:var(--sec)" aria-labelledby="etapes-t">
+    <h2 class="vh" id="etapes-t">Les quatre étapes</h2>
+    <div class="steps reveal">
+${ETAPES_BASE.map(([t, d], i) => `      <div class="step"><span class="step__ico" aria-hidden="true">${ICONES[PICTOS_ETAPES[i]]}</span><div class="step__no">0${i + 1}</div><h3 class="step__name">${t}</h3><p class="step__desc">${d}</p></div>`).join('\n')}
+    </div>
+  </section>
+
+  <section class="container pad-y sep">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Combien de temps</span>
+      <h2 class="h2">Du premier rendez-vous<br>à la mise en ligne.</h2>
+      <p class="lead">Les délais annoncés sur chaque formule, une fois le contenu réuni.</p>
+    </div>
+    <div class="compare reveal">
+      <div class="compare__bloc">
+${avecDelai.map(o => `        <div class="compare__l"><span><a href="/tarifs#${o.cle}">${o.nom}</a> · ${prixTexte(o)}</span><b>${o.delai}</b></div>`).join('\n')}
+      </div>
+    </div>
+  </section>
+
+  <section class="container pad-y sep">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Écrit avant de commencer</span>
+      <h2 class="h2">Ce qui ne bouge pas<br>en cours de route.</h2>
+    </div>
+    <div class="compare reveal">
+      <div class="compare__bloc">
+${REASSURANCE.map(([t, d]) => `        <div class="compare__l compare__l--txt"><span><b>${t}</b><br>${d}</span></div>`).join('\n')}
+      </div>
+    </div>
+  </section>
+
+${bandeAppel('On commence<br>par l’écoute ?')}
 
 </main>
 ${PIEDS_DE_PAGE}`;
@@ -1778,7 +1850,8 @@ ${AVIS.map(carte).join('\n')}
     </div>
     <div class="container">
       <p class="avg__m">Avis publi&eacute;s sur notre fiche Google et reproduits ici mot pour mot,
-      sans correction. Nous n&rsquo;en modifions ni le contenu ni l&rsquo;ordre.</p>
+      sans correction. Nous n&rsquo;en modifions ni le contenu ni l&rsquo;ordre.</p>${LIEN_AVIS_GOOGLE ? `
+      <p class="avg__m"><a class="btn" href="${LIEN_AVIS_GOOGLE}" target="_blank" rel="noopener">Laisser un avis sur Google</a></p>` : ''}
     </div>
   </section>`;
 }
@@ -2308,6 +2381,7 @@ SERVICES.forEach(s => ecrire(`${s.slug}.html`, pageService(s)));
 
 console.log('  — tarifs, outils-commercants, 404, mj-form, espace-client');
 ecrire('tarifs.html', pageTarifs());
+ecrire('methode.html', pageMethode());
 ecrire('boutique.html', pageBoutique());
 ecrire('carte-cadeau.html', pageCarteCadeau());
 ecrire('panier.html', pagePanier());
@@ -2342,6 +2416,7 @@ const urls = [
   ...SERVICES.map(s => [`/${s.slug}`, 'monthly', '0.8']),
   ...SECTEURS.map(s => [`/${s.slug}`, 'monthly', '0.7']),
   ...VILLES.map(v => [`/${v.slug}`, 'monthly', v.niveau === 1 ? '0.8' : '0.6']),
+  ['/methode', 'monthly', '0.6'],
   ['/mentions-legales', 'yearly', '0.3'],
   ['/confidentialite', 'yearly', '0.3']
 ];
@@ -2378,6 +2453,7 @@ Disallow: /onepage
 Disallow: /onepage.html
 Disallow: /espace-client
 Disallow: /panier
+Disallow: /stats
 
 Sitemap: ${SITE}/sitemap.xml
 `);
