@@ -1,13 +1,16 @@
-# Asme hero
+# Hero Asme
 
-Single-page hero: full-screen looping background video, liquid-glass UI, dark cinematic look.
+Page d'accroche unique : vidéo de fond plein écran en boucle, éléments en verre liquide, ambiance sombre et cinématographique.
 Vite + React 18 + TypeScript, Tailwind CSS 3, lucide-react.
 
 ```bash
 npm install
 npm run dev      # http://localhost:5173
-npm run build    # type-check + production build to dist/
+npm run build    # vérification des types + build de production dans dist/
 ```
 
-- `src/App.tsx`: layout and the requestAnimationFrame fade loop for the video
-- `src/index.css`: Instrument Serif import and the `.liquid-glass` class
+- `src/App.tsx` : la mise en page et la boucle de fondu de la vidéo (requestAnimationFrame)
+- `src/index.css` : l'import d'Instrument Serif et la classe `.liquid-glass`
+
+La vidéo vient du CDN par défaut. Pour en servir une autre (un fichier local par exemple),
+définir `VITE_VIDEO_SRC` au moment du build : `VITE_VIDEO_SRC=./hero.mp4 npm run build`.

@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef } from 'react';
 import { ArrowRight, Globe, Instagram, Twitter } from 'lucide-react';
 
 const VIDEO_SRC =
+  import.meta.env.VITE_VIDEO_SRC ??
   'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260328_115001_bcdaa3b4-03de-47e7-ad63-ae3e392c32d4.mp4';
 
 const FADE_MS = 500;
@@ -105,14 +106,14 @@ export default function App() {
 
       {/* Navigation */}
       <nav className="relative z-20 pl-6 pr-6 py-6">
-        <div className="rounded-full px-6 py-3 flex items-center justify-between max-w-5xl mx-auto">
+        <div className="rounded-full px-3 sm:px-6 py-3 flex items-center justify-between max-w-5xl mx-auto">
           <div className="flex items-center gap-8">
             <a href="#" className="flex items-center gap-2 text-white">
               <Globe size={24} />
               <span className="font-semibold text-lg">Asme</span>
             </a>
             <div className="hidden md:flex items-center gap-8">
-              {['Features', 'Pricing', 'About'].map((label) => (
+              {['Fonctionnalités', 'Tarifs', 'À propos'].map((label) => (
                 <a
                   key={label}
                   href="#"
@@ -125,26 +126,26 @@ export default function App() {
           </div>
 
           <div className="flex items-center gap-4">
-            <button type="button" className="text-white text-sm font-medium">
-              Sign Up
+            <button type="button" className="text-white text-sm font-medium whitespace-nowrap">
+              S’inscrire
             </button>
             <button
               type="button"
-              className="liquid-glass rounded-full px-6 py-2 text-white text-sm font-medium"
+              className="liquid-glass rounded-full px-4 sm:px-6 py-2 text-white text-sm font-medium"
             >
-              Login
+              Connexion
             </button>
           </div>
         </div>
       </nav>
 
-      {/* Hero */}
+      {/* Accroche */}
       <main className="relative z-10 flex-1 flex flex-col items-center justify-center px-6 py-12 text-center -translate-y-[20%]">
         <h1
           className="text-5xl md:text-6xl lg:text-7xl text-white mb-8 tracking-tight whitespace-nowrap"
           style={{ fontFamily: "'Instrument Serif', serif" }}
         >
-          Built for the curious
+          Pensé pour les curieux
         </h1>
 
         <div className="max-w-xl w-full space-y-4">
@@ -154,13 +155,13 @@ export default function App() {
           >
             <input
               type="email"
-              placeholder="Enter your email"
-              aria-label="Email address"
+              placeholder="Votre adresse e-mail"
+              aria-label="Adresse e-mail"
               className="flex-1 min-w-0 bg-transparent outline-none text-white placeholder:text-white/40 text-base"
             />
             <button
               type="submit"
-              aria-label="Subscribe"
+              aria-label="S’abonner"
               className="bg-white rounded-full p-3 text-black shrink-0"
             >
               <ArrowRight size={20} />
@@ -168,8 +169,8 @@ export default function App() {
           </form>
 
           <p className="text-white text-sm leading-relaxed px-4">
-            Stay updated with the latest news and insights. Subscribe to our newsletter today and
-            never miss out on exciting updates.
+            Restez au fait des dernières actualités et analyses. Abonnez-vous dès aujourd’hui à
+            notre newsletter pour ne plus rien manquer.
           </p>
 
           <div className="flex justify-center">
@@ -177,18 +178,18 @@ export default function App() {
               type="button"
               className="liquid-glass rounded-full px-8 py-3 text-white text-sm font-medium hover:bg-white/5 transition-colors"
             >
-              Manifesto
+              Manifeste
             </button>
           </div>
         </div>
       </main>
 
-      {/* Social */}
+      {/* Réseaux sociaux */}
       <footer className="relative z-10 flex justify-center gap-4 pb-12">
         {[
           { Icon: Instagram, label: 'Instagram' },
           { Icon: Twitter, label: 'Twitter' },
-          { Icon: Globe, label: 'Website' },
+          { Icon: Globe, label: 'Site web' },
         ].map(({ Icon, label }) => (
           <a
             key={label}
