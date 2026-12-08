@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Wildline — a wildlife series in three episodes</title>
+<meta name="description" content="Wildline: three nights, three animals. Last of the ice, Ghost of the mountain, The long song.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#121213">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.higgs.ai" crossorigin>
+<link rel="preconnect" href="https://d8j0ntlcm91z4.cloudfront.net" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+*{cursor:none!important}
+html,body{height:100%;background:#121213;color:#fff;overflow:hidden;overscroll-behavior:none}
+body{font-family:Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased;touch-action:none;user-select:none;-webkit-user-select:none}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;-webkit-tap-highlight-color:transparent}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- slides ---------- */
+#app{position:fixed;inset:0;overflow:hidden}
+.slide{position:absolute;inset:0;background:#121213;visibility:hidden;z-index:0;will-change:clip-path;overflow:hidden}
+.slide.on{visibility:visible;z-index:1}
+.in{position:absolute;inset:0;will-change:transform}
+.in canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+
+.tx{position:absolute;left:10.3%;top:24%;will-change:transform}
+.tx h2{font-family:"Libre Caslon Text",Georgia,serif;font-weight:400;font-size:min(4.45vw,8vh);line-height:.98;letter-spacing:-.015em;color:#fff}
+.tx p{margin-top:2.4vh;font-size:min(.74vw,1.35vh);line-height:1.75;color:rgba(255,255,255,.62);width:min(15vw,27vh)}
+
+.cap{position:absolute;right:5.4%;top:41%;display:flex;gap:1.6vw;align-items:flex-start;will-change:transform}
+.cap p{text-align:right;font-size:min(.72vw,1.3vh);line-height:1.75;color:rgba(255,255,255,.82)}
+.cnt{display:flex;flex-direction:column;align-items:center;gap:.7vh;font-size:min(.72vw,1.3vh);line-height:1.2;font-weight:500}
+.cnt i{display:block;width:1.4vw;height:1px;background:rgba(255,255,255,.4)}
+.cnt span:last-child{color:rgba(255,255,255,.5)}
+
+.play{--pb:min(6.6vw,11.6vh);position:absolute;left:50%;top:50%;width:var(--pb);height:var(--pb);margin:calc(var(--pb) / -2) 0 0 calc(var(--pb) / -2);border:.16vw solid #fff;border-radius:50%;display:grid;place-items:center;transition:transform .35s cubic-bezier(.3,1.5,.5,1);z-index:2}
+.play:hover{transform:scale(1.08)}
+.play span{width:27.7%;height:32%;margin-left:8%;background:#fff;clip-path:polygon(0 0,100% 50%,0 100%)}
+
+/* ---------- fixed chrome ---------- */
+.ch{position:fixed;z-index:20}
+.burger{left:7.2%;top:7.2%;width:22px;height:14px;display:flex;flex-direction:column;justify-content:space-between;padding:0}
+.burger i{display:block;height:1.5px;background:#fff}
+.burger i:nth-child(2){width:80%}.burger i:nth-child(3){width:60%}
+.logo{left:50%;top:6.6%;transform:translateX(-50%);width:min(2.1vw,3.8vh);height:min(2.1vw,3.8vh);border:min(.3vw,.55vh) solid #fff;border-radius:.2vw}
+.tr{right:7.2%;top:6%;display:flex;align-items:center;gap:1.6vw;font-weight:600;font-size:min(.7vw,1.25vh);letter-spacing:.06em}
+.all{border:1px solid rgba(255,255,255,.35);padding:.9vh 1.1vw;transition:background .25s,color .25s,border-color .25s}
+.all:hover{background:#fff;color:#121213;border-color:#fff}
+.snd{display:flex;align-items:flex-end;gap:2px;height:min(.8vw,1.45vh)}
+.snd i{display:block;width:2px;background:#fff}
+.snd i:nth-child(1){height:45%}.snd i:nth-child(2){height:100%}.snd i:nth-child(3){height:65%}.snd i:nth-child(4){height:85%}
+.soc{left:7.2%;bottom:6.2%;display:flex;gap:1.3vw;align-items:center}
+.soc a{display:block;width:min(.95vw,1.7vh);height:min(.95vw,1.7vh);color:rgba(255,255,255,.9)}
+.soc svg{width:100%;height:100%;display:block}
+.mouse{left:50%;bottom:5.8%;transform:translateX(-50%);width:min(1.15vw,2.05vh);height:min(1.8vw,3.2vh);border:1.5px solid #fff;border-radius:999px;display:flex;justify-content:center;padding:0}
+.mouse i{display:block;width:1.5px;height:24%;margin-top:22%;background:#fff;border-radius:1px;animation:wheel 1.8s cubic-bezier(.45,0,.4,1) infinite}
+@keyframes wheel{0%{transform:translateY(0);opacity:0}15%{opacity:1}60%{transform:translateY(90%);opacity:0}100%{transform:translateY(90%);opacity:0}}
+.legal{right:7.2%;bottom:6.2%;font-size:min(.62vw,1.1vh);letter-spacing:.05em;color:rgba(255,255,255,.45);font-weight:500}
+.legal a{transition:color .2s}.legal a:hover{color:#fff}
+.legal b{font-weight:400;margin:0 .6em}
+
+/* ---------- cursor ---------- */
+#cur{position:fixed;left:0;top:0;width:22px;height:22px;border:1.5px solid #fff;border-radius:11px;z-index:40;pointer-events:none;opacity:0;will-change:transform}
+#cur i{position:absolute;inset:2px;border-radius:9px;opacity:0;background:transparent}
+
+#vids{position:fixed;left:0;bottom:0;width:2px;height:2px;overflow:hidden;opacity:.01;pointer-events:none;z-index:-1}
+#vids video{width:2px;height:2px}
+
+/* ---------- portrait ---------- */
+@media (max-aspect-ratio:1/1){
+  .tx{left:7%;top:12%}
+  .tx h2{font-size:9vw}
+  .tx p{font-size:2.6vw;width:60vw}
+  .cap{top:auto;bottom:16%;right:7%;gap:3vw}
+  .cap p,.cnt{font-size:2.4vw}
+  .cnt i{width:3vw}
+  .tr{font-size:2.4vw;gap:4vw}
+  .snd{height:2.6vw}
+  .all{padding:1vh 2.4vw}
+  .logo{width:5.4vw;height:5.4vw;border-width:.8vw;border-radius:.6vw}
+  .mouse{width:3.4vw;height:5.4vw}
+  .legal,.soc{display:none}
+  .play{--pb:14vw;border-width:.45vw}
+}
+</style>
+</head>
+<body>
+<h1 class="sr">Wildline — a wildlife series in three episodes</h1>
+
+<main id="app" aria-live="polite"></main>
+
+<button class="ch burger" type="button" aria-label="Menu"><i></i><i></i><i></i></button>
+<a class="ch logo" href="#" aria-label="Wildline, home"></a>
+<div class="ch tr">
+  <a class="all" href="#">ALL EPISODES</a>
+  <span>EN</span>
+  <span class="snd" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+</div>
+<div class="ch soc">
+  <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.6 22v-8.4h2.8l.45-3.3H13.6V8.2c0-.95.27-1.6 1.63-1.6H17V3.65A23 23 0 0 0 14.43 3.5C11.9 3.5 10.2 5.05 10.2 7.88v2.42H7.4v3.3h2.8V22z"/></svg></a>
+  <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r=".6" fill="currentColor" stroke="none"/></svg></a>
+  <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M22.5 7.2a2.8 2.8 0 0 0-2-2C18.8 4.7 12 4.7 12 4.7s-6.8 0-8.5.5a2.8 2.8 0 0 0-2 2A29 29 0 0 0 1 12a29 29 0 0 0 .5 4.8 2.8 2.8 0 0 0 2 2c1.7.5 8.5.5 8.5.5s6.8 0 8.5-.5a2.8 2.8 0 0 0 2-2A29 29 0 0 0 23 12a29 29 0 0 0-.5-4.8zM9.8 15.1V8.9l5.6 3.1z"/></svg></a>
+</div>
+<button class="ch mouse" type="button" aria-label="Next episode"><i></i></button>
+<nav class="ch legal" aria-label="Legal"><a href="#">TERMS &amp; CONDITIONS</a><b>|</b><a href="#">PRIVACY</a><b>|</b><a href="#">COOKIES</a></nav>
+
+<div id="cur" aria-hidden="true"><i></i></div>
+<div id="vids" aria-hidden="true"></div>
+
+<script>
+(() => {
+'use strict';
+
+/* ================= data ================= */
+const IMG = id => 'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2F' + id + '.png&w=2688&q=92';
+const VID = id => 'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/' + id + '.mp4';
+
+const EPS = [
+  { title: ['Last', 'of the', 'ice'],
+    body: 'In a warming world, the Arctic is changing faster than ever. Follow the last generation of polar bears as they fight for a future on vanishing ice.',
+    cap: ['An Arctic story', 'at the edge of tomorrow'],
+    color: '#F8806E', hz: .554, r: .119, foot: .581, place: [.496, .276, .347, .347],
+    plate: IMG('hf_20261207_085806_4cc260f9-7682-4b72-9290-d930279bda1d'),
+    clip: VID('hf_20261207_090924_8b976ac9-755f-4beb-829d-c4e379db11e4'), start: 2 },
+  { title: ['Ghost', 'of the', 'mountain'],
+    body: 'High above the clouds, a solitary predator roams. In the silence of the peaks, survival is a story written in shadows.',
+    cap: ['In the shadow of the peaks,', 'the snow leopard endures.'],
+    color: '#A9C8EE', hz: .549, r: .150, foot: .565, place: [.435, .232, .363, .363],
+    plate: IMG('hf_20261207_085908_1d84a715-98b8-4d5b-846e-e151d44ba245'),
+    clip: VID('hf_20261207_090854_2e2917bb-9e6f-4d23-b3f6-5a27bd1f13a4'), start: 2 },
+  { title: ['The', 'long', 'song'],
+    body: 'Beneath the surface, a different world moves in rhythm. Follow the whales as they sing across oceans, and discover what connects us all.',
+    cap: ["The humpback's journey", 'at the edge of the deep.'],
+    color: '#33D2CF', hz: .571, r: .155, foot: .578, place: [.301, .188, .522, .522],
+    plate: IMG('hf_20261207_085951_2819795b-59c3-42f5-b411-5c63dcb16db1'),
+    clip: VID('hf_20261207_090504_b2565a3d-9cf5-4cd5-97e5-7a1bcea42e39'), start: 0 }
+];
+const N = EPS.length;
+
+/* ================= shaders ================= */
+const VS = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
+const FS = `precision highp float;
+uniform sampler2D uP,uA;
+uniform vec2 uRes,uO;
+uniform vec4 uRect,uV;
+uniform float uT,uHZ,uFOOT,uHasP,uHasA;
+
+/* keyed animal, premultiplied; sh = ground contact shadow alpha */
+vec4 animal(vec2 f,out float sh){
+  sh=0.;
+  vec2 uv=(f-uO-uV.xy)/uV.zw;
+  if(uHasA<.5||uv.x<0.||uv.y<0.||uv.x>1.||uv.y>1.)return vec4(0.);
+  vec3 c=texture2D(uA,uv).rgb;
+  float g=max(c.g,1e-4);
+  float k=(c.g-max(c.r,c.b))/g;
+  float a=1.-smoothstep(.16,.40,k);
+  sh=(1.-a)*smoothstep(.2,.85,(.69-c.g)/.69)*.7;
+  c.g=min(c.g,max(c.r,c.b)+.02);
+  return vec4(c*a,a);
+}
+
+void main(){
+  vec2 f=(vec2(gl_FragCoord.x,uRes.y-gl_FragCoord.y)-uRect.xy)/uRect.zw;
+  vec3 col=vec3(11.,11.,13.)/255.;
+  if(f.x>=0.&&f.x<=1.&&f.y>=0.&&f.y<=1.){
+    vec2 fp=f;
+    float w=smoothstep(uHZ,uHZ+.05,f.y);
+    fp.x+=sin(f.y*900.+uT*1.7)*.0011*w;
+    fp.y+=sin(f.x*40.+f.y*300.-uT*1.1)*.0006*w;
+    col=uHasP>.5?texture2D(uP,clamp(fp,0.,1.)).rgb:vec3(18.,18.,19.)/255.;
+  }
+  float sh;
+  float foot=uFOOT+uO.y;
+  if(f.y>foot){
+    float d=f.y-foot;
+    vec2 rf=vec2(f.x+sin(f.y*700.+uT*2.)*.0018,foot-d);
+    vec4 r=animal(rf,sh);
+    float m=.42*(1.-smoothstep(0.,.22,d));
+    col=mix(col,col*(1.-r.a)+r.rgb*.62,m);
+  }
+  vec4 a=animal(f,sh);
+  col=col*(1.-a.a-sh)+a.rgb;
+  gl_FragColor=vec4(col,1.);
+}`;
+
+/* ================= helpers ================= */
+const clamp01 = x => x < 0 ? 0 : x > 1 ? 1 : x;
+const lerp = (a, b, t) => a + (b - a) * t;
+const easeInOutCubic = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+const easeOutCubic = t => 1 - Math.pow(1 - t, 3);
+function bezier(x1, y1, x2, y2) {
+  const ax = 3 * x1 - 3 * x2 + 1, bx = 3 * x2 - 6 * x1, cx = 3 * x1;
+  const ay = 3 * y1 - 3 * y2 + 1, by = 3 * y2 - 6 * y1, cy = 3 * y1;
+  const X = t => ((ax * t + bx) * t + cx) * t, Y = t => ((ay * t + by) * t + cy) * t;
+  const dX = t => (3 * ax * t + 2 * bx) * t + cx;
+  return x => {
+    if (x <= 0) return 0; if (x >= 1) return 1;
+    let t = x;
+    for (let i = 0; i < 8; i++) {
+      const e = X(t) - x, d = dX(t);
+      if (Math.abs(e) < 1e-6) return Y(t);
+      if (Math.abs(d) < 1e-6) break;
+      t -= e / d;
+    }
+    let lo = 0, hi = 1; t = x;
+    for (let i = 0; i < 30; i++) { const v = X(t); if (Math.abs(v - x) < 1e-6) break; if (v < x) lo = t; else hi = t; t = (lo + hi) / 2; }
+    return Y(t);
+  };
+}
+const easeCircle = bezier(.6, 0, .18, 1);
+const easeOut = bezier(.5, 0, .25, 1);
+const hexRGB = h => [1, 3, 5].map(i => parseInt(h.substr(i, 2), 16));
+
+/* ================= DOM ================= */
+const app = document.getElementById('app');
+const vids = document.getElementById('vids');
+EPS.forEach((ep, i) => {
+  const s = document.createElement('section');
+  s.className = 'slide' + (i === 0 ? ' on' : '');
+  s.setAttribute('aria-roledescription', 'episode');
+  s.setAttribute('aria-label', `Episode ${i + 1} of ${N}: ${ep.title.join(' ')}`);
+  s.innerHTML =
+    `<div class="in"><canvas></canvas>
+      <div class="tx"><h2>${ep.title.join('<br>')}</h2><p>${ep.body}</p></div>
+      <div class="cap"><p>${ep.cap.join('<br>')}</p><div class="cnt" aria-label="Episode ${i + 1} of ${N}"><span>${i + 1}</span><i></i><span>${N}</span></div></div>
+      <button class="play" type="button" aria-label="Play episode ${i + 1}"><span></span></button>
+    </div>`;
+  app.appendChild(s);
+  ep.el = s; ep.in = s.querySelector('.in'); ep.canvas = s.querySelector('canvas');
+  ep.tx = s.querySelector('.tx'); ep.capEl = s.querySelector('.cap'); ep.playEl = s.querySelector('.play');
+  ep.portalTX = 0; ep.portalCX = 0;
+  ep.playEl.addEventListener('click', () => restart(ep));
+
+  const v = document.createElement('video');
+  v.muted = true; v.defaultMuted = true; v.setAttribute('muted', '');
+  v.playsInline = true; v.setAttribute('playsinline', ''); v.setAttribute('webkit-playsinline', '');
+  v.crossOrigin = 'anonymous'; v.preload = 'auto';
+  v.src = ep.clip;
+  vids.appendChild(v);
+  ep.v = v;
+});
+
+/* ================= layout ================= */
+let W = 0, H = 0, DPR = 1, plate = { x: 0, y: 0, w: 0, h: 0 };
+function disc(ep) {
+  return {
+    x: plate.x + .5 * plate.w,
+    y: plate.y + (ep.hz - ep.r * 16 / 9 * .38) * plate.h,
+    r: ep.r * plate.w
+  };
+}
+function layout() {
+  W = innerWidth; H = innerHeight;
+  DPR = Math.min(devicePixelRatio || 1, 1.5);
+  const s = Math.max(W / 16, H / 9);
+  plate = { w: 16 * s, h: 9 * s, x: (W - 16 * s) / 2, y: (H - 9 * s) / 2 };
+  EPS.forEach(ep => {
+    const d = disc(ep);
+    ep.playEl.style.left = d.x + 'px';
+    ep.playEl.style.top = d.y + 'px';
+    const c = ep.canvas, cw = Math.round(W * DPR), chh = Math.round(H * DPR);
+    if (c.width !== cw || c.height !== chh) { c.width = cw; c.height = chh; ep.predrawn = false; }
+  });
+}
+
+/* ================= WebGL ================= */
+function shader(gl, type, src) {
+  const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s);
+  if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) console.error(gl.getShaderInfoLog(s));
+  return s;
+}
+function tex(gl) {
+  const t = gl.createTexture();
+  gl.bindTexture(gl.TEXTURE_2D, t);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([0, 0, 0, 255]));
+  return t;
+}
+function initGL(ep) {
+  const opts = { alpha: false, antialias: false, depth: false, stencil: false, premultipliedAlpha: false, preserveDrawingBuffer: false, powerPreference: 'high-performance' };
+  const gl = ep.canvas.getContext('webgl2', opts) || ep.canvas.getContext('webgl', opts);
+  if (!gl) return;
+  ep.gl = gl; ep.gl2 = typeof WebGL2RenderingContext !== 'undefined' && gl instanceof WebGL2RenderingContext;
+  const pr = gl.createProgram();
+  gl.attachShader(pr, shader(gl, gl.VERTEX_SHADER, VS));
+  gl.attachShader(pr, shader(gl, gl.FRAGMENT_SHADER, FS));
+  gl.linkProgram(pr);
+  if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) { console.error(gl.getProgramInfoLog(pr)); return; }
+  gl.useProgram(pr);
+  const b = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, b);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+  const loc = gl.getAttribLocation(pr, 'p');
+  gl.enableVertexAttribArray(loc);
+  gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+  gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
+  gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
+  const U = {};
+  ['uP', 'uA', 'uRes', 'uO', 'uRect', 'uV', 'uT', 'uHZ', 'uFOOT', 'uHasP', 'uHasA'].forEach(n => U[n] = gl.getUniformLocation(pr, n));
+  ep.U = U;
+  gl.activeTexture(gl.TEXTURE0); ep.tP = tex(gl);
+  gl.activeTexture(gl.TEXTURE1); ep.tA = tex(gl);
+  gl.uniform1i(U.uP, 0); gl.uniform1i(U.uA, 1);
+  gl.uniform1f(U.uHZ, ep.hz); gl.uniform1f(U.uFOOT, ep.foot);
+  gl.uniform4f(U.uV, ep.place[0], ep.place[1], ep.place[2], ep.place[3]);
+}
+
+function loadPlate(ep) {
+  const img = new Image();
+  img.crossOrigin = 'anonymous';
+  img.decoding = 'async';
+  img.onload = () => {
+    const gl = ep.gl; if (!gl) return;
+    gl.activeTexture(gl.TEXTURE0);
+    gl.bindTexture(gl.TEXTURE_2D, ep.tP);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
+    if (ep.gl2) {
+      gl.generateMipmap(gl.TEXTURE_2D);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+    }
+    ep.plateReady = true; ep.predrawn = false;
+  };
+  img.onerror = () => console.warn('Wildline: plate failed to load', ep.plate);
+  img.src = ep.plate;
+}
+
+/* ================= clips ================= */
+/* The clip is only drawn once the frame at its start time is on the texture,
+   so the animal never appears in a pose it will then jump out of. */
+function restart(ep) {
+  const v = ep.v;
+  ep.hasA = false; ep.awaitSeek = true; ep.wantPlay = true;
+  if (v.readyState >= 1) {
+    try { v.currentTime = ep.start; } catch (e) {}
+    tryPlay(ep);
+  }
+}
+function tryPlay(ep) {
+  const p = ep.v.play();
+  if (p && p.catch) p.catch(() => { ep.blocked = true; });
+}
+EPS.forEach((ep, i) => {
+  const v = ep.v;
+  v.addEventListener('loadedmetadata', () => {
+    if (ep.wantPlay) { try { v.currentTime = ep.start; } catch (e) {} tryPlay(ep); }
+    else if (!ep.hasA) { ep.awaitSeek = true; try { v.currentTime = ep.start; } catch (e) {} }
+  });
+  v.addEventListener('seeked', () => { ep.dirty = true; });
+  v.addEventListener('loadeddata', () => { ep.dirty = true; });
+  v.addEventListener('ended', () => { ep.dirty = true; });
+  v.addEventListener('error', () => console.warn('Wildline: clip failed to load', ep.clip));
+  if (i === 0) restart(ep);
+  else ep.awaitSeek = true;
+});
+/* if autoplay was refused (power saving), the first gesture starts it */
+const unblock = () => { EPS.forEach(ep => { if (ep.blocked && ep.wantPlay) { ep.blocked = false; tryPlay(ep); } }); };
+['pointerdown', 'touchstart', 'keydown'].forEach(t => addEventListener(t, unblock, { passive: true }));
+
+function syncVideo(ep) {
+  const v = ep.v, gl = ep.gl;
+  if (!gl || v.readyState < 2 || v.seeking) return;
+  if (ep.awaitSeek) {
+    if (Math.abs(v.currentTime - ep.start) > .35) return;
+    ep.awaitSeek = false; ep.dirty = true;
+  }
+  if (!ep.dirty && v.currentTime === ep.lastT) return;
+  gl.activeTexture(gl.TEXTURE1);
+  gl.bindTexture(gl.TEXTURE_2D, ep.tA);
+  try {
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, v);
+    ep.hasA = true;
+  } catch (e) { ep.hasA = false; }
+  ep.lastT = v.currentTime; ep.dirty = false;
+}
+
+function draw(ep, t) {
+  const gl = ep.gl; if (!gl) return;
+  syncVideo(ep);
+  const U = ep.U, c = ep.canvas;
+  gl.viewport(0, 0, c.width, c.height);
+  gl.uniform2f(U.uRes, c.width, c.height);
+  gl.uniform4f(U.uRect, plate.x * DPR, plate.y * DPR, plate.w * DPR, plate.h * DPR);
+  gl.uniform1f(U.uT, t);
+  gl.uniform2f(U.uO, -.006 * (ptr.x - .5), -.003 * (ptr.y - .5));
+  gl.uniform1f(U.uHasP, ep.plateReady ? 1 : 0);
+  gl.uniform1f(U.uHasA, ep.hasA ? 1 : 0);
+  gl.drawArrays(gl.TRIANGLES, 0, 3);
+}
+
+/* ================= pointer + cursor ================= */
+const curEl = document.getElementById('cur'), curFill = curEl.firstElementChild;
+const ptr = { x: .5, y: .5, tx: .5, ty: .5 };
+const mouse = { x: innerWidth / 2, y: innerHeight / 2, seen: false, inside: true };
+const cur = { x: mouse.x, y: mouse.y };
+addEventListener('pointermove', e => {
+  mouse.x = e.clientX; mouse.y = e.clientY;
+  ptr.tx = e.clientX / innerWidth; ptr.ty = e.clientY / innerHeight;
+  if (!mouse.seen && e.pointerType !== 'touch') { mouse.seen = true; cur.x = mouse.x; cur.y = mouse.y; }
+}, { passive: true });
+document.documentElement.addEventListener('mouseleave', () => { mouse.inside = false; });
+document.documentElement.addEventListener('mouseenter', () => { mouse.inside = true; });
+function placeCursor(x, y, h) {
+  curEl.style.transform = `translate3d(${x - 11}px,${y - 11 - (h - 22) / 2}px,0)`;
+  curEl.style.height = h + 'px';
+}
+
+/* ================= portal ================= */
+let current = 0, portal = null;
+
+function go(dir) {
+  if (portal) return;
+  const A = EPS[current], B = EPS[(current + dir + N) % N];
+  const P = disc(A);
+  const far = Math.max(Math.hypot(P.x, P.y), Math.hypot(W - P.x, P.y), Math.hypot(P.x, H - P.y), Math.hypot(W - P.x, H - P.y));
+  portal = { A, B, P, t0: performance.now(), sx: cur.x, sy: cur.y, r0: .16 * P.r, r1: far * 1.02 };
+
+  restart(B);
+  const o = `${P.x}px ${P.y}px`;
+  A.in.style.transformOrigin = o;
+  B.in.style.transformOrigin = o;
+  B.in.style.transform = 'scale(.42)';
+  B.el.style.clipPath = `circle(0px at ${o})`;
+  B.el.style.zIndex = 2;
+  B.el.classList.add('on');
+  B.playEl.style.opacity = 0;
+
+  curFill.style.background = B.color;
+  curFill.style.opacity = 0;
+  curEl.style.opacity = 1;
+}
+
+function stepPortal(now) {
+  const p = portal, t = (now - p.t0) / 1000;
+  const { A, B, P } = p;
+
+  /* 1. capsule: the ring flies into the disc and fills with the next colour */
+  if (t < .38) {
+    const k = clamp01(t / .36);
+    const e = easeInOutCubic(k);
+    cur.x = lerp(p.sx, P.x, e); cur.y = lerp(p.sy, P.y, e);
+    placeCursor(cur.x, cur.y, 22 + 20 * Math.sin(Math.PI * k));
+    curFill.style.opacity = clamp01((t - .12) / .15);
+    curEl.style.opacity = 1;
+  } else {
+    curEl.style.opacity = 0;
+    cur.x = P.x; cur.y = P.y;
+  }
+
+  /* 2. circle opens from the disc centre */
+  const u = clamp01((t - .36) / 1.05);
+  if (t >= .36) {
+    const r = lerp(p.r0, p.r1, easeCircle(u));
+    B.el.style.clipPath = `circle(${r.toFixed(2)}px at ${P.x}px ${P.y}px)`;
+  }
+
+  /* 3. outgoing world flies past the camera */
+  const eo = easeOut(clamp01((t - .30) / 1.11));
+  A.in.style.transform = `scale(${lerp(1, 2.6, eo)})`;
+  A.portalTX = -.09 * W * eo;
+  A.portalCX = .07 * W * eo;
+  A.playEl.style.opacity = 1 - clamp01((t - .2) / .12);
+
+  /* 4. incoming world settles early while the circle is still opening */
+  B.in.style.transform = `scale(${lerp(.42, 1, easeOutCubic(clamp01(u / .6)))})`;
+  const ei = easeOutCubic(clamp01(u / .85));
+  B.portalTX = .06 * W * (1 - ei);
+  B.portalCX = -.04 * W * (1 - ei);
+  B.playEl.style.opacity = clamp01((u - .55) / .3);
+
+  /* 5. end */
+  if (t >= 1.41) {
+    A.el.classList.remove('on');
+    A.el.style.zIndex = '';
+    A.in.style.transform = ''; A.in.style.transformOrigin = '';
+    A.playEl.style.opacity = '';
+    A.portalTX = A.portalCX = 0;
+    A.v.pause(); A.wantPlay = false;
+    A.predrawn = true;
+
+    B.el.style.clipPath = '';
+    B.el.style.zIndex = '';
+    B.in.style.transform = ''; B.in.style.transformOrigin = '';
+    B.playEl.style.opacity = '';
+    B.portalTX = B.portalCX = 0;
+
+    current = EPS.indexOf(B);
+    portal = null;
+    curFill.style.opacity = 0;
+    placeCursor(cur.x, cur.y, 22);
+  }
+}
+
+/* ================= input ================= */
+let wheelAcc = 0, wheelTimer = 0, wheelLock = false;
+addEventListener('wheel', e => {
+  e.preventDefault();
+  clearTimeout(wheelTimer);
+  wheelTimer = setTimeout(() => { wheelAcc = 0; wheelLock = false; }, 400);
+  if (portal || wheelLock) { wheelAcc = 0; return; }
+  wheelAcc += Math.abs(e.deltaY);
+  if (wheelAcc > 40) {
+    wheelAcc = 0; wheelLock = true; /* trackpad inertia must go quiet before the next jump */
+    go(e.deltaY > 0 ? 1 : -1);
+  }
+}, { passive: false });
+
+addEventListener('keydown', e => {
+  const k = e.key;
+  if (k === 'ArrowDown' || k === 'ArrowRight' || k === ' ' || k === 'Spacebar') { e.preventDefault(); go(1); }
+  else if (k === 'ArrowUp' || k === 'ArrowLeft') { e.preventDefault(); go(-1); }
+});
+
+let touch = null;
+addEventListener('touchstart', e => { const t = e.touches[0]; touch = { x: t.clientX, y: t.clientY }; }, { passive: true });
+addEventListener('touchend', e => {
+  if (!touch) return;
+  const t = e.changedTouches[0], dx = t.clientX - touch.x, dy = t.clientY - touch.y;
+  touch = null;
+  if (Math.abs(dy) > 40 && Math.abs(dy) > Math.abs(dx)) go(dy < 0 ? 1 : -1);
+}, { passive: true });
+
+document.querySelector('.mouse').addEventListener('click', () => go(1));
+document.querySelectorAll('a[href="#"]').forEach(a => a.addEventListener('click', e => e.preventDefault()));
+
+/* ================= loop ================= */
+EPS.forEach(ep => { initGL(ep); loadPlate(ep); });
+layout();
+addEventListener('resize', layout);
+
+let last = performance.now();
+const t0 = last;
+function frame(now) {
+  const dt = Math.max(0, Math.min((now - last) / 1000, .1)); last = now;
+  const t = (now - t0) / 1000;
+
+  const k = 1 - Math.pow(.04, dt);
+  ptr.x += (ptr.tx - ptr.x) * k;
+  ptr.y += (ptr.ty - ptr.y) * k;
+
+  if (portal) stepPortal(now);
+  else {
+    cur.x += (mouse.x - cur.x) * .25;
+    cur.y += (mouse.y - cur.y) * .25;
+    placeCursor(cur.x, cur.y, 22);
+    curEl.style.opacity = mouse.seen && mouse.inside ? 1 : 0;
+  }
+
+  const drift = Math.sin(t * .32) * 12;
+  const px = ptr.x - .5, py = ptr.y - .5;
+  const live = portal ? [portal.A, portal.B] : [EPS[current]];
+  live.forEach(ep => {
+    ep.tx.style.transform = `translate3d(${(drift - 26 * px + ep.portalTX).toFixed(2)}px,${(-12 * py).toFixed(2)}px,0)`;
+    ep.capEl.style.transform = `translate3d(${(-drift / 2 - 16 * px + ep.portalCX).toFixed(2)}px,${(-8 * py).toFixed(2)}px,0)`;
+    draw(ep, t);
+  });
+  /* hidden episodes: draw once as soon as plate and first frame are in, so the
+     first portal never waits on a texture upload */
+  EPS.forEach(ep => {
+    if (live.includes(ep) || ep.predrawn) return;
+    syncVideo(ep);
+    if (ep.plateReady && ep.hasA) { draw(ep, t); ep.predrawn = true; }
+  });
+
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
