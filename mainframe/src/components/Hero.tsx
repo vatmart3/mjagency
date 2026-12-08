@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react'
 import { useTypewriter } from '../hooks/useTypewriter'
 
-const TYPED_TEXT = 'Glad you stopped in. Good taste tends to find us. Now, what are we building?'
+const TYPED_TEXT = 'Ravi de vous voir passer. Le bon goût finit toujours par nous trouver. Alors, on construit quoi\u00a0?'
 const EMAIL = 'hello@mainframe.co'
 
-const ACTIONS = ['Pitch us an idea', 'Come work here', 'Send a brief hello', 'See how we operate']
+const ACTIONS = ['Proposer une idée', 'Rejoindre l’équipe', 'Dire un petit bonjour', 'Voir comment on travaille']
 
 const pillBase =
   'inline-flex items-center justify-center rounded-full text-[13px] sm:text-[15px] px-4 sm:px-5 py-[0.3em] mx-[0.2em] mb-[0.4em] whitespace-nowrap transition-colors duration-200 cursor-pointer'
@@ -46,9 +46,9 @@ export default function Hero() {
             filter: 'blur(4px)',
           }}
         >
-          Hey there, meet A.R.I.A,
+          Bonjour, voici A.R.I.A,
           <br />
-          Mainframe's Adaptive Response Interface Agent
+          l’Assistant de Réponse Intelligente et Adaptative de Mainframe
         </p>
 
         {/* 2. Typewriter */}
@@ -93,11 +93,11 @@ export default function Hero() {
           <button
             type="button"
             onClick={copyEmail}
-            aria-label={`Copy ${EMAIL} to clipboard`}
+            aria-label={`Copier ${EMAIL} dans le presse-papiers`}
             className={`${pillBase} gap-2 border border-white bg-transparent text-white hover:bg-white hover:text-black sm:gap-3`}
           >
             <span>
-              Reach us: <span className="underline underline-offset-1">{EMAIL}</span>
+              Écrivez-nous&nbsp;: <span className="underline underline-offset-1">{EMAIL}</span>
             </span>
             <CopyIcon />
           </button>
