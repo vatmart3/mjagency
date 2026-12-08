@@ -32,7 +32,7 @@
    que les démonstrations sont signalées : cette phrase n'a de valeur
    que si elle est vraie.
 
-   `vignette` remplace `image` pour les trois projets dont le visuel
+   `vignette` remplace `image` pour les projets dont le visuel
    est dessiné en HTML (voir VIGNETTES dans build-pages.js). Dès qu'une
    vraie capture existe, on met `image` et on retire `vignette`.
    ========================================================= */
@@ -77,22 +77,27 @@ const REALISATIONS = [
     action: 'Découvrir MJ FORM'
   },
   {
-    cle: 'degrade',
-    nom: 'Dégradé',
-    genre: 'Site de démonstration',
-    detail: 'Barbier à Sète',
+    cle: 'nacre',
+    nom: 'Maison Nacre',
+    genre: 'Site premium',
+    detail: 'Institut de beauté, site de démonstration',
     statut: 'demo',
-    vignette: 'barbier',
+    image: '/assets/img/realisations/nacre',
+    alt: 'Page d’accueil du site Maison Nacre : grand titre « La peau, comme une perle. » et une perle en 3D',
+    /* Pas encore d'adresse publique vérifiée : remettre le lien dès que
+       le site est en ligne, action « Voir le site ». */
     lien: null
   },
   {
-    cle: 'brume',
-    nom: 'Brume',
-    genre: 'Site de démonstration',
-    detail: 'Institut de soins à Balaruc',
-    statut: 'demo',
-    vignette: 'brume',
-    lien: null
+    cle: 'frescy',
+    nom: 'Frescy',
+    genre: 'Application',
+    detail: 'Anti-gaspillage pour les commerces alimentaires',
+    statut: 'maison',
+    image: '/assets/img/realisations/frescy',
+    alt: 'Page d’accueil de Frescy : « Avec Frescy, rien ne se perd. » et un téléphone qui scanne la date limite d’un yaourt',
+    lien: 'https://www.frescy.fr/',
+    action: 'Voir le site'
   }
 ];
 

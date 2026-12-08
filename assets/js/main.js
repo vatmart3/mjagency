@@ -1588,6 +1588,7 @@
       if (bs.length < 2) return;
 
       function montre(b) {
+        const avant = bs.find(x => x.getAttribute('aria-selected') === 'true');
         bs.forEach(x => {
           const choisi = x === b;
           x.classList.toggle('est-actif', choisi);
@@ -1596,6 +1597,8 @@
           const pan = document.getElementById(x.getAttribute('aria-controls'));
           if (pan) pan.hidden = !choisi;
         });
+        /* Prévient qui veut animer le changement (les tarifs). */
+        if (avant !== b) liste.dispatchEvent(new CustomEvent('onglet', { detail: { de: bs.indexOf(avant), vers: bs.indexOf(b) } }));
       }
 
       bs.forEach(b => b.addEventListener('click', () => montre(b)));
@@ -1614,6 +1617,80 @@
         bs[j].focus();
       });
     });
+  })();
+
+  /* =========================================================
+     /tarifs · LE SÉLECTEUR DE FAMILLES
+
+     Trois choses, posées sur le sélecteur d'onglets ci-dessus :
+       — la pastille bleue glisse sous la famille choisie (transform,
+         plus la taille de la pastille : un seul petit élément) ;
+       — les lignes de la nouvelle famille arrivent du côté où l'on va,
+         l'une après l'autre ;
+       — « Voir le détail » déplie sur place ce que comprend une formule.
+     Les anciennes adresses (/tarifs#abonnement…) ouvrent la bonne
+     famille et déplient la bonne ligne.
+     ========================================================= */
+  (function tarifs() {
+    const bloc = document.querySelector('[data-tf]');
+    if (!bloc) return;
+    const liste = bloc.querySelector('[role="tablist"]');
+    const ind = bloc.querySelector('.tf__ind');
+    const bs = [...liste.querySelectorAll('[role="tab"]')];
+    bloc.classList.add('tf--js');
+
+    function placer(instant) {
+      const b = bs.find(x => x.getAttribute('aria-selected') === 'true') || bs[0];
+      if (!ind || !b) return;
+      if (instant) ind.style.transition = 'none';
+      ind.style.width = b.offsetWidth + 'px';
+      ind.style.height = b.offsetHeight + 'px';
+      ind.style.transform = `translate(${b.offsetLeft}px,${b.offsetTop}px)`;
+      if (instant) { void ind.offsetWidth; ind.style.transition = ''; }
+    }
+    placer(true);
+    bloc.classList.add('tf--pret');
+    window.addEventListener('resize', () => placer(true), { passive: true });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => placer(true));
+
+    liste.addEventListener('onglet', e => {
+      placer(false);
+      const pan = document.getElementById(bs[e.detail.vers].getAttribute('aria-controls'));
+      if (!pan) return;
+      pan.style.setProperty('--dx', (e.detail.vers > e.detail.de ? 24 : -24) + 'px');
+      pan.classList.remove('tf__p--entre');
+      void pan.offsetWidth;
+      pan.classList.add('tf__p--entre');
+    });
+
+    function plier(btn, ouvrir) {
+      const det = document.getElementById(btn.getAttribute('aria-controls'));
+      btn.setAttribute('aria-expanded', ouvrir ? 'true' : 'false');
+      btn.querySelector('.tf__al').textContent = ouvrir ? 'Masquer le détail' : 'Voir le détail';
+      if (det) det.classList.toggle('est-ouvert', ouvrir);
+      btn.closest('.tf__r').classList.toggle('est-ouvert', ouvrir);
+    }
+    bloc.querySelectorAll('.tf__a[aria-controls]').forEach(btn => {
+      btn.hidden = false;
+      btn.addEventListener('click', () => plier(btn, btn.getAttribute('aria-expanded') !== 'true'));
+    });
+
+    function suivre() {
+      const id = decodeURIComponent(location.hash.slice(1));
+      if (!id) return;
+      const cible = document.getElementById(id);
+      if (!cible || !bloc.contains(cible)) return;
+      const pan = cible.closest('[role="tabpanel"]');
+      if (pan && pan.hidden) {
+        const b = bs.find(x => x.getAttribute('aria-controls') === pan.id);
+        if (b) b.click();
+      }
+      const btn = cible.matches('.tf__r') && cible.querySelector('.tf__a[aria-controls]');
+      if (btn) plier(btn, true);
+      requestAnimationFrame(() => cible.scrollIntoView({ block: cible.matches('.tf__r') ? 'center' : 'start' }));
+    }
+    suivre();
+    window.addEventListener('hashchange', suivre);
   })();
 
   /* =========================================================

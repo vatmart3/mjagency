@@ -485,17 +485,6 @@ ${offre.inclus.map(i => `        <div class="compare__l"><span>${i}</span><b>com
     </div>
   </section>` : '')}
 
-  <section class="container pad-y sep">
-    <div class="sec-head reveal">
-      <span class="eyebrow">Comment ça se passe</span>
-      <h2 class="h2">Quatre étapes,<br>zéro surprise.</h2>
-      <p class="lead"><a href="/methode.html">La méthode en détail, avec les délais</a></p>
-    </div>
-    <div class="steps reveal">
-${ETAPES_BASE.map(([t, d], i) => `      <div class="step"><span class="step__ico" aria-hidden="true">${ICONES[PICTOS_ETAPES[i]]}</span><div class="step__no">0${i + 1}</div><h3 class="step__name">${t}</h3><p class="step__desc">${d}</p></div>`).join('\n')}
-    </div>
-  </section>
-
 ${bandePhoto(s)}
 
 ${blocPreuve()}
@@ -522,24 +511,6 @@ ${PIEDS_DE_PAGE}`;
 /* =========================================================
    TARIFS
    ========================================================= */
-const FAQ_PRIX = [
-  ["Pourquoi n’y a-t-il pas de frais cachés&nbsp;?",
-   "Parce que le devis liste tout avant de commencer. Le site, le nom de domaine, l'hébergement de la première année, la fiche Google. Ce qui n'y figure pas ne vous sera pas facturé. Et le chiffre annoncé ne bouge plus une fois signé."],
-  ["Le site m’appartient-il vraiment&nbsp;?",
-   "Oui, entièrement, dans toutes les formules. Les fichiers, le nom de domaine et les accès sont à votre nom. Vous pouvez partir avec et confier la suite à qui vous voulez, sans nous demander la permission."],
-  ["Que se passe-t-il après 24 mois d’abonnement&nbsp;?",
-   "Le site devient votre propriété. Vous pouvez arrêter de payer et le garder, ou continuer avec l'entretien mensuel si vous voulez qu'on s'en occupe. Il n'y a pas de reconduction imposée, et rien ne se déclenche tout seul."],
-  ["Puis-je payer en plusieurs fois&nbsp;?",
-   "Oui, en deux ou trois versements. Une facture est émise à chaque fois. Il n'y a ni prélèvement automatique, ni mandat à signer, ni organisme de financement."],
-  ["Y a-t-il un engagement de durée&nbsp;?",
-   "Pas sur les formules achetées. Vous payez, le site est à vous, fin. Sur l'abonnement, l'engagement est d'un an, puis résiliable avec un préavis d'un mois."],
-  ["L’entretien mensuel est-il obligatoire&nbsp;?",
-   "Non. Un site statique comme les nôtres fonctionne sans intervention. L'entretien sert à l'hébergement, aux sauvegardes, aux mises à jour de sécurité et à vos modifications de contenu — c'est un confort, pas une condition."],
-  ["Les textes et les photos sont-ils compris&nbsp;?",
-   "La rédaction des textes à partir d'un entretien avec vous est comprise à partir de l'offre Vitrine. Les photos, nous travaillons avec les vôtres. Si elles manquent, nous vous disons honnêtement lesquelles prendre, et comment."],
-  ["Et si mon projet ne rentre dans aucune case&nbsp;?",
-   "C'est fréquent, et c'est le propre du sur mesure. On en parle, on comprend le besoin, et on chiffre après — jamais avant."]
-];
 
 function pageTarifs() {
   const url = `${SITE}/tarifs`;
@@ -564,39 +535,11 @@ function pageTarifs() {
     url,
     titre: "Tarifs — création de site internet dans l'Hérault | MJ Agency",
     desc: "Nos prix, annoncés d'avance : one-page dès 690 €, vitrine 1 490 €, boutique 2 990 €, abonnement 99 €/mois. Paiement en 2 ou 3 fois, le site vous appartient.",
-    ld: [...offreLd, faqLd(FAQ_PRIX), crumbLd([['Accueil', `${SITE}/`], ['Tarifs', url]])]
+    ld: [...offreLd, crumbLd([['Accueil', `${SITE}/`], ['Tarifs', url]])]
   }) + `
 <main class="wrap">
 
-${blocFormules({ page: true })}
-
-  <div class="bascule" aria-hidden="true"></div>
-
-${blocFamilles()}
-
-  <!-- Les quatre ancres #essentiel, #vitrine, #boutique et #abonnement
-       vivent ici. Elles étaient sur les cartes du haut ; les cartes ne
-       portent plus que quatre lignes, et « Tout ce qui est compris »
-       doit mener à la liste entière, pas à la carte qu'on vient de lire. -->
-  <section class="container pad-y sep" id="compris">
-    <div class="sec-head reveal">
-      <span class="eyebrow">Le détail</span>
-      <h2 class="h2">Ce qui est compris,<br>offre par offre.</h2>
-      <p class="lead">Chaque formule reprend la précédente, et dit ce qu’elle y ajoute.</p>
-    </div>
-    <div class="compare reveal">
-${OFFRES.map(o => `      <div class="compare__bloc" id="${o.cle}">
-        <div class="compare__tete">${o.nom} · ${prixTexte(o)}</div>
-${o.inclus.map(i => `        <div class="compare__l"><span>${i}</span><b>compris</b></div>`).join('\n')}
-        <div class="compare__l"><span>Délai annoncé</span><b>${o.delai}</b></div>
-        <div class="compare__l"><span>Le site vous appartient</span><b>${o.aVous ? 'au bout de 24 mois' : 'dès la livraison'}</b></div>
-      </div>`).join('\n')}
-    </div>
-  </section>
-
-${blocFaq(FAQ_PRIX, 'Questions sur les prix', `Ce qu’on nous demande<br>avant de signer.`)}
-
-${bandeAppel('Un devis gratuit,<br>sous 24 heures.')}
+${blocFamilles({ page: true })}
 
 </main>
 ${PIEDS_DE_PAGE}`;
@@ -1786,10 +1729,22 @@ const blocPrixAccueil = () => blocFormules();
 /* =========================================================
    TOUS LES TARIFS, PAR FAMILLE
 
-   Une rangée de pastilles, et sous elle les lignes de la famille
-   choisie. C'est un vrai sélecteur d'onglets (role="tablist", flèches,
-   un seul onglet dans l'ordre de tabulation) : le script des onglets de
-   main.js le prend en charge sans une ligne de plus.
+   C'est toute la page /tarifs : une rangée de pastilles, et sous elle
+   les lignes de la famille choisie. Un vrai sélecteur d'onglets
+   (role="tablist", flèches, un seul onglet dans l'ordre de tabulation),
+   pris en charge par le script des onglets de main.js. Le bloc
+   « tarifs » de main.js y ajoute le reste : la pastille bleue qui
+   glisse d'une famille à l'autre, les lignes qui arrivent du côté
+   où l'on va, et « Voir le détail » qui ouvre sur place ce que
+   comprend une formule.
+
+   Les anciennes ancres restent valables : #essentiel, #vitrine,
+   #boutique et #abonnement sont les lignes des formules (le script
+   ouvre la bonne famille et déplie la ligne), #compris la carte des
+   sites, #options la rangée de pastilles, #offres la section.
+
+   Sans JavaScript, les détails sont ouverts et les boutons qui les
+   plient restent cachés (attribut hidden).
 
    AUCUN PRIX N'EST ÉCRIT ICI. Chaque ligne va chercher sa fiche dans
    OFFRES ou OPTIONS par sa clé. Une fiche sans prix donne « sur
@@ -1800,63 +1755,90 @@ const blocPrixAccueil = () => blocFormules();
    <noscript> de la tête les rouvre tous : la grille entière se lit de
    haut en bas, ce qui vaut mieux qu'une seule famille sur six.
    ========================================================= */
-function blocFamilles() {
+function blocFamilles({ page = false } = {}) {
   const fiche = l => {
     if (l.surMesure) return { nom: SUR_MESURE.nom, desc: SUR_MESURE.desc, prix: null };
     if (l.offre) {
       const o = offreParCle[l.offre];
-      return { nom: o.nom, desc: o.resume, prix: o.prix, unite: o.unite, detail: `/tarifs#${o.cle}` };
+      return { cle: o.cle, nom: o.nom, desc: o.resume, prix: o.prix, unite: o.unite, offre: o };
     }
     const o = optionParCle[l.option];
-    return { nom: o.nom, desc: o.desc, prix: o.prix, unite: o.unite };
+    return { cle: `opt-${o.cle}`, nom: o.nom, desc: o.desc, prix: o.prix, unite: o.unite };
   };
 
-  const ligne = l => {
+  const ligne = (l, k) => {
     const f = fiche(l);
     const connu = typeof f.prix === 'number';
     const prix = connu
       ? `<span class="tf__des">à partir de</span> <b>${euros(f.prix)}&nbsp;€</b>${f.unite ? `<span class="tf__u">${f.unite}</span>` : ''}`
       : `<b class="tf__sd">Sur devis</b>`;
-    /* Une seule action par ligne. Sans prix, la seule chose utile est
-       de le demander. Avec un prix, on mène à la page qui détaille. */
-    const cible = l.page || f.detail;
-    const action = !connu
-      ? `<a href="/contact?offre=${encodeURIComponent(f.nom)}" class="tf__a" data-devis data-sujet="${f.nom}">Demander le prix<span class="vh"> — ${f.nom}</span></a>`
-      : cible
-        ? `<a href="${cible}" class="tf__a">Voir le détail<span class="vh"> — ${f.nom}</span></a>`
-        : '';
-    return `          <li class="tf__r">
+    const devis = (libelle, classe) => `<a href="/contact?offre=${encodeURIComponent(f.nom)}" class="${classe}" data-devis data-sujet="${f.nom}">${libelle}<span class="vh"> — ${f.nom}</span></a>`;
+
+    /* Une formule a une liste de ce qu'elle comprend : le bouton l'ouvre
+       sur place. Les autres lignes mènent à leur page, ou au devis. */
+    const o = f.offre;
+    const idDet = o ? `tf-d-${o.cle}` : '';
+    let action;
+    if (o) action = `<button type="button" class="tf__a" aria-expanded="false" aria-controls="${idDet}" hidden><span class="tf__al">Voir le détail</span><span class="tf__ch" aria-hidden="true"></span><span class="vh"> — ${f.nom}</span></button>`;
+    else if (!connu) action = devis('Demander le prix', 'tf__a');
+    else if (l.page) action = `<a href="${l.page}" class="tf__a">Voir le détail<span class="vh"> — ${f.nom}</span></a>`;
+    else action = devis('Demander un devis', 'tf__a');
+
+    const detail = o ? `
+            <div class="tf__det" id="${idDet}">
+              <div class="tf__det-in">
+                <p class="tf__dt">Ce qui est compris</p>
+                <ul class="tf__inc">
+${o.inclus.map(i => `                  <li>${i}</li>`).join('\n')}
+                </ul>
+                <dl class="tf__meta">
+                  <div><dt>Délai annoncé</dt><dd>${o.delai}</dd></div>
+                  <div><dt>Le site vous appartient</dt><dd>${o.aVous ? 'au bout de 24 mois' : 'dès la livraison'}</dd></div>
+                </dl>
+                <div class="tf__act">
+                  ${devis('Demander un devis', 'btn btn--glow')}
+                  ${l.page ? `<a href="${l.page}" class="tf__lien">La page de la prestation <span class="arw" aria-hidden="true">&#8594;</span></a>` : ''}
+                </div>
+              </div>
+            </div>` : '';
+
+    return `          <li class="tf__r" style="--k:${k}"${f.cle ? ` id="${f.cle}"` : ''}>
             <div class="tf__x">
               <h3 class="tf__n">${f.nom}</h3>
               <p class="tf__d">${f.desc}</p>
             </div>
             <p class="tf__prix">${prix}</p>
-            ${action}
+            ${action}${detail}
           </li>`;
   };
 
-  return `  <section class="container pad-y tf" id="options" aria-labelledby="tf-t">
+  const titre = page ? 'h1' : 'h2';
+  return `  <section class="container tf${page ? ' tf--page' : ' pad-y'}" id="offres" aria-labelledby="tf-t" data-tf>
     <div class="sec-head sec-head--centre reveal">
-      <span class="eyebrow">Tous nos tarifs</span>
-      <h2 class="h2" id="tf-t">Chaque prestation,<br>et ce qu’elle coûte.</h2>
+      <span class="eyebrow">${page ? 'Tarifs' : 'Tous nos tarifs'}</span>
+      <${titre} class="${page ? 'display' : 'h2'}" id="tf-t">Chaque prestation,<br>et ce qu’elle coûte.</${titre}>
       <p class="lead">Choisissez une famille. Quand un prix dépend trop de votre situation pour être affiché, c’est écrit, et on vous le chiffre.</p>
     </div>
 
-    <div class="tf__o reveal" role="tablist" aria-label="Familles de prestations">
+    <div class="tf__o reveal" role="tablist" aria-label="Familles de prestations" id="options">
+      <span class="tf__ind" aria-hidden="true"></span>
 ${FAMILLES.map((f, i) => `      <button type="button" class="tf__b${i === 0 ? ' est-actif' : ''}" role="tab"
               id="tf-o-${f.cle}" aria-controls="tf-p-${f.cle}" aria-selected="${i === 0}"${i === 0 ? '' : ' tabindex="-1"'}>${f.nom}</button>`).join('\n')}
     </div>
 
-${FAMILLES.map((f, i) => `    <div class="tf__p" id="tf-p-${f.cle}" role="tabpanel" aria-labelledby="tf-o-${f.cle}"${i === 0 ? '' : ' hidden'}>
-      <div class="tf__c">
-        <p class="tf__i">${f.intro}</p>
+${FAMILLES.map((f, i) => `    <div class="tf__p" id="tf-p-${f.cle}" role="tabpanel" aria-labelledby="tf-o-${f.cle}" tabindex="0"${i === 0 ? '' : ' hidden'}>
+      <div class="tf__c"${f.cle === 'sites' ? ' id="compris"' : ''}>
+        <div class="tf__h">
+          <h2 class="tf__f">${f.nom}</h2>
+          <p class="tf__i">${f.intro}</p>
+        </div>
         <ul class="tf__l">
 ${f.lignes.map(ligne).join('\n')}
         </ul>
       </div>
     </div>`).join('\n')}
 
-    <p class="tf__m reveal">TVA non applicable, art.&nbsp;293&nbsp;B du CGI. Paiement en 2 ou 3 fois, sans prélèvement automatique.</p>
+    <p class="tf__m reveal">TVA non applicable, art.&nbsp;293&nbsp;B du CGI. Paiement en 2 ou 3 fois, sans prélèvement automatique. Devis gratuit, réponse sous 24&nbsp;h.</p>
   </section>`;
 }
 
@@ -2007,10 +1989,8 @@ ${AVIS.map(carte).join('\n')}
    Le haut de la page : un titre, puis les projets qui défilent sur
    toute la largeur. Chaque vignette vient de contenu/realisations.js.
 
-   Les trois visuels dessinés en HTML (la carte de fidélité, le barbier,
-   l'institut) existaient déjà sur cette page : ils sont repris tels
-   quels, parce qu'une vignette dessinée reste nette à toutes les
-   définitions. Ils sont décoratifs — aria-hidden — et c'est la légende
+   Le visuel dessiné en HTML (la carte de fidélité) reste tel quel,
+   parce qu'une vignette dessinée reste nette à toutes les définitions. Ils sont décoratifs — aria-hidden — et c'est la légende
    de la vignette qui porte le nom du projet.
 
    Une vignette sans lien est un <div>, pas un <a href="#"> : un lien
@@ -2028,34 +2008,6 @@ const VIGNETTES = {
                   <i class="plein"></i><i class="plein"></i><i class="plein"></i><i></i><i></i><i></i>
                 </div>
                 <div class="fid__pied"><span></span></div>
-              </div>`,
-  barbier: `<div class="ph ph-barbier"></div>
-              <div class="barb" aria-hidden="true">
-                <div class="barb__enseigne"><i></i></div>
-                <div class="barb__carte">
-                  <div class="barb__tete">
-                    <span class="barb__nom">Dégradé</span>
-                    <span class="barb__lieu">Sète</span>
-                  </div>
-                  <div class="barb__ligne"><em>Dégradé américain</em><b>28 €</b></div>
-                  <div class="barb__ligne"><em>Barbe au coupe-chou</em><b>22 €</b></div>
-                  <div class="barb__creneaux">
-                    <span>9:30</span><span class="pris">10:15</span><span class="libre">11:00</span><span>14:00</span>
-                  </div>
-                </div>
-              </div>`,
-  brume: `<div class="ph ph-brume"></div>
-              <div class="brm" aria-hidden="true">
-                <div class="brm__goutte"></div>
-                <div class="brm__carte">
-                  <div class="brm__tete">
-                    <span class="brm__nom">Brume</span>
-                    <span class="brm__lieu">Balaruc</span>
-                  </div>
-                  <div class="brm__ligne"><em>Soin visage éclat</em><b>60 min</b></div>
-                  <div class="brm__ligne"><em>Rituel corps signature</em><b>90 min</b></div>
-                  <div class="brm__duo">Cabine duo</div>
-                </div>
               </div>`
 };
 
