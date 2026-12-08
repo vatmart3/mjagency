@@ -168,3 +168,15 @@ version en ligne restait figée sur le dernier déploiement accepté.
 - Remplacer les visuels de projets par de vraies photos.
 - Le calendrier est front-only : les créneaux sont simulés, à connecter à un
   agenda réel pour éviter les doubles réservations.
+
+## Aurai (`aurai/`)
+
+Page d'accueil plein écran de démonstration (React + Tailwind), servie
+depuis `/aurai`. Les sources sont dans `aurai-src/` ; `aurai/` est la
+version compilée, à régénérer après chaque modification :
+
+```bash
+cd aurai-src && npm install && npm run build
+```
+
+`aurai-src/` est exclu du déploiement par `.vercelignore`.
