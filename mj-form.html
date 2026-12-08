@@ -48,22 +48,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"/"},{"@type":"ListItem","position":2,"name":"MJ FORM","item":"/mj-form"}]}</script>
 </head>
 <body>
-<aside class="promo" id="annonce" aria-label="Offre en cours" data-fin="2026-12-31T23:59:59+01:00" hidden>
-  <div class="promo__in">
-    <span class="promo__i" aria-hidden="true">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0l-7.2-7.2A2 2 0 0 1 2.8 12V4.8A2 2 0 0 1 4.8 2.8H12a2 2 0 0 1 1.4.6l7.2 7.2a2 2 0 0 1 0 2.8Z"/><circle cx="7.6" cy="7.6" r="1.2" fill="currentColor"/></svg>
-    </span>
-    <span class="promo__t"><b>Offre de fin d’année</b><span class="promo__long">, jusqu’à −30 % sur votre site</span></span>
-    <a href="/tarifs#offres" class="promo__l">Voir les offres</a>
-    <span class="promo__cd" data-compte hidden aria-label="Temps restant">
-      <b data-cd-j>—</b><i>j</i><b data-cd-h>—</b><i>h</i><b data-cd-m>—</b><i>min</i>
-    </span>
-  </div>
-  <button type="button" class="promo__x" aria-label="Fermer l’annonce">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
-  </button>
-</aside>
-<script>/* Ouvert ici, avant le premier affichage, et non par main.js une fois la page peinte : sinon tout le contenu descend d'un cran au chargement. */(function(){var b=document.getElementById('annonce');if(!b)return;try{if(localStorage.getItem('mj-annonce-fermee')==='1')return}catch(e){}var f=Date.parse(b.getAttribute('data-fin')||'');if(f&&f<Date.now())return;b.hidden=false;var c=b.querySelector('[data-compte]');if(c&&f){var n=Math.floor((f-Date.now())/60000),q=function(k,v){var e=c.querySelector('[data-cd-'+k+']');if(e)e.textContent=v};q('j',Math.floor(n/1440));q('h',Math.floor(n%1440/60));q('m',n%60);c.hidden=false}document.documentElement.style.setProperty('--bandeau-h',b.offsetHeight+'px')})();</script>
+<!-- id="annonce" : aucune offre en cours -->
 <!-- /annonce -->
 
 <header class="nav">
@@ -142,8 +127,8 @@
         <h1 class="display reveal">MJ FORM&nbsp;: l’IA,<br>expliquée à des commerçants.</h1>
         <p class="lead reveal">Des ateliers à Sète et en ligne, en petit groupe, sans jargon. On y apprend à se servir de l’IA dans son activité — pas à en parler.</p>
         <div class="hero__actions reveal">
-          <a href="https://mjformv2.vercel.app" target="_blank" rel="noopener" class="btn btn--glow">Voir les ateliers et les dates <span class="arw" aria-hidden="true">&#8599;</span></a>
-          <a href="https://mjformv2.vercel.app/espace" target="_blank" rel="noopener" class="btn">Espace stagiaire</a>
+          <a href="https://mjform-zeta.vercel.app" target="_blank" rel="noopener" class="btn btn--glow">Voir les ateliers et les dates <span class="arw" aria-hidden="true">&#8599;</span></a>
+          <a href="https://espace-mjform.vercel.app" target="_blank" rel="noopener" class="btn">Espace stagiaire</a>
         </div>
         <p class="mjf-hero__n reveal">MJ FORM a son propre site. Le lien ouvre un nouvel onglet.</p>
       </div>
@@ -206,7 +191,7 @@
         <h2 class="h2" id="mjf-cta">Les dates,<br>les tarifs, l’inscription.</h2>
         <p class="lead">Tout se passe sur le site de MJ FORM. C’est là que le calendrier est tenu à jour.</p>
         <div class="hero__actions appel__btns">
-          <a href="https://mjformv2.vercel.app" target="_blank" rel="noopener" class="btn btn--glow">Aller sur MJ FORM <span class="arw" aria-hidden="true">&#8599;</span></a>
+          <a href="https://mjform-zeta.vercel.app" target="_blank" rel="noopener" class="btn btn--glow">Aller sur MJ FORM <span class="arw" aria-hidden="true">&#8599;</span></a>
           <a href="/contact" class="btn">Nous poser la question</a>
         </div>
       </div>

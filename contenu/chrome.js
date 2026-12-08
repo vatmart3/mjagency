@@ -18,7 +18,11 @@ const { GUIDES } = require('./guides');
 const { ICONES } = require('./icones');
 const { ASSISTANT } = require('./assistant');
 
-const MJFORM = 'https://mjformv2.vercel.app';
+/* Le site de MJ FORM, et son espace stagiaire (une application à part).
+   C'est l'adresse vers laquelle l'espace stagiaire renvoie lui-même
+   (« Le site MJ FORM ») : mjformv2 est une ancienne version. */
+const MJFORM = 'https://mjform-zeta.vercel.app';
+const ESPACE_MJFORM = 'https://espace-mjform.vercel.app';
 const MAIL = 'mjagency.officiel@gmail.com';
 const TEL_AFF = '06 47 57 13 70';
 const TEL_URI = '+33647571370';
@@ -50,7 +54,9 @@ const TEL_URI = '+33647571370';
    remise.
    ========================================================= */
 const OFFRE = {
-  actif:   true,
+  /* Coupée le 8 décembre 2026 à la demande du client. Remettre true
+     (avec une nouvelle date de fin) pour la prochaine offre. */
+  actif:   false,
   /* Fin au 31 décembre à 23 h 59 min 59 s, heure de Paris. Le décalage
      +01:00 est celui de l'heure d'hiver : au 31 décembre la France y
      est toujours, donc la valeur est juste. */
@@ -60,7 +66,10 @@ const OFFRE = {
 };
 
 function annonce() {
-  if (!OFFRE.actif) return '<!-- /annonce -->';
+  /* Sans offre, on garde l'ancre du bloc (id="annonce" dans un
+     commentaire) : build-pages.js s'y accroche pour savoir que le bloc
+     est déjà en place, sinon il le réinsérerait à chaque build. */
+  if (!OFFRE.actif) return '<!-- id="annonce" : aucune offre en cours -->\n<!-- /annonce -->';
   return `<aside class="promo" id="annonce" aria-label="Offre en cours" data-fin="${OFFRE.fin}" hidden>
   <div class="promo__in">
     <span class="promo__i" aria-hidden="true">
@@ -400,4 +409,4 @@ ${PAIEMENTS_MOTS.map(m => `      <li class="pdp__pt">${m}</li>`).join('\n')}
 </footer>`;
 }
 
-module.exports = { nav, annonce, barreMobile, menuMobile, pied, OFFRE, MJFORM, MAIL, TEL_AFF, TEL_URI };
+module.exports = { nav, annonce, barreMobile, menuMobile, pied, OFFRE, MJFORM, ESPACE_MJFORM, MAIL, TEL_AFF, TEL_URI };

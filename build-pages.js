@@ -15,7 +15,7 @@ const G = require('./build-locales.js');
    d'avis réellement montrés — il l'avait déjà fait une fois. */
 const { LIEN_AVIS_GOOGLE, AVIS, MOYENNE, MOYENNE_FR, NOTE_AFFICHABLE, LIBELLE_COMPTE, etoiles } = require('./contenu/avis.js');
 const { REALISATIONS, STATUTS } = require('./contenu/realisations.js');
-const { MJFORM } = require('./contenu/chrome');
+const { MJFORM, ESPACE_MJFORM } = require('./contenu/chrome');
 const { ICONES } = require('./contenu/icones');
 const { ASSISTANT } = require('./contenu/assistant');
 
@@ -1114,7 +1114,7 @@ function pageMjForm() {
         <p class="lead reveal">Des ateliers à Sète et en ligne, en petit groupe, sans jargon. On y apprend à se servir de l’IA dans son activité — pas à en parler.</p>
         <div class="hero__actions reveal">
           <a href="${MJFORM}" target="_blank" rel="noopener" class="btn btn--glow">Voir les ateliers et les dates <span class="arw" aria-hidden="true">&#8599;</span></a>
-          <a href="${MJFORM}/espace" target="_blank" rel="noopener" class="btn">Espace stagiaire</a>
+          <a href="${ESPACE_MJFORM}" target="_blank" rel="noopener" class="btn">Espace stagiaire</a>
         </div>
         <p class="mjf-hero__n reveal">MJ FORM a son propre site. Le lien ouvre un nouvel onglet.</p>
       </div>

@@ -38,6 +38,11 @@
    ========================================================= */
 'use strict';
 
+/* Maison Nacre (site premium de démonstration, institut de beauté) a
+   été retiré : il n'est en ligne nulle part, et cette page dit que tout
+   ce qu'elle montre l'est. Sa capture est prête
+   (assets/img/realisations/nacre.webp) : le remettre ici avec son
+   adresse le jour où il est publié, statut 'demo'. */
 const REALISATIONS = [
   {
     cle: 'couvreur',
@@ -72,21 +77,9 @@ const REALISATIONS = [
     detail: 'Nos ateliers d’IA à Sète',
     statut: 'maison',
     image: '/assets/img/realisations/mjform',
-    alt: 'Page d’accueil du site MJ FORM, ateliers et formations IA à Sète',
+    alt: 'Page d’accueil du site MJ FORM : « Maîtrisez l’IA qui fait gagner du temps à votre commerce », ateliers IA à Sète',
     lien: '/mj-form',
     action: 'Découvrir MJ FORM'
-  },
-  {
-    cle: 'nacre',
-    nom: 'Maison Nacre',
-    genre: 'Site premium',
-    detail: 'Institut de beauté, site de démonstration',
-    statut: 'demo',
-    image: '/assets/img/realisations/nacre',
-    alt: 'Page d’accueil du site Maison Nacre : grand titre « La peau, comme une perle. » et une perle en 3D',
-    /* Pas encore d'adresse publique vérifiée : remettre le lien dès que
-       le site est en ligne, action « Voir le site ». */
-    lien: null
   },
   {
     cle: 'frescy',
