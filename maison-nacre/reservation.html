@@ -3,6 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>
+  /* Servi sous /maison-nacre (sur le site de l'agence, sans barre finale) : les chemins
+     relatifs partent du dossier. Servi à la racine (projet dédié) : rien à faire. */
+  if (/^\/maison-nacre(\/|$)/.test(location.pathname)) { var b = document.createElement('base'); b.href = '/maison-nacre/'; document.head.appendChild(b); }
+</script>
 <title>Réserver — Maison Nacre, prothésiste ongulaire à Sète</title>
 <meta name="description" content="Prenez rendez-vous en ligne chez Maison Nacre, prothésiste ongulaire au centre-ville de Sète : pose gel, capsules américaines, semi-permanent, nail art. Choisissez votre prestation et votre créneau en trois étapes.">
 <meta name="theme-color" content="#F5F0EA">
