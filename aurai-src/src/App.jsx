@@ -4,8 +4,8 @@ import { Menu, X } from 'lucide-react'
 const VIDEO_URL =
   'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260618_174853_aac61aa2-0f3f-4cf1-bc78-7f657dd11164.mp4'
 
-const FEATURES = ['Smart Therapy', 'Real-time Healing', 'Insights into outcomes']
-const NAV_LINKS = ['Story', 'Benefits', 'Connect']
+const FEATURES = ['Thérapie intelligente', 'Soin en temps réel', 'Suivi de vos résultats']
+const NAV_LINKS = ['Notre histoire', 'Bienfaits', 'Contact']
 
 function Logo({ className = '' }) {
   return (
@@ -48,7 +48,7 @@ export default function App() {
 
   const handleSubmit = (e) => {
     e.preventDefault()
-    alert(`Thanks for joining the list! We'll be in touch at ${email}.`)
+    alert(`Merci ! Nous vous écrirons à ${email}.`)
     setEmail('')
   }
 
@@ -78,7 +78,7 @@ export default function App() {
               type="button"
               onClick={() => setMenuOpen((open) => !open)}
               className="ml-4 sm:ml-32 md:ml-64 lg:ml-96 text-white"
-              aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+              aria-label={menuOpen ? 'Fermer le menu' : 'Ouvrir le menu'}
               aria-expanded={menuOpen}
               aria-controls="mobile-menu"
             >
@@ -90,7 +90,7 @@ export default function App() {
             href="#join"
             className="hidden sm:block bg-white text-gray-900 font-medium text-sm px-6 py-3 rounded-full transition-colors hover:bg-white/90"
           >
-            Join the list
+            Rejoindre la liste
           </a>
         </nav>
 
@@ -114,7 +114,7 @@ export default function App() {
               onClick={() => setMenuOpen(false)}
               className="mt-5 block w-full text-center bg-white text-gray-900 font-medium text-sm px-6 py-3 rounded-full"
             >
-              Join the list
+              Rejoindre la liste
             </a>
           </div>
         )}
@@ -126,12 +126,12 @@ export default function App() {
         <div className="flex flex-col sm:flex-1 sm:flex-row sm:items-end pb-4 sm:pb-12 lg:pb-16 sm:mt-auto">
           <div className="flex flex-1 flex-col gap-4 sm:gap-6">
             <h1 className="font-askan text-white text-[2rem] sm:text-[3.5rem] md:text-[4.5rem] lg:text-[5.5rem] leading-[1.05] tracking-tight max-w-[700px]">
-              Your calm is always within.
+              Votre calme est toujours en vous.
             </h1>
 
             <p className="text-white/70 text-xs sm:text-base md:text-lg max-w-[520px] leading-relaxed">
-              Aurai is your always-on wellness companion. Built by leading therapists, it brings you the care and
-              clarity right when you need it.
+              Aurai est votre compagnon bien-être, disponible à tout moment. Conçu par des thérapeutes reconnus, il
+              vous apporte soin et clarté au moment où vous en avez besoin.
             </p>
 
             <form
@@ -140,7 +140,7 @@ export default function App() {
               className="relative w-full max-w-[460px] bg-black/30 backdrop-blur-md rounded-full border border-white/10"
             >
               <label htmlFor="email" className="sr-only">
-                Email address
+                Adresse e-mail
               </label>
               <input
                 id="email"
@@ -148,15 +148,15 @@ export default function App() {
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="Your email address"
+                placeholder="Votre adresse e-mail"
                 autoComplete="email"
-                className="w-full bg-transparent text-white placeholder:text-white/50 px-4 sm:px-6 pr-28 sm:pr-40 py-3 sm:py-4 text-sm rounded-full outline-none"
+                className="w-full bg-transparent text-white placeholder:text-white/50 px-4 sm:px-6 pr-36 sm:pr-48 py-3 sm:py-4 text-sm rounded-full outline-none"
               />
               <button
                 type="submit"
                 className="absolute right-1.5 top-1/2 -translate-y-1/2 bg-white text-gray-900 text-xs sm:text-sm font-medium px-3 sm:px-6 py-2 sm:py-3 rounded-full transition-colors hover:bg-white/90"
               >
-                Join the list
+                Rejoindre la liste
               </button>
             </form>
 
