@@ -1,6 +1,9 @@
 import { useEffect, useRef } from 'react'
 
+// VITE_VIDEO_SRC lets a build point at a bundled copy of the video instead
+// (used for the claude.ai preview, which cannot load remote media).
 const VIDEO_SRC =
+  import.meta.env.VITE_VIDEO_SRC ||
   'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260826_041744_63efcd78-bf7d-4039-99e2-2461e8a61903.mp4'
 
 const SENSITIVITY = 0.8

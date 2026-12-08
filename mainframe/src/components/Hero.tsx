@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react'
 import { useTypewriter } from '../hooks/useTypewriter'
 
-const MESSAGE = 'Glad you stopped in. Good taste tends to find us. Now, what are we building?'
+const MESSAGE = 'Bienvenue. Le bon goût finit toujours par nous trouver. Alors, qu\'est-ce qu\'on construit ?'
 const EMAIL = 'hello@mainframe.co'
-const ACTIONS = ['Pitch us an idea', 'Come work here', 'Send a brief hello', 'See how we operate']
+const ACTIONS = ['Proposer une idée', 'Travailler avec nous', 'Juste dire bonjour', 'Voir notre méthode']
 
 const pillBase =
   'inline-flex items-center justify-center rounded-full text-[13px] sm:text-[15px] px-4 sm:px-5 py-[0.3em] mx-[0.2em] mb-[0.4em] whitespace-nowrap transition-colors duration-200'
@@ -46,12 +46,12 @@ export default function Hero() {
             filter: 'blur(4px)',
           }}
         >
-          Hey there, meet A.R.I.A,
+          Bonjour, voici A.R.I.A,
           <br />
-          Mainframe&apos;s Adaptive Response Interface Agent
+          l&apos;Agent de Réponse Interactive Adaptative de Mainframe
         </div>
 
-        <h1 className="sr-only">Mainframe, a creative agency</h1>
+        <h1 className="sr-only">Mainframe, agence créative</h1>
 
         <p
           className="mb-5 text-white sm:mb-6"
@@ -92,11 +92,11 @@ export default function Hero() {
           <button
             type="button"
             onClick={copyEmail}
-            aria-label={`Copy ${EMAIL} to clipboard`}
+            aria-label={`Copier ${EMAIL} dans le presse-papiers`}
             className={`${pillBase} gap-2 border border-white bg-transparent text-white hover:bg-white hover:text-black sm:gap-3`}
           >
             <span>
-              Reach us: <span className="underline underline-offset-1">{EMAIL}</span>
+              Nous écrire : <span className="underline underline-offset-1">{EMAIL}</span>
             </span>
             <CopyIcon />
           </button>

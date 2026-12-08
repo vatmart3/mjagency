@@ -1,6 +1,6 @@
 import { Fragment, useState } from 'react'
 
-const LINKS = ['Labs', 'Studio', 'Openings', 'Shop']
+const LINKS = ['Labs', 'Studio', 'Recrutement', 'Boutique']
 
 export default function Navbar() {
   const [open, setOpen] = useState(false)
@@ -40,13 +40,13 @@ export default function Navbar() {
           href="#"
           className="hidden text-[23px] text-white underline underline-offset-2 transition-opacity hover:opacity-60 md:inline"
         >
-          Get in touch
+          Nous contacter
         </a>
 
         <button
           type="button"
           onClick={() => setOpen((o) => !o)}
-          aria-label={open ? 'Close menu' : 'Open menu'}
+          aria-label={open ? 'Fermer le menu' : 'Ouvrir le menu'}
           aria-expanded={open}
           aria-controls="mobile-menu"
           className="flex flex-col gap-[5px] p-1 md:hidden"
@@ -92,7 +92,7 @@ export default function Navbar() {
           onClick={close}
           className="text-[32px] font-medium underline underline-offset-2 transition-opacity hover:opacity-60"
         >
-          Get in touch
+          Nous contacter
         </a>
       </div>
     </>
