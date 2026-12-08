@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Wildline — a wildlife series in three episodes</title>
-<meta name="description" content="Wildline: three nights, three animals. Last of the ice, Ghost of the mountain, The long song.">
+<title>Wildline — une série animalière en trois épisodes</title>
+<meta name="description" content="Wildline : trois nuits, trois animaux. La dernière des glaces, Le fantôme de la montagne, Le long chant.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#121213">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -84,21 +84,21 @@ button{font:inherit;color:inherit;background:none;border:0;-webkit-tap-highlight
   .all{padding:1vh 2.4vw}
   .logo{width:5.4vw;height:5.4vw;border-width:.8vw;border-radius:.6vw}
   .mouse{width:3.4vw;height:5.4vw}
-  .legal,.soc{display:none}
+  .legal,.soc,.lg{display:none}
   .play{--pb:14vw;border-width:.45vw}
 }
 </style>
 </head>
 <body>
-<h1 class="sr">Wildline — a wildlife series in three episodes</h1>
+<h1 class="sr">Wildline — une série animalière en trois épisodes</h1>
 
 <main id="app" aria-live="polite"></main>
 
 <button class="ch burger" type="button" aria-label="Menu"><i></i><i></i><i></i></button>
-<a class="ch logo" href="#" aria-label="Wildline, home"></a>
+<a class="ch logo" href="#" aria-label="Wildline, accueil"></a>
 <div class="ch tr">
-  <a class="all" href="#">ALL EPISODES</a>
-  <span>EN</span>
+  <a class="all" href="#"><span class="lg">TOUS LES </span>ÉPISODES</a>
+  <span>FR</span>
   <span class="snd" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
 </div>
 <div class="ch soc">
@@ -106,8 +106,8 @@ button{font:inherit;color:inherit;background:none;border:0;-webkit-tap-highlight
   <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r=".6" fill="currentColor" stroke="none"/></svg></a>
   <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M22.5 7.2a2.8 2.8 0 0 0-2-2C18.8 4.7 12 4.7 12 4.7s-6.8 0-8.5.5a2.8 2.8 0 0 0-2 2A29 29 0 0 0 1 12a29 29 0 0 0 .5 4.8 2.8 2.8 0 0 0 2 2c1.7.5 8.5.5 8.5.5s6.8 0 8.5-.5a2.8 2.8 0 0 0 2-2A29 29 0 0 0 23 12a29 29 0 0 0-.5-4.8zM9.8 15.1V8.9l5.6 3.1z"/></svg></a>
 </div>
-<button class="ch mouse" type="button" aria-label="Next episode"><i></i></button>
-<nav class="ch legal" aria-label="Legal"><a href="#">TERMS &amp; CONDITIONS</a><b>|</b><a href="#">PRIVACY</a><b>|</b><a href="#">COOKIES</a></nav>
+<button class="ch mouse" type="button" aria-label="Épisode suivant"><i></i></button>
+<nav class="ch legal" aria-label="Mentions légales"><a href="#">CONDITIONS GÉNÉRALES</a><b>|</b><a href="#">CONFIDENTIALITÉ</a><b>|</b><a href="#">COOKIES</a></nav>
 
 <div id="cur" aria-hidden="true"><i></i></div>
 <div id="vids" aria-hidden="true"></div>
@@ -121,21 +121,21 @@ const IMG = id => 'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2
 const VID = id => 'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/' + id + '.mp4';
 
 const EPS = [
-  { title: ['Last', 'of the', 'ice'],
-    body: 'In a warming world, the Arctic is changing faster than ever. Follow the last generation of polar bears as they fight for a future on vanishing ice.',
-    cap: ['An Arctic story', 'at the edge of tomorrow'],
+  { title: ['La dernière', 'des', 'glaces'],
+    body: 'Dans un monde qui se réchauffe, l’Arctique change plus vite que jamais. Suivez la dernière génération d’ours polaires, qui se bat pour un avenir sur une glace qui disparaît.',
+    cap: ['Une histoire arctique', 'au bord de demain'],
     color: '#F8806E', hz: .554, r: .119, foot: .581, place: [.496, .276, .347, .347],
     plate: IMG('hf_20261207_085806_4cc260f9-7682-4b72-9290-d930279bda1d'),
     clip: VID('hf_20261207_090924_8b976ac9-755f-4beb-829d-c4e379db11e4'), start: 2 },
-  { title: ['Ghost', 'of the', 'mountain'],
-    body: 'High above the clouds, a solitary predator roams. In the silence of the peaks, survival is a story written in shadows.',
-    cap: ['In the shadow of the peaks,', 'the snow leopard endures.'],
+  { title: ['Le fantôme', 'de la', 'montagne'],
+    body: 'Bien au-dessus des nuages rôde un prédateur solitaire. Dans le silence des sommets, la survie est une histoire qui s’écrit dans l’ombre.',
+    cap: ['Dans l’ombre des sommets,', 'la panthère des neiges tient bon.'],
     color: '#A9C8EE', hz: .549, r: .150, foot: .565, place: [.435, .232, .363, .363],
     plate: IMG('hf_20261207_085908_1d84a715-98b8-4d5b-846e-e151d44ba245'),
     clip: VID('hf_20261207_090854_2e2917bb-9e6f-4d23-b3f6-5a27bd1f13a4'), start: 2 },
-  { title: ['The', 'long', 'song'],
-    body: 'Beneath the surface, a different world moves in rhythm. Follow the whales as they sing across oceans, and discover what connects us all.',
-    cap: ["The humpback's journey", 'at the edge of the deep.'],
+  { title: ['Le', 'long', 'chant'],
+    body: 'Sous la surface, un autre monde avance en cadence. Suivez les baleines qui chantent d’un océan à l’autre, et découvrez ce qui nous relie tous.',
+    cap: ['Le voyage de la baleine à bosse', 'au bord des profondeurs.'],
     color: '#33D2CF', hz: .571, r: .155, foot: .578, place: [.301, .188, .522, .522],
     plate: IMG('hf_20261207_085951_2819795b-59c3-42f5-b411-5c63dcb16db1'),
     clip: VID('hf_20261207_090504_b2565a3d-9cf5-4cd5-97e5-7a1bcea42e39'), start: 0 }
@@ -222,13 +222,13 @@ const vids = document.getElementById('vids');
 EPS.forEach((ep, i) => {
   const s = document.createElement('section');
   s.className = 'slide' + (i === 0 ? ' on' : '');
-  s.setAttribute('aria-roledescription', 'episode');
-  s.setAttribute('aria-label', `Episode ${i + 1} of ${N}: ${ep.title.join(' ')}`);
+  s.setAttribute('aria-roledescription', 'épisode');
+  s.setAttribute('aria-label', `Épisode ${i + 1} sur ${N} : ${ep.title.join(' ')}`);
   s.innerHTML =
     `<div class="in"><canvas></canvas>
       <div class="tx"><h2>${ep.title.join('<br>')}</h2><p>${ep.body}</p></div>
-      <div class="cap"><p>${ep.cap.join('<br>')}</p><div class="cnt" aria-label="Episode ${i + 1} of ${N}"><span>${i + 1}</span><i></i><span>${N}</span></div></div>
-      <button class="play" type="button" aria-label="Play episode ${i + 1}"><span></span></button>
+      <div class="cap"><p>${ep.cap.join('<br>')}</p><div class="cnt" aria-label="Épisode ${i + 1} sur ${N}"><span>${i + 1}</span><i></i><span>${N}</span></div></div>
+      <button class="play" type="button" aria-label="Lire l’épisode ${i + 1}"><span></span></button>
     </div>`;
   app.appendChild(s);
   ep.el = s; ep.in = s.querySelector('.in'); ep.canvas = s.querySelector('canvas');
