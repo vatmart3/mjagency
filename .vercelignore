@@ -1,2 +1,3 @@
 # Projet Vite autonome (React) : il se construit à part, le site statique ne doit pas le servir.
-hero/
+# Ancré à la racine : un simple « hero/ » viserait aussi assets/img/hero/.
+/hero/
