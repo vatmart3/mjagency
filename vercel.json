@@ -52,6 +52,16 @@
       "source": "/c",
       "destination": "/?src=carte-visite",
       "permanent": false
+    },
+    {
+      "source": "/hero",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/hero/:path*",
+      "destination": "/",
+      "permanent": false
     }
   ],
   "headers": [
