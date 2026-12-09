@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sapheira — Saphirs bleus rares</title>
+<meta name="description" content="Sapheira, haute joaillerie : saphirs bleus rares, sertis à la main sur platine. Une bague, de l'écrin à la main.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#020610">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%232f5bd6' d='M12 0C13 7 17 11 24 12C17 13 13 17 12 24C11 17 7 13 0 12C7 11 11 7 12 0Z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://images.higgs.ai">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="image" fetchpriority="high" href="https://images.higgs.ai/?default=1&amp;output=webp&amp;url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261203_071306_db0908c5-9821-4167-acdf-c83d10a63c3b.png&amp;w=1600&amp;q=85">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400..900&amp;display=block">
+<style>
+:root{--dark:#020610;--light:#e9edf5;--ink:#070d1c;--accent:#1e3a8a;--gold:#b89b5e;--s:1}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;background:var(--dark)}
+body{font-family:'Playfair Display',Georgia,serif;font-weight:400;color:#fff;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;touch-action:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+a{color:inherit;text-decoration:none}
+img{display:block;user-select:none;-webkit-user-drag:none}
+
+/* ---------- scène ---------- */
+.stage{position:fixed;inset:0;overflow:hidden}
+.sec{position:absolute;inset:0;overflow:hidden;will-change:transform}
+.sec.dk{background:var(--dark);color:#fff}
+.sec.lt{background:var(--light);color:var(--ink)}
+.frame{position:absolute;left:0;top:0;width:1440px;height:900px;transform-origin:0 0}
+.frame>*{position:absolute}
+.top{position:fixed;inset:0;z-index:5;pointer-events:none;overflow:hidden}
+
+/* ---------- navigation ---------- */
+.nav{position:fixed;left:0;top:0;right:0;height:0;z-index:9}
+.nav>*{position:absolute}
+.logo{left:calc(46px*var(--s));top:calc(46px*var(--s));transform:translateY(-50%);display:flex;align-items:center;gap:.4em;font-size:calc(31px*var(--s));font-weight:700;letter-spacing:-.01em;color:#fff;line-height:1;white-space:nowrap}
+.logo svg{width:.85em;height:.85em;fill:#fff;flex:none}
+.links{left:50%;top:calc(46px*var(--s));transform:translate(-50%,-50%);display:flex;gap:calc(58px*var(--s));font-size:calc(20px*var(--s));letter-spacing:.02em;white-space:nowrap;line-height:1}
+.links a{opacity:.82;transition:opacity .25s}
+.links a:first-child,.links a:hover{opacity:1}
+.icons{right:calc(46px*var(--s));top:calc(46px*var(--s));transform:translateY(-50%);display:flex;gap:calc(12px*var(--s))}
+.icons button{width:calc(40px*var(--s));height:calc(40px*var(--s));border:1px solid rgba(255,255,255,.85);border-radius:50%;display:grid;place-items:center}
+.icons svg{width:46%;height:46%;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round}
+body.mob .logo{left:calc(20px*var(--s));top:calc(32px*var(--s));font-size:calc(21px*var(--s))}
+body.mob .icons{right:calc(20px*var(--s));top:calc(32px*var(--s));gap:calc(8px*var(--s))}
+body.mob .icons button{width:calc(30px*var(--s));height:calc(30px*var(--s))}
+body.mob .links{top:calc(70px*var(--s));font-size:calc(12px*var(--s));gap:calc(16px*var(--s))}
+
+/* ---------- 1 · héros ---------- */
+.ghost{left:0;top:128px;width:100%;text-align:center;font-size:168px;font-weight:900;line-height:1;letter-spacing:-.02em;white-space:nowrap;background:linear-gradient(180deg,#3a74ff 0%,#2350d8 45%,#17307e 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.tag{left:1371px;top:212px;width:12px;display:flex;flex-direction:column;align-items:center;gap:24px}
+.tag i{display:block;width:1px;height:76px;background:rgba(255,255,255,.8)}
+.tag span{writing-mode:vertical-rl;font-size:13px;text-transform:uppercase;letter-spacing:.34em;color:rgba(255,255,255,.85);white-space:nowrap;line-height:1}
+.down{left:57px;top:551px;width:64px;height:64px;border:1px solid rgba(255,255,255,.85);border-radius:50%;display:grid;place-items:center}
+.down svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.cart{left:622px;top:750px;width:196px;height:53px;border:1px solid rgba(255,255,255,.8);border-radius:27px;font-size:19px;display:grid;place-items:center;white-space:nowrap;transition:background-color .3s,color .3s}
+.cart:hover{background:#fff;color:var(--dark)}
+body.mob .ghost{top:258px;font-size:64px}
+body.mob .tag{left:366px;top:300px;gap:14px}
+body.mob .tag i{height:46px}
+body.mob .tag span{font-size:10px;letter-spacing:.28em}
+body.mob .down{left:20px;top:560px;width:46px;height:46px}
+body.mob .down svg{width:17px;height:17px}
+body.mob .cart{left:117px;top:700px;width:156px;height:46px;font-size:16px}
+
+/* bague du héros (couche supérieure) */
+.ring1{left:0;top:0;width:1000px;height:1000px;transform-origin:0 0}
+.ring1 .in{position:absolute;inset:0}
+.ring1 .in>*{position:absolute}
+.glow{left:49.5%;top:39%;width:78%;height:78%;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(46,104,255,.9) 0%,rgba(37,99,235,.45) 45%,rgba(30,64,175,.12) 72%,transparent 100%);filter:blur(6px)}
+.refl{left:0;top:0;width:100%;height:100%;transform:translateY(30%) scaleY(-.55);opacity:.32;filter:blur(1.5px);-webkit-mask-image:linear-gradient(0deg,#000 0%,transparent 34%);mask-image:linear-gradient(0deg,#000 0%,transparent 34%)}
+.ring1 .main{left:0;top:0;width:100%;height:100%}
+
+/* ---------- 2 · écrin ---------- */
+.list{left:57px;top:196px;font-size:17px;color:var(--ink)}
+.list li{display:flex;align-items:center;gap:16px;height:58px}
+.list li span{width:200px;white-space:nowrap}
+.list li i{display:block;width:73px;height:1px;background:rgba(7,13,28,.55)}
+.list ul{margin:0;padding:0;list-style:none}
+.box,.lip{left:108px;top:24px;width:888px;height:888px}
+.lip{clip-path:inset(57.6% 0 0 0)}
+.hl{left:858px;top:168px;margin:0;font-size:110px;font-weight:900;line-height:.86;letter-spacing:-.018em;transform:scaleY(1.18);transform-origin:0 0;white-space:nowrap}
+.hl span{display:block}
+.hl b{font-weight:900}
+body.mob .list{left:22px;top:404px;font-size:12px}
+body.mob .list li{height:32px}
+body.mob .list li i{display:none}
+body.mob .hl{left:22px;top:74px;font-size:60px}
+
+/* ---------- 3 · cartes ---------- */
+.card{background:#00030e;border:1px solid rgba(255,255,255,.2);border-radius:24px;overflow:hidden}
+.card .ph{position:absolute;left:0;top:0;background-size:200% 200%;background-repeat:no-repeat;-webkit-mask-image:radial-gradient(closest-side,#000 70%,transparent 100%);mask-image:radial-gradient(closest-side,#000 70%,transparent 100%)}
+.card .tt{position:absolute;left:0;right:0;top:62px;text-align:center}
+.card h3{margin:0;font-size:56px;font-weight:700;letter-spacing:-.01em;line-height:1}
+.card p{margin:22px 0 0;font-size:11px;text-transform:uppercase;letter-spacing:.5em;color:rgba(255,255,255,.85);line-height:1}
+.card.r{cursor:pointer;outline:none}
+.card.r:focus-visible{box-shadow:0 0 0 2px #3a74ff}
+body.mob .card .tt{top:40px}
+body.mob .card h3{font-size:36px}
+body.mob .card p{margin-top:12px;font-size:10px;letter-spacing:.36em}
+
+/* ---------- 4 · main ---------- */
+.hand{left:0;top:0;transform-origin:0 0}
+.hand img{position:absolute;left:0;top:0;width:100%;height:100%}
+.copy{left:820px;top:288px;width:420px;color:var(--ink)}
+.copy>*{will-change:transform,opacity}
+.copy h2{margin:0;font-size:72px;font-weight:700;letter-spacing:-.015em;line-height:1}
+.copy p{margin:26px 0 0;font-size:17px;line-height:1.62;color:#4d5568}
+.buy{display:grid;place-items:center;margin-top:34px;width:161px;height:50px;border-radius:25px;background:var(--gold);color:#fff;font-size:17px;transition:filter .3s}
+.buy:hover{filter:brightness(1.08)}
+.rule{left:820px;top:760px;width:438px;height:1px;background:var(--ink)}
+body.mob .copy{left:22px;top:58px;width:346px}
+body.mob .copy h2{font-size:46px}
+body.mob .copy p{margin-top:14px;font-size:14px;line-height:1.55}
+body.mob .buy{margin-top:18px;width:130px;height:42px;font-size:15px}
+body.mob .rule{left:22px;top:356px;width:160px}
+
+/* avant l'intro */
+body.pre .nav,body.pre .tag,body.pre .down,body.pre .cart,body.pre .ring1 .in,body.pre .ghost{opacity:0}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
+</style>
+</head>
+<body class="pre">
+
+<div class="stage" id="stage">
+
+  <!-- 1 · Héros -->
+  <section class="sec dk" id="s0" aria-label="Accueil">
+    <div class="frame">
+      <div class="ghost" id="ghost" aria-hidden="true">Saphirs</div>
+      <div class="tag" id="tag"><i></i><span>Saphirs bleus rares, pour vous</span></div>
+      <button class="down" id="down" type="button" aria-label="Découvrir la suite">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M5.5 14.5 12 21l6.5-6.5"/></svg>
+      </button>
+      <a class="cart" id="cart" href="#">Ajouter au panier</a>
+    </div>
+  </section>
+
+  <!-- 2 · Écrin + titre -->
+  <section class="sec lt" id="s1" aria-label="L'écrin">
+    <div class="frame">
+      <nav class="list" id="list" aria-label="Collections">
+        <ul>
+          <li><span>Pendentifs saphir.</span><i></i></li>
+          <li><span>Solitaires ovales.</span><i></i></li>
+          <li><span>Bagues de fiançailles.</span><i></i></li>
+          <li><span>Bracelet rivière.</span><i></i></li>
+          <li><span>Puces halo diamant.</span><i></i></li>
+          <li><span>Pendentif halo.</span><i></i></li>
+          <li><span>Alliances.</span><i></i></li>
+          <li><span>Salons privés.</span><i></i></li>
+          <li><span>Coffrets cadeaux.</span><i></i></li>
+        </ul>
+      </nav>
+      <img class="box" id="box" data-img="box" alt="Écrin rond en velours bleu nuit, la bague au saphir posée dans sa fente">
+      <h1 class="hl" id="hl" aria-label="Brillance en bleu pour vous.">
+        <span data-c="ink">BRILL</span>
+        <span data-c="ink">ANCE</span>
+        <span data-c="accent">EN B</span>
+        <span><b data-c="accent">LEU</b><b data-c="ink"> POUR</b></span>
+        <span data-c="ink">VOUS.</span>
+      </h1>
+    </div>
+  </section>
+
+  <!-- 3 · Deux cartes produit -->
+  <section class="sec dk" id="s2" aria-label="Les bagues">
+    <div class="frame">
+      <article class="card l" id="cardL">
+        <div class="ph" id="phL" role="img" aria-label="Bague Royale, saphir entouré d'un halo de diamants, sur verre noir"></div>
+        <div class="tt"><h3>Royale</h3><p>Serti halo</p></div>
+      </article>
+      <article class="card r" id="cardR" role="button" tabindex="0" aria-label="Ouvrir la bague Taille ovale">
+        <div class="ph" id="phR" role="img" aria-label="Solitaire au saphir ovale, sur verre noir"></div>
+        <div class="tt" id="ttR"><h3>Taille ovale</h3><p>Serti ovale</p></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 4 · La bague à la main -->
+  <section class="sec lt" id="s3" aria-label="Sapheira">
+    <div class="frame">
+      <div class="hand" id="hand">
+        <img data-img="handBare" alt="">
+        <img data-img="hand" id="handRing" alt="Main levée portant la bague au saphir à l'annulaire" style="opacity:0">
+      </div>
+      <div class="copy" id="copy">
+        <h2>Sapheira</h2>
+        <p>Un bleu rare. Un dessin intemporel. Sapheira réunit des pierres d'exception et un savoir-faire de maître pour créer une haute joaillerie à la mesure des plus beaux moments de la vie, sertie à la main sur platine et faite pour durer toujours.</p>
+        <a class="buy" href="#">Acheter</a>
+      </div>
+      <div class="rule" id="rule"></div>
+    </div>
+  </section>
+</div>
+
+<!-- Couche supérieure : ce qui voyage d'une section à l'autre -->
+<div class="top" aria-hidden="true">
+  <div class="frame">
+    <div class="ring1" id="ring1">
+      <div class="in" id="ring1in">
+        <div class="glow" id="glow"></div>
+        <img class="refl" id="refl" data-img="ring" alt="">
+        <img class="main" data-img="ring" alt="">
+      </div>
+    </div>
+    <img class="lip" id="lip" data-img="box" alt="">
+    <img class="ring2" id="ring2" data-img="oval" alt="" style="left:0;top:0;width:1000px;height:1000px;transform-origin:0 0;opacity:0">
+  </div>
+</div>
+
+<header class="nav" id="nav">
+  <a class="logo" href="#" aria-label="Sapheira, accueil">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1l3 5-3 5-3-5zM12 13l3 5-3 5-3-5zM1 12l5-3 5 3-5 3zM13 12l5-3 5 3-5 3z"/></svg>
+    <span>Sapheira</span>
+  </a>
+  <nav class="links" aria-label="Navigation principale">
+    <a href="#">Accueil</a>
+    <a href="#">Pierres</a>
+    <a href="#">Journal</a>
+    <a href="#">La Maison</a>
+    <a href="#">Entretien</a>
+  </nav>
+  <div class="icons">
+    <button type="button" aria-label="Rechercher"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.2 16.2 20 20"/></svg></button>
+    <button type="button" aria-label="Mon compte"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/></svg></button>
+  </div>
+</header>
+
+<script>
+(() => {
+'use strict';
+
+/* ---------- images : toujours via le proxy Higgsfield, en WebP ---------- */
+const CDN = 'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/';
+const RAW = {
+  ring:     ['hf_20261203_071306_db0908c5-9821-4167-acdf-c83d10a63c3b.png', 1600],
+  box:      ['hf_20261203_071309_48ab428b-3416-4c44-b14b-0cf58fcfcc3c.png', 1200],
+  oval:     ['hf_20261203_071344_adcfb36a-362a-4055-8277-1497721376cd.png', 1600],
+  hand:     ['hf_20261203_071347_bbfb938c-c447-4a02-9eb5-1a5c3faf6864.png', 1360],
+  handBare: ['hf_20261203_072005_b65b9504-1e43-4aca-8734-403785619939.png', 1360],
+  cards:    ['hf_20261203_071159_67ccb5a0-ad81-4e9b-a597-00b76afd2120.png', 2048]
+};
+const P = k => 'https://images.higgs.ai/?default=1&output=webp&url=' +
+  encodeURIComponent(CDN + RAW[k][0]) + '&w=' + RAW[k][1] + '&q=85';
+
+const $ = id => document.getElementById(id);
+const imgs = [...document.querySelectorAll('img[data-img]')];
+imgs.forEach(i => { i.decoding = 'async'; i.draggable = false; i.src = P(i.dataset.img); });
+$('phL').style.backgroundImage = $('phR').style.backgroundImage = `url("${P('cards')}")`;
+$('phL').style.backgroundPosition = '0 0';
+$('phR').style.backgroundPosition = '100% 0';
+
+/* ---------- outils ---------- */
+const cl = v => v < 0 ? 0 : v > 1 ? 1 : v;
+const sub = (u, a, b) => cl((u - a) / (b - a));
+const cubic = t => 1 - Math.pow(1 - t, 3);
+const quad = t => 1 - (1 - t) * (1 - t);
+const expo = t => t >= 1 ? 1 : 1 - Math.pow(2, -10 * t);
+const inout = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+const lerp = (a, b, t) => a + (b - a) * t;
+const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+const GREY = hex('#b9c0cf'), COL = { ink: hex('#070d1c'), accent: hex('#1e3a8a') };
+const mix = (a, b, t) => `rgb(${a.map((v, i) => Math.round(lerp(v, b[i], t))).join(',')})`;
+
+/* ---------- géométrie mesurée des images ---------- */
+const G = {
+  ring: { sx: 1013, sy: 800, rw: 1772 },            // bague du héros (2048²)
+  box:  { sx: 1020, sy: 1059, rw: 721 },            // bague posée dans l'écrin (2048²)
+  oval: { sx: 1026, sy: 998, rw: 1732, st: 657 },   // bague découpée (2048²)
+  hand: { sx: 858, sy: 783, st: 82, bx: 602, w: 1360, h: 2048 },
+  // planche de cartes : centre réel de la pierre dans chaque case de 1024
+  halo: { sx: 511, sy: 516 }, ovalCell: { sx: 509, sy: 520, rw: 676 }
+};
+
+/* ---------- mises en page (px du cadre) ---------- */
+const LD = {
+  W: 1440, H: 900,
+  hero: { x: 718, y: 470, w: 809 },
+  box: { x: 108, y: 24, w: 888 },
+  cardL: { x: 58, y: 40, w: 649, h: 820 },
+  cardR: { x: 734, y: 40, w: 647, h: 820 },
+  open: { x: 720, y: 470, w: 1000 },
+  hand: { x: -20, y: -40, h: 1010, drop: 360 }
+};
+const LM = {
+  W: 390, H: 844,
+  hero: { x: 192, y: 420, w: 347 },
+  box: { x: 121, y: 377, w: 340 },
+  cardL: { x: 16, y: 24, w: 358, h: 392 },
+  cardR: { x: 16, y: 428, w: 358, h: 392 },
+  open: { x: 195, y: 440, w: 430 },
+  hand: { x: -10, y: 360, h: 560, drop: 260 }
+};
+
+/* ---------- éléments ---------- */
+const body = document.body, root = document.documentElement;
+const secs = [0, 1, 2, 3].map(i => $('s' + i));
+const frames = [...document.querySelectorAll('.frame')];
+const nav = $('nav'), ring1 = $('ring1'), ring1in = $('ring1in'), glow = $('glow'), refl = $('refl');
+const lip = $('lip'), box = $('box'), ring2 = $('ring2');
+const hlLines = [...$('hl').children];
+const hlParts = hlLines.map(l => l.dataset.c ? [l] : [...l.children]);
+const listItems = [...$('list').querySelectorAll('li')];
+const cardL = $('cardL'), cardR = $('cardR'), phL = $('phL'), phR = $('phR'), ttR = $('ttR');
+const ttL = cardL.querySelector('.tt');
+const hand = $('hand'), handRing = $('handRing');
+const copyEls = [...$('copy').children, $('rule')];
+const COPY_AT = [.80, .83, .86, .88];
+
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const DUR = [1.9, .75, .5, 3.45];
+
+let vw, vh, W, H, s, ox, oy, L, mob;
+let pos = 0, ready = false, animating = false, stepStartT = -1e9, queued = 0, qTimer = 0;
+
+function place(el, x, y, w, h) {
+  el.style.left = x + 'px'; el.style.top = y + 'px';
+  el.style.width = w + 'px'; if (h != null) el.style.height = h + 'px';
+}
+
+function layout() {
+  vw = innerWidth; vh = innerHeight;
+  mob = vw < 820 || vw < vh * .9;
+  body.classList.toggle('mob', mob);
+  L = mob ? LM : LD; W = L.W; H = L.H;
+  s = Math.min(vw / W, vh / H);
+  ox = (vw - W * s) / 2; oy = (vh - H * s) / 2;
+  root.style.setProperty('--s', s);
+  frames.forEach(f => {
+    f.style.width = W + 'px'; f.style.height = H + 'px';
+    f.style.transform = `translate(${ox}px,${oy}px) scale(${s})`;
+  });
+  place(box, L.box.x, L.box.y, L.box.w, L.box.w);
+  place(cardL, L.cardL.x, L.cardL.y, L.cardL.w, L.cardL.h);
+  // photo de la carte de gauche : la pierre au centre, à 60 % de la hauteur
+  const c = L.cardL;
+  place(phL, c.w / 2 - G.halo.sx / 1024 * c.w, .6 * c.h - G.halo.sy / 1024 * c.w, c.w, c.w);
+  render(pos);
+}
+
+/* ---------- le rendu : tout découle de pos ---------- */
+function render(p) {
+  const uA = cl(p), uB = cl(p - 1), uC = cl(p - 2), uD = cl(p - 3);
+  const a = cubic(sub(uA, 0, .63)), b = cubic(uB), c = expo(uC), d = quad(sub(uD, 0, .52));
+  const Y = [-vh * a, vh * (1 - a) - vh * b, vh * (1 - b) - vh * d, vh * (1 - d)];
+  secs.forEach((el, i) => {
+    el.style.transform = `translate3d(0,${Y[i]}px,0)`;
+    el.style.visibility = Math.abs(Y[i]) >= vh - .5 ? 'hidden' : 'visible';
+  });
+  const F = Y.map(y => y / s);   // décalages en px du cadre
+
+  /* nav */
+  let navOp;
+  if (p <= 1) navOp = 1 - sub(uA, 0, .25);
+  else if (p <= 2) navOp = 0;
+  else if (p <= 3) navOp = c;
+  else navOp = 1 - sub(uD, 0, .2);
+  nav.style.opacity = navOp;
+  nav.style.pointerEvents = navOp > .5 ? '' : 'none';
+  nav.style.visibility = navOp > 0 ? 'visible' : 'hidden';
+
+  /* A · bague 1 : du héros à l'écrin */
+  const r = cubic(sub(uA, .03, .66));
+  const bx = L.box.x, by = L.box.y + F[1], bw = L.box.w;
+  const seatX = bx + G.box.sx / 2048 * bw, seatY = by + G.box.sy / 2048 * bw;
+  const seatW = (G.box.rw / 2048 * bw) / (G.ring.rw / 2048);
+  const rx = lerp(L.hero.x, seatX, r), ry = lerp(L.hero.y, seatY, r), rw = lerp(L.hero.w, seatW, r);
+  ring1.style.transform = `translate(${rx - G.ring.sx / 2048 * rw}px,${ry - G.ring.sy / 2048 * rw}px) scale(${rw / 1000})`;
+  ring1.style.visibility = p < 2 ? 'visible' : 'hidden';
+  glow.style.opacity = lerp(1, .5, r);
+  refl.style.opacity = .32 * (1 - sub(r, 0, 1 / 3));
+
+  /* rebord avant de l'écrin */
+  place(lip, bx, by, bw, bw);
+  lip.style.opacity = sub(r, .8, .97);
+  lip.style.visibility = p < 2 ? 'visible' : 'hidden';
+
+  /* titre : gris, puis couleur ligne par ligne */
+  hlLines.forEach((line, i) => {
+    line.style.opacity = sub(uA, .6, .63);
+    const t = sub(uA, .6 + .06 * i, .76 + .06 * i);
+    hlParts[i].forEach(el => { el.style.color = mix(GREY, COL[el.dataset.c], t); });
+  });
+  listItems.forEach((li, i) => {
+    const k = cubic(sub(uA, .66 + .02 * i, .84 + .02 * i));
+    li.style.opacity = k;
+    li.style.transform = `translateY(${14 * (1 - k)}px)`;
+  });
+
+  /* C · ouverture de la carte Taille ovale */
+  const cL = L.cardL, cR = L.cardR;
+  cardL.style.transform = `translateX(${-(cL.x + cL.w + 40) * c}px)`;
+  cardL.style.opacity = 1 - c;
+  const fx = lerp(cR.x, -ox / s, c), fy = lerp(cR.y, -oy / s, c);
+  const fw = lerp(cR.w, vw / s, c), fh = lerp(cR.h, vh / s, c);
+  place(cardR, fx, fy, fw, fh);
+  cardR.style.borderRadius = 24 * (1 - c) + 'px';
+  cardR.style.borderColor = `rgba(255,255,255,${.2 * (1 - c)})`;
+  const tOp = 1 - cl(1.6 * c);
+  ttR.style.opacity = tOp;
+  const pw = lerp(cR.w, L.open.w, c);
+  const psx = lerp(cR.x + cR.w / 2, L.open.x, c), psy = lerp(cR.y + .6 * cR.h, L.open.y, c);
+  place(phR, psx - fx - G.ovalCell.sx / 1024 * pw, psy - fy - G.ovalCell.sy / 1024 * pw, pw, pw);
+  phR.style.opacity = 1 - sub(uD, 0, .03);
+
+  /* D · la main monte, la bague s'y pose */
+  const H4 = L.hand, hs = H4.h / G.hand.h;
+  const rise = cubic(sub(uD, .06, .5)), e = inout(sub(uD, .64, .86));
+  const k = lerp(.8, 1, e);
+  const ax = lerp(W / 2, H4.x + G.hand.bx * hs, e);
+  const ay = H4.y + H4.h + H4.drop * (1 - rise);
+  const hl = ax - G.hand.bx * hs * k, ht = ay - H4.h * k;
+  hand.style.transform = `translate(${hl}px,${ht}px)`;
+  hand.style.width = G.hand.w * hs * k + 'px';
+  hand.style.height = H4.h * k + 'px';
+  const land = sub(uD, .5, .56);
+  handRing.style.opacity = land;
+
+  const t = cubic(sub(uD, 0, .52));
+  const sx0 = L.open.x, sy0 = L.open.y + F[2];
+  const w0 = (G.ovalCell.rw / 1024 * L.open.w) / (G.oval.rw / 2048);
+  const hsx = hl + G.hand.sx * hs * k, hsy = ht + G.hand.sy * hs * k + F[3];
+  const w1 = (G.hand.st * hs * k) / (G.oval.st / 2048);
+  const r2x = lerp(sx0, hsx, t), r2y = lerp(sy0, hsy, t), r2w = lerp(w0, w1, t);
+  ring2.style.transform = `translate(${r2x - G.oval.sx / 2048 * r2w}px,${r2y - G.oval.sy / 2048 * r2w}px) scale(${r2w / 1000})`;
+  ring2.style.opacity = Math.min(sub(uD, 0, .025), 1 - land);
+  ring2.style.visibility = p > 3 ? 'visible' : 'hidden';
+
+  copyEls.forEach((el, i) => {
+    const q = cubic(sub(uD, COPY_AT[i], COPY_AT[i] + .12));
+    el.style.opacity = q;
+    el.style.transform = `translateY(${24 * (1 - q)}px)`;
+  });
+}
+
+/* ---------- les étapes ---------- */
+function go(dir) {
+  const from = Math.round(pos), to = from + dir;
+  if (to < 0 || to > 4) return false;
+  stepStartT = performance.now();
+  if (reduced) { pos = to; render(pos); afterStep(); return true; }
+  const dur = DUR[Math.min(from, to)] * 1000, t0 = stepStartT;
+  animating = true;
+  const frame = now => {
+    const q = cl((now - t0) / dur);
+    pos = from + (to - from) * q;
+    render(pos);
+    if (q < 1) requestAnimationFrame(frame);
+    else { pos = to; animating = false; afterStep(); }
+  };
+  requestAnimationFrame(frame);
+  return true;
+}
+function afterStep() {
+  if (!queued || animating) return;
+  clearTimeout(qTimer);
+  qTimer = setTimeout(() => {
+    if (animating || !queued) return;
+    const dir = queued; queued = 0;
+    go(dir);
+  }, Math.max(0, stepStartT + 1100 - performance.now()));
+}
+function request(dir) {
+  if (!ready || !dir) return;
+  if (animating || performance.now() - stepStartT < 1100) { queued = dir; afterStep(); return; }
+  queued = 0;
+  go(dir);
+}
+
+/* molette : un pas par geste */
+let armed = true, lastWheelT = -1e9, lastDelta = 0;
+addEventListener('wheel', e => {
+  e.preventDefault();
+  if (!ready) return;
+  const dy = e.deltaMode === 1 ? e.deltaY * 16 : e.deltaMode === 2 ? e.deltaY * vh : e.deltaY;
+  const now = performance.now(), ad = Math.abs(dy);
+  if (now - lastWheelT > 300) armed = true;
+  else if (!armed && ad >= 20 && ad > 1.8 * Math.abs(lastDelta) && now - stepStartT >= 600) armed = true;
+  lastWheelT = now; lastDelta = dy;
+  if (armed && ad > 4) { armed = false; request(Math.sign(dy)); }
+}, { passive: false });
+
+/* tactile */
+let ty = null;
+addEventListener('touchstart', e => { ty = e.touches[0].clientY; }, { passive: true });
+addEventListener('touchmove', e => { e.preventDefault(); }, { passive: false });
+addEventListener('touchend', e => {
+  if (ty == null) return;
+  const dy = ty - e.changedTouches[0].clientY; ty = null;
+  if (Math.abs(dy) > 40) request(dy > 0 ? 1 : -1);
+}, { passive: true });
+
+/* clavier */
+addEventListener('keydown', e => {
+  const k = e.key;
+  if (k === 'ArrowDown' || k === 'PageDown' || k === ' ' || k === 'Spacebar') { e.preventDefault(); request(1); }
+  else if (k === 'ArrowUp' || k === 'PageUp') { e.preventDefault(); request(-1); }
+});
+
+/* boutons */
+$('down').addEventListener('click', () => { if (pos === 0) request(1); });
+const openCard = () => { if (pos === 2 && !animating) request(1); };
+cardR.addEventListener('click', openCard);
+cardR.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); openCard(); } });
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href="#"]');
+  if (a) e.preventDefault();
+});
+
+addEventListener('resize', layout);
+layout();
+
+/* ---------- intro au chargement ---------- */
+const decodeAll = () => Promise.all([
+  document.fonts ? document.fonts.ready : Promise.resolve(),
+  ...imgs.map(i => i.decode ? i.decode().catch(() => {}) : Promise.resolve()),
+  new Promise(res => { const im = new Image(); im.onload = im.onerror = res; im.src = P('cards'); })
+]);
+const waitAssets = Promise.race([decodeAll(), new Promise(res => setTimeout(res, 4000))]);
+
+waitAssets.then(() => {
+  if (reduced || !Element.prototype.animate) {
+    body.classList.remove('pre'); ready = true; return;
+  }
+  const OUT = 'ease-out', EXPO = 'cubic-bezier(.33,1,.68,1)';
+  const A = (el, kf, duration, delay, easing) => el.animate(kf, { duration, delay, easing, fill: 'both' });
+  const anims = [
+    A(nav,          [{ opacity: 0 }, { opacity: 1 }], 320, 60, OUT),
+    A($('tag'),     [{ opacity: 0 }, { opacity: 1 }], 320, 100, OUT),
+    A($('down'),    [{ opacity: 0 }, { opacity: 1 }], 320, 140, OUT),
+    A($('cart'),    [{ opacity: 0 }, { opacity: 1 }], 320, 180, OUT),
+    A(ring1in,      [{ opacity: 0 }, { opacity: 1 }], 170, 450, 'linear'),
+    A(ring1in,      [{ transform: 'translateY(8.5%)', filter: 'brightness(.6)' },
+                     { transform: 'translateY(0)', filter: 'brightness(1)' }], 620, 600, EXPO),
+    A(glow,         [{ opacity: 0, transform: 'translate(-50%,-50%) scale(.85)' },
+                     { opacity: 1, transform: 'translate(-50%,-50%) scale(1)' }], 780, 450, EXPO),
+    A($('ghost'),   [{ opacity: 0 }, { opacity: 1 }], 600, 550, OUT)
+  ];
+  body.classList.remove('pre');
+  let done = false;
+  const finish = () => {
+    if (done) return; done = true;
+    anims.forEach(an => {
+      try { an.finish(); } catch (_) {}
+      try { an.commitStyles(); } catch (_) {}
+      an.cancel();
+    });
+    // l'opacité du halo et de la nav reste pilotée par render()
+    render(pos);
+    ready = true;
+  };
+  Promise.all(anims.map(an => an.finished)).then(finish, finish);
+  setTimeout(finish, 2500);
+});
+})();
+</script>
+</body>
+</html>
