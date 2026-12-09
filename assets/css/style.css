@@ -7853,58 +7853,104 @@ body.p-home .nav{transition:transform .4s cubic-bezier(.2,.8,.2,1),background-co
 @media (min-width:901px){.hp__bas.container{padding-right:clamp(190px,14vw,220px)}}
 
 /* =========================================================
-   RÉALISATIONS : L'ANNEAU 3D
-   --w largeur d'une carte, --r rayon de l'anneau. Pour dix cartes,
-   un rayon de 1,8 fois la largeur laisse un léger jour entre elles.
-   L'anneau est reculé de son rayon : la carte de face garde sa taille.
+   /work · LES RÉALISATIONS EN CARTES QUI S'EMPILENT
+
+   Fond : le dégradé des bleus de la maison. Chaque projet est une
+   carte blanche collante, décalée de --pas sous la précédente : la
+   suivante vient s'y poser. main.js écrit --p (0 → 1) sur la carte
+   recouverte, qui recule (scale) et s'assombrit (voile en opacity).
+   Pas de valeur entre accolades dans les commentaires : le minifieur
+   compte les accolades.
    ========================================================= */
-.pf3{position:relative;overflow:hidden;color:#FFFFFF;padding-block:var(--sec);
+.pfs{
+  position:relative;color:#FFFFFF;padding-block:clamp(120px,14vw,168px) var(--sec);
   background:
-    radial-gradient(90% 70% at 85% 0%,rgba(90,169,245,.55) 0%,rgba(90,169,245,0) 60%),
-    radial-gradient(70% 60% at 0% 100%,rgba(0,36,79,.65) 0%,rgba(0,36,79,0) 70%),
-    linear-gradient(160deg,#00244F 0%,#004C9E 40%,#0071E3 78%,#3D96EE 100%)}
-.pf3__h{text-align:center;display:flex;flex-direction:column;align-items:center;gap:var(--s2)}
-.pf3__h .eyebrow{color:#CFE4FB}
-.pf3__h .h2,.pf3__h .display{color:#FFFFFF;margin:0}
-.pf3__h .lead{color:rgba(255,255,255,.86);max-width:60ch;margin:0}
-.pf3__scene{--w:clamp(250px,34vw,520px);--r:calc(var(--w) * 1.8);position:relative;height:calc(var(--w) * .625 + 160px);margin-top:clamp(24px,4vw,48px);display:grid;place-items:center;perspective:2200px;perspective-origin:50% 35%}
-.pf3__incl{transform-style:preserve-3d;transform:rotateZ(-8deg) rotateX(9deg)}
-.pf3__anneau{list-style:none;margin:0;padding:0;position:relative;width:var(--w);height:calc(var(--w) * .625);transform-style:preserve-3d;transform:translateZ(calc(var(--r) * -1));animation:pf3-tour 80s linear infinite}
-@keyframes pf3-tour{
-  from{transform:translateZ(calc(var(--r) * -1)) rotateY(0deg)}
-  to{transform:translateZ(calc(var(--r) * -1)) rotateY(360deg)}
+    radial-gradient(90% 60% at 85% 0%,rgba(90,169,245,.55) 0%,rgba(90,169,245,0) 60%),
+    radial-gradient(70% 50% at 0% 100%,rgba(0,36,79,.6) 0%,rgba(0,36,79,0) 70%),
+    linear-gradient(170deg,#00244F 0%,#004C9E 38%,#0071E3 80%,#3D96EE 100%);
 }
-.pf3__c{position:absolute;inset:0;transform:rotateY(calc(var(--i) * -360deg / var(--n))) translateZ(var(--r));-webkit-backface-visibility:hidden;backface-visibility:hidden}
-.pf3__a{display:block;color:#FFFFFF;text-decoration:none}
-.pf3__c .pf__v{border-radius:16px;border:1px solid rgba(255,255,255,.22);box-shadow:0 40px 70px -40px rgba(0,16,40,.9)}
-.pf3__l{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-top:14px;font-size:14px;line-height:1.35}
-.pf3__l b{font-size:16px;font-weight:700}
-.pf3__l span{color:rgba(255,255,255,.78)}
-a.pf3__a:focus-visible{outline:none}
-a.pf3__a:focus-visible .pf__v{outline:3px solid #FFFFFF;outline-offset:3px}
-.pf3__scene:hover .pf3__anneau,.pf3__scene:focus-within .pf3__anneau,
-.pf3--pause .pf3__anneau,.pf3--hors .pf3__anneau{animation-play-state:paused}
-.pf3__b{display:flex;justify-content:center;align-items:center;gap:24px;flex-wrap:wrap;margin-top:8px}
-.pf3__pause{appearance:none;display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.08);color:#FFFFFF;font:600 14px/1 var(--titre);cursor:pointer;transition:background-color .2s}
-.pf3__pause:hover{background:rgba(255,255,255,.16)}
-.pf3__pause:focus-visible{outline:3px solid #FFFFFF;outline-offset:2px}
-.pf3__tout{color:#FFFFFF;font-weight:600;text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(255,255,255,.5)}
-.pf3__tout:hover{text-decoration-color:#FFFFFF}
-@media (max-width:700px){
-  .pf3__scene{--w:72vw;--r:calc(var(--w) * 1.8);perspective:1300px;height:calc(var(--w) * .625 + 120px)}
-  .pf3__incl{transform:rotateZ(-6deg) rotateX(7deg)}
+.pfs__h{text-align:center;display:flex;flex-direction:column;align-items:center;gap:var(--s2);margin-bottom:clamp(40px,6vw,72px)}
+.pfs__h .eyebrow{color:#CFE4FB}
+.pfs__h .display{color:#FFFFFF;margin:0}
+.pfs__h .lead{color:rgba(255,255,255,.86);max-width:56ch;margin:0}
+
+.pfs__l{--haut:88px;--pas:18px;list-style:none;margin:0 auto;padding-top:0;padding-bottom:0;max-width:1200px}
+.pfs__i{position:sticky;top:calc(var(--haut) + var(--k) * var(--pas));margin-bottom:clamp(40px,8vh,80px)}
+.pfs__i:last-child{margin-bottom:0}
+.pfs__c{
+  --p:0;position:relative;overflow:hidden;
+  display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center;
+  gap:clamp(24px,4vw,56px);
+  min-height:min(560px,calc(100vh - 140px));
+  padding:clamp(22px,3.6vw,48px);border-radius:32px;
+  background:#FFFFFF;color:#1D1D1F;
+  box-shadow:0 -10px 40px -20px rgba(0,20,50,.35),0 50px 90px -50px rgba(0,20,50,.8);
+  transform:scale(calc(1 - var(--p) * .06));transform-origin:50% 0;
+  will-change:transform;
 }
-/* Mouvement réduit : une rangée qu'on fait défiler soi-même. */
+.pfs__c::after{
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:#00244F;opacity:calc(var(--p) * .45);
+}
+.pfs__x{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.pfs__n{margin:0 0 6px;font-family:var(--titre);font-size:15px;font-weight:700;color:#0071E3;font-variant-numeric:tabular-nums}
+.pfs__n span{color:#6E7781;font-weight:500}
+.pfs__g{margin:0;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#4D5864}
+.pfs__t{margin:0;font-family:var(--titre);font-size:clamp(30px,3.8vw,52px);line-height:1.02;font-weight:700;letter-spacing:-.03em;color:#1D1D1F}
+.pfs__d{margin:0;font-size:17px;line-height:1.5;color:#4D5864;max-width:34ch}
+.pfs__s{
+  margin:4px 0 0;display:inline-flex;align-items:center;gap:8px;
+  padding:6px 12px;border-radius:999px;background:#EDF4FC;
+  font-size:13px;font-weight:600;color:#0A2540;
+}
+.pfs__s::before{content:"";width:7px;height:7px;border-radius:50%;background:#0071E3}
+.pfs__s--maison::before{background:#0A2540}
+.pfs__s--demo::before{background:#8A97A6}
+.pfs__a{
+  margin-top:12px;display:inline-flex;align-items:center;gap:10px;
+  min-height:48px;padding:12px 22px;border-radius:999px;
+  background:#0071E3;color:#FFFFFF;text-decoration:none;
+  font-family:var(--titre);font-size:15px;font-weight:600;
+  transition:background-color .2s var(--ease),transform .15s var(--ease);
+}
+.pfs__a .arw{transition:transform .3s var(--ease)}
+.pfs__a:hover{background:#005BBF}
+.pfs__a:hover .arw{transform:translateX(3px)}
+.pfs__a:active{transform:scale(.97)}
+.pfs__a:focus-visible{outline:3px solid #0071E3;outline-offset:3px}
+/* Toute la carte mène au projet : le lien s'étend sur elle. */
+.pfs__a::after{content:"";position:absolute;inset:0;border-radius:32px;z-index:1}
+
+.pfs__v{border-radius:18px;overflow:hidden;background:#F2F5F9;border:1px solid rgba(10,37,64,.10);box-shadow:0 30px 60px -38px rgba(0,30,70,.55)}
+.pfs__barre{display:flex;align-items:center;gap:6px;height:34px;padding:0 14px;background:#F2F5F9;border-bottom:1px solid rgba(10,37,64,.08)}
+.pfs__barre i{width:10px;height:10px;border-radius:50%;background:#D5DCE4}
+.pfs__barre span{
+  margin-left:12px;flex:1;max-width:280px;height:22px;border-radius:7px;background:#FFFFFF;
+  display:flex;align-items:center;padding:0 10px;
+  font-size:12px;color:#4D5864;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.pfs__v .pf__v{border:0;border-radius:0;box-shadow:none}
+.pfs__v .pf__v img{transition:transform .9s var(--ease)}
+.pfs__c:hover .pf__v img{transform:scale(1.03)}
+
+@media (max-width:860px){
+  .pfs__l{--haut:72px;--pas:12px}
+  .pfs__c{grid-template-columns:minmax(0,1fr);min-height:0;gap:20px;padding:18px 18px 22px;border-radius:24px}
+  .pfs__a::after{border-radius:24px}
+  .pfs__v{order:-1;border-radius:14px}
+  .pfs__barre{height:28px;padding:0 10px}
+  .pfs__barre i{width:8px;height:8px}
+  .pfs__t{font-size:30px}
+  .pfs__d{font-size:15.5px}
+  .pfs__n{margin:0}
+  .pfs__x{gap:8px}
+  .pfs__a{margin-top:8px}
+}
 @media (prefers-reduced-motion:reduce){
-  .pf3__scene{perspective:none;height:auto;display:block;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 clamp(18px,4vw,44px) 8px}
-  .pf3__incl{transform:none}
-  .pf3__anneau{animation:none;transform:none;display:flex;gap:20px;width:max-content;height:auto}
-  .pf3__c{position:static;transform:none;width:var(--w);scroll-snap-align:center}
-  .pf3__c[aria-hidden="true"]{display:none}
-  .pf3__pause{display:none}
+  .pfs__c{transform:none;will-change:auto}
+  .pfs__c::after{opacity:0}
+  .pfs__v .pf__v img,.pfs__a,.pfs__a .arw{transition:none}
 }
-@media (max-width:700px){.pf3__scene{height:calc(var(--w) * .625 + 170px)}}
-main > .pf3:first-child{padding-top:calc(var(--sec) + 72px)}
 
 /* =========================================================
    « COMMENT ÇA SE PASSE » : ONGLETS QUI AVANCENT SEULS
@@ -7975,11 +8021,6 @@ main > .pf3:first-child{padding-top:calc(var(--sec) + 72px)}
 /* Sur téléphone en portrait, la photo est un recadrage centré sur le
    phare et les chalutiers (port-phare-portrait.webp). */
 @media (max-width:700px) and (orientation:portrait){.hp__img img{object-position:55% 50%}}
-/* L'anneau ne coûte rien tant qu'on ne l'a pas atteint : le navigateur
-   saute son rendu hors écran, et la rotation n'est lancée que lorsqu'il
-   est visible (classe pf3--vu, posée par main.js). */
-.pf3{content-visibility:auto;contain-intrinsic-size:auto 900px}
-.pf3:not(.pf3--vu) .pf3__anneau{animation-play-state:paused}
 /* Pas de flou d'arrière-plan sur la pastille : sur la photo du premier
    écran il coûtait du rendu au pire moment. Un fond plus dense suffit. */
 .hp__offre{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(10,20,34,.66)}

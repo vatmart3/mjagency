@@ -24,6 +24,8 @@
         image   le chemin de l'image, SANS l'extension
         alt     ce que montre l'image, pour qui ne la voit pas
         lien    la page ou le site, ou null s'il n'y a rien à ouvrir
+        site    l'adresse du site, écrite dans la barre du cadre de
+                navigateur (affichage seulement ; facultatif)
 
    CE QUI EST INTERDIT DANS CE FICHIER
    -----------------------------------
@@ -50,6 +52,7 @@ const REALISATIONS = [
     genre: 'Site internet',
     detail: 'Couvreur zingueur à Frontignan',
     statut: 'client',
+    site: 'couvreurproximite34.fr',
     image: '/assets/img/realisations/couvreur',
     alt: 'Page d’accueil du site Couvreur Proximité 34, couvreur zingueur à Frontignan',
     lien: '/realisation-couvreur-proximite-34',
@@ -61,6 +64,7 @@ const REALISATIONS = [
     genre: 'Programme de fidélité',
     detail: 'Boucherie, carte de fidélité en ligne',
     statut: 'client',
+    site: 'boucherievatuonefidelite.fr',
     vignette: 'fidelite',
     /* Le site du programme ne répond plus depuis décembre 2026 (sa base
        de données a disparu). Plus de lien tant qu'il n'est pas réparé :
@@ -76,6 +80,7 @@ const REALISATIONS = [
     genre: 'Site et espace stagiaire',
     detail: 'Nos ateliers d’IA à Sète',
     statut: 'maison',
+    site: 'mjform-zeta.vercel.app',
     image: '/assets/img/realisations/mjform',
     alt: 'Page d’accueil du site MJ FORM : « Maîtrisez l’IA qui fait gagner du temps à votre commerce », ateliers IA à Sète',
     lien: '/mj-form',
@@ -87,6 +92,7 @@ const REALISATIONS = [
     genre: 'Application',
     detail: 'Anti-gaspillage pour les commerces alimentaires',
     statut: 'maison',
+    site: 'frescy.fr',
     image: '/assets/img/realisations/frescy',
     alt: 'Page d’accueil de Frescy : « Avec Frescy, rien ne se perd. » et un téléphone qui scanne la date limite d’un yaourt',
     lien: 'https://www.frescy.fr/',

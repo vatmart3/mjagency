@@ -2423,22 +2423,38 @@
     });
   });
 
-  /* ---------- L'anneau des réalisations ----------
-     Il tourne seul. On l'arrête quand il sort de l'écran (rien à
-     calculer pour personne), et le bouton l'arrête pour de bon : un
-     mouvement de plus de cinq secondes doit pouvoir être stoppé. */
-  document.querySelectorAll('.pf3').forEach(sec => {
-    const scene = sec.querySelector('[data-pf3]');
-    const bouton = sec.querySelector('[data-pf3-pause]');
-    const libelle = sec.querySelector('[data-pf3-libelle]');
-    if ('IntersectionObserver' in window && scene) {
-      new IntersectionObserver(e => sec.classList.toggle('pf3--vu', e[0].isIntersecting)).observe(scene);
-    } else sec.classList.add('pf3--vu');
-    if (bouton) bouton.addEventListener('click', () => {
-      const arrete = sec.classList.toggle('pf3--pause');
-      bouton.setAttribute('aria-pressed', String(arrete));
-      if (libelle) libelle.textContent = arrete ? 'Relancer le défilement' : 'Arrêter le défilement';
-    });
+  /* ---------- Les réalisations : les cartes qui s'empilent ----------
+     Les cartes sont collantes (CSS). Ici, on mesure à quel point la
+     suivante recouvre chacune, et on l'écrit dans --p (0 à 1) : la
+     carte recouverte recule et s'assombrit. On ne calcule que pendant
+     que la liste est à l'écran, une fois par image. */
+  document.querySelectorAll('[data-pfs]').forEach(liste => {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const items = [...liste.children];
+    if (items.length < 2) return;
+    const cartes = items.map(li => li.querySelector('.pfs__c'));
+    let actif = false, attente = false;
+
+    function calculer() {
+      attente = false;
+      for (let i = 0; i < items.length - 1; i++) {
+        const haut = parseFloat(getComputedStyle(items[i]).top) || 0;
+        const h = cartes[i].offsetHeight;
+        const hautSuiv = parseFloat(getComputedStyle(items[i + 1]).top) || 0;
+        const course = Math.max(1, h - (hautSuiv - haut));
+        const y = items[i + 1].getBoundingClientRect().top;
+        const p = Math.min(1, Math.max(0, (haut + h - y) / course));
+        cartes[i].style.setProperty('--p', p.toFixed(3));
+      }
+    }
+    const demander = () => { if (actif && !attente) { attente = true; requestAnimationFrame(calculer); } };
+
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(e => { actif = e[0].isIntersecting; if (actif) demander(); }).observe(liste);
+    } else actif = true;
+    window.addEventListener('scroll', demander, { passive: true });
+    window.addEventListener('resize', demander, { passive: true });
+    demander();
   });
 
   /* ---------- La mesure d'audience ----------

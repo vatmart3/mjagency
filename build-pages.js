@@ -1986,8 +1986,8 @@ ${AVIS.map(carte).join('\n')}
 /* =========================================================
    /work · LE BANDEAU DES RÉALISATIONS
 
-   Le haut de la page : un titre, puis les projets qui défilent sur
-   toute la largeur. Chaque vignette vient de contenu/realisations.js.
+   Le haut de la page : un titre, puis les projets en cartes qui
+   s'empilent. Chaque vignette vient de contenu/realisations.js.
 
    Le visuel dessiné en HTML (la carte de fidélité) reste tel quel,
    parce qu'une vignette dessinée reste nette à toutes les définitions. Ils sont décoratifs — aria-hidden — et c'est la légende
@@ -2012,78 +2012,62 @@ const VIGNETTES = {
 };
 
 /* =========================================================
-   LES RÉALISATIONS EN ANNEAU 3D
+   LES RÉALISATIONS EN CARTES QUI S'EMPILENT
 
-   Les projets sont posés sur un anneau vu de l'extérieur, incliné, qui
-   tourne tout seul : la carte du milieu est de face, celles des côtés
-   s'éloignent en courbe. Fond en dégradé des bleus de la maison.
+   Un projet par carte, en grand : la capture dans un cadre de
+   navigateur, le nom, ce qu'on a fait, pour qui, et le lien. Les cartes
+   sont collantes (position: sticky) et décalées de quelques pixels :
+   en défilant, chacune vient se poser sur la précédente, qui recule
+   un peu et s'assombrit (main.js, transform et opacity seulement).
 
-   Comment ça tourne : un seul élément animé (l'anneau, rotateY), les
-   cartes sont placées une fois pour toutes autour de lui. C'est une
-   transformation pure, que le navigateur confie à la carte graphique.
-   L'anneau s'arrête quand il sort de l'écran (main.js), au survol et au
-   clavier pour qu'on puisse cliquer, et avec le bouton « Arrêter ».
-   Mouvement réduit demandé par le système : pas d'anneau, une simple
-   rangée qu'on fait défiler.
-
-   Il faut au moins une dizaine de cartes pour fermer l'anneau : les
-   projets sont donc répétés, et les copies sont cachées aux lecteurs
-   d'écran et au clavier. On n'ajoute aucun projet pour faire nombre.
+   Chaque projet apparaît une seule fois : on ne répète rien pour
+   remplir, et on n'ajoute aucun projet pour faire nombre.
+   Mouvement réduit demandé : les cartes restent à plat, sans recul.
    ========================================================= */
-function blocAnneau({ niveau = 'h2', accueil = false } = {}) {
-  const N_MIN = 10;
-  const tours = Math.max(1, Math.ceil(N_MIN / REALISATIONS.length));
-  const cartes = [];
-  for (let t = 0; t < tours; t++) REALISATIONS.forEach(r => cartes.push({ r, copie: t > 0 }));
-  const n = cartes.length;
+function blocPortfolio() {
+  const n = REALISATIONS.length;
+  const visuel = r => r.vignette
+    ? VIGNETTES[r.vignette]
+    : `<img src="${r.image}.webp" srcset="${r.image}-640.webp 640w, ${r.image}.webp 1040w"
+                     sizes="(max-width:860px) 82vw, 620px" width="1040" height="650"${r === REALISATIONS[0] ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async" alt="${r.alt}">`;
 
-  const visuel = (r, copie) => {
-    if (r.vignette) return VIGNETTES[r.vignette];
-    return `<img src="${r.image}.webp" srcset="${r.image}-640.webp 640w, ${r.image}.webp 1040w"
-                   sizes="(max-width:700px) 72vw, 520px" width="1040" height="650" loading="lazy" decoding="async" alt="${copie ? '' : r.alt}">`;
-  };
-  const carte = ({ r, copie }, i) => {
+  const carte = (r, i) => {
     const externe = r.lien && /^https?:/.test(r.lien);
-    const cache = copie ? ' tabindex="-1"' : '';
-    const ouvre = r.lien
-      ? `<a class="pf3__a" href="${r.lien}"${externe ? ' target="_blank" rel="noopener"' : ''}${cache}>`
-      : `<div class="pf3__a">`;
-    return `        <li class="pf3__c" style="--i:${i}"${copie ? ' aria-hidden="true"' : ''}>
-          ${ouvre}
+    const action = r.lien
+      ? `<a class="pfs__a" href="${r.lien}"${externe ? ' target="_blank" rel="noopener"' : ''}>${r.action || 'Voir le projet'}<span class="vh"> — ${r.nom}</span> <span class="arw" aria-hidden="true">${externe ? '&#8599;' : '&#8594;'}</span></a>`
+      : '';
+    return `      <li class="pfs__i" style="--k:${i}">
+        <article class="pfs__c" aria-labelledby="pfs-${r.cle}">
+          <div class="pfs__x">
+            <p class="pfs__n" aria-hidden="true">${String(i + 1).padStart(2, '0')}<span> / ${String(n).padStart(2, '0')}</span></p>
+            <p class="pfs__g">${r.genre}</p>
+            <h2 class="pfs__t" id="pfs-${r.cle}">${r.nom}</h2>
+            <p class="pfs__d">${r.detail}</p>
+            <p class="pfs__s pfs__s--${r.statut}">${STATUTS[r.statut]}</p>
+            ${action}
+          </div>
+          <div class="pfs__v">
+            <div class="pfs__barre" aria-hidden="true"><i></i><i></i><i></i>${r.site ? `<span>${r.site}</span>` : ''}</div>
             <div class="pf__v">
-              ${visuel(r, copie)}
+              ${visuel(r)}
             </div>
-            <span class="pf3__l"><b>${r.nom}</b><span>${r.genre} &middot; ${STATUTS[r.statut]}</span></span>
-          ${r.lien ? '</a>' : '</div>'}
-        </li>`;
+          </div>
+        </article>
+      </li>`;
   };
 
-  return `  <section class="pf3" aria-labelledby="pf3-t">
-    <div class="container pf3__h">
+  return `  <section class="pfs" aria-labelledby="pfs-t">
+    <div class="container pfs__h">
       <span class="eyebrow reveal">Réalisations</span>
-      <${niveau} class="${niveau === 'h1' ? 'display' : 'h2'} reveal" id="pf3-t">${accueil ? 'Ce qu’on a mis en ligne.' : 'Nos réalisations.'}</${niveau}>
-      <p class="lead reveal">Tout ce qui tourne ici est réellement en ligne&nbsp;: les projets livrés à des clients, les nôtres, et les sites de démonstration, chacun signalé comme tel.</p>
+      <h1 class="display reveal" id="pfs-t">Nos réalisations.</h1>
+      <p class="lead reveal">Les projets livrés à des clients, et les nôtres. Chacun est signalé comme tel.</p>
     </div>
 
-    <div class="pf3__scene" data-pf3>
-      <div class="pf3__incl">
-        <ul class="pf3__anneau" style="--n:${n}" aria-label="Nos réalisations">
-${cartes.map(carte).join('\n')}
-        </ul>
-      </div>
-    </div>
-
-    <div class="container pf3__b">
-      <button type="button" class="pf3__pause" data-pf3-pause aria-pressed="false">
-        <span class="pf__pi" aria-hidden="true"></span>
-        <span data-pf3-libelle>Arrêter le défilement</span>
-      </button>
-      ${accueil ? '<a href="/work.html" class="pf3__tout">Toutes nos réalisations <span class="arw" aria-hidden="true">&#8594;</span></a>' : ''}
-    </div>
+    <ol class="container pfs__l" data-pfs>
+${REALISATIONS.map(carte).join('\n')}
+    </ol>
   </section>`;
 }
-
-function blocPortfolio() { return blocAnneau({ niveau: 'h1' }); }
 
 /* =========================================================
    « À LIRE AVANT DE CHOISIR » : DES PANNEAUX QUI S'OUVRENT
