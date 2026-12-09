@@ -15,6 +15,7 @@ serverless, pour l'envoi du formulaire.
 | `creation-site-internet-sete.html` *et 3 autres* | Pages locales, générées |
 | `au-bon-pain/` | Site client, servi depuis `/au-bon-pain` |
 | `nocturne/` | Démo en français : slider produit cold brew (marque fictive), servi depuis `/nocturne` |
+| `northline/` | Démo en français : récit 3D au défilement sur la migration des oies des neiges (three.js, GSAP, Lenis), servi depuis `/northline` |
 
 ## Direction artistique
 
