@@ -40,11 +40,6 @@
    ========================================================= */
 'use strict';
 
-/* Maison Nacre (site premium de démonstration, institut de beauté) a
-   été retiré : il n'est en ligne nulle part, et cette page dit que tout
-   ce qu'elle montre l'est. Sa capture est prête
-   (assets/img/realisations/nacre.webp) : le remettre ici avec son
-   adresse le jour où il est publié, statut 'demo'. */
 const REALISATIONS = [
   {
     cle: 'couvreur',
@@ -97,6 +92,31 @@ const REALISATIONS = [
     alt: 'Page d’accueil de Frescy : « Avec Frescy, rien ne se perd. » et un téléphone qui scanne la date limite d’un yaourt',
     lien: 'https://www.frescy.fr/',
     action: 'Voir le site'
+  },
+  /* Les démonstrations : des sites complets, faits par l'agence pour
+     des commerces fictifs. Pas encore en ligne, donc pas de lien : les
+     remettre (action « Voir le site ») le jour où ils sont publiés. La
+     capture de Maison Nacre masque l'encadré « 4,9/5 sur Google » de la
+     démo : une note inventée n'a rien à faire dans notre portfolio. */
+  {
+    cle: 'nacre',
+    nom: 'Maison Nacre',
+    genre: 'Site premium',
+    detail: 'Prothésiste ongulaire, nuancier de teintes en 3D',
+    statut: 'demo',
+    image: '/assets/img/realisations/nacre',
+    alt: 'Page d’accueil de Maison Nacre : « Des mains qu’on remarque. » et un éventail de 22 teintes de vernis en 3D',
+    lien: null
+  },
+  {
+    cle: 'mainframe',
+    nom: 'Mainframe',
+    genre: 'Landing page',
+    detail: 'Page d’accueil en vidéo pour une agence créative fictive',
+    statut: 'demo',
+    image: '/assets/img/realisations/mainframe',
+    alt: 'Page d’accueil de Mainframe : un personnage en feutrine sur fond rouge, un message de bienvenue et des boutons en pilule',
+    lien: null
   }
 ];
 
