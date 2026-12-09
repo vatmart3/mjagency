@@ -15,6 +15,7 @@ serverless, pour l'envoi du formulaire.
 | `creation-site-internet-sete.html` *et 3 autres* | Pages locales, générées |
 | `au-bon-pain/` | Site client, servi depuis `/au-bon-pain` |
 | `nocturne/` | Démo en français : slider produit cold brew (marque fictive), servi depuis `/nocturne` |
+| `maison-ambre/` | Démo : restaurant et bar fictifs à Sète (GSAP), servi depuis `/maison-ambre` |
 
 ## Direction artistique
 
