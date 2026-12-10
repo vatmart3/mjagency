@@ -4223,14 +4223,58 @@ main > section:first-of-type .rs > *{
   display:grid;grid-template-columns:1.05fr .95fr;
   gap:clamp(32px,5vw,72px);align-items:center;margin-top:var(--s3);
 }
-.sg-hero__txt .display{font-size:clamp(30px,3.9vw,50px);line-height:1.06;color:#FFFFFF;margin-top:10px}
+.sg-hero__txt .display{font-size:clamp(30px,3.9vw,50px);line-height:1.06;color:#0A0A0A;margin-top:10px}
 .sg-hero__txt .lead{margin-top:var(--s3);max-width:42ch}
 .sg-hero__txt .prix-ligne{margin-top:var(--s2);color:var(--violet-clair);font-family:var(--titre);font-weight:600}
-.sg-hero .fil a,.sg-hero .fil [aria-current]{color:#FFFFFF}
+.sg-hero .fil a{color:#1A1A1A}
+.sg-hero .fil [aria-current]{color:#1A1A1A;font-weight:600}
 .sg-hero__viz{display:grid;place-items:center;min-height:min(44vw,340px)}
 @media (max-width:900px){
   .sg-hero__in{grid-template-columns:1fr}
   .sg-hero__viz{order:2;min-height:0}
+}
+
+/* Les six pages services : la photo du service à droite, à la place
+   de l'illustration. Le fond du haut est clair (bleu pâle) : le titre
+   et le fil d'Ariane, autrefois blancs, sont en noir (plus haut). */
+.sg-hero--photo{position:relative}
+.sg-hero--photo .sg-hero__in{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:stretch}
+.sg-hero--photo .sg-hero__txt{align-self:center}
+.sg-hero--photo .hero__actions{justify-content:flex-start;gap:12px}
+.sg-hero__photo{margin:0;position:relative;overflow:hidden;border-radius:28px;background:#D6E2F0;
+  height:clamp(360px,64vh,620px);box-shadow:0 40px 80px -48px rgba(10,37,64,.55);view-transition-name:svc-photo}
+.sg-hero__photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+@media (max-width:900px){
+  .sg-hero--photo .sg-hero__in{grid-template-columns:minmax(0,1fr)}
+  .sg-hero__photo{height:clamp(240px,62vw,420px);border-radius:22px}
+}
+
+/* L'arrivée depuis /services. vt-svc est posée par le script de tête
+   pendant la transition (ou après le rideau) : le texte du haut entre
+   en fondu, en glissant vers le haut, 80 ms d'écart entre chaque
+   élément, une fois la photo arrivée à sa place. */
+@keyframes vt-monte{from{opacity:0;transform:translateY(18px)}}
+.vt-svc .sg-hero .reveal{transition:none}
+.vt-svc .sg-hero .fil,
+.vt-svc .sg-hero__txt > *{animation:vt-monte 600ms cubic-bezier(0.22,1,0.36,1) both;animation-delay:calc(480ms + var(--k,0) * 80ms)}
+.vt-svc .sg-hero__txt > :nth-child(1){--k:1}
+.vt-svc .sg-hero__txt > :nth-child(2){--k:2}
+.vt-svc .sg-hero__txt > :nth-child(3){--k:3}
+.vt-svc .sg-hero__txt > :nth-child(4){--k:4}
+.vt-svc .sg-hero__txt > :nth-child(5){--k:5}
+.vt-rideau .sg-hero__photo img{animation:vt-photo 650ms cubic-bezier(0.7,0,0.2,1) both}
+@keyframes vt-photo{from{opacity:0;transform:scale(1.06)}}
+
+/* La transition elle-même : la photo survolée devient celle du haut de
+   page (650 ms), le reste de l'ancienne page s'efface. */
+::view-transition-group(svc-photo){animation-duration:650ms;animation-timing-function:cubic-bezier(0.7,0,0.2,1)}
+::view-transition-old(svc-photo),::view-transition-new(svc-photo){animation-duration:650ms;animation-timing-function:cubic-bezier(0.7,0,0.2,1);height:100%;object-fit:cover;overflow:clip}
+.vt-svc::view-transition-old(root){animation:260ms cubic-bezier(0.4,0,1,1) both vt-efface}
+.vt-svc::view-transition-new(root){animation:420ms 160ms cubic-bezier(0.22,1,0.36,1) both vt-apparait}
+@keyframes vt-efface{to{opacity:0}}
+@keyframes vt-apparait{from{opacity:0}}
+@media (prefers-reduced-motion:reduce){
+  .vt-svc .sg-hero .fil,.vt-svc .sg-hero__txt > *,.vt-rideau .sg-hero__photo img{animation:none}
 }
 
 /* ---------- 1 · Site vitrine : le navigateur qui se construit ---------- */
@@ -8045,28 +8089,32 @@ body.p-home .nav{transition:transform .4s cubic-bezier(.2,.8,.2,1),background-co
 
 /* =========================================================
    PAGE SERVICES : LE PREMIER ÉCRAN
-   Une photo plein écran par service. Au survol d'un nom, sa photo
-   remplace la précédente en fondu, le nom passe devant et grandit, les
-   autres s'estompent. Sur un écran tactile, les services s'allument
-   l'un après l'autre (main.js).
+   Au repos, le fond neutre. Au survol d'un service (souris seulement),
+   sa photo couvre le fond : fondu enchaîné de 450 ms avec un léger
+   zoom de 1,06 à 1, entre deux calques superposés (main.js), puis
+   retour au fond neutre en fondu quand la souris quitte la liste.
+   Écran tactile : jamais de photo, le doigt ouvre la page.
    ========================================================= */
-.sv{position:relative;isolation:isolate;min-height:calc(100svh - var(--bandeau-h,0px));display:flex;align-items:flex-end;color:#FFFFFF;background:#14202C;overflow:hidden}
+.sv{--sv-e:cubic-bezier(0.22,1,0.36,1);--sv-d:450ms;
+  position:relative;isolation:isolate;min-height:calc(100svh - var(--bandeau-h,0px));display:flex;align-items:flex-end;color:#FFFFFF;background:#14202C;overflow:hidden}
 .sv__fonds{position:absolute;inset:0;z-index:-1}
-.sv__f{position:absolute;inset:0;opacity:0;transition:opacity .9s cubic-bezier(.2,.8,.2,1)}
-.sv__f img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.06);transition:transform 6s cubic-bezier(.2,.8,.2,1)}
-.sv__f.est-actif{opacity:1}
-.sv__f.est-actif img{transform:scale(1)}
-.sv__voile{position:absolute;inset:0;
+.sv__c{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1);
+  transition:opacity var(--sv-d) var(--sv-e),transform var(--sv-d) var(--sv-e)}
+.sv__c.prep{transition:none;transform:scale(1.06);opacity:0}
+.sv__c.est-vu{opacity:1;transform:scale(1)}
+.sv__c:not([src]){visibility:hidden}
+.sv__voile{position:absolute;inset:0;z-index:3;opacity:0;transition:opacity var(--sv-d) var(--sv-e);
   background:
-    linear-gradient(90deg,rgba(6,14,26,.62) 0%,rgba(6,14,26,.32) 45%,rgba(6,14,26,0) 78%),
-    linear-gradient(180deg,rgba(6,14,26,.50) 0%,rgba(6,14,26,0) 24%,rgba(6,14,26,0) 52%,rgba(6,14,26,.55) 100%)}
+    linear-gradient(90deg,rgba(6,14,26,.88) 0%,rgba(6,14,26,.78) 45%,rgba(6,14,26,.45) 75%,rgba(6,14,26,.22) 100%),
+    linear-gradient(180deg,rgba(6,14,26,.5) 0%,rgba(6,14,26,.12) 28%,rgba(6,14,26,.22) 55%,rgba(6,14,26,.72) 100%)}
+.sv--image .sv__voile{opacity:1}
 .sv__in{width:100%;padding:calc(52px + clamp(64px,12vh,140px)) clamp(18px,4vw,44px) clamp(32px,6vh,64px)}
 .sv__h{margin:0 0 clamp(14px,2.4vh,24px);font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.82)}
 .sv__l{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:clamp(0px,.5vh,6px)}
-.sv__a{display:inline-flex;align-items:baseline;flex-wrap:wrap;gap:4px 16px;color:#FFFFFF;text-decoration:none;transform-origin:left center;transition:opacity .45s cubic-bezier(.2,.8,.2,1),transform .55s cubic-bezier(.2,.8,.2,1)}
+.sv__a{display:inline-flex;align-items:baseline;flex-wrap:wrap;gap:4px 16px;color:#FFFFFF;text-decoration:none;transform-origin:left center;transition:opacity .45s var(--sv-e),transform .55s var(--sv-e)}
 .sv__t{font-family:var(--titre);font-weight:500;font-size:min(6.4vw,9vh);line-height:1.04;letter-spacing:-.04em;text-shadow:0 2px 24px rgba(0,0,0,.18)}
 .sv__m{font-size:14px;color:rgba(255,255,255,.86);white-space:nowrap}
-.sv__l.a-un-actif .sv__a{opacity:.36}
+.sv__l.a-un-actif .sv__a{opacity:.45}
 .sv__l.a-un-actif .sv__a.est-actif{opacity:1;transform:translateX(14px) scale(1.05)}
 .sv__a:focus-visible{outline:3px solid #FFFFFF;outline-offset:6px;border-radius:8px}
 .sv__bas{display:inline-block;margin-top:clamp(22px,4vh,40px);color:#FFFFFF;font-weight:600;font-size:15px;text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(255,255,255,.5)}
@@ -8077,15 +8125,34 @@ body.p-home .nav{transition:transform .4s cubic-bezier(.2,.8,.2,1),background-co
 @media (max-width:700px){
   .sv__t{font-size:clamp(32px,10vw,44px)}
   .sv__m{font-size:12.5px}
-  .sv__voile{background:linear-gradient(180deg,rgba(6,14,26,.55) 0%,rgba(6,14,26,.25) 35%,rgba(6,14,26,.45) 65%,rgba(6,14,26,.72) 100%)}
-  .sv__l.a-un-actif .sv__a.est-actif{transform:translateX(8px)}
 }
+/* Pas de survol (tactile) : pas de photo, pas de mise en avant. */
+@media (hover:none),(pointer:coarse){
+  .sv__fonds .sv__c{display:none}
+  .sv__l.a-un-actif .sv__a{opacity:1}
+  .sv__l.a-un-actif .sv__a.est-actif{transform:none}
+}
+/* Mouvement réduit : un simple fondu de 150 ms, sans zoom. */
 @media (prefers-reduced-motion:reduce){
-  .sv__f{transition-duration:.01s}
-  .sv__f img{transform:none;transition:none}
+  .sv{--sv-d:150ms}
+  .sv__c,.sv__c.prep,.sv__c.est-vu{transform:none}
+  /* Le site coupe toutes les transitions en mouvement réduit ; ici on
+     garde exprès un fondu court, sans zoom. */
+  .sv .sv__c{transition:opacity 150ms linear!important}
+  .sv .sv__c.prep{transition:none!important}
+  .sv .sv__voile{transition:opacity 150ms linear!important}
   .sv__a{transition:none}
   .sv__l.a-un-actif .sv__a.est-actif{transform:none}
 }
+
+/* Le rideau, quand le navigateur ne connaît pas les View Transitions :
+   la photo survolée monte et couvre l'écran, puis la page change. */
+.sv-rideau{position:fixed;inset:0;z-index:3000;pointer-events:none;background:#14202C;
+  clip-path:inset(100% 0 0 0);animation:sv-rideau 560ms cubic-bezier(0.7,0,0.2,1) forwards}
+.sv-rideau img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.06);animation:sv-rideau-img 560ms cubic-bezier(0.7,0,0.2,1) forwards}
+.sv-rideau::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,14,26,.25),rgba(6,14,26,.45))}
+@keyframes sv-rideau{to{clip-path:inset(0 0 0 0)}}
+@keyframes sv-rideau-img{to{transform:scale(1)}}
 
 /* Le menu transparent posé sur une photo : aussi sur la page Services. */
 body.nav-photo .nav:not(.nav--descendu):not(.open){background:transparent;border-bottom-color:transparent;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
@@ -8100,7 +8167,3 @@ body.nav-photo .nav:not(.nav--descendu):not(.open) .nav__tel{border-color:rgba(2
 body.nav-photo .nav:not(.nav--descendu):not(.open) .nav__co{text-decoration-color:rgba(255,255,255,.5)}
 body.nav-photo .nav:not(.nav--descendu):not(.open) .nav__burger span{background:#FFFFFF}
 body.nav-photo .nav{transition:transform .4s cubic-bezier(.2,.8,.2,1),background-color .3s,border-color .3s,box-shadow .3s}
-.sv__voile{background:
-    linear-gradient(90deg,rgba(6,14,26,.72) 0%,rgba(6,14,26,.42) 48%,rgba(6,14,26,.08) 80%),
-    linear-gradient(180deg,rgba(6,14,26,.50) 0%,rgba(6,14,26,0) 24%,rgba(6,14,26,0) 52%,rgba(6,14,26,.55) 100%)}
-@media (max-width:700px){.sv__voile{background:linear-gradient(180deg,rgba(6,14,26,.6) 0%,rgba(6,14,26,.4) 35%,rgba(6,14,26,.55) 65%,rgba(6,14,26,.78) 100%)}}

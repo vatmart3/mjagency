@@ -37,6 +37,14 @@
      qu'à de rares caractères. -->
 <link rel="preload" as="font" type="font/woff2" crossorigin
       href="/assets/fonts/dmsans-latin.woff2">
+<style>@view-transition{navigation:auto}</style>
+<script>(function(){var h=document.documentElement,p=location.pathname.replace(/\.html$/,'').replace(/\/$/,'')||'/',vt='',ri='';try{vt=sessionStorage.getItem('mj-vt')||'';ri=sessionStorage.getItem('mj-rideau')||'';sessionStorage.removeItem('mj-vt');sessionStorage.removeItem('mj-rideau')}catch(e){}
+addEventListener('pageswap',function(e){if(!e.viewTransition)return;var ok=false;try{var d=sessionStorage.getItem('mj-vt');ok=!!d&&!!e.activation&&new URL(e.activation.entry.url).pathname.replace(/\.html$/,'')===d}catch(x){}if(!ok)e.viewTransition.skipTransition()});
+addEventListener('pagereveal',function(e){if(!e.viewTransition)return;if(vt!==p||matchMedia('(prefers-reduced-motion: reduce)').matches){e.viewTransition.skipTransition();return}h.classList.add('vt-svc');e.viewTransition.finished.finally(function(){setTimeout(function(){h.classList.remove('vt-svc')},1200)})});
+if(ri&&ri===p){h.classList.add('vt-svc','vt-rideau');setTimeout(function(){h.classList.remove('vt-svc','vt-rideau')},1600)}})();</script>
+<link rel="preload" as="image" type="image/webp" fetchpriority="high" media="(max-width: 800px)" href="/images/services/site-vitrine-800.webp">
+<link rel="preload" as="image" type="image/webp" fetchpriority="high" media="(min-width: 801px)" imagesrcset="/images/services/site-vitrine-800.webp 800w, /images/services/site-vitrine-1920.webp 1920w" imagesizes="46vw">
+<link rel="expect" href="#sg-photo" blocking="render">
 <link rel="stylesheet" href="/assets/css/style.min.css">
 
 <noscript><style>
@@ -122,7 +130,7 @@
 
 <main class="wrap">
 
-  <section class="sur-nuit bloc-rond--bas fond-motif sg-hero sg-vitrine">
+  <section class="sur-nuit bloc-rond--bas sg-hero sg-hero--photo sg-vitrine">
     <div class="container">
     <ul class="fil reveal" aria-label="Fil d’Ariane">
       <li><a href="/">Accueil</a></li>
@@ -140,18 +148,13 @@
             <a href="/tarifs" class="btn">Voir tous les tarifs</a>
           </div>
         </div>
-        <div class="sg-hero__viz reveal" aria-hidden="true">
-<div class="sg-nav">
-            <div class="sg-nav__b"><i></i><i></i><i></i><span>votre-commerce.fr</span></div>
-            <div class="sg-nav__p">
-              <span class="sg-nav__h"></span>
-              <span class="sg-nav__t sg-nav__t--1"></span>
-              <span class="sg-nav__t sg-nav__t--2"></span>
-              <span class="sg-nav__g"><i></i><i></i><i></i></span>
-              <span class="sg-nav__cta"></span>
-            </div>
-          </div>
-        </div>
+        <figure class="sg-hero__photo" id="sg-photo">
+          <picture>
+            <source type="image/webp" media="(max-width: 800px)" srcset="/images/services/site-vitrine-800.webp" width="800" height="1200">
+            <img src="/images/services/site-vitrine-1920.webp" srcset="/images/services/site-vitrine-800.webp 800w, /images/services/site-vitrine-1920.webp 1920w" sizes="(max-width: 900px) 92vw, 46vw"
+                 width="1920" height="2880" alt="Panneau &quot;ouvert&quot; sur la vitrine d’un commerce" decoding="async" fetchpriority="high">
+          </picture>
+        </figure>
       </div>
     </div>
   </section>

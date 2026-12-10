@@ -77,6 +77,36 @@ const PHOTOS_SERVICES = {
   }
 };
 
+/* =========================================================
+   LES SIX PHOTOS DE SERVICE (fond au survol de /services, hero des
+   six pages). Pexels, licence libre, usage commercial autorisé : voir
+   images/services/SOURCES.md. Deux tailles en WebP (qualité 75) :
+   1920 px de large, et 800 px pour le mobile.
+   ========================================================= */
+const PHOTOS_SVC = {
+  'creation-site-vitrine':      { img: 'site-vitrine',          alt: 'Panneau "ouvert" sur la vitrine d’un commerce',       l: [1920, 2880], m: [800, 1200] },
+  'creation-boutique-en-ligne': { img: 'boutique-en-ligne',     alt: 'Commerçante emballant une commande en ligne',         l: [1920, 1280], m: [800, 534] },
+  'refonte-site-internet':      { img: 'refonte-site',          alt: 'Maquettes de pages web dessinées à la main',          l: [1920, 1280], m: [800, 534] },
+  'identite-de-marque':         { img: 'identite-de-marque',    alt: 'Cartes de visite pour une identité de marque',        l: [1920, 1280], m: [800, 534] },
+  'fiche-google-business':      { img: 'fiche-google-business', alt: 'Itinéraire vers un commerce local sur smartphone',    l: [1920, 2874], m: [800, 1198] },
+  'referencement-local':        { img: 'referencement-local',   alt: 'Recherche Google locale sur smartphone',              l: [1920, 1080], m: [800, 450] }
+};
+const photoSvc = (slug, taille) => `/images/services/${PHOTOS_SVC[slug].img}-${taille}.webp`;
+
+/* La transition /services → page service (View Transitions entre deux
+   documents). Elle n'existe que sur ces sept pages, et pour une seule
+   navigation : un clic sur un service dont la photo est affichée. Le
+   script, dans la tête (il doit écouter pagereveal avant le premier
+   affichage), annule toute autre transition entre ces pages — retour
+   arrière compris : le reste du site ne change pas.
+   Sans View Transitions (Firefox), main.js joue un rideau, et la page
+   d'arrivée fait seulement apparaître son contenu (classe vt-rideau). */
+const TETE_VT = `<style>@view-transition{navigation:auto}</style>
+<script>(function(){var h=document.documentElement,p=location.pathname.replace(/\\.html$/,'').replace(/\\/$/,'')||'/',vt='',ri='';try{vt=sessionStorage.getItem('mj-vt')||'';ri=sessionStorage.getItem('mj-rideau')||'';sessionStorage.removeItem('mj-vt');sessionStorage.removeItem('mj-rideau')}catch(e){}
+addEventListener('pageswap',function(e){if(!e.viewTransition)return;var ok=false;try{var d=sessionStorage.getItem('mj-vt');ok=!!d&&!!e.activation&&new URL(e.activation.entry.url).pathname.replace(/\\.html$/,'')===d}catch(x){}if(!ok)e.viewTransition.skipTransition()});
+addEventListener('pagereveal',function(e){if(!e.viewTransition)return;if(vt!==p||matchMedia('(prefers-reduced-motion: reduce)').matches){e.viewTransition.skipTransition();return}h.classList.add('vt-svc');e.viewTransition.finished.finally(function(){setTimeout(function(){h.classList.remove('vt-svc')},1200)})});
+if(ri&&ri===p){h.classList.add('vt-svc','vt-rideau');setTimeout(function(){h.classList.remove('vt-svc','vt-rideau')},1600)}})();</script>`;
+
 function bandePhoto(service) {
   const slug = service.slug;
   const p = PHOTOS_SERVICES[slug];
@@ -414,15 +444,32 @@ function pageService(s) {
     };
   }
 
+  /* La photo du service remplace l'illustration du haut, et porte le
+     même view-transition-name que la photo survolée sur /services. */
+  const ph = PHOTOS_SVC[s.slug];
+  const photo = ph ? `        <figure class="sg-hero__photo" id="sg-photo">
+          <picture>
+            <source type="image/webp" media="(max-width: 800px)" srcset="${photoSvc(s.slug, 800)}" width="${ph.m[0]}" height="${ph.m[1]}">
+            <img src="${photoSvc(s.slug, 1920)}" srcset="${photoSvc(s.slug, 800)} 800w, ${photoSvc(s.slug, 1920)} 1920w" sizes="(max-width: 900px) 92vw, 46vw"
+                 width="${ph.l[0]}" height="${ph.l[1]}" alt="${ph.alt.replace(/"/g, '&quot;')}" decoding="async" fetchpriority="high">
+          </picture>
+        </figure>` : '';
+  const prechargement = ph ? [
+    TETE_VT,
+    `<link rel="preload" as="image" type="image/webp" fetchpriority="high" media="(max-width: 800px)" href="${photoSvc(s.slug, 800)}">`,
+    `<link rel="preload" as="image" type="image/webp" fetchpriority="high" media="(min-width: 801px)" imagesrcset="${photoSvc(s.slug, 800)} 800w, ${photoSvc(s.slug, 1920)} 1920w" imagesizes="46vw">`,
+    `<link rel="expect" href="#sg-photo" blocking="render">`
+  ].join('\n') : '';
+
   return tete({
-    url, titre: s.titre, desc: s.desc,
+    url, titre: s.titre, desc: s.desc, prechargement,
     ld: [ld, faqLd(s.faq), crumbLd([
       ['Accueil', `${SITE}/`], ['Services', `${SITE}/zone-intervention`], [s.nom, url]
     ])]
   }) + `
 <main class="wrap">
 
-  <section class="sur-nuit bloc-rond--bas fond-motif sg-hero ${sg.classe}">
+  <section class="sur-nuit bloc-rond--bas ${ph ? 'sg-hero sg-hero--photo' : 'fond-motif sg-hero'} ${sg.classe}">
     <div class="container">
 ${filAriane([['Accueil', '/'], ['Services', '/zone-intervention'], [s.nom, null]])}
       <div class="sg-hero__in">
@@ -436,9 +483,9 @@ ${filAriane([['Accueil', '/'], ['Services', '/zone-intervention'], [s.nom, null]
             <a href="/tarifs.html" class="btn">Voir tous les tarifs</a>
           </div>
         </div>
-        <div class="sg-hero__viz reveal" aria-hidden="true">
+${ph ? photo : `        <div class="sg-hero__viz reveal" aria-hidden="true">
 ${sg.viz}
-        </div>
+        </div>`}
       </div>
     </div>
   </section>
@@ -605,8 +652,9 @@ function pageServices() {
     ]]
   ];
 
-  /* Les six services du premier écran, chacun avec sa photo plein
-     écran (Pexels, voir assets/img/services/SOURCES.md). */
+  /* Les six services du premier écran. Au repos : le fond neutre.
+     Au survol (souris seulement), la photo du service en fond, en
+     fondu enchaîné entre deux calques (main.js). Photos : PHOTOS_SVC. */
   const COURT = {
     'creation-site-vitrine': 'Site internet', 'creation-boutique-en-ligne': 'Vente en ligne',
     'refonte-site-internet': 'Site internet', 'referencement-local': 'Google',
@@ -637,7 +685,7 @@ function pageServices() {
     url,
     titre: 'Nos services — sites, Google, identité, outils | MJ Agency',
     classeBody: 'nav-photo',
-    prechargement: '<link rel="preload" as="image" type="image/webp" fetchpriority="high" media="(max-width: 700px) and (orientation: portrait)" href="/assets/img/services/grand/creation-site-vitrine-portrait.webp">\n<link rel="preload" as="image" type="image/webp" fetchpriority="high" media="not all and (max-width: 700px) and (orientation: portrait)" imagesizes="100vw" imagesrcset="/assets/img/services/grand/creation-site-vitrine-1440.webp 1440w, /assets/img/services/grand/creation-site-vitrine-2400.webp 2400w">',
+    prechargement: TETE_VT,
     desc: "Tous les services de MJ Agency à Sète : site vitrine, boutique en ligne, refonte, référencement local, fiche Google, identité de marque, cartes NFC et fidélité. Prix affichés.",
     ld: [ld, crumbLd([['Accueil', `${SITE}/`], ['Services', url]])]
   }) + `
@@ -645,24 +693,14 @@ function pageServices() {
 
   <section class="sv" aria-labelledby="sv-t" data-sv>
     <div class="sv__fonds" aria-hidden="true">
-${PLEIN.map((x, k) => {
-    /* Seule la première photo se charge avec la page ; les cinq autres
-       portent leurs adresses en data-* et main.js les pose une fois la
-       page affichée. Sinon les six partent ensemble et retardent la
-       première. */
-    const d = k === 0 ? '' : 'data-';
-    return `      <picture class="sv__f${k === 0 ? ' est-actif' : ''}">
-        <source type="image/webp" media="(max-width: 700px) and (orientation: portrait)" ${d}srcset="/assets/img/services/grand/${x.slug}-portrait.webp">
-        <img ${d}src="/assets/img/services/grand/${x.slug}-1440.webp" ${d}srcset="/assets/img/services/grand/${x.slug}-1440.webp 1440w, /assets/img/services/grand/${x.slug}-2400.webp 2400w"
-             sizes="100vw" width="2400" height="1350" alt=""${k === 0 ? ' fetchpriority="high"' : ''} decoding="async">
-      </picture>`;
-  }).join('\n')}
+      <img class="sv__c" alt="" width="1920" height="1280" decoding="async">
+      <img class="sv__c" alt="" width="1920" height="1280" decoding="async">
       <div class="sv__voile"></div>
     </div>
     <div class="sv__in">
       <h1 class="sv__h" id="sv-t">Nos services</h1>
       <ul class="sv__l">
-${PLEIN.map((x, k) => `        <li><a href="/${x.slug}.html" class="sv__a" data-i="${k}"><span class="sv__t">${x.nom}</span><span class="sv__m">${x.prix ? x.prix.replace(/^à partir de /, 'dès ') + ' · ' : ''}${x.court}</span></a></li>`).join('\n')}
+${PLEIN.map((x, k) => `        <li><a href="/${x.slug}.html" class="sv__a" data-i="${k}" data-photo="${photoSvc(x.slug, 1920)}" data-photo-m="${photoSvc(x.slug, 800)}" data-alt="${PHOTOS_SVC[x.slug].alt.replace(/"/g, '&quot;')}"><span class="sv__t">${x.nom}</span><span class="sv__m">${x.prix ? x.prix.replace(/^à partir de /, 'dès ') + ' · ' : ''}${x.court}</span></a></li>`).join('\n')}
       </ul>
       <a href="#detail" class="sv__bas">Le détail et les prix <span class="arw" aria-hidden="true">&#8595;</span></a>
     </div>
