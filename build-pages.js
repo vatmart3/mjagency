@@ -2033,6 +2033,10 @@ function blocPortfolio() {
 
   const carte = (r, i) => {
     const externe = r.lien && /^https?:/.test(r.lien);
+    /* La capture ouvre le vrai site (r.url) s'il existe, sinon la même
+       page que le lien. Doublon du lien texte pour la souris seulement :
+       sortie du clavier et des lecteurs d'écran (tabindex, aria-hidden). */
+    const cible = r.url || r.lien;
     const action = r.lien
       ? `<a class="pfs__a" href="${r.lien}"${externe ? ' target="_blank" rel="noopener"' : ''}>${r.action || 'Voir le projet'}<span class="vh"> — ${r.nom}</span> <span class="arw" aria-hidden="true">${externe ? '&#8599;' : '&#8594;'}</span></a>`
       : '';
@@ -2046,12 +2050,12 @@ function blocPortfolio() {
             <p class="pfs__s pfs__s--${r.statut}">${STATUTS[r.statut]}</p>
             ${action}
           </div>
-          <div class="pfs__v">
+          ${cible ? `<a class="pfs__v" href="${cible}"${/^https?:/.test(cible) ? ' target="_blank" rel="noopener"' : ''} tabindex="-1" aria-hidden="true">` : '<div class="pfs__v">'}
             <div class="pfs__barre" aria-hidden="true"><i></i><i></i><i></i>${r.site ? `<span>${r.site}</span>` : ''}</div>
             <div class="pf__v">
               ${visuel(r)}
             </div>
-          </div>
+          ${cible ? '</a>' : '</div>'}
         </article>
       </li>`;
   };

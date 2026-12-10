@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>
+  /* Servi sous /maison-nacre (sur le site de l'agence, sans barre finale) : les chemins
+     relatifs partent du dossier. Servi à la racine (projet dédié) : rien à faire. */
+  if (/^\/maison-nacre(\/|$)/.test(location.pathname)) { var b = document.createElement('base'); b.href = '/maison-nacre/'; document.head.appendChild(b); }
+</script>
+<title>Prothésiste ongulaire à Sète — Maison Nacre · Pose gel, capsules, nail art</title>
+<meta name="description" content="Maison Nacre, atelier de prothésie ongulaire au centre-ville de Sète. Pose gel, capsules américaines, semi-permanent et nail art sur-mesure. Produits HEMA-free, matériel stérilisé, une cliente à la fois. Sur rendez-vous.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F5F0EA">
+<link rel="canonical" href="https://www.mjagency.eu/maison-nacre">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Maison Nacre — Prothésiste ongulaire à Sète">
+<meta property="og:description" content="Des mains qu'on remarque. Pose gel, capsules américaines et nail art sur-mesure, une cliente à la fois, au centre-ville de Sète.">
+<meta property="og:locale" content="fr_FR">
+
+<link rel="preload" href="assets/fonts/jost-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/jetbrains-mono-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/style.css">
+
+<!-- Données structurées : NailSalon, sous-type de BeautySalon pour schema.org.
+     Pas d'aggregateRating ici tant que la vraie note Google n'est pas reprise (cf. README). -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "NailSalon",
+  "@id": "https://www.mjagency.eu/maison-nacre#atelier",
+  "name": "Maison Nacre",
+  "alternateName": "Maison Nacre — Atelier de prothésie ongulaire",
+  "description": "Atelier de prothésie ongulaire à Sète : pose gel, capsules américaines, semi-permanent, nail art sur-mesure. Produits HEMA-free, matériel stérilisé, limes à usage unique. Uniquement sur rendez-vous.",
+  "url": "https://www.mjagency.eu/maison-nacre",
+  "email": "contact@maison-nacre.fr",
+  "telephone": "+33600000000",
+  "priceRange": "20 € – 120 €",
+  "currenciesAccepted": "EUR",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Centre-ville",
+    "postalCode": "34200",
+    "addressLocality": "Sète",
+    "addressRegion": "Occitanie",
+    "addressCountry": "FR"
+  },
+  "areaServed": ["Sète", "Frontignan", "Balaruc-les-Bains", "Mèze", "Montpellier", "Bassin de Thau"],
+  "openingHoursSpecification": [
+    { "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Tuesday","Wednesday","Thursday","Friday","Saturday"],
+      "opens": "09:30", "closes": "19:00" }
+  ],
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "Prestations",
+    "itemListElement": [
+      { "@type": "Offer", "price": "35", "priceCurrency": "EUR", "itemOffered": { "@type": "Service", "name": "Semi-permanent mains" } },
+      { "@type": "Offer", "price": "50", "priceCurrency": "EUR", "itemOffered": { "@type": "Service", "name": "Pose gel sur ongles naturels (gainage)" } },
+      { "@type": "Offer", "price": "65", "priceCurrency": "EUR", "itemOffered": { "@type": "Service", "name": "Extension gel au chablon" } },
+      { "@type": "Offer", "price": "60", "priceCurrency": "EUR", "itemOffered": { "@type": "Service", "name": "Capsules américaines" } },
+      { "@type": "Offer", "price": "45", "priceCurrency": "EUR", "itemOffered": { "@type": "Service", "name": "Remplissage" } },
+      { "@type": "Offer", "price": "20", "priceCurrency": "EUR", "itemOffered": { "@type": "Service", "name": "Dépose complète et soin" } },
+      { "@type": "Offer", "price": "45", "priceCurrency": "EUR", "itemOffered": { "@type": "Service", "name": "Beauté des pieds et semi-permanent" } },
+      { "@type": "Offer", "price": "120", "priceCurrency": "EUR", "itemOffered": { "@type": "Service", "name": "Forfait mariée (essai et jour J)" } }
+    ]
+  }
+}
+</script>
+
+<script type="importmap">
+{ "imports": { "three": "./assets/vendor/three.min.js" } }
+</script>
+<script>
+  /* Avant tout rendu : on sait déjà si l'intro doit jouer, pour ne jamais
+     montrer la page une fraction de seconde avant le voile. */
+  (function () {
+    var d = document.documentElement, reduit = matchMedia('(prefers-reduced-motion: reduce)').matches, vu = false;
+    try { vu = sessionStorage.getItem('nacre:intro') === '1'; } catch (e) {}
+    d.classList.add('js');
+    d.classList.add(reduit ? 'mouvement-reduit' : (vu ? 'arrivee-voile' : 'arrivee-intro'));
+    /* Filet de sécurité : si les scripts n'ont pas pris la main (réseau lent,
+       fichier bloqué…), on ne laisse jamais la page cachée sous l'intro. */
+    setTimeout(function () {
+      if (window.nacrePret) return;
+      d.classList.remove('arrivee-intro', 'arrivee-voile');
+      var intro = document.querySelector('.intro');
+      if (intro) intro.remove();
+      var trait = document.querySelector('.voile__trait');
+      if (trait) trait.style.strokeDashoffset = 1;
+    }, 9000);
+  })();
+</script>
+</head>
+<body>
+
+<!-- ───────────── Intro : la goutte ───────────── -->
+<div class="intro" aria-hidden="true">
+  <div class="intro__fond"></div>
+  <p class="intro__ligne mono"><span>Maison Nacre</span><span>Atelier de prothésie ongulaire</span><span>Sète — 34200</span></p>
+  <p class="intro__compteur mono"><span class="intro__nombre">00</span>&nbsp;%</p>
+  <svg class="intro__eclat" preserveAspectRatio="none">
+    <defs>
+      <mask id="masqueAmande" maskUnits="userSpaceOnUse">
+        <rect class="intro__plein" width="100%" height="100%" fill="#fff"/>
+        <path class="intro__amande" fill="#000"/>
+      </mask>
+    </defs>
+    <g mask="url(#masqueAmande)">
+      <g class="intro__tache"></g>
+    </g>
+  </svg>
+</div>
+
+<canvas class="gl" aria-hidden="true"></canvas>
+
+<div class="curseur" aria-hidden="true"><span class="curseur__goutte"></span><span class="curseur__mot">Réserver</span></div>
+
+<div class="voile" aria-hidden="true">
+  <svg viewBox="0 0 100 100" preserveAspectRatio="none">
+    <defs>
+      <linearGradient id="nacreVoile" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#EADCD3"/><stop offset=".45" stop-color="#F7F2EE"/>
+        <stop offset=".62" stop-color="#E4D6E3"/><stop offset="1" stop-color="#EADCD3"/>
+      </linearGradient>
+    </defs>
+    <path class="voile__trait" d="M-30 18 C 20 6, 60 40, 130 22 M-30 52 C 25 38, 70 74, 130 54 M-30 86 C 30 72, 70 104, 130 88" pathLength="1"/>
+  </svg>
+</div>
+
+<a class="evitement" href="#contenu">Aller au contenu</a>
+
+<!-- ───────────── Navigation ───────────── -->
+<header class="nav" data-nav>
+  <a class="nav__logo" href="index.html" aria-label="Maison Nacre, accueil">
+    <span class="nav__marque">Maison <em>Nacre</em></span>
+    <span class="nav__sous mono">Atelier — Sète</span>
+  </a>
+  <nav class="nav__liens" aria-label="Principale">
+    <a href="services.html">Prestations</a>
+    <a href="lookbook.html">Lookbook</a>
+    <a href="tarifs.html">Tarifs</a>
+    <a href="a-propos.html">L'atelier</a>
+    <a href="faq.html">FAQ</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+  <a class="bouton bouton--encre bouton--petit nav__cta" href="reservation.html" data-magnet data-cursor="Réserver">
+    <span class="bouton__txt">Réserver</span>
+  </a>
+  <button class="nav__burger" type="button" aria-expanded="false" aria-controls="menu-mobile">
+    <span class="sr">Ouvrir le menu</span><i></i><i></i>
+  </button>
+</header>
+
+<div class="menu-mobile" id="menu-mobile" hidden>
+  <nav aria-label="Menu mobile">
+    <a href="index.html"><span class="mono">01</span>Accueil</a>
+    <a href="services.html"><span class="mono">02</span>Prestations</a>
+    <a href="lookbook.html"><span class="mono">03</span>Lookbook</a>
+    <a href="tarifs.html"><span class="mono">04</span>Tarifs</a>
+    <a href="a-propos.html"><span class="mono">05</span>L'atelier</a>
+    <a href="faq.html"><span class="mono">06</span>FAQ</a>
+    <a href="contact.html"><span class="mono">07</span>Contact</a>
+  </nav>
+  <p class="mono menu-mobile__pied">Mar — Sam · 9h30 – 19h · sur rendez-vous</p>
+</div>
+
+<main id="contenu">
+
+<!-- ───────────── 01 · Hero ───────────── -->
+<section class="hero" id="haut" data-etape="hero">
+  <p class="marge mono hero__num">N°01 — Prothésie ongulaire</p>
+  <h1 class="hero__titre" aria-label="Des mains qu'on remarque.">
+    <span class="hero__l hero__l--1" aria-hidden="true">Des mains</span>
+    <span class="hero__l hero__l--2" aria-hidden="true"><em>qu'on</em></span>
+    <span class="hero__l hero__l--3" aria-hidden="true">remarque.</span>
+  </h1>
+
+  <!-- Le nuancier en éventail (3D) se déplie ici à l'arrivée, puis rejoint
+       la section « Nos couleurs disponibles » au défilement. -->
+  <div class="hero__eventail" aria-hidden="true"></div>
+
+  <div class="hero__cote">
+    <p class="hero__chapo">Pose gel, capsules américaines et nail art sur-mesure, au centre-ville de Sète. <em>Une cliente à la fois</em>, des ongles qui tiennent trois à quatre semaines sans abîmer les vôtres.</p>
+    <div class="hero__actions">
+      <a class="bouton bouton--vernis" href="reservation.html" data-magnet data-cursor="Réserver">
+        <span class="bouton__txt">Réserver mon créneau</span><span class="bouton__fleche" aria-hidden="true">→</span>
+      </a>
+      <p class="rarete mono"><span class="rarete__point" aria-hidden="true"></span><span>Plus que <b data-nacre="creneaux">3</b> créneaux cette semaine</span></p>
+    </div>
+  </div>
+
+  <a class="preuve" href="https://www.mjagency.eu/work">
+    <span class="preuve__note"><b>Démo</b></span>
+    <span class="preuve__txt mono">Atelier fictif · site réalisé par MJ Agency</span>
+  </a>
+
+  <p class="hero__fiche mono" aria-hidden="true">
+    <span>Nuancier — <span class="hero__compte">22</span> teintes</span><span>Teinte — <b class="hero__teinte">Bordeaux Nuit</b></span><span>Tenue — 3 à 4 sem.</span>
+  </p>
+  <a class="hero__defiler mono" href="#manifeste"><span>Défiler</span><i aria-hidden="true"></i></a>
+</section>
+
+<!-- ───────────── 02 · Manifeste ───────────── -->
+<section class="manifeste" id="manifeste" data-etape="manifeste">
+  <div class="manifeste__colle">
+    <p class="marge mono">N°02 — Manifeste</p>
+    <p class="manifeste__texte" data-mots>Une cliente <em>à la fois.</em> Zéro compromis sur l'hygiène. Des ongles <em>qui tiennent.</em></p>
+    <ul class="manifeste__faits mono">
+      <li><span>01</span>Matériel stérilisé à chaque cliente</li>
+      <li><span>02</span>Limes à usage unique</li>
+      <li><span>03</span>Gels et vernis HEMA-free</li>
+      <li><span>04</span>Tenue de 3 à 4 semaines</li>
+    </ul>
+    <a class="lien-fleche" href="a-propos.html">Découvrir l'atelier <span aria-hidden="true">→</span></a>
+  </div>
+</section>
+
+<!-- ───────────── 03 · Nuancier ───────────── -->
+<section class="nuancier" id="nuancier" data-etape="nuancier" aria-labelledby="titre-nuancier">
+  <p class="marge mono">N°03 — Nuancier</p>
+  <div class="nuancier__tete">
+    <h2 class="titre" id="titre-nuancier" data-split>Nos couleurs <em>disponibles.</em></h2>
+    <p class="nuancier__aide"><b class="nuancier__compte">22 teintes</b> en gel et semi-permanent, toujours en stock à l'atelier. Touchez une capsule du nuancier pour la choisir : votre teinte vous suit jusqu'à la réservation.</p>
+  </div>
+
+  <!-- L'éventail est dessiné en 3D par scene.js dans cet emplacement ; la liste
+       .couleurs plus bas en est la version accessible (clavier, lecteur d'écran). -->
+  <div class="nuancier__eventail" aria-hidden="true"></div>
+
+  <div class="nuancier__resultat" aria-live="polite">
+    <p class="mono nuancier__ref"><span class="nuancier__code">Réf. 06</span> — <span class="nuancier__fini">French classique</span></p>
+    <p class="nuancier__nom"><em>French Sète</em></p>
+    <p class="nuancier__phrase">Cette teinte vous va ? <a href="reservation.html" class="nuancier__resa" data-cursor="Réserver">Réservez-la.</a></p>
+  </div>
+
+  <div class="couleurs" role="radiogroup" aria-label="Nos couleurs disponibles">
+    <!-- Générées par app.js depuis TEINTES (teintes.js) : une seule liste pour
+         le nuancier, l'ongle 3D et la réservation. -->
+  </div>
+</section>
+
+<!-- ───────────── 04 · Les prestations en images ───────────── -->
+<section class="galerie" id="galerie" aria-labelledby="titre-galerie">
+  <div class="galerie__tete">
+    <p class="mono galerie__num">N°04 — Nos prestations</p>
+    <h2 class="titre" id="titre-galerie" data-split>Nos prestations <em>en images.</em></h2>
+    <p class="galerie__chapo">Du semi-permanent au forfait mariée, chaque prestation de la carte, en un coup d'œil. <span class="provisoire">Visuels provisoires</span></p>
+  </div>
+  <!-- Les vignettes sont construites par app.js à partir de la carte (#prestations) :
+       nom, durée, prix et visuel ne s'écrivent qu'à un seul endroit. Pour mettre
+       une vraie photo, renseigner data-photo="assets/img/…" sur la ligne de la carte. -->
+  <div class="defile galerie__rang" data-sens="1"><div class="defile__piste"></div></div>
+  <div class="defile galerie__rang" data-sens="-1"><div class="defile__piste"></div></div>
+  <div class="galerie__pied">
+    <p>Une prestation vous tente ? <b>Ne passez plus vos soirées à refaire votre vernis.</b></p>
+    <a class="bouton bouton--vernis" href="reservation.html" data-magnet data-cursor="Réserver"><span class="bouton__txt">Réserver une prestation</span><span class="bouton__fleche" aria-hidden="true">→</span></a>
+  </div>
+</section>
+
+<!-- ───────────── 05 · Tarifs ───────────── -->
+<section class="prestations" id="prestations" aria-labelledby="titre-prestations">
+  <p class="marge mono">N°05 — Tarifs</p>
+  <div class="prestations__tete">
+    <h2 class="titre" id="titre-prestations" data-split>Les tarifs de l'atelier.</h2>
+    <p class="prestations__chapo">Tous les prix, composés comme un menu. Chaque prestation est réalisée par la même main, du premier rendez-vous au remplissage.</p>
+  </div>
+
+  <ol class="carte">
+    <li class="carte__groupe mono">Mains</li>
+    <li class="carte__ligne" data-rendu="nude" data-prix="35 €" data-duree="45 min" data-tenue="2 à 3 sem.">
+      <a href="services.html#semi-permanent">
+        <span class="carte__num mono">01</span>
+        <span class="carte__nom">Semi-permanent <em>mains</em></span>
+        <span class="carte__fil" aria-hidden="true"></span>
+        <span class="carte__info mono">Durée 45 min — tient 2 à 3 sem.</span>
+        <span class="carte__prix">35 €</span>
+      </a>
+    </li>
+    <li class="carte__ligne" data-rendu="rose" data-prix="50 €" data-duree="1 h 15" data-tenue="3 à 4 sem.">
+      <a href="services.html#gainage">
+        <span class="carte__num mono">02</span>
+        <span class="carte__nom">Pose gel <em>gainage</em></span>
+        <span class="carte__fil" aria-hidden="true"></span>
+        <span class="carte__info mono">Durée 1 h 15 — tient 3 à 4 sem.</span>
+        <span class="carte__prix">50 €</span>
+      </a>
+    </li>
+    <li class="carte__ligne" data-rendu="bordeaux" data-prix="65 €" data-duree="1 h 45" data-tenue="3 à 4 sem.">
+      <a href="services.html#chablon">
+        <span class="carte__num mono">03</span>
+        <span class="carte__nom">Extension gel <em>au chablon</em></span>
+        <span class="carte__fil" aria-hidden="true"></span>
+        <span class="carte__info mono">Durée 1 h 45 — tient 3 à 4 sem.</span>
+        <span class="carte__prix">65 €</span>
+      </a>
+    </li>
+    <li class="carte__ligne" data-rendu="chrome" data-prix="60 €" data-duree="1 h 30" data-tenue="3 à 4 sem.">
+      <a href="services.html#capsules">
+        <span class="carte__num mono">04</span>
+        <span class="carte__nom">Capsules <em>américaines</em></span>
+        <span class="carte__fil" aria-hidden="true"></span>
+        <span class="carte__info mono">Durée 1 h 30 — tient 3 à 4 sem.</span>
+        <span class="carte__prix">60 €</span>
+      </a>
+    </li>
+    <li class="carte__groupe mono">Entretien &amp; finitions</li>
+    <li class="carte__ligne" data-rendu="opale" data-prix="45 €" data-duree="1 h 15" data-tenue="3 à 4 sem.">
+      <a href="services.html#remplissage">
+        <span class="carte__num mono">05</span>
+        <span class="carte__nom">Remplissage <em>3 – 4 semaines</em></span>
+        <span class="carte__fil" aria-hidden="true"></span>
+        <span class="carte__info mono">Durée 1 h 15 — à 3 ou 4 sem.</span>
+        <span class="carte__prix">45 €</span>
+      </a>
+    </li>
+    <li class="carte__ligne" data-rendu="french" data-prix="+10 €" data-duree="+15 min" data-tenue="—">
+      <a href="services.html#french">
+        <span class="carte__num mono">06</span>
+        <span class="carte__nom">French <em>ou</em> baby boomer</span>
+        <span class="carte__fil" aria-hidden="true"></span>
+        <span class="carte__info mono">En option — +15 min</span>
+        <span class="carte__prix">+10 €</span>
+      </a>
+    </li>
+    <li class="carte__ligne" data-rendu="art-or" data-prix="dès +5 €" data-duree="selon motif" data-tenue="—">
+      <a href="services.html#nail-art">
+        <span class="carte__num mono">07</span>
+        <span class="carte__nom">Nail art <em>sur-mesure</em></span>
+        <span class="carte__fil" aria-hidden="true"></span>
+        <span class="carte__info mono">Par ongle — selon le motif</span>
+        <span class="carte__prix"><small>dès</small> +5 €</span>
+      </a>
+    </li>
+    <li class="carte__ligne" data-rendu="sable" data-prix="20 €" data-duree="30 min" data-tenue="—">
+      <a href="services.html#depose">
+        <span class="carte__num mono">08</span>
+        <span class="carte__nom">Dépose complète <em>+ soin</em></span>
+        <span class="carte__fil" aria-hidden="true"></span>
+        <span class="carte__info mono">Durée 30 min — ongle nourri</span>
+        <span class="carte__prix">20 €</span>
+      </a>
+    </li>
+    <li class="carte__groupe mono">Pieds &amp; grands jours</li>
+    <li class="carte__ligne" data-rendu="corail" data-prix="45 €" data-duree="1 h" data-tenue="4 à 5 sem.">
+      <a href="services.html#pieds">
+        <span class="carte__num mono">09</span>
+        <span class="carte__nom">Beauté des pieds <em>+ semi-permanent</em></span>
+        <span class="carte__fil" aria-hidden="true"></span>
+        <span class="carte__info mono">Durée 1 h — tient 4 à 5 sem.</span>
+        <span class="carte__prix">45 €</span>
+      </a>
+    </li>
+    <li class="carte__ligne carte__ligne--signature" data-rendu="mariee" data-prix="120 €" data-duree="essai + jour J" data-tenue="3 à 4 sem.">
+      <a href="services.html#mariee">
+        <span class="carte__num mono">10</span>
+        <span class="carte__nom">Forfait <em>mariée</em></span>
+        <span class="carte__fil" aria-hidden="true"></span>
+        <span class="carte__info mono">Essai + jour J — teinte gardée</span>
+        <span class="carte__prix">120 €</span>
+      </a>
+    </li>
+  </ol>
+
+
+  <div class="prestations__pied">
+    <p>Tarifs indicatifs, confirmés au diagnostic. <b>Ne passez plus vos soirées à refaire votre vernis.</b></p>
+    <a class="bouton bouton--contour" href="tarifs.html" data-magnet><span class="bouton__txt">Voir tous les tarifs</span><span class="bouton__fleche" aria-hidden="true">→</span></a>
+  </div>
+</section>
+
+<!-- ───────────── 06 · Avis ───────────── -->
+<section class="avis" id="avis" aria-labelledby="titre-avis">
+  <div class="avis__tete">
+    <p class="mono">N°06 — Elles en parlent</p>
+    <h2 class="titre" id="titre-avis" data-split>Ce qu'elles <em>en disent.</em></h2>
+    <p class="avis__note mono">Avis d'exemple · site de démonstration</p>
+  </div>
+  <!-- AVIS D'EXEMPLE — à remplacer par de vrais avis Google, avec l'accord des clientes. -->
+  <div class="defile" data-sens="1">
+    <div class="defile__piste">
+      <blockquote class="citation"><p>« Cinq semaines et pas un éclat. Je ne pensais pas que c'était possible avec mes ongles. »</p><footer class="mono">Camille, Frontignan <span class="provisoire">Avis d'exemple</span></footer></blockquote>
+      <blockquote class="citation"><p>« Un endroit <em>calme</em>, où l'on prend le temps. On ressort reposée, en plus du reste. »</p><footer class="mono">Inès, Sète <span class="provisoire">Avis d'exemple</span></footer></blockquote>
+      <blockquote class="citation"><p>« L'hygiène se voit : tout est sorti de sachets devant moi. Ça change tout. »</p><footer class="mono">Laura, Balaruc <span class="provisoire">Avis d'exemple</span></footer></blockquote>
+    </div>
+  </div>
+  <div class="defile" data-sens="-1">
+    <div class="defile__piste">
+      <blockquote class="citation"><p>« Mon essai mariée a duré une heure de conseils. Le jour J, <em>parfaites</em> sur toutes les photos. »</p><footer class="mono">Sarah, Mèze <span class="provisoire">Avis d'exemple</span></footer></blockquote>
+      <blockquote class="citation"><p>« Enfin quelqu'un qui ne me lime pas l'ongle naturel jusqu'à l'os. »</p><footer class="mono">Manon, Montpellier <span class="provisoire">Avis d'exemple</span></footer></blockquote>
+      <blockquote class="citation"><p>« Le nail art est d'une finesse… On me demande à chaque fois <em>où</em> je les fais faire. »</p><footer class="mono">Julie, Sète <span class="provisoire">Avis d'exemple</span></footer></blockquote>
+    </div>
+  </div>
+  <p class="avis__pied"><a class="lien-fleche" href="reservation.html" data-cursor="Réserver">À votre tour <span aria-hidden="true">→</span></a></p>
+</section>
+
+<!-- ───────────── 07 · La prothésiste ───────────── -->
+<section class="prothesiste" id="prothesiste" aria-labelledby="titre-prothesiste">
+  <p class="marge mono">N°07 — La prothésiste</p>
+  <div class="prothesiste__grille">
+    <figure class="portrait">
+      <div class="portrait__cadre">
+        <!-- Déposer assets/img/portrait.jpg (format 4:5) : il remplace le visuel d'attente. -->
+        <img class="portrait__img" src="assets/img/portrait.jpg" alt="Portrait de la prothésiste ongulaire de Maison Nacre dans son atelier à Sète" width="800" height="1000" loading="lazy" onerror="this.remove()">
+        <div class="portrait__attente" aria-hidden="true"><span class="portrait__monogramme"><em>N</em></span><span class="mono">Portrait — à venir</span></div>
+        <div class="volets" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+      <figcaption class="mono">Atelier Maison Nacre — Sète centre</figcaption>
+    </figure>
+    <div class="prothesiste__texte">
+      <h2 class="titre titre--moyen" id="titre-prothesiste" data-split>La main <em>derrière</em> vos mains.</h2>
+      <p class="prothesiste__chapo">Prothésiste ongulaire diplômée, j'ai ouvert Maison Nacre pour travailler comme j'aime être reçue : sans attente, sans bruit, et sans jamais sacrifier l'ongle naturel au résultat.</p>
+      <p>Chaque rendez-vous est le seul de son créneau. Le temps qu'il faut pour vous écouter, choisir la bonne technique et soigner la finition — celle qui fait qu'on remarque vos mains, pas la pose.</p>
+      <dl class="parcours mono">
+        <div><dt>Diplôme</dt><dd>Prothésiste ongulaire certifiée</dd></div>
+        <div><dt>Spécialités</dt><dd>Gel, capsules américaines, nail art</dd></div>
+        <div><dt>Hygiène</dt><dd>Protocole de stérilisation à chaque cliente</dd></div>
+        <div><dt>Produits</dt><dd>Gamme HEMA-free, testée sur peaux sensibles</dd></div>
+      </dl>
+      <a class="lien-fleche" href="a-propos.html">Son parcours <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────── FAQ courte ───────────── -->
+<section class="faq" id="faq" aria-labelledby="titre-faq">
+  <p class="marge mono">N°08 — Questions</p>
+  <div class="faq__grille">
+    <h2 class="titre titre--moyen" id="titre-faq" data-split>Vos <em>questions,</em> nos réponses.</h2>
+    <div class="faq__liste">
+      <details class="question">
+        <summary><span class="mono">Q.01</span>Est-ce que ça abîme mes ongles ?</summary>
+        <div class="question__rep"><p>Non, si c'est bien fait. La surface est matifiée, jamais creusée, et la dépose se fait en douceur, sans arracher. Les gels HEMA-free limitent aussi les risques d'allergie. Beaucoup de clientes retrouvent même des ongles plus solides.</p></div>
+      </details>
+      <details class="question">
+        <summary><span class="mono">Q.02</span>Combien de temps ça tient ?</summary>
+        <div class="question__rep"><p>Trois à quatre semaines pour un gel ou des capsules, deux à trois pour un semi-permanent sur les mains, et souvent plus aux pieds. Au-delà, un remplissage remet tout à neuf.</p></div>
+      </details>
+      <details class="question">
+        <summary><span class="mono">Q.03</span>Et si un ongle casse ?</summary>
+        <div class="question__rep"><p>Dans les sept jours qui suivent la pose, la retouche est offerte. Envoyez une photo par WhatsApp : on trouve un créneau rapidement.</p></div>
+      </details>
+      <a class="lien-fleche" href="faq.html">Toutes les questions <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────── 09 · Réservation ───────────── -->
+<section class="reserver" id="reserver" aria-labelledby="titre-reserver" data-theme="sombre">
+  <svg class="coulures" viewBox="0 0 1440 320" preserveAspectRatio="none" aria-hidden="true">
+    <defs>
+      <linearGradient id="coulureReflet" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+      </linearGradient>
+    </defs>
+    <!-- La nappe et ses gouttes : app.js étire chaque coulure au défilement. -->
+    <rect class="coulures__nappe" x="0" y="0" width="1440" height="60" fill="#6E1F2B"/>
+    <g class="coulures__gouttes" fill="#6E1F2B"></g>
+  </svg>
+
+  <div class="reserver__contenu">
+    <p class="mono reserver__num">N°09 — Réservation</p>
+    <h2 class="reserver__titre" id="titre-reserver" data-split>Ne passez plus vos soirées à <em>refaire</em> votre vernis.</h2>
+
+    <div class="reserver__bas">
+      <div class="reserver__preuve">
+        <p class="reserver__avis">« On me demande à chaque fois où je les fais faire. »</p>
+        <p class="mono"><span class="provisoire provisoire--clair">Avis d'exemple · site de démonstration</span></p>
+      </div>
+
+      <div class="reserver__offre">
+        <p class="mono">Bienvenue — première pose</p>
+        <p class="reserver__remise">−10 %</p>
+        <button type="button" class="code mono" data-copier>
+          <span class="code__val" data-nacre="code">NACRE10</span><span class="code__etat">Copier le code</span>
+        </button>
+        <p class="reserver__teinte mono" hidden>Votre teinte : <b></b></p>
+      </div>
+
+      <div class="reserver__actions">
+        <a class="bouton bouton--lait" href="reservation.html" data-magnet data-cursor="Réserver"><span class="bouton__txt">Réserver mon créneau</span><span class="bouton__fleche" aria-hidden="true">→</span></a>
+        <a class="bouton bouton--clair" href="https://wa.me/33600000000?text=Bonjour%20Maison%20Nacre%2C%20je%20souhaite%20prendre%20rendez-vous." data-whatsapp data-magnet rel="noopener" target="_blank">
+          <span class="bouton__txt">Écrire sur WhatsApp</span>
+        </a>
+        <p class="rarete rarete--clair mono"><span class="rarete__point" aria-hidden="true"></span><span>Plus que <b data-nacre="creneaux">3</b> créneaux cette semaine</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ───────────── 10 · Footer ───────────── -->
+<footer class="pied" data-theme="sombre">
+  <div class="pied__grille">
+    <div class="pied__bloc">
+      <p class="mono pied__titre">Adresse</p>
+      <p>Centre-ville<br>34200 Sète</p>
+      <p class="pied__zone">Clientes de Frontignan, Balaruc, Mèze, Montpellier et tout le bassin de Thau.</p>
+    </div>
+    <div class="pied__bloc">
+      <p class="mono pied__titre">Horaires</p>
+      <p>Mardi — samedi<br>9h30 – 19h</p>
+      <p class="pied__zone">Uniquement sur rendez-vous.</p>
+    </div>
+    <div class="pied__bloc">
+      <p class="mono pied__titre">Contact</p>
+      <p><a href="tel:+33600000000">06 00 00 00 00</a><br><a href="mailto:contact@maison-nacre.fr">contact@maison-nacre.fr</a><br><a href="https://www.instagram.com/" rel="noopener" target="_blank">Instagram</a></p>
+    </div>
+    <a class="pied__carte" href="https://www.google.com/maps/search/?api=1&amp;query=S%C3%A8te%2034200" rel="noopener" target="_blank" aria-label="Voir Sète sur Google Maps">
+      <svg viewBox="0 0 320 200" aria-hidden="true">
+        <rect width="320" height="200" fill="#1d1a1a"/>
+        <!-- mer -->
+        <path d="M0 150 C 60 140 110 165 170 150 C 220 138 270 160 320 148 V200 H0Z" fill="#241f20"/>
+        <!-- étang de Thau, stylisé -->
+        <path d="M10 70 C 60 40 150 36 205 62 C 225 72 228 92 206 100 C 160 116 80 112 30 102 C 6 96 -4 80 10 70Z" fill="#241f20"/>
+        <path d="M214 96 C 232 110 236 128 230 146" stroke="#3a3334" stroke-width="10" fill="none"/>
+        <g stroke="#3a3334" stroke-width="1"><path d="M0 40H320M0 120H320M80 0V200M160 0V200M240 0V200"/></g>
+        <circle cx="232" cy="122" r="22" fill="none" stroke="#6E1F2B" stroke-opacity=".6"/>
+        <circle cx="232" cy="122" r="5" fill="#6E1F2B"/>
+        <text x="246" y="112" font-family="JetBrains Mono, monospace" font-size="9" fill="#F5F0EA" letter-spacing="1">SÈTE</text>
+        <text x="60" y="82" font-family="JetBrains Mono, monospace" font-size="8" fill="#8f8686" letter-spacing="1">ÉTANG DE THAU</text>
+        <text x="20" y="182" font-family="JetBrains Mono, monospace" font-size="8" fill="#8f8686" letter-spacing="1">MÉDITERRANÉE</text>
+      </svg>
+      <span class="mono">43.40° N — 3.69° E</span>
+    </a>
+  </div>
+  <p class="pied__marque" aria-hidden="true">Maison <em>Nacre</em></p>
+  <div class="pied__bas mono">
+    <span>© <span data-annee>2026</span> Maison Nacre — Prothésie ongulaire, Sète</span>
+    <span><a href="mentions-legales.html">Mentions légales</a> · <a href="confidentialite.html">Confidentialité</a></span>
+  </div>
+</footer>
+
+<!-- Prise de rendez-vous : s'ouvre par-dessus l'accueil, après la goutte.
+     (reservation.html est la même page, accessible directement.) -->
+<div class="calque-resa" id="reservation" role="dialog" aria-modal="true" aria-label="Prendre rendez-vous" hidden data-lenis-prevent>
+  <div class="calque-resa__barre">
+    <span class="nav__logo"><span class="nav__marque">Maison Nacre</span><span class="nav__sous mono">Atelier — Sète</span></span>
+    <button type="button" class="calque-resa__fermer mono" data-fermer-resa>Fermer <span aria-hidden="true">✕</span></button>
+  </div>
+  <div class="resa" data-resa></div>
+</div>
+
+<!-- Réserver, toujours sous le pouce (mobile) -->
+<div class="collant" data-collant>
+  <a class="collant__resa" href="reservation.html"><span>Réserver</span><small class="mono">Plus que <b data-nacre="creneaux">3</b> créneaux</small></a>
+  <a class="collant__wa" href="https://wa.me/33600000000" data-whatsapp rel="noopener" target="_blank" aria-label="Écrire sur WhatsApp">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3c-.2.3-.9.9-.9 2.2s1 2.6 1.1 2.7c.1.2 1.9 2.9 4.6 4.1 1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.4-.3Z"/></svg>
+  </a>
+</div>
+
+<script src="assets/vendor/gsap.min.js" defer></script>
+<script src="assets/vendor/ScrollTrigger.min.js" defer></script>
+<script src="assets/vendor/SplitText.min.js" defer></script>
+<script src="assets/vendor/lenis.min.js" defer></script>
+<script type="module" src="assets/js/app.js"></script>
+</body>
+</html>

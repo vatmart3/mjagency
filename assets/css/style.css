@@ -7921,6 +7921,7 @@ body.p-home .nav{transition:transform .4s cubic-bezier(.2,.8,.2,1),background-co
 /* Toute la carte mène au projet : le lien s'étend sur elle. */
 .pfs__a::after{content:"";position:absolute;inset:0;border-radius:32px;z-index:1}
 
+a.pfs__v{display:block;color:inherit;text-decoration:none;cursor:pointer}
 .pfs__v{border-radius:18px;overflow:hidden;background:#F2F5F9;border:1px solid rgba(10,37,64,.10);box-shadow:0 30px 60px -38px rgba(0,30,70,.55)}
 .pfs__barre{display:flex;align-items:center;gap:6px;height:34px;padding:0 14px;background:#F2F5F9;border-bottom:1px solid rgba(10,37,64,.08)}
 .pfs__barre i{width:10px;height:10px;border-radius:50%;background:#D5DCE4}

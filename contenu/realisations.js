@@ -26,6 +26,8 @@
         lien    la page ou le site, ou null s'il n'y a rien à ouvrir
         site    l'adresse du site, écrite dans la barre du cadre de
                 navigateur (affichage seulement ; facultatif)
+        url     l'adresse du vrai site, ouverte par un clic sur la
+                capture (facultatif ; à défaut, la capture ouvre `lien`)
 
    CE QUI EST INTERDIT DANS CE FICHIER
    -----------------------------------
@@ -50,6 +52,7 @@ const REALISATIONS = [
     site: 'couvreurproximite34.fr',
     image: '/assets/img/realisations/couvreur',
     alt: 'Page d’accueil du site Couvreur Proximité 34, couvreur zingueur à Frontignan',
+    url: 'https://couvreurproximite34.fr/',
     lien: '/realisation-couvreur-proximite-34',
     action: 'Lire l’étude de cas'
   },
@@ -78,6 +81,7 @@ const REALISATIONS = [
     site: 'mjform-zeta.vercel.app',
     image: '/assets/img/realisations/mjform',
     alt: 'Page d’accueil du site MJ FORM : « Maîtrisez l’IA qui fait gagner du temps à votre commerce », ateliers IA à Sète',
+    url: 'https://mjform-zeta.vercel.app/',
     lien: '/mj-form',
     action: 'Découvrir MJ FORM'
   },
@@ -95,11 +99,10 @@ const REALISATIONS = [
   },
   /* Les démonstrations : des sites faits par l'agence pour des marques
      ou des commerces fictifs. Nocturne est en ligne sur ce site
-     (/nocturne). Maison Nacre et Mainframe ne le sont pas encore, donc
-     pas de lien : les remettre (action « Voir le site ») le jour où ils
-     sont publiés. La capture de Maison Nacre masque l'encadré « 4,9/5
-     sur Google » de la démo : une note inventée n'a rien à faire dans
-     notre portfolio. */
+     (/nocturne), comme Maison Nacre (/maison-nacre) et Mainframe
+     (/mainframe). La démo Maison Nacre publiée ici n'affiche aucune
+     note Google : une note inventée n'a rien à faire dans notre
+     portfolio. */
   {
     cle: 'nocturne',
     nom: 'Nocturne',
@@ -119,8 +122,10 @@ const REALISATIONS = [
     detail: 'Prothésiste ongulaire, nuancier de teintes en 3D',
     statut: 'demo',
     image: '/assets/img/realisations/nacre',
+    site: 'mjagency.eu/maison-nacre',
     alt: 'Page d’accueil de Maison Nacre : « Des mains qu’on remarque. » et un éventail de 22 teintes de vernis en 3D',
-    lien: null
+    lien: '/maison-nacre',
+    action: 'Voir la démo'
   },
   {
     cle: 'mainframe',
@@ -129,8 +134,10 @@ const REALISATIONS = [
     detail: 'Page d’accueil en vidéo pour une agence créative fictive',
     statut: 'demo',
     image: '/assets/img/realisations/mainframe',
+    site: 'mjagency.eu/mainframe',
     alt: 'Page d’accueil de Mainframe : un personnage en feutrine sur fond rouge, un message de bienvenue et des boutons en pilule',
-    lien: null
+    lien: '/mainframe',
+    action: 'Voir la démo'
   }
 ];
 
