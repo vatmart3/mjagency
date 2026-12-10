@@ -93,11 +93,25 @@ const REALISATIONS = [
     lien: 'https://www.frescy.fr/',
     action: 'Voir le site'
   },
-  /* Les démonstrations : des sites complets, faits par l'agence pour
-     des commerces fictifs. Pas encore en ligne, donc pas de lien : les
-     remettre (action « Voir le site ») le jour où ils sont publiés. La
-     capture de Maison Nacre masque l'encadré « 4,9/5 sur Google » de la
-     démo : une note inventée n'a rien à faire dans notre portfolio. */
+  /* Les démonstrations : des sites faits par l'agence pour des marques
+     ou des commerces fictifs. Nocturne est en ligne sur ce site
+     (/nocturne). Maison Nacre et Mainframe ne le sont pas encore, donc
+     pas de lien : les remettre (action « Voir le site ») le jour où ils
+     sont publiés. La capture de Maison Nacre masque l'encadré « 4,9/5
+     sur Google » de la démo : une note inventée n'a rien à faire dans
+     notre portfolio. */
+  {
+    cle: 'nocturne',
+    nom: 'Nocturne',
+    genre: 'Landing page produit',
+    detail: 'Slider de canettes pour une marque de cold brew fictive',
+    statut: 'demo',
+    site: 'mjagency.eu/nocturne',
+    image: '/assets/img/realisations/nocturne',
+    alt: 'Page d’accueil de Nocturne : une canette de cold brew « Crème froide » à côté d’un verre de café glacé, et les flèches du slider',
+    lien: '/nocturne',
+    action: 'Voir la démo'
+  },
   {
     cle: 'nacre',
     nom: 'Maison Nacre',
