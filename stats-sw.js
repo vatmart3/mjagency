@@ -25,8 +25,16 @@ self.addEventListener('push', e => {
 self.addEventListener('notificationclick', e => {
   e.notification.close();
   const url = new URL((e.notification.data && e.notification.data.url) || '/stats', self.location.origin).href;
+  /* Une alerte de demande porte l'adresse /stats#d-123 : si le tableau
+     de bord est déjà ouvert, on lui dit quelle demande ouvrir ; sinon on
+     l'ouvre directement sur elle. */
   e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(fenetres => {
-    for (const f of fenetres) if (f.url.startsWith(self.location.origin + '/stats') && 'focus' in f) return f.focus();
+    for (const f of fenetres) {
+      if (f.url.startsWith(self.location.origin + '/stats') && 'focus' in f) {
+        f.postMessage({ ouvrir: url });
+        return f.focus();
+      }
+    }
     return self.clients.openWindow(url);
   }));
 });

@@ -49,6 +49,7 @@ a:hover{color:var(--bleu-h)}
 /* Boutons et champs */
 .b{appearance:none;border:1px solid var(--trait);background:var(--fond);color:var(--encre);font:inherit;font-size:14px;font-weight:600;
    min-height:40px;padding:0 14px;border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:background .15s,border-color .15s}
+a.b{text-decoration:none}
 .b:hover{border-color:#C9D3E0;background:#F7F9FC}
 .b--p{background:var(--bleu);border-color:var(--bleu);color:#fff}
 .b--p:hover{background:var(--bleu-h);border-color:var(--bleu-h)}
@@ -73,7 +74,7 @@ input[type=password]:focus,input[type=text]:focus{border-color:var(--bleu);outli
 /* Tableau de bord */
 main.tdb{padding-block:32px 64px}
 .titre{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:24px}
-.titre h1{font-size:28px;letter-spacing:-.02em;margin:0}
+.titre h1,.titre h2{font-size:28px;letter-spacing:-.02em;margin:0}
 .titre p{margin:0;color:var(--gris);font-size:14px}
 .avis{background:#FFF7E6;border:1px solid #F2D9A6;color:#5C4200;border-radius:12px;padding:12px 16px;font-size:14px;margin-bottom:24px}
 .avis b{color:#3D2C00}
@@ -175,13 +176,76 @@ details.chiffres summary{cursor:pointer;color:var(--bleu-t);font-weight:600}
 .pulse{animation:pulse 1.8s ease-in-out infinite}
 @keyframes pulse{0%,100%{stroke-opacity:.9;stroke-width:2}50%{stroke-opacity:.25;stroke-width:9}}
 
+/* Onglets Demandes / Statistiques */
+.onglets{display:flex;gap:4px;background:var(--fond);border-radius:999px;padding:4px;width:fit-content;max-width:100%;margin:0 0 20px;box-shadow:0 1px 2px rgba(0,40,96,.06)}
+.onglets button{appearance:none;border:0;background:transparent;font:inherit;font-size:15px;font-weight:600;color:var(--gris);min-height:42px;padding:0 18px;border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.onglets button:hover{color:var(--encre)}
+.onglets button[aria-selected="true"]{background:var(--encre);color:#fff}
+.pastille{min-width:22px;height:22px;padding:0 7px;border-radius:999px;background:var(--bleu);color:#fff;font-size:12px;font-weight:700;display:inline-grid;place-items:center}
+[aria-selected="true"] .pastille{background:#fff;color:var(--encre)}
+
+/* La boîte des demandes */
+.boite{display:grid;grid-template-columns:minmax(300px,390px) minmax(0,1fr);gap:12px;align-items:start}
+.boite__g{background:var(--fond);border-radius:var(--rayon);overflow:hidden;position:sticky;top:12px}
+.boite__outils{padding:14px;border-bottom:1px solid var(--grille);display:grid;gap:10px}
+.filtres{display:flex;gap:6px;flex-wrap:wrap}
+.filtres .b{min-height:34px;font-size:13px;padding:0 12px}
+.filtres .b span{color:var(--gris);font-weight:500}
+.filtres .b[aria-pressed="true"] span{color:#C9D3E0}
+input[type=search]{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:1px solid #C9D3E0;border-radius:10px;background:#fff;color:var(--encre)}
+.liste{list-style:none;margin:0;padding:0;max-height:calc(100vh - 250px);min-height:200px;overflow:auto}
+.liste .vide{padding:24px 16px;text-align:center}
+.it{display:grid;gap:4px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--grille);padding:14px 16px 14px 28px;font:inherit;color:inherit;cursor:pointer;position:relative}
+.it:hover{background:#F7FAFD}
+.it[aria-current="true"]{background:#EAF3FE}
+.it--neuf::before{content:"";position:absolute;left:11px;top:21px;width:8px;height:8px;border-radius:50%;background:var(--bleu)}
+.it__h{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.it__n{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.it--neuf .it__n{font-weight:800}
+.it time{font-size:12px;color:var(--gris);white-space:nowrap}
+.it__s{font-size:13px;color:var(--gris);display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.it__m{font-size:13px;color:var(--gris);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.st{display:inline-block;font-size:11.5px;font-weight:700;border-radius:999px;padding:2px 9px;white-space:nowrap}
+.st--nouveau{background:#E3F0FF;color:#0053A6}
+.st--en_cours{background:#FFF1D6;color:#6B4200}
+.st--traite{background:#DFF3E7;color:#14593A}
+.st--archive{background:#EEF1F5;color:#4D5864}
+.fiche{background:var(--fond);border-radius:var(--rayon);padding:24px;min-height:440px;min-width:0}
+.fiche__vide{display:grid;place-items:center;min-height:390px;color:var(--gris);text-align:center;font-size:15px}
+.fiche__retour{display:none;margin-bottom:12px}
+.fiche h2{font-size:26px;letter-spacing:-.02em;margin:8px 0 2px;line-height:1.2;overflow-wrap:anywhere}
+.fiche h2:focus{outline:none}
+.fiche__soc{color:var(--gris);font-size:15px;margin:0}
+.fiche__meta{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:13px;color:var(--gris)}
+.fiche__act{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0 16px}
+.fiche__act .b{min-height:44px}
+.etats{display:inline-flex;gap:4px;background:var(--pale);border-radius:999px;padding:4px;flex-wrap:wrap}
+.etats .b{min-height:36px;border:0;background:transparent;font-size:13px}
+.etats .b[aria-pressed="true"]{background:var(--fond);color:var(--encre);box-shadow:0 1px 2px rgba(0,40,96,.12)}
+.fiche h3{font-size:12px;color:var(--gris);font-weight:700;margin:26px 0 10px;text-transform:uppercase;letter-spacing:.06em}
+.coord{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:8px 20px;margin:0;font-size:15px}
+.coord dt{color:var(--gris)}
+.coord dd{margin:0;overflow-wrap:anywhere;font-weight:600}
+.bloc{background:#F7FAFD;border-radius:12px;padding:14px 16px;white-space:pre-wrap;font-size:15px;overflow-wrap:anywhere;margin:0}
+textarea{width:100%;min-height:100px;font:inherit;font-size:16px;padding:12px;border:1px solid #C9D3E0;border-radius:10px;resize:vertical;background:#fff;color:var(--encre)}
+textarea:focus,input[type=search]:focus{border-color:var(--bleu);outline:none;box-shadow:0 0 0 3px rgba(0,113,227,.18)}
+.note__b{display:flex;gap:12px;align-items:center;margin-top:8px;font-size:13px;color:var(--gris);flex-wrap:wrap}
+
 @media (max-width:900px){
   .direct,.geo-grille{grid-template-columns:1fr}
+  .boite{grid-template-columns:1fr}
+  .boite__g{position:static}
+  .liste{max-height:none}
+  .boite .fiche{display:none}
+  .boite--fiche .boite__g{display:none}
+  .boite--fiche .fiche{display:block}
+  .fiche__retour{display:inline-flex}
+  .fiche{padding:18px;min-height:0}
   .carte-geo{height:340px}
 }
 @media (max-width:640px){
   .tuile dd{font-size:24px}
-  .titre h1{font-size:22px}
+  .titre h1,.titre h2{font-size:22px}
   .entree form{padding:24px}
   .tab--cartes thead{display:none}
   .tab--cartes tr{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:14px 0;border-bottom:1px solid var(--trait)}
@@ -198,7 +262,7 @@ details.chiffres summary{cursor:pointer;color:var(--bleu-t);font-weight:600}
   <div class="cadre">
     <a class="marque" href="/">MJ Agency<span>Tableau de bord</span></a>
     <div class="haut__d" id="commandes" hidden>
-      <div class="periode" role="group" aria-label="Période">
+      <div class="periode" id="periode" role="group" aria-label="Période" hidden>
         <button type="button" class="b" data-jours="7" aria-pressed="false">7 jours</button>
         <button type="button" class="b" data-jours="30" aria-pressed="true">30 jours</button>
         <button type="button" class="b" data-jours="90" aria-pressed="false">90 jours</button>
@@ -212,7 +276,7 @@ details.chiffres summary{cursor:pointer;color:var(--bleu-t);font-weight:600}
 <section class="entree" id="entree">
   <form id="f-code" novalidate>
     <h2 class="h-entree">Accès réservé</h2>
-    <p>Les visites et les demandes reçues sur mjagency.eu.</p>
+    <p>Les demandes reçues et les visites de mjagency.eu.</p>
     <label for="code">Code d'accès</label>
     <input type="password" id="code" name="code" autocomplete="current-password" required spellcheck="false" autocapitalize="off">
     <label class="coche"><input type="checkbox" id="garder"> Rester connecté sur cet appareil</label>
@@ -223,8 +287,37 @@ details.chiffres summary{cursor:pointer;color:var(--bleu-t);font-weight:600}
 </section>
 
 <main class="tdb cadre" id="tdb" hidden>
-  <div class="titre"><h1>Votre site, en chiffres</h1><p id="periode-txt"></p></div>
-  <div id="avis-mail"></div>
+  <div class="onglets" role="tablist" aria-label="Sections du tableau de bord">
+    <button type="button" role="tab" id="o-dem" aria-controls="p-dem" aria-selected="true">Demandes <span class="pastille" id="nb-neuves" hidden></span></button>
+    <button type="button" role="tab" id="o-stats" aria-controls="p-stats" aria-selected="false" tabindex="-1">Statistiques</button>
+  </div>
+
+  <!-- Les demandes du site arrivent ici, pas par email. Rien n'est dans
+       la page : tout est demandé au serveur, contre le code. -->
+  <section id="p-dem" role="tabpanel" aria-labelledby="o-dem">
+    <div class="titre"><h1>Demandes reçues</h1><p id="dem-txt"></p></div>
+    <div class="boite" id="boite">
+      <div class="boite__g">
+        <div class="boite__outils">
+          <div class="filtres" role="group" aria-label="Filtrer les demandes">
+            <button type="button" class="b" data-filtre="a_traiter" aria-pressed="true">À traiter <span data-n="a_traiter"></span></button>
+            <button type="button" class="b" data-filtre="nouveau" aria-pressed="false">Nouvelles <span data-n="nouveau"></span></button>
+            <button type="button" class="b" data-filtre="en_cours" aria-pressed="false">En cours <span data-n="en_cours"></span></button>
+            <button type="button" class="b" data-filtre="traite" aria-pressed="false">Traitées <span data-n="traite"></span></button>
+            <button type="button" class="b" data-filtre="archive" aria-pressed="false">Archivées <span data-n="archive"></span></button>
+            <button type="button" class="b" data-filtre="toutes" aria-pressed="false">Toutes <span data-n="toutes"></span></button>
+          </div>
+          <label class="sr" for="cherche">Rechercher une demande</label>
+          <input type="search" id="cherche" placeholder="Nom, email, téléphone, commune…" autocomplete="off" spellcheck="false">
+        </div>
+        <ul class="liste" id="liste" aria-label="Demandes"></ul>
+      </div>
+      <article class="fiche" id="fiche" tabindex="-1"><div class="fiche__vide">Choisissez une demande dans la liste.</div></article>
+    </div>
+  </section>
+
+  <div id="p-stats" role="tabpanel" aria-labelledby="o-stats" hidden>
+  <div class="titre"><h2>Votre site, en chiffres</h2><p id="periode-txt"></p></div>
 
   <div class="direct">
     <section class="carte" aria-labelledby="t-direct">
@@ -292,13 +385,8 @@ details.chiffres summary{cursor:pointer;color:var(--bleu-t);font-weight:600}
     <section class="carte" aria-labelledby="t-app"><h2 id="t-app">Sur quel écran</h2><p class="sous">Visites par type d'appareil</p><div id="appareils"></div></section>
   </div>
 
-  <section class="carte" style="margin-top:12px" aria-labelledby="t-dem">
-    <h2 id="t-dem">Demandes reçues</h2>
-    <p class="sous">Les 30 dernières de la période — toutes sont gardées, même quand l'email n'est pas parti.</p>
-    <div class="defile" id="demandes"></div>
-  </section>
-
   <p class="pied">Mesure sans cookie, et sans adresse IP enregistrée : la ville est déduite par l'hébergeur au moment de la visite, puis seule la ville est gardée. Aucun visiteur n'est suivi d'un jour à l'autre. Les robots et vos propres visites (si vous l'avez choisi) ne sont pas comptés. Fonds de carte : IGN et INSEE (Licence Ouverte), Natural Earth.</p>
+  </div>
 </main>
 
 <script>
@@ -351,8 +439,11 @@ details.chiffres summary{cursor:pointer;color:var(--bleu-t);font-weight:600}
 
   function ouvrir() {
     $('#entree').hidden = true; $('#tdb').hidden = false; $('#commandes').hidden = false;
-    if (derniers) courbe(derniers.par_jour || []);
-    initCarte();
+    let onglet = 'dem';
+    try { onglet = localStorage.getItem('mj-tdb-o') || 'dem'; } catch (e) {}
+    if (/^#d-\d+$/.test(location.hash)) onglet = 'dem';
+    montrerOnglet(onglet);
+    chargerDemandes().then(suivreAdresse);
     initAlertes();
     boucle();
     document.querySelectorAll('[data-jours]').forEach(b => b.setAttribute('aria-pressed', String(Number(b.dataset.jours) === jours)));
@@ -414,17 +505,11 @@ details.chiffres summary{cursor:pointer;color:var(--bleu-t);font-weight:600}
     ];
     $('#tuiles').replaceChildren(...tuiles.map(([a, b, c]) => el('div', { class: 'tuile' }, el('dt', { text: a }), el('dd', { text: b }), c ? el('small', { text: c }) : null)));
 
-    const ratees = (s.dernieres || []).filter(d => !d.mail_envoye).length;
-    $('#avis-mail').replaceChildren(ratees ? el('p', { class: 'avis' },
-      el('b', { text: `${ratees} demande${ratees > 1 ? 's' : ''} n’${ratees > 1 ? 'ont' : 'a'} pas été envoyée${ratees > 1 ? 's' : ''} par email. ` }),
-      'Elles sont bien gardées ci-dessous. Pour recevoir les prochaines dans votre boîte, ajoutez la clé Resend dans Supabase (Edge Functions → Secrets → RESEND_API_KEY).') : '');
-
     courbe(s.par_jour || []);
     barres('#pages', (s.pages || []).map(x => [x.page === '/' ? 'Accueil' : x.page, x.vues]), 'Aucune page vue sur la période.');
     barres('#sources', (s.sources || []).map(x => [nomSource(x.source) + (x.demandes ? ` · ${fr(x.demandes)} demande${x.demandes > 1 ? 's' : ''}` : ''), x.visites]), 'Aucune visite sur la période.');
     barres('#actions', (s.actions || []).map(x => [NOMS_ACTION[x.action] || x.action || 'Autre', x.n]), 'Aucun clic de contact sur la période.');
     barres('#appareils', (s.appareils || []).map(x => [NOMS_APP[x.appareil] || x.appareil, x.visites]), 'Aucune visite sur la période.');
-    tableDemandes(s.dernieres || []);
     const nomPays = c => { try { return new Intl.DisplayNames(['fr'], { type: 'region' }).of(c); } catch (e) { return c; } };
     barres('#villes', (s.villes || []).slice(0, 10).map(x => [x.ville + (x.pays && x.pays !== 'FR' ? ' (' + x.pays + ')' : ''), x.visites]), 'Pas encore de ville connue sur la période.');
     barres('#pays', (s.pays || []).map(x => [nomPays(x.pays), x.visites]), 'Pas encore de pays connu sur la période.');
@@ -459,11 +544,11 @@ details.chiffres summary{cursor:pointer;color:var(--bleu-t);font-weight:600}
     if (!code || $('#tdb').hidden || document.visibilityState !== 'visible') return;
     direct().finally(() => {
       tours++;
-      if (tours % 6 === 0) charger(true);
+      if (tours % 6 === 0) { charger(true); chargerDemandes(); }
       tic = setTimeout(boucle, 10000);
     });
   }
-  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { charger(true); boucle(); } else clearTimeout(tic); });
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { charger(true); chargerDemandes(); boucle(); } else clearTimeout(tic); });
 
   function afficherDirect(d) {
     $('#maj').textContent = `Actualisé à ${d.maintenant} · toutes les 10 secondes`;
@@ -503,6 +588,7 @@ details.chiffres summary{cursor:pointer;color:var(--bleu-t);font-weight:600}
     if (derniereDemande !== null && d.derniere_demande && d.derniere_demande !== derniereDemande) {
       prevenir('Nouvelle demande reçue');
       charger(true);
+      chargerDemandes();
     }
     derniereDemande = d.derniere_demande || 0;
     presentsCarte = pres;
@@ -716,33 +802,236 @@ details.chiffres summary{cursor:pointer;color:var(--bleu-t);font-weight:600}
     });
   }
 
-  function tableDemandes(liste) {
-    const zone = $('#demandes');
-    if (!liste.length) { zone.replaceChildren(el('p', { class: 'vide', text: 'Aucune demande sur la période.' })); return; }
-    zone.replaceChildren(el('table', { class: 'tab tab--cartes' },
-      el('thead', {}, el('tr', {}, ['Reçue le', 'Type', 'Qui', 'Contact', 'Détail', 'Email'].map(x => el('th', { text: x })))),
-      el('tbody', {}, liste.map(d => {
-        const qui = [d.prenom, d.nom].filter(Boolean).join(' ') || '—';
-        const contact = el('td', {},
-          d.email ? el('div', {}, el('a', { href: 'mailto:' + d.email, text: d.email })) : null,
-          d.telephone ? el('div', {}, el('a', { href: 'tel:' + d.telephone.replace(/[^\d+]/g, ''), text: d.telephone })) : null);
-        const detail = el('td', {},
-          d.offre ? el('div', { text: 'Formule : ' + d.offre }) : null,
-          d.societe ? el('div', { text: 'Société : ' + d.societe }) : null,
-          d.lien ? el('div', {}, 'Site : ', el('a', { href: /^https?:\/\//.test(d.lien) ? d.lien : '#', rel: 'noopener noreferrer', target: '_blank', text: d.lien })) : null,
-          d.parcours ? el('div', { class: 'parcours' },
-            el('b', { text: 'Venu de ' + (d.parcours.source ? nomSource(d.parcours.source) : 'accès direct') }),
-            [d.parcours.ville, d.parcours.appareil ? (NOMS_APP[d.parcours.appareil] || d.parcours.appareil) : null, d.parcours.arrive ? 'arrivé à ' + d.parcours.arrive : null].filter(Boolean).join(' · '),
-            (d.parcours.pages || []).length ? el('div', { text: 'A lu : ' + d.parcours.pages.map(x => x === '/' ? 'Accueil' : x).join(' → ') }) : null)
-          : d.page ? el('div', { style: 'color:var(--gris);font-size:13px', text: 'Depuis ' + d.page }) : null,
-          d.message ? el('div', { class: 'msg', text: d.message }) : null);
-        return el('tr', {},
-          el('td', { style: 'white-space:nowrap', text: d.quand }),
-          el('td', {}, el('span', { class: 'type', text: NOMS_TYPE[d.type] || d.type })),
-          el('td', { text: qui }), contact, detail,
-          el('td', {}, d.mail_envoye ? el('span', { class: 'etat etat--ok' }, '✓ ', 'Envoyé') : el('span', { class: 'etat etat--non' }, '✕ ', 'Non envoyé')));
-      }))));
+  /* =========================================================
+     LES ONGLETS : Demandes / Statistiques
+     ========================================================= */
+  const onglets = [$('#o-dem'), $('#o-stats')];
+  function montrerOnglet(nom) {
+    const dem = nom !== 'stats';
+    $('#o-dem').setAttribute('aria-selected', String(dem)); $('#o-dem').tabIndex = dem ? 0 : -1;
+    $('#o-stats').setAttribute('aria-selected', String(!dem)); $('#o-stats').tabIndex = dem ? -1 : 0;
+    $('#p-dem').hidden = !dem; $('#p-stats').hidden = dem;
+    $('#periode').hidden = dem;
+    try { localStorage.setItem('mj-tdb-o', dem ? 'dem' : 'stats'); } catch (e) {}
+    /* La carte et la courbe se mesurent : on les dessine une fois visibles. */
+    if (!dem) { initCarte(); if (derniers) courbe(derniers.par_jour || []); }
   }
+  onglets.forEach(o => o.addEventListener('click', () => montrerOnglet(o.id === 'o-stats' ? 'stats' : 'dem')));
+  $('.onglets').addEventListener('keydown', e => {
+    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+    e.preventDefault();
+    const autre = document.activeElement === onglets[0] ? onglets[1] : onglets[0];
+    autre.click(); autre.focus();
+  });
+
+  /* =========================================================
+     LA BOÎTE DES DEMANDES
+     Ce qu'on recevait avant par email. Une liste à gauche (filtres,
+     recherche), la demande complète à droite ; sur téléphone, l'une
+     puis l'autre. Le statut et la note sont gardés en base.
+     ========================================================= */
+  const NOMS_STATUT = { nouveau: 'Nouvelle', en_cours: 'En cours', traite: 'Traitée', archive: 'Archivée' };
+  const VIDES = { a_traiter: 'Rien à traiter. Les nouvelles demandes arriveront ici.', nouveau: 'Aucune nouvelle demande.', en_cours: 'Aucune demande en cours.',
+    traite: 'Aucune demande traitée pour l’instant.', archive: 'Aucune demande archivée.', toutes: 'Aucune demande reçue pour l’instant.' };
+  let filtre = 'a_traiter', recherche = '', listeDem = [], ouverte = null, compteDem = null, chargeEnCours = null;
+  try { filtre = localStorage.getItem('mj-tdb-f') || 'a_traiter'; } catch (e) {}
+  if (!VIDES[filtre]) filtre = 'a_traiter';
+
+  const quiDem = d => [d.prenom, d.nom].filter(Boolean).join(' ') || d.email || 'Sans nom';
+  const quand = iso => {
+    const d = new Date(iso), s = (Date.now() - d) / 1000, auj = new Date();
+    if (s < 60) return 'à l’instant';
+    if (s < 3600) return `il y a ${Math.floor(s / 60)} min`;
+    if (d.toDateString() === auj.toDateString()) return d.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
+    if (s < 6 * 86400) return d.toLocaleDateString('fr-FR', { weekday: 'short' }) + ' ' + d.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
+    return d.toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', year: d.getFullYear() === auj.getFullYear() ? undefined : 'numeric' });
+  };
+  const dateLongue = iso => new Date(iso).toLocaleString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+
+  async function chargerDemandes() {
+    if (!code) return;
+    const moi = chargeEnCours = {};
+    let j;
+    try { j = await appel('/demandes', { filtre, q: recherche }); } catch (e) { j = {}; }
+    if (moi !== chargeEnCours) return;          // une recherche plus récente est partie
+    if (!j.ok) {
+      if (j.code === 'CODE') { sortir('Code incorrect.'); return; }
+      $('#dem-txt').textContent = 'Impossible de charger les demandes pour l’instant.';
+      return;
+    }
+    listeDem = j.liste || []; compteDem = j.compte || {};
+    rendreCompte(); rendreListe();
+  }
+
+  function rendreCompte() {
+    const c = compteDem || {};
+    const n = { a_traiter: (c.nouveau || 0) + (c.en_cours || 0), nouveau: c.nouveau || 0, en_cours: c.en_cours || 0, traite: c.traite || 0, archive: c.archive || 0, toutes: c.toutes || 0 };
+    document.querySelectorAll('[data-n]').forEach(x => { x.textContent = n[x.dataset.n] ? fr(n[x.dataset.n]) : ''; });
+    const nl = c.non_lues || 0;
+    $('#nb-neuves').hidden = !nl; $('#nb-neuves').textContent = fr(nl);
+    $('#o-dem').setAttribute('aria-label', nl ? `Demandes, ${nl} non lue${nl > 1 ? 's' : ''}` : 'Demandes');
+    $('#dem-txt').textContent = `${fr(n.a_traiter)} à traiter · ${fr(nl)} non lue${nl > 1 ? 's' : ''} · ${fr(n.toutes)} au total`;
+  }
+
+  function rendreListe() {
+    document.querySelectorAll('[data-filtre]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.filtre === filtre)));
+    const zone = $('#liste');
+    if (!listeDem.length) {
+      zone.replaceChildren(el('li', { class: 'vide', text: recherche ? 'Aucune demande ne correspond à cette recherche.' : VIDES[filtre] }));
+      return;
+    }
+    zone.replaceChildren(...listeDem.map(d => el('li', {},
+      el('button', { type: 'button', class: 'it' + (d.lu_le ? '' : ' it--neuf'), 'data-id': d.id, 'aria-current': ouverte === d.id ? 'true' : null },
+        el('span', { class: 'it__h' }, el('span', { class: 'it__n', text: quiDem(d) }), el('time', { datetime: d.cree_le, text: quand(d.cree_le) })),
+        el('span', { class: 'it__s' },
+          el('span', { class: 'type', text: NOMS_TYPE[d.type] || d.type }),
+          el('span', { class: 'st st--' + d.statut, text: NOMS_STATUT[d.statut] || d.statut }),
+          [d.offre, d.ville].filter(Boolean).join(' · ') || null),
+        d.message ? el('span', { class: 'it__m', text: d.message }) : null,
+        d.lu_le ? null : el('span', { class: 'sr', text: 'Non lue' })))));
+  }
+
+  $('#liste').addEventListener('click', e => {
+    const b = e.target.closest('.it');
+    if (b) ouvrirDemande(Number(b.dataset.id), true);
+  });
+  document.querySelectorAll('[data-filtre]').forEach(b => b.addEventListener('click', () => {
+    filtre = b.dataset.filtre;
+    try { localStorage.setItem('mj-tdb-f', filtre); } catch (e) {}
+    rendreListe(); chargerDemandes();
+  }));
+  let tempoRecherche;
+  $('#cherche').addEventListener('input', () => {
+    clearTimeout(tempoRecherche);
+    tempoRecherche = setTimeout(() => { recherche = $('#cherche').value.trim(); chargerDemandes(); }, 300);
+  });
+
+  async function ouvrirDemande(id, depuisListe) {
+    if (!id) return;
+    montrerOnglet('dem');
+    ouverte = id;
+    document.querySelectorAll('.it').forEach(x => x.setAttribute('aria-current', String(Number(x.dataset.id) === id)));
+    const fiche = $('#fiche');
+    fiche.replaceChildren(el('div', { class: 'fiche__vide', text: 'Ouverture…' }));
+    $('#boite').classList.add('boite--fiche');
+    let j;
+    try { j = await appel('/demande', { id }); } catch (e) { j = {}; }
+    if (ouverte !== id) return;
+    if (!j.ok) {
+      if (j.code === 'CODE') { sortir('Code incorrect.'); return; }
+      fiche.replaceChildren(retour(), el('div', { class: 'fiche__vide', text: j.code === 'INTROUVABLE' ? 'Cette demande n’existe plus.' : 'Impossible d’ouvrir cette demande pour l’instant.' }));
+      return;
+    }
+    try { history.replaceState(null, '', '#d-' + id); } catch (e) {}
+    /* Lue : on met la liste et le compteur à jour sans attendre. */
+    const it = listeDem.find(x => x.id === id);
+    if (it && !it.lu_le) { it.lu_le = j.demande.lu_le; if (compteDem && compteDem.non_lues) compteDem.non_lues--; rendreCompte(); rendreListe(); }
+    rendreFiche(j.demande, j.parcours);
+    if (depuisListe && matchMedia('(max-width:900px)').matches) { scrollTo(0, 0); $('#fiche h2').setAttribute('tabindex', '-1'); $('#fiche h2').focus({ preventScroll: true }); }
+  }
+
+  function retour() {
+    const b = el('button', { type: 'button', class: 'b fiche__retour', text: '← Toutes les demandes' });
+    b.addEventListener('click', () => {
+      $('#boite').classList.remove('boite--fiche');
+      try { history.replaceState(null, '', location.pathname); } catch (e) {}
+      const it = document.querySelector(`.it[data-id="${ouverte}"]`);
+      if (it) it.focus();
+    });
+    return b;
+  }
+
+  function rendreFiche(d, p) {
+    const qui = quiDem(d);
+    const tel = d.telephone ? d.telephone.replace(/[^\d+]/g, '') : '';
+    const sujet = d.type === 'devis' ? 'Votre demande de devis — MJ Agency' : 'Votre demande — MJ Agency';
+    const corps = `Bonjour ${d.prenom || (d.nom || '').split(' ')[0] || ''},\n\nMerci pour votre demande sur mjagency.eu.\n\n`;
+    const actions = el('div', { class: 'fiche__act' },
+      tel ? el('a', { class: 'b b--p', href: 'tel:' + tel, text: 'Appeler ' + d.telephone }) : null,
+      d.email ? el('a', { class: 'b' + (tel ? '' : ' b--p'), href: `mailto:${d.email}?subject=${encodeURIComponent(sujet)}&body=${encodeURIComponent(corps)}`, text: 'Répondre par email' }) : null,
+      d.email ? el('button', { type: 'button', class: 'b', 'data-copier': d.email, text: 'Copier l’email' }) : null);
+
+    const etats = el('div', { class: 'etats', role: 'group', 'aria-label': 'Statut de la demande' },
+      ...['nouveau', 'en_cours', 'traite', 'archive'].map(st => el('button', { type: 'button', class: 'b', 'data-statut': st, 'aria-pressed': String(d.statut === st), text: NOMS_STATUT[st] })));
+
+    const lien = d.lien ? el('a', { href: /^https?:\/\//.test(d.lien) ? d.lien : '#', target: '_blank', rel: 'noopener noreferrer', text: d.lien.replace(/^https?:\/\//, '').replace(/\/$/, '') }) : null;
+    const coord = [
+      ['Email', d.email ? el('a', { href: 'mailto:' + d.email, text: d.email }) : null],
+      ['Téléphone', tel ? el('a', { href: 'tel:' + tel, text: d.telephone }) : null],
+      ['Société', d.societe], ['Commune', d.ville], ['Formule', d.offre], ['Site actuel', lien], ['SIRET', d.siret],
+      ['Envoyée depuis', d.page ? (d.page === '/' ? 'Accueil' : d.page) : null],
+    ].filter(([, v]) => v);
+
+    const note = el('textarea', { id: 'note', placeholder: 'Pour vous seuls : rappel prévu, prix annoncé, suite à donner…', maxlength: '4000' });
+    note.value = d.note || '';
+    const etatNote = el('span', { role: 'status', text: d.note && d.maj_le ? 'Enregistrée' : '' });
+    const boutonNote = el('button', { type: 'button', class: 'b', text: 'Enregistrer la note' });
+    let noteVue = note.value;
+    async function sauverNote() {
+      if (note.value === noteVue) return;
+      etatNote.textContent = 'Enregistrement…';
+      const j = await appel('/demande-maj', { id: d.id, note: note.value }).catch(() => ({}));
+      if (j.ok) { noteVue = note.value; etatNote.textContent = 'Enregistrée à ' + new Date().toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }); }
+      else etatNote.textContent = 'Pas enregistrée. Réessayez.';
+    }
+    boutonNote.addEventListener('click', sauverNote);
+    note.addEventListener('blur', sauverNote);
+    note.addEventListener('keydown', e => { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) { e.preventDefault(); sauverNote(); } });
+
+    $('#fiche').replaceChildren(...[
+      retour(),
+      el('div', { class: 'fiche__meta' },
+        el('span', { class: 'type', text: NOMS_TYPE[d.type] || d.type }),
+        el('span', { class: 'st st--' + d.statut, id: 'st-fiche', text: NOMS_STATUT[d.statut] || d.statut }),
+        el('span', { text: 'Reçue le ' + dateLongue(d.cree_le) })),
+      el('h2', { text: qui }),
+      d.societe ? el('p', { class: 'fiche__soc', text: d.societe }) : null,
+      actions,
+      etats,
+      el('h3', { text: 'Coordonnées' }),
+      el('dl', { class: 'coord' }, ...coord.flatMap(([k, v]) => [el('dt', { text: k }), el('dd', {}, v)])),
+      d.message ? [el('h3', { text: 'Message' }), el('p', { class: 'bloc', text: d.message })] : null,
+      d.panier ? [el('h3', { text: 'Panier' }), el('p', { class: 'bloc', text: d.panier })] : null,
+      p ? [el('h3', { text: 'Avant d’écrire' }), el('div', { class: 'parcours', style: 'max-width:none' },
+            el('b', { text: 'Venu de ' + (p.source ? nomSource(p.source) : 'accès direct') }),
+            [p.ville, p.appareil ? (NOMS_APP[p.appareil] || p.appareil) : null, p.arrive ? 'arrivé à ' + p.arrive : null].filter(Boolean).join(' · '),
+            (p.pages || []).length ? el('div', { text: 'A lu : ' + p.pages.map(x => x === '/' ? 'Accueil' : x).join(' → ') }) : null)] : null,
+      el('h3', {}, el('label', { for: 'note', text: 'Note interne' })),
+      note,
+      el('div', { class: 'note__b' }, boutonNote, etatNote)].flat().filter(Boolean));
+
+    etats.addEventListener('click', async e => {
+      const b = e.target.closest('[data-statut]');
+      if (!b || b.getAttribute('aria-pressed') === 'true') return;
+      const st = b.dataset.statut;
+      etats.querySelectorAll('[data-statut]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+      const j = await appel('/demande-maj', { id: d.id, statut: st }).catch(() => ({}));
+      if (!j.ok) { prevenir('Le statut n’a pas été changé. Réessayez.'); etats.querySelectorAll('[data-statut]').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.statut === d.statut))); return; }
+      d.statut = st;
+      const badge = $('#st-fiche'); badge.className = 'st st--' + st; badge.textContent = NOMS_STATUT[st];
+      prevenir('Demande ' + NOMS_STATUT[st].toLowerCase());
+      chargerDemandes();
+    });
+    $('#fiche').querySelectorAll('[data-copier]').forEach(b => b.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(b.dataset.copier); prevenir('Email copié'); } catch (e) { prevenir('Copie impossible sur ce navigateur'); }
+    }));
+  }
+
+  /* Une alerte touchée sur le téléphone ouvre /stats#d-123 : on va droit
+     à la demande. Si le tableau de bord était déjà ouvert, le service
+     worker nous le dit par message. */
+  function suivreAdresse() {
+    const m = /^#d-(\d+)$/.exec(location.hash);
+    if (m && code) ouvrirDemande(Number(m[1]), true);
+  }
+  addEventListener('hashchange', suivreAdresse);
+  if ('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message', e => {
+    const url = e.data && e.data.ouvrir;
+    if (typeof url !== 'string') return;
+    const m = /#d-(\d+)$/.exec(url);
+    chargerDemandes();
+    if (m) ouvrirDemande(Number(m[1]), true);
+  });
 
   /* Reprise de session */
   code = stock.lire();

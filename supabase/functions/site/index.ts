@@ -2,10 +2,12 @@
    MJ AGENCY — Les routes serveur du site
 
      POST /site/contact   une demande (devis, message, panier, audit,
-                          accès espace projet). Elle est d'abord rangée
-                          dans la base, puis envoyée par email. Si
-                          l'email échoue, la demande n'est pas perdue :
-                          elle reste visible dans le tableau de bord.
+                          accès espace projet). Elle est rangée dans la
+                          base et se lit dans le tableau de bord (/stats,
+                          onglet Demandes) ; une alerte part sur les
+                          téléphones abonnés. Plus d'email à l'agence :
+                          seulement si la base est injoignable, en secours,
+                          pour qu'aucune demande ne se perde.
      POST /site/mesure    une page vue ou un clic. Mesure d'audience
                           sans cookie, sans adresse IP, sans identifiant
                           qui survive à l'onglet : exemptée de
@@ -14,6 +16,10 @@
                           code d'accès.
      POST /site/direct    qui est sur le site en ce moment, et les
                           derniers événements (même code).
+     POST /site/demandes      la boîte des demandes (filtre, recherche)
+     POST /site/demande       une demande en entier, marquée comme lue
+     POST /site/demande-maj   changer son statut ou sa note interne
+                              (ces trois-là contre le code, comme /stats)
      POST /site/rapport   le résumé de la semaine, envoyé le lundi par
                           la tâche planifiée de la base (secret en base).
 
@@ -107,14 +113,14 @@ async function reglages(): Promise<Record<string, string>> {
    depuis le tableau de bord. Elle ne contient AUCUNE donnée du
    prospect : le type de demande et le lien du tableau de bord. Le
    détail se lit dans /stats, derrière le code. */
-async function alerter(titre: string, texte: string, tag = 'mj') {
+async function alerter(titre: string, texte: string, tag = 'mj', url = '/stats') {
   const R = await reglages();
   if (!R.vapid_public || !R.vapid_prive) return { envoyes: 0 };
   const { data: abos } = await base.from('site_abonnements').select('endpoint, p256dh, auth');
   let envoyes = 0;
   await Promise.all((abos || []).map(async ab => {
     try {
-      const st = await pousser(ab, { titre, texte, tag, url: '/stats' }, JSON.parse(R.vapid_prive), R.vapid_public, 'https://www.mjagency.eu');
+      const st = await pousser(ab, { titre, texte, tag, url }, JSON.parse(R.vapid_prive), R.vapid_public, 'https://www.mjagency.eu');
       if (st === 404 || st === 410) await base.from('site_abonnements').delete().eq('endpoint', ab.endpoint);
       else if (st >= 200 && st < 300) envoyes++;
       else console.error('push', st, new URL(ab.endpoint).host);
@@ -187,8 +193,8 @@ async function contact(req: Request) {
   const messageRange = [c.date ? `Créneau souhaité : ${c.date} ${c.heure}`.trim() : '', c.message]
     .filter(Boolean).join('\n\n').slice(0, MAX.message);
 
-  /* 1. On range la demande. C'est ce qui garantit qu'elle n'est jamais
-        perdue, même si l'email ne part pas. */
+  /* 1. On range la demande. C'est là qu'on la lit : /stats, onglet
+        Demandes. */
   const { data: ligne, error: errBase } = await base.from('site_demandes').insert({
     type, nom: c.nom || null, prenom: c.prenom || null, email: c.email,
     telephone: c.telephone || null, societe: c.societe || null, offre: c.offre || null,
@@ -198,72 +204,40 @@ async function contact(req: Request) {
   }).select('id').single();
   if (errBase) console.error('Base', errBase.message);
 
-  /* 2. On envoie l'email. */
-  const sujet = uneLigne(
-    type === 'audit' ? `Audit offert — ${c.lien.replace(/^https?:\/\//, '').replace(/\/$/, '')}`
-    : type === 'acces' ? `Accès espace projet — ${c.societe || c.nom}`
-    : type === 'panier' ? `Commande à chiffrer — ${c.societe || c.nom}`
-    : type === 'devis' ? `Demande de devis — ${c.nom}${c.offre ? ` (${c.offre})` : ''}`
-    : type === 'message' ? `Message depuis le site — ${[c.prenom, c.nom].filter(Boolean).join(' ')}`
-    : `Demande depuis le site — ${c.nom}`,
-  );
-  const lignes = (
-    type === 'audit' ? [['Email', c.email], ['Site à auditer', c.lien]]
-    : type === 'acces' ? [['Nom', c.nom], ['Société', c.societe], ['SIRET', c.siret], ['Email', c.email], ['Téléphone', c.telephone]]
-    : type === 'panier' ? [['Nom', c.nom], ['Société', c.societe], ['Email', c.email], ['Téléphone', c.telephone], ['Commune', c.ville]]
-    : type === 'devis' ? [['Nom', c.nom], ['Téléphone', c.telephone], ['Email', c.email], ['Formule', c.offre], ['Site actuel', c.lien]]
-    : [['Prénom', c.prenom], ['Nom', c.nom], ['Email', c.email], ['Téléphone', c.telephone], ['Société', c.societe]]
-  ).concat([['Page', c.page]]).filter(([, v]) => v);
-  const blocLabel = type === 'panier' ? 'Panier' : type === 'audit' || type === 'devis' ? 'À faire' : 'Message';
-  const blocTexte = type === 'panier' ? c.panier + (c.message ? '\n\nMessage :\n' + c.message : '')
-    : type === 'audit' ? 'Relire le site : vitesse, rendu sur téléphone, référencement local, clarté de l\'offre, freins à la prise de contact.\nRéponse annoncée au visiteur : sous 48 h.'
-    : type === 'devis' ? (c.telephone ? 'Rappeler ou répondre par écrit.' : 'Répondre par écrit (pas de téléphone laissé).') +
-        '\nRéponse annoncée au visiteur : sous 24 h.' + (messageRange ? '\n\nMessage :\n' + messageRange : '')
-    : (messageRange || '(aucun message)');
-  const texte = [...lignes.map(([k, v]) => `${k} : ${v}`), '', blocLabel + ' :', blocTexte].join('\n');
-  const html = `<div style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;font-size:15px;line-height:1.6;color:#1D1D1F">
-  <h2 style="font-size:19px;margin:0 0 16px">${echappe(sujet)}</h2>
-  <table style="border-collapse:collapse">${lignes.map(([k, v]) =>
-    `<tr><td style="padding:4px 16px 4px 0;color:#6E6E73">${k}</td><td style="padding:4px 0"><b>${echappe(v)}</b></td></tr>`).join('')}</table>
-  <p style="margin:20px 0 4px;color:#6E6E73">${echappe(blocLabel)}</p>
-  <p style="margin:0;white-space:pre-wrap">${echappe(blocTexte)}</p>
-</div>`;
-
-  /* L'alerte sur téléphone part en parallèle de l'email. */
-  const alerte = alerter('Nouvelle demande sur mjagency.eu', `Type : ${NOMS_TYPE[type] || type}. Touchez pour la lire.`, 'demande');
+  /* 2. L'alerte sur téléphone. Elle ne dit que le type de demande et
+        ouvre la demande dans le tableau de bord (derrière le code). */
+  const alerte = ligne
+    ? alerter(`Nouvelle demande : ${NOMS_TYPE[type] || type}`, 'Touchez pour l’ouvrir dans le tableau de bord.', 'demande-' + ligne.id, '/stats#d-' + ligne.id)
+    : Promise.resolve(null);
 
   const R = await reglages();
   const expediteur = Deno.env.get('MAIL_FROM') || R.mail_from || EXPEDITEUR_PAR_DEFAUT;
-  let envoye = false, erreur = '';
   const cle = Deno.env.get('RESEND_API_KEY');
-  if (!cle) erreur = 'CLE-ABSENTE';
-  else {
+
+  /* 3. Le secours : la base n'a pas pu ranger la demande. Seulement dans
+        ce cas, on l'envoie par email à l'agence pour ne pas la perdre. */
+  let secours = false;
+  if (!ligne && cle) {
+    const lignes = [['Type', NOMS_TYPE[type] || type], ['Prénom', c.prenom], ['Nom', c.nom], ['Email', c.email],
+      ['Téléphone', c.telephone], ['Société', c.societe], ['Formule', c.offre], ['Commune', c.ville],
+      ['Site', c.lien], ['SIRET', c.siret], ['Page', c.page]].filter(([, v]) => v);
+    const texte = [...lignes.map(([k, v]) => `${k} : ${v}`), '', messageRange || '', c.panier ? 'Panier :\n' + c.panier : '']
+      .filter(Boolean).join('\n');
     try {
       const rep = await envoyerMail(cle, {
-        from: expediteur,
-        to: [Deno.env.get('MAIL_TO') || R.mail_to || DESTINATAIRE_PAR_DEFAUT],
-        reply_to: c.email, subject: sujet, text: texte, html,
+        from: expediteur, to: [Deno.env.get('MAIL_TO') || R.mail_to || DESTINATAIRE_PAR_DEFAUT],
+        reply_to: c.email, subject: uneLigne(`[Secours] Demande depuis le site — ${c.nom || c.email}`), text: texte,
+        html: `<pre style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;font-size:15px;line-height:1.6;white-space:pre-wrap">${echappe(texte)}</pre>`,
       });
-      envoye = rep.ok;
-      if (!rep.ok) {
-        erreur = rep.status === 401 || rep.status === 403 ? 'CLE-REFUSEE'
-          : rep.status === 422 ? 'EXPEDITEUR' : rep.status === 429 ? 'QUOTA' : 'RESEND-' + rep.status;
-        console.error('Resend', rep.status, (await rep.text().catch(() => '')).slice(0, 300));
-      }
-    } catch (e) {
-      erreur = 'RESEND-INJOIGNABLE';
-      console.error('Resend injoignable', String(e));
-    }
+      secours = rep.ok;
+      if (!rep.ok) console.error('Secours', rep.status);
+    } catch (e) { console.error('Secours injoignable', String(e)); }
   }
 
-  if (ligne) {
-    await base.from('site_demandes').update({ mail_envoye: envoye, mail_erreur: erreur || null }).eq('id', ligne.id);
-  }
-
-  /* L'accusé de réception au prospect. Il ne part que depuis un domaine
-     vérifié : l'adresse d'essai de Resend ne sait écrire qu'au titulaire
-     du compte. Les délais sont ceux que le site annonce déjà. */
-  if (cle && expediteur !== EXPEDITEUR_PAR_DEFAUT && (ligne || envoye)) {
+  /* 4. L'accusé de réception au prospect. Il ne part que depuis un domaine
+        vérifié : l'adresse d'essai de Resend ne sait écrire qu'au titulaire
+        du compte. Les délais sont ceux que le site annonce déjà. */
+  if (cle && expediteur !== EXPEDITEUR_PAR_DEFAUT && (ligne || secours)) {
     const qui = c.prenom || c.nom.split(' ')[0] || '';
     const delai = type === 'audit' ? 'Votre audit vous arrive sous 48 h.'
       : type === 'panier' ? 'Nous vous envoyons un devis ferme sous 24 h ouvrées.'
@@ -288,10 +262,10 @@ async function contact(req: Request) {
   }
   await alerte;
 
-  /* La demande compte comme reçue si elle est rangée OU partie par email.
-     Ni l'un ni l'autre : on le dit, et le site propose d'écrire directement. */
-  if (ligne || envoye) return json(req, { ok: true });
-  return json(req, { ok: false, error: "L'envoi a échoué", code: erreur || 'BASE' }, 502);
+  /* Reçue si elle est rangée (ou partie en secours). Sinon on le dit, et
+     le site propose d'écrire directement. */
+  if (ligne || secours) return json(req, { ok: true });
+  return json(req, { ok: false, error: "L'envoi a échoué", code: 'BASE' }, 502);
 }
 
 /* ---------------------------------------------------------------
@@ -400,6 +374,89 @@ async function stats(req: Request) {
 }
 
 /* ---------------------------------------------------------------
+   LA BOÎTE DES DEMANDES (/stats, onglet Demandes)
+
+   Statuts : nouveau → en_cours → traite, ou archive. « À traiter » =
+   nouveau + en cours. Une demande est marquée lue à sa première
+   ouverture. La note est interne : elle ne part jamais au prospect.
+   --------------------------------------------------------------- */
+const STATUTS = ['nouveau', 'en_cours', 'traite', 'archive'];
+const CHAMPS_LISTE = 'id, cree_le, type, nom, prenom, email, telephone, societe, offre, ville, message, statut, lu_le';
+
+async function demandes(req: Request) {
+  const b = await lire(req);
+  const refus = await codeValide(req, b);
+  if (refus) return refus;
+  const filtre = coupe(b.filtre, 20) || 'a_traiter';
+  /* La recherche passe dans un filtre PostgREST : on n'y laisse que des
+     lettres, chiffres, espaces et . @ + - ' */
+  const q = coupe(b.q, 60).replace(/[^\p{L}\p{N} .@+'’-]/gu, ' ').replace(/\s+/g, ' ').trim();
+
+  let r = base.from('site_demandes').select(CHAMPS_LISTE).order('cree_le', { ascending: false }).limit(300);
+  if (filtre === 'a_traiter') r = r.in('statut', ['nouveau', 'en_cours']);
+  else if (STATUTS.includes(filtre)) r = r.eq('statut', filtre);
+  if (q) {
+    const m = `%${q}%`;
+    r = r.or(['nom', 'prenom', 'email', 'telephone', 'societe', 'offre', 'ville', 'message'].map(k => `${k}.ilike.${m}`).join(','));
+  }
+  const { data, error } = await r;
+  if (error) { console.error('Demandes', error.message); return json(req, { ok: false, code: 'BASE' }, 500); }
+
+  const { data: tous } = await base.from('site_demandes').select('statut, lu_le');
+  const compte: Record<string, number> = { nouveau: 0, en_cours: 0, traite: 0, archive: 0, non_lues: 0, toutes: 0 };
+  for (const x of tous || []) {
+    compte[x.statut] = (compte[x.statut] || 0) + 1; compte.toutes++;
+    if (!x.lu_le && x.statut !== 'archive') compte.non_lues++;
+  }
+  const liste = (data || []).map(d => ({ ...d, message: d.message ? String(d.message).slice(0, 180) : null }));
+  return json(req, { ok: true, liste, compte });
+}
+
+async function demande(req: Request) {
+  const b = await lire(req);
+  const refus = await codeValide(req, b);
+  if (refus) return refus;
+  const id = Number(b.id);
+  if (!Number.isInteger(id) || id <= 0) return json(req, { ok: false, code: 'ID' }, 400);
+  const { data: d, error } = await base.from('site_demandes')
+    .select('id, cree_le, type, nom, prenom, email, telephone, societe, offre, ville, lien, siret, message, panier, page, session, statut, note, lu_le, maj_le')
+    .eq('id', id).maybeSingle();
+  if (error) { console.error('Demande', error.message); return json(req, { ok: false, code: 'BASE' }, 500); }
+  if (!d) return json(req, { ok: false, code: 'INTROUVABLE' }, 404);
+  if (!d.lu_le) {
+    d.lu_le = new Date().toISOString();
+    await base.from('site_demandes').update({ lu_le: d.lu_le }).eq('id', id);
+  }
+  let parcours = null;
+  if (d.session) {
+    const { data: p } = await base.rpc('site_parcours', { p_session: d.session, p_avant: d.cree_le });
+    parcours = p || null;
+  }
+  delete (d as Record<string, unknown>).session;
+  return json(req, { ok: true, demande: d, parcours });
+}
+
+async function demandeMaj(req: Request) {
+  const b = await lire(req);
+  const refus = await codeValide(req, b);
+  if (refus) return refus;
+  const id = Number(b.id);
+  if (!Number.isInteger(id) || id <= 0) return json(req, { ok: false, code: 'ID' }, 400);
+  const maj: Record<string, unknown> = { maj_le: new Date().toISOString() };
+  if (b.statut !== undefined) {
+    const st = coupe(b.statut, 20);
+    if (!STATUTS.includes(st)) return json(req, { ok: false, code: 'STATUT' }, 400);
+    maj.statut = st;
+  }
+  if (b.note !== undefined) maj.note = coupe(b.note, 4000) || null;
+  if (Object.keys(maj).length === 1) return json(req, { ok: false, code: 'RIEN' }, 400);
+  const { data, error } = await base.from('site_demandes').update(maj).eq('id', id).select('id, statut, note, maj_le').maybeSingle();
+  if (error) { console.error('Demande maj', error.message); return json(req, { ok: false, code: 'BASE' }, 500); }
+  if (!data) return json(req, { ok: false, code: 'INTROUVABLE' }, 404);
+  return json(req, { ok: true, demande: data });
+}
+
+/* ---------------------------------------------------------------
    LES APPAREILS QUI REÇOIVENT LES ALERTES
    --------------------------------------------------------------- */
 const POINTS_PUSH = /^https:\/\/([a-z0-9-]+\.)*(push\.apple\.com|fcm\.googleapis\.com|googleapis\.com|push\.services\.mozilla\.com|notify\.windows\.com|wcqkvuhcyemubqjlchdg\.supabase\.co)\//;
@@ -491,6 +548,9 @@ Deno.serve(async (req: Request) => {
     if (chemin.endsWith('/mesure')) return await mesure(req);
     if (chemin.endsWith('/stats')) return await stats(req);
     if (chemin.endsWith('/direct')) return await direct(req);
+    if (chemin.endsWith('/demandes')) return await demandes(req);
+    if (chemin.endsWith('/demande-maj')) return await demandeMaj(req);
+    if (chemin.endsWith('/demande')) return await demande(req);
     if (chemin.endsWith('/rapport')) return await rapport(req);
     if (chemin.endsWith('/abonner')) return await abonner(req);
     if (chemin.endsWith('/desabonner')) return await desabonner(req);
