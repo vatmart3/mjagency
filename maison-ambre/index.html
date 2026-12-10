@@ -18,7 +18,7 @@
 <link rel="preload" href="/maison-ambre/assets/img/brigade-hero.webp" as="image" media="(min-width: 700px)">
 <link rel="stylesheet" href="/maison-ambre/assets/css/ambre.css">
 <link rel="stylesheet" href="/maison-ambre/assets/css/accueil.css">
-<script>document.documentElement.classList.add('js');</script>
+<script>document.documentElement.classList.add('js');try{if(sessionStorage.getItem('ambre:passage')==='1')document.documentElement.classList.add('passe')}catch(e){}</script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -93,12 +93,13 @@
 
 <div class="curseur" id="curseur" aria-hidden="true"><span class="curseur__rond"></span><span class="curseur__point"></span><span class="curseur__texte"></span></div>
 <div class="grain" id="grain" aria-hidden="true"></div>
+<div class="passage" id="passage" aria-hidden="true"><svg class="facade"><use href="#facade"/></svg></div>
 
 <main>
 
 <!-- =================== 1. HERO =================== -->
-<section class="hero" id="hero" aria-label="Maison Ambre">
-  <div class="hero__image photo" data-hero-image>
+<section class="hero" id="hero" aria-label="Maison Ambre" data-tete>
+  <div class="hero__image photo" data-tete-image>
     <picture>
       <source media="(max-width: 699px)" srcset="/maison-ambre/assets/img/brigade-hero-portrait.webp">
       <source media="(max-width: 1199px)" srcset="/maison-ambre/assets/img/brigade-hero-1100.webp">
@@ -107,19 +108,19 @@
   </div>
   <canvas class="hero__braises" id="braises-hero" aria-hidden="true"></canvas>
 
-  <h1 class="hero__titre geant">
-    <span class="masque hero__mot"><span data-lettres>Maison</span></span>
-    <span class="hero__entre">
-      <span class="accroche hero__accroche"><span><span class="masque"><span>Au feu</span></span></span><span><span class="masque"><span>de bois,</span></span></span><span><span class="masque"><span>à Sète</span></span></span></span>
-      <span class="signature hero__signature" aria-hidden="true">sur les quais</span>
+  <h1 class="hero__titre titre3 geant" data-tete-titre>
+    <span class="masque mot-g"><span data-lettres>Maison</span></span>
+    <span class="entre">
+      <span class="accroche"><span><span class="masque"><span>Au feu</span></span></span><span><span class="masque"><span>de bois,</span></span></span><span><span class="masque"><span>à Sète</span></span></span></span>
+      <span class="signature" aria-hidden="true">sur les quais</span>
     </span>
-    <span class="masque hero__mot"><span data-lettres>Ambre</span></span>
+    <span class="masque mot-d"><span data-lettres>Ambre</span></span>
   </h1>
 
   <div class="hero__bas">
-    <p class="meta" data-hero-meta>Cuisine de braise<br>Mer &amp; terroir héraultais</p>
-    <a class="meta hero__defiler" href="#manifeste" data-hero-meta><span class="hero__trait" aria-hidden="true"></span>Le service commence</a>
-    <p class="meta" data-hero-meta>Mercredi — Dimanche<br>12h–14h · 19h–23h30</p>
+    <p class="meta" data-tete-meta>Cuisine de braise<br>Mer &amp; terroir héraultais</p>
+    <a class="meta hero__defiler" href="#manifeste" data-tete-meta><span class="hero__trait" aria-hidden="true"></span>Le service commence</a>
+    <p class="meta" data-tete-meta>Mercredi — Dimanche<br>12h–14h · 19h–23h30</p>
   </div>
 </section>
 
@@ -151,13 +152,13 @@
     <div class="brigade__cadre photo" data-brigade-cadre>
       <img src="/maison-ambre/assets/img/passe.webp" alt="Le passe de la cuisine ouverte, piles d'assiettes et cuivres sous les suspensions" loading="lazy" width="2000" height="400">
     </div>
-    <h2 class="brigade__titre geant" id="titre-brigade">
-      <span class="brigade__mot" data-brigade-g>Brigade</span>
-      <span class="brigade__entre">
+    <h2 class="brigade__titre titre3 geant" id="titre-brigade" data-fixe>
+      <span class="mot-g" data-brigade-g>Brigade</span>
+      <span class="entre">
         <span class="accroche"><span>Visible</span><span>depuis</span><span>chaque table</span></span>
-        <span class="signature brigade__signature" aria-hidden="true">le coup de feu</span>
+        <span class="signature" aria-hidden="true">le coup de feu</span>
       </span>
-      <span class="brigade__mot" data-brigade-d>ouverte</span>
+      <span class="mot-d" data-brigade-d>ouverte</span>
     </h2>
     <div class="brigade__coins meta">
       <span>(02) La cuisine</span>
@@ -166,62 +167,73 @@
   </div>
 </section>
 
-<!-- =================== 4. LE DÉROULÉ D'UNE SOIRÉE (horizontal) =================== -->
+<!-- =================== 4. UNE SOIRÉE (plans de cinéma) ===================
+     Sans JavaScript : cinq plans les uns sous les autres.
+     Avec : une scène épinglée, un cadre 2.39:1 où les plans se
+     succèdent, l'heure qui roule, et un index cliquable. -->
 <section class="soiree" id="soiree" aria-labelledby="titre-soiree">
-  <div class="soiree__piste" id="soiree-piste">
-    <div class="soiree__intro">
+  <div class="soiree__scene" id="soiree-scene">
+    <header class="soiree__tete">
       <p class="meta">(03) Le service</p>
-      <h2 class="soiree__titre" id="titre-soiree">Une soirée<br><em>à la</em> Maison</h2>
-      <p class="soiree__chapo">De l'apéritif au dernier verre, sept heures et demie, deux étages, un seul feu.</p>
-      <p class="meta soiree__glisser">Faire défiler <span class="fleche">→</span></p>
-    </div>
+      <h2 class="soiree__titre" id="titre-soiree">Une soirée <em>à la</em> Maison</h2>
+      <p class="soiree__chapo">De l’apéritif au dernier verre&nbsp;: sept heures, deux étages, un seul feu.</p>
+    </header>
 
-    <article class="moment">
-      <div class="moment__image photo"><img src="/maison-ambre/assets/img/salon-lumieres.webp" alt="Lueurs de lampes et de verres au Salon Ambre" loading="lazy"></div>
-      <div class="moment__texte">
-        <p class="moment__heure">18:00</p>
-        <h3 class="moment__titre"><span class="accroche"><span>Le salon</span><span>ouvre</span><span>à l'étage</span></span></h3>
-        <p class="moment__desc">Velours, laiton et lumière basse. Un premier verre au Salon Ambre, le temps que la braise prenne en bas.</p>
+    <article class="plan" data-plan="0" data-lieu="Le Salon · premier étage">
+      <div role="img" aria-label="Lampes du Salon Ambre, floues, à l’heure de l’ouverture" class="plan__visuel cinema photo plan__visuel--flou"><img src="/maison-ambre/assets/img/salon-velours.webp" alt="" loading="lazy"><canvas data-scene="bokeh" data-options='{"densite":30,"grand":80,"force":0.3}' aria-hidden="true"></canvas></div>
+      <p class="plan__heure"><time>18:00</time></p>
+      <div class="plan__texte">
+        <h3 class="plan__titre accroche"><span>Le salon</span><span>ouvre</span><span>à l’étage</span></h3>
+        <p class="plan__desc">Velours, laiton, lumière basse. Un premier verre au Salon Ambre, pendant que la braise prend en bas.</p>
       </div>
     </article>
 
-    <article class="moment moment--feu">
-      <div class="moment__image moment__image--feu"><canvas class="braises-moment" data-braises="dense" aria-hidden="true"></canvas></div>
-      <div class="moment__texte">
-        <p class="moment__heure">19:00</p>
-        <h3 class="moment__titre"><span class="accroche"><span>Premier</span><span>feu</span><span>en cuisine</span></span></h3>
-        <p class="moment__desc">Chêne vert et sarments de vigne. Le bois est allumé à 16 h&nbsp;: à 19 h, il ne reste qu'une braise rouge, régulière, parfaite pour saisir.</p>
+    <article class="plan" data-plan="1" data-lieu="Le foyer · 2,40 m">
+      <div role="img" aria-label="Étincelles montant du foyer" class="plan__visuel cinema plan__visuel--feu"><canvas data-scene="braises" data-options='{"densite":80,"vitesse":1.3,"grosses":true,"foyer":true}' aria-hidden="true"></canvas></div>
+      <p class="plan__heure"><time>19:00</time></p>
+      <div class="plan__texte">
+        <h3 class="plan__titre accroche"><span>Premier</span><span>feu</span><span>en cuisine</span></h3>
+        <p class="plan__desc">Chêne vert et sarments de vigne. Allumé à 16 h, le bois n’est plus qu’une braise rouge et régulière&nbsp;: le moment de saisir.</p>
       </div>
     </article>
 
-    <article class="moment">
-      <div class="moment__image moment__image--large photo"><img src="/maison-ambre/assets/img/brigade.webp" alt="Cuisiniers en mouvement devant le piano en inox" loading="lazy"></div>
-      <div class="moment__texte">
-        <p class="moment__heure">20:30</p>
-        <h3 class="moment__titre"><span class="accroche"><span>Le coup</span><span>de feu,</span><span>à vue</span></span></h3>
-        <p class="moment__desc">Toutes les tables sont servies. La brigade envoie, le passe claque, et la salle regarde la cuisine comme une scène.</p>
+    <article class="plan" data-plan="2" data-lieu="Le passe">
+      <div role="img" aria-label="Le passe, piles d’assiettes et cuivres sous les suspensions" class="plan__visuel cinema photo plan__visuel--travelling"><img src="/maison-ambre/assets/img/passe.webp" alt="" loading="lazy"></div>
+      <p class="plan__heure"><time>20:30</time></p>
+      <div class="plan__texte">
+        <h3 class="plan__titre accroche"><span>Le coup</span><span>de feu,</span><span>à vue</span></h3>
+        <p class="plan__desc">Toutes les tables sont servies. La brigade envoie, le passe claque, et la salle regarde la cuisine comme une scène.</p>
       </div>
     </article>
 
-    <article class="moment">
-      <div class="moment__image moment__image--large photo"><img src="/maison-ambre/assets/img/salon-comptoir.webp" alt="Clients au comptoir du Salon Ambre, bouteilles éclairées derrière le bar" loading="lazy"></div>
-      <div class="moment__texte">
-        <p class="moment__heure">23:30</p>
-        <h3 class="moment__titre"><span class="accroche"><span>Le digestif</span><span>monte</span><span>d'un étage</span></span></h3>
-        <p class="moment__desc">La cuisine s'éteint. On monte au Salon pour un armagnac, un cocktail au thym, ou un dernier café serré.</p>
+    <article class="plan" data-plan="3" data-lieu="Le comptoir du Salon">
+      <div role="img" aria-label="Le comptoir du Salon, bouteilles en contre-jour" class="plan__visuel cinema photo plan__visuel--zoom"><img src="/maison-ambre/assets/img/salon-comptoir.webp" alt="" loading="lazy"></div>
+      <p class="plan__heure"><time>23:30</time></p>
+      <div class="plan__texte">
+        <h3 class="plan__titre accroche"><span>Le digestif</span><span>monte</span><span>d’un étage</span></h3>
+        <p class="plan__desc">La cuisine s’éteint. On monte au Salon pour un armagnac, un cocktail au thym ou un dernier café serré.</p>
       </div>
     </article>
 
-    <article class="moment moment--fin">
-      <div class="moment__image photo"><img src="/maison-ambre/assets/img/salon-service.webp" alt="Un barman en nœud papillon, de dos, au Salon Ambre" loading="lazy"></div>
-      <div class="moment__texte">
-        <p class="moment__heure">01:00</p>
-        <h3 class="moment__titre"><span class="accroche"><span>Dernier</span><span>verre,</span><span>lumières basses</span></span></h3>
-        <p class="moment__desc">Le quai est calme, les bateaux dorment. À demain, ou à mercredi.</p>
+    <article class="plan" data-plan="4" data-lieu="Le quai Licciardi">
+      <div role="img" aria-label="Feux du port qui tremblent sur l’eau" class="plan__visuel cinema plan__visuel--port"><canvas data-scene="port" data-options='{"horizon":0.56}' aria-hidden="true"></canvas></div>
+      <p class="plan__heure"><time>01:00</time></p>
+      <div class="plan__texte">
+        <h3 class="plan__titre accroche"><span>Dernier</span><span>verre,</span><span>lumières basses</span></h3>
+        <p class="plan__desc">Le quai s’est tu, les chalutiers dorment. À demain, ou à mercredi.</p>
       </div>
     </article>
+
+    <div class="soiree__reperes meta" aria-hidden="true"><span>Plan <b id="soiree-plan">01</b> / 05</span><span id="soiree-lieu">Le Salon · premier étage</span></div>
+    <ol class="soiree__index meta" aria-label="Les heures de la soirée">
+      <li><button type="button" data-aller="0"><i></i><span>18:00</span><small>Salon</small></button></li>
+      <li><button type="button" data-aller="1"><i></i><span>19:00</span><small>Foyer</small></button></li>
+      <li><button type="button" data-aller="2"><i></i><span>20:30</span><small>Passe</small></button></li>
+      <li><button type="button" data-aller="3"><i></i><span>23:30</span><small>Comptoir</small></button></li>
+      <li><button type="button" data-aller="4"><i></i><span>01:00</span><small>Quai</small></button></li>
+      <li class="soiree__piste" aria-hidden="true"><b id="soiree-barre"></b></li>
+    </ol>
   </div>
-  <div class="soiree__horloge meta" aria-hidden="true"><span id="soiree-heure">18:00</span><i><b id="soiree-barre"></b></i><span>01:00</span></div>
 </section>
 
 <!-- =================== 5. LE MENU DE SAISON =================== -->
@@ -232,10 +244,10 @@
     <span>Changé à chaque saison</span>
   </div>
 
-  <h2 class="menu-saison__titre geant" id="titre-menu">
-    <span data-ligne>Sept</span>
-    <span class="menu-saison__entre"><span class="accroche"><span>Temps</span><span>autour</span><span>du feu</span></span><span class="signature" aria-hidden="true">Menu Braise</span></span>
-    <span data-ligne>temps</span>
+  <h2 class="menu-saison__titre titre3 geant" id="titre-menu">
+    <span class="mot-g">Sept</span>
+    <span class="entre"><span class="accroche"><span>Temps</span><span>autour</span><span>du feu</span></span><span class="signature" aria-hidden="true">Menu Braise</span></span>
+    <span class="mot-d">temps</span>
   </h2>
 
   <ol class="plats" id="plats">
@@ -261,13 +273,15 @@
 
 <!-- =================== 6. LE SALON AMBRE (bar) =================== -->
 <section class="salon" id="salon" aria-labelledby="titre-salon">
-  <div class="salon__profondeur" aria-hidden="true">
-    <div class="salon__img salon__img--a photo" data-vitesse="-0.18"><img src="/maison-ambre/assets/img/salon-lumieres.webp" alt="" loading="lazy"></div>
-    <div class="salon__img salon__img--b photo" data-vitesse="0.22"><img src="/maison-ambre/assets/img/salon-service.webp" alt="" loading="lazy"></div>
-  </div>
+  <div class="salon__scene">
+    <div class="salon__fond photo" data-salon-fond><img src="/maison-ambre/assets/img/salon-comptoir.webp" alt="" loading="lazy" width="1040" height="385"></div>
+    <canvas class="salon__bokeh" data-scene="bokeh" data-options='{"densite":34,"grand":90,"force":0.26}' aria-hidden="true"></canvas>
 
-  <div class="salon__haut">
-    <div class="rangee-meta meta"><span>(05) À l'étage</span><span id="etat-bar">Bar &amp; lounge · 18h — 1h</span><span>Sans réservation</span></div>
+    <p class="meta salon__coin salon__coin--hg">(05) À l’étage</p>
+    <p class="meta salon__coin salon__coin--hd"><span class="pastille" data-etat="pastille" data-bar></span><span data-etat="bar">Bar &amp; lounge · 18h — 1h</span></p>
+    <p class="meta salon__coin salon__coin--bg">Sans réservation<br>Par l’escalier de laiton</p>
+    <p class="meta salon__coin salon__coin--bd">Mercredi — Dimanche<br>18h — 1h</p>
+
     <div class="lockup salon__lockup">
       <div class="lockup__haut">
         <span class="capitales">Le</span>
@@ -280,19 +294,30 @@
     </div>
   </div>
 
-  <div class="salon__photo photo" data-salon-photo>
-    <img src="/maison-ambre/assets/img/salon-comptoir.webp" alt="Le comptoir du Salon Ambre, rideaux de velours et bouteilles en contre-jour" loading="lazy" width="1040" height="385">
+  <div class="defile" aria-hidden="true">
+    <div class="defile__bande"><span>Thym citron</span><span>Sarment brûlé</span><span>Muscat de Frontignan</span><span>Figue rôtie</span><span>Armagnac</span><span>Gin de Sète</span><span>Sel de Gruissan</span><span>Café torréfié au port</span><span>Thym citron</span><span>Sarment brûlé</span><span>Muscat de Frontignan</span><span>Figue rôtie</span><span>Armagnac</span><span>Gin de Sète</span><span>Sel de Gruissan</span><span>Café torréfié au port</span></div>
   </div>
 
-  <div class="salon__carte">
-    <p class="salon__intro">Un comptoir en laiton, douze fauteuils en velours cognac, et une carte courte qui suit celle de la cuisine&nbsp;: les herbes, les agrumes et la fumée du bas montent jusqu'aux verres.</p>
-    <ul class="cocktails">
-      <li class="cocktail"><span class="cocktail__nom">Fumée de quai</span><span class="cocktail__compo">armagnac, sirop de sarment brûlé, amer d'orange</span><span class="cocktail__prix">16</span></li>
-      <li class="cocktail"><span class="cocktail__nom">Garrigue</span><span class="cocktail__compo">gin de Sète, thym citron, vermouth blanc, sel de Gruissan</span><span class="cocktail__prix">15</span></li>
-      <li class="cocktail"><span class="cocktail__nom">Étang noir</span><span class="cocktail__compo">rhum ambré, café de torréfaction locale, muscat de Frontignan</span><span class="cocktail__prix">15</span></li>
-      <li class="cocktail"><span class="cocktail__nom">Sans alcool — Figue &amp; cendre</span><span class="cocktail__compo">figue rôtie, verjus, eau de Vals</span><span class="cocktail__prix">11</span></li>
-    </ul>
-    <a class="bouton" href="/maison-ambre/le-bar" data-curseur="Le bar">Découvrir le Salon <span class="fleche">→</span></a>
+  <div class="salon__corps">
+    <div class="salon__gauche">
+      <p class="salon__intro" data-reveal>Un comptoir en laiton, douze fauteuils en velours cognac, et une carte courte qui suit celle de la cuisine&nbsp;: les herbes, les agrumes et la fumée du bas montent jusqu’aux verres.</p>
+      <dl class="salon__faits" data-reveal-enfants>
+        <div><dt>12</dt><dd>fauteuils en velours</dd></div>
+        <div><dt>7 m</dt><dd>de comptoir en laiton</dd></div>
+        <div><dt>1 h</dt><dd>dernier service, du mercredi au dimanche</dd></div>
+      </dl>
+      <p class="salon__direct"><span class="pastille" data-etat="pastille" data-bar></span><span data-etat="bar-long">Ouvert de 18h à 1h.</span></p>
+      <a class="bouton" href="/maison-ambre/le-bar" data-curseur="Le bar">Découvrir le Salon <span class="fleche">→</span></a>
+    </div>
+    <div class="salon__droite">
+      <p class="meta meta--laiton">La carte du soir · quatre verres</p>
+      <ul class="cocktails">
+        <li class="cocktail"><span class="cocktail__nom">Fumée de quai</span><span class="cocktail__compo">armagnac, sirop de sarment brûlé, amer d’orange</span><span class="cocktail__prix">16</span></li>
+        <li class="cocktail"><span class="cocktail__nom">Garrigue</span><span class="cocktail__compo">gin de Sète, thym citron, vermouth blanc, sel de Gruissan</span><span class="cocktail__prix">15</span></li>
+        <li class="cocktail"><span class="cocktail__nom">Étang noir</span><span class="cocktail__compo">rhum ambré, café torréfié au port, muscat de Frontignan</span><span class="cocktail__prix">15</span></li>
+        <li class="cocktail"><span class="cocktail__nom">Figue &amp; cendre</span><span class="cocktail__compo">sans alcool&nbsp;: figue rôtie, verjus, eau de Vals</span><span class="cocktail__prix">11</span></li>
+      </ul>
+    </div>
   </div>
 </section>
 
@@ -324,94 +349,96 @@
   </ul>
 </section>
 
-<!-- =================== 8. RÉSERVER =================== -->
+<!-- =================== 8. RÉSERVER ===================
+     Quatre étapes à gauche ; à droite, le carton de réservation se
+     remplit à mesure, porte le bouton, puis se retourne sur la
+     confirmation. -->
 <section class="reserver" id="reserver" aria-labelledby="titre-reserver">
-  <div class="rangee-meta meta"><span>(07) Réserver</span><span id="etat-resa">Réponse sous 2 heures, pendant le service</span><span>Ou au 04 67 00 00 00</span></div>
+  <div class="rangee-meta meta"><span>(07) Réserver</span><span>Réponse sous 2 heures, pendant les services</span><span>Ou au 04 67 00 00 00</span></div>
 
-  <h2 class="reserver__titre geant" id="titre-reserver">
-    <span>Une</span>
-    <span class="reserver__entre"><span class="accroche"><span>Table</span><span>au bord</span><span>du feu</span></span><span class="signature" aria-hidden="true">ce soir ?</span></span>
-    <span>table</span>
+  <h2 class="reserver__titre titre3 geant" id="titre-reserver">
+    <span class="mot-g">Une</span>
+    <span class="entre"><span class="accroche"><span>Table</span><span>au bord</span><span>du feu</span></span><span class="signature" aria-hidden="true">ce soir ?</span></span>
+    <span class="mot-d">table</span>
   </h2>
 
-  <form class="phrase" id="form-resa" novalidate>
-    <p class="phrase__ligne">
-      Une table pour
-      <span class="champ champ--court">
-        <label class="sr" for="r-couverts">Nombre de couverts</label>
-        <select id="r-couverts" name="couverts" required>
-          <option value="1">1 personne</option>
-          <option value="2" selected>2 personnes</option>
-          <option value="3">3 personnes</option>
-          <option value="4">4 personnes</option>
-          <option value="5">5 personnes</option>
-          <option value="6">6 personnes</option>
-          <option value="7">7 personnes</option>
-          <option value="8">8 personnes</option>
-          <option value="groupe">plus de 8</option>
-        </select>
-      </span>,
-      <span class="champ">
-        <label class="sr" for="r-date">Date</label>
-        <select id="r-date" name="date" required></select>
-      </span>,
-      au
-      <span class="champ champ--court">
-        <label class="sr" for="r-service">Service</label>
-        <select id="r-service" name="service" required>
-          <option value="midi">déjeuner</option>
-          <option value="soir" selected>dîner</option>
-        </select>
-      </span>
-      vers
-      <span class="champ champ--court">
-        <label class="sr" for="r-heure">Heure d'arrivée</label>
-        <select id="r-heure" name="heure" required></select>
-      </span>.
-    </p>
-    <p class="phrase__ligne">
-      Au nom de
-      <span class="champ champ--texte"><label class="sr" for="r-nom">Nom</label><input id="r-nom" name="nom" type="text" autocomplete="name" placeholder="votre nom" required maxlength="80"></span>,
-      joignable au
-      <span class="champ champ--texte"><label class="sr" for="r-tel">Téléphone</label><input id="r-tel" name="telephone" type="tel" autocomplete="tel" placeholder="06 00 00 00 00" required maxlength="20" inputmode="tel"></span>
-      et à
-      <span class="champ champ--texte champ--long"><label class="sr" for="r-email">Email</label><input id="r-email" name="email" type="email" autocomplete="email" placeholder="adresse@email.fr" required maxlength="120"></span>.
-    </p>
-    <p class="phrase__ligne">
-      C'est pour
-      <span class="champ">
-        <label class="sr" for="r-occasion">Occasion</label>
-        <select id="r-occasion" name="occasion">
-          <option value="">le plaisir, simplement</option>
-          <option value="anniversaire">un anniversaire</option>
-          <option value="demande">une demande en mariage</option>
-          <option value="affaires">un dîner d'affaires</option>
-          <option value="comptoir">le comptoir face au feu</option>
-        </select>
-      </span>.
-    </p>
-    <p class="phrase__note">
-      <label for="r-note">Une allergie, un régime, une précision&nbsp;?</label>
-      <textarea id="r-note" name="note" rows="2" maxlength="500" placeholder="Facultatif"></textarea>
-    </p>
-    <p class="phrase__groupe" id="r-groupe" hidden>Au-delà de 8 convives, nous composons le menu avec vous&nbsp;: appelez-nous au <a class="lien-meta" href="tel:+33467000000">04 67 00 00 00</a> ou écrivez à <a class="lien-meta" href="mailto:reservation@maison-ambre.fr?subject=Demande%20de%20groupe">reservation@maison-ambre.fr</a>.</p>
+  <div class="resa">
+    <form class="resa__form" id="form-resa" novalidate>
+      <fieldset class="etape">
+        <legend class="etape__titre"><span class="etape__n">01</span>Combien serez-vous&nbsp;?</legend>
+        <div class="pilules"><label class="pilule"><input type="radio" name="couverts" value="1"><span>1</span></label><label class="pilule"><input type="radio" name="couverts" value="2" checked><span>2</span></label><label class="pilule"><input type="radio" name="couverts" value="3"><span>3</span></label><label class="pilule"><input type="radio" name="couverts" value="4"><span>4</span></label><label class="pilule"><input type="radio" name="couverts" value="5"><span>5</span></label><label class="pilule"><input type="radio" name="couverts" value="6"><span>6</span></label><label class="pilule"><input type="radio" name="couverts" value="7"><span>7</span></label><label class="pilule"><input type="radio" name="couverts" value="8"><span>8</span></label><label class="pilule"><input type="radio" name="couverts" value="groupe"><span>9&nbsp;+</span></label></div>
+      </fieldset>
 
-    <div class="phrase__pied">
-      <p class="phrase__erreur" id="r-erreur" role="alert"></p>
-      <p class="meta phrase__rappel" id="r-resume"></p>
-      <button class="bouton bouton--plein" type="submit" id="r-envoyer" data-curseur="Confirmer">Demander cette table <span class="fleche">→</span></button>
-    </div>
-  </form>
+      <fieldset class="etape">
+        <legend class="etape__titre"><span class="etape__n">02</span>Quel jour&nbsp;?</legend>
+        <div class="calendrier">
+          <div class="calendrier__tete">
+            <button type="button" class="calendrier__fleche" data-mois="-1" aria-label="Mois précédent">←</button>
+            <p class="calendrier__mois" id="r-mois" aria-live="polite"></p>
+            <button type="button" class="calendrier__fleche" data-mois="1" aria-label="Mois suivant">→</button>
+          </div>
+          <div class="calendrier__semaine meta" aria-hidden="true"><span>Lun</span><span>Mar</span><span>Mer</span><span>Jeu</span><span>Ven</span><span>Sam</span><span>Dim</span></div>
+          <div class="calendrier__grille" id="r-grille"></div>
+          <p class="calendrier__legende meta"><span class="leg leg--libre"></span>Ouvert <span class="leg leg--ferme"></span>Fermé le lundi et le mardi · réservable 75 jours à l’avance</p>
+        </div>
+      </fieldset>
 
-  <div class="confirmation" id="confirmation" hidden tabindex="-1">
-    <p class="meta">Demande enregistrée · <span id="c-ref"></span></p>
-    <p class="confirmation__titre">Merci, <span id="c-nom"></span>.</p>
-    <p class="confirmation__texte" id="c-texte"></p>
-    <div class="confirmation__actions">
-      <a class="bouton bouton--plein" id="c-ics" download="maison-ambre.ics" href="#">Ajouter à mon agenda <span class="fleche">↓</span></a>
-      <a class="bouton" id="c-mail" href="#">Recevoir le récapitulatif par email</a>
-      <button class="meta lien-meta" type="button" id="c-nouvelle">Faire une autre demande</button>
-    </div>
+      <fieldset class="etape">
+        <legend class="etape__titre"><span class="etape__n">03</span>À quelle heure&nbsp;?</legend>
+        <div class="creneaux">
+          <div class="creneaux__service"><p class="meta meta--laiton">Déjeuner · 12h — 14h</p><div class="creneaux__liste pilules" id="r-midi"></div></div>
+          <div class="creneaux__service"><p class="meta meta--laiton">Dîner · 19h — 23h30</p><div class="creneaux__liste pilules" id="r-soir"></div></div>
+        </div>
+      </fieldset>
+
+      <fieldset class="etape">
+        <legend class="etape__titre"><span class="etape__n">04</span>À quel nom&nbsp;?</legend>
+        <div class="champs">
+          <div class="champ2"><input id="r-nom" name="nom" type="text" autocomplete="name" placeholder=" " required maxlength="80"><label for="r-nom">Nom et prénom</label></div>
+          <div class="champ2"><input id="r-tel" name="telephone" type="tel" autocomplete="tel" inputmode="tel" placeholder=" " required maxlength="20"><label for="r-tel">Téléphone</label></div>
+          <div class="champ2 champs__large"><input id="r-email" name="email" type="email" autocomplete="email" placeholder=" " required maxlength="120"><label for="r-email">Email</label></div>
+        </div>
+        <p class="etape__sous meta">Une occasion&nbsp;?</p>
+        <div class="pilules pilules--texte"><label class="pilule"><input type="radio" name="occasion" value="" checked><span>Rien de particulier</span></label><label class="pilule"><input type="radio" name="occasion" value="anniversaire"><span>Un anniversaire</span></label><label class="pilule"><input type="radio" name="occasion" value="demande"><span>Une demande</span></label><label class="pilule"><input type="radio" name="occasion" value="affaires"><span>Un dîner d’affaires</span></label><label class="pilule"><input type="radio" name="occasion" value="comptoir"><span>Face au feu</span></label></div>
+        <div class="champ2 champ2--zone"><textarea id="r-note" name="note" rows="3" maxlength="500" placeholder=" "></textarea><label for="r-note">Une allergie, un régime, une précision (facultatif)</label></div>
+      </fieldset>
+    </form>
+
+    <aside class="carton" id="carton" aria-label="Votre réservation">
+      <div class="carton__face carton__face--avant">
+        <div class="carton__tete">
+          <svg class="facade" aria-hidden="true"><use href="#facade"/></svg>
+          <p class="carton__marque">Maison Ambre</p>
+          <p class="capitales">Table d’auteur &amp; Bar</p>
+        </div>
+        <p class="carton__titre">Votre table</p>
+        <dl class="carton__lignes" aria-live="polite">
+          <div><dt>Couverts</dt><dd id="k-couverts">2 personnes</dd></div>
+          <div><dt>Jour</dt><dd id="k-date">—</dd></div>
+          <div><dt>Heure</dt><dd id="k-heure">—</dd></div>
+          <div><dt>Au nom de</dt><dd id="k-nom">—</dd></div>
+          <div><dt>Occasion</dt><dd id="k-occasion">—</dd></div>
+        </dl>
+        <p class="carton__note" id="k-note"></p>
+        <p class="carton__groupe" id="r-groupe" hidden>Au-delà de 8 convives, nous composons le menu avec vous&nbsp;: <a href="tel:+33467000000">04 67 00 00 00</a> ou <a href="/maison-ambre/contact?sujet=groupe">par écrit</a>.</p>
+        <p class="carton__erreur" id="r-erreur" role="alert"></p>
+        <button class="bouton bouton--sombre carton__bouton" type="submit" form="form-resa" id="r-envoyer" data-curseur="Confirmer">Demander cette table <span class="fleche">→</span></button>
+        <p class="carton__pied">Réponse par SMS sous deux heures pendant les services. Annulation libre jusqu’à la veille.</p>
+      </div>
+
+      <div class="carton__face carton__face--conf" id="confirmation" hidden tabindex="-1">
+        <p class="tampon" aria-hidden="true"><span>Reçue</span><b>Maison Ambre</b></p>
+        <p class="capitales">Demande <span id="c-ref"></span></p>
+        <p class="carton__titre">Merci, <span id="c-nom"></span>.</p>
+        <p class="carton__quand" id="c-quand"></p>
+        <p class="carton__texte" id="c-texte"></p>
+        <div class="carton__actions">
+          <a class="bouton bouton--sombre" id="c-ics" download="maison-ambre.ics" href="#">Ajouter à mon agenda <span class="fleche">↓</span></a>
+          <a class="bouton carton__secondaire" id="c-mail" href="#">Envoyer par email</a>
+          <button class="carton__lien" type="button" id="c-nouvelle">Faire une autre demande</button>
+        </div>
+      </div>
+    </aside>
   </div>
 </section>
 
@@ -431,7 +458,7 @@
     <div class="pied__bloc">
       <p class="meta meta--laiton">Venir</p>
       <p class="pied__texte">Quai Maximin Licciardi<br>34200 Sète</p>
-      <p class="pied__texte pied__texte--petit">Face aux chalutiers, à quatre minutes à pied de la gare par le pont de la Civette. Parking du Mas Coulet à deux minutes.</p>
+      <p class="pied__texte pied__texte--petit">Face aux chalutiers, à quelques minutes à pied de la gare en longeant le canal. Parkings publics à moins de cinq minutes.</p>
       <a class="lien-meta meta" href="https://www.google.com/maps/search/?api=1&amp;query=Quai+Maximin+Licciardi+34200+S%C3%A8te" target="_blank" rel="noopener">Itinéraire ↗</a>
     </div>
     <div class="pied__bloc">

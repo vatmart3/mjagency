@@ -6,11 +6,19 @@ HTML / CSS / JS purs, sans build. Servi depuis `/maison-ambre`.
 
 ```
 maison-ambre/
-  index.html              Accueil
-  assets/css/ambre.css    commun à toutes les pages : couleurs, typos, coins, grain, menu, curseur
+  index.html              Accueil (avec la réservation, #reserver)
+  la-maison.html          La Maison & la brigade
+  la-carte.html           La Carte & les menus dégustation
+  le-bar.html             Le Salon Ambre
+  contact.html            Contact, accès, horaires, questions
+  assets/css/ambre.css    commun : couleurs, typos, coins, grain, menu, curseur, titres à trois typos,
+                          pastilles, champs, onglets, pied de page, rideau de passage
   assets/css/accueil.css  les sections de l'accueil
-  assets/js/maison.js     commun : horaires en direct, grain, menu, curseur, braises, réservation
+  assets/css/pages.css    les sections des quatre pages intérieures (et leur version imprimée)
+  assets/js/maison.js     commun : horaires en direct, scènes <canvas>, réservation, formulaire de contact,
+                          onglets, mouvements au défilement, passage d'une page à l'autre
   assets/js/accueil.js    la mise en scène GSAP de l'accueil
+  assets/js/pages.js      ce qui est propre aux pages intérieures (saisons, filtres, rendez-vous…)
   assets/js/gsap.min.js, ScrollTrigger.min.js   GSAP 3.13 (licence « no charge » de GSAP), servis ici
   assets/fonts/           Inter Tight, Cormorant Garamond italique, Bodoni Moda, Mrs Saint Delafield (SIL OFL)
   assets/img/             photos d'ambiance (voir plus bas)
@@ -20,26 +28,27 @@ Tous les chemins sont absolus (`/maison-ambre/assets/…`) : avec
 `trailingSlash: false`, la page répond sur `/maison-ambre` sans barre finale,
 et un chemin relatif chercherait les fichiers à la racine du site.
 
-Pour la voir en local, servir **la racine du dépôt**, pas ce dossier :
+Pour la voir en local, servir **la racine du dépôt**, pas ce dossier, avec un
+serveur qui comprend les adresses sans `.html` (comme Vercel avec `cleanUrls`) :
 
 ```bash
-python3 -m http.server 8123
+npx serve -l 8123
 ```
 
-puis ouvrir `http://127.0.0.1:8123/maison-ambre/index.html`.
+puis ouvrir `http://127.0.0.1:8123/maison-ambre`. Avec `python3 -m http.server`,
+l'accueil marche (`/maison-ambre/index.html`) mais les liens entre pages tombent en 404.
 
 ## Pages
 
-| Page | Fichier | État |
+| Page | Adresse | Ce qu'on y trouve |
 |---|---|---|
-| Accueil | `index.html` | faite |
-| La Maison & la brigade | `la-maison.html` | à faire |
-| La Carte & menus dégustation | `la-carte.html` | à faire |
-| Le Bar | `le-bar.html` | à faire |
-| Réserver | `reserver.html` | à faire. Le formulaire existe déjà sur l'accueil (`#reserver`) et tient dans `maison.js` |
-| Contact | `contact.html` | à faire |
+| Accueil | `/maison-ambre` | la soirée heure par heure, le menu de saison, le Salon, la réservation (`#reserver`) |
+| La Maison | `/maison-ambre/la-maison` | le récit (1891, 1962, 2026), le feu en chiffres, la brigade, la carte des producteurs |
+| La Carte | `/maison-ambre/la-carte` | quatre saisons (celle du moment s'ouvre seule), cinq menus, la carte filtrable, les vins, une version à imprimer |
+| Le Bar | `/maison-ambre/le-bar` | l'état du Salon en direct, la carte du bar en six onglets, les prochains rendez-vous datés |
+| Contact | `/maison-ambre/contact` | coordonnées à copier, itinéraires, horaires, plan chargé à la demande, formulaire, questions fréquentes |
 
-Le menu plein écran pointe déjà vers ces adresses.
+Le bouton « Réserver » de chaque page mène à `/maison-ambre#reserver`.
 
 ## Ce qui marche vraiment
 
@@ -72,6 +81,26 @@ La demande part alors en `POST`, en JSON : `ref`, `couverts`, `date`
 minuit), `nom`, `telephone`, `email`, `occasion`, `note`, `creee`. Toute réponse
 autre que 2xx affiche une erreur et laisse le formulaire en place.
 
+### Le formulaire de contact
+
+Même principe : sans réglage, il prépare un email à reservation@maison-ambre.fr
+(sujet et corps remplis) et l'ouvre. Pour l'envoyer à un serveur :
+
+```html
+<script>window.AMBRE_CONTACT = 'https://…/messages';</script>
+```
+
+`POST` en JSON : `sujet` (`groupe`, `privatisation`, `cadeau`, `evenement`, `presse`, `autre`),
+`nom`, `email`, `telephone` (facultatif), `message`. Une adresse
+`/maison-ambre/contact?sujet=privatisation&detail=…` coche le sujet et commence le message :
+c'est ce qu'utilisent les liens « privatiser » et « s'inscrire » du Bar.
+
+### Le plan
+
+Le contact n'appelle pas Google tant que le visiteur ne le demande pas : un
+port la nuit, dessiné sur un `<canvas>`, tient la place, et la carte ne se
+charge qu'au clic sur « Afficher le plan ».
+
 ## Les images
 
 Les photos de `assets/img/` sont **des découpes des deux images de
@@ -85,12 +114,16 @@ ou Pexels sous licence), aux mêmes noms :
 
 | Fichier | Où | Cadrage |
 |---|---|---|
-| `brigade-hero.webp` (2000 px), `-1100`, `-portrait` | Hero | cuisine en mouvement, plein cadre |
-| `passe.webp` | manifeste, brigade | panoramique, environ 5:1 |
-| `brigade.webp` | manifeste, 20:30 | panoramique, environ 5:1 |
-| `salon-comptoir.webp` | Salon, 23:30 | environ 2,7:1 |
-| `salon-lumieres.webp`, `salon-service.webp` | 18:00, 01:00, profondeur du Salon | vertical, environ 1:5 |
-| `salon-velours.webp` | fond du menu | libre |
+| `brigade-hero.webp` (2000 px), `-1100`, `-portrait` | Hero de l'accueil | cuisine en mouvement, plein cadre |
+| `passe.webp` | brigade, 20:30, tête de La Carte | panoramique, environ 5:1 |
+| `brigade.webp` | manifeste, La Maison | panoramique, environ 5:1 |
+| `salon-comptoir.webp` | Salon, 23:30, tête et récit du Bar | environ 2,7:1 |
+| `salon-service.webp` | profondeur du Salon | vertical, environ 1:5 |
+| `salon-velours.webp` | 18:00, fond du menu | libre |
+
+Les plans de 19:00 (braises) et de 01:00 (le port) sont des scènes peintes sur
+`<canvas>`, comme le bokeh du Salon : `Ambre.scene(canvas, 'braises' | 'bokeh' | 'port')`,
+ou simplement `<canvas data-scene="port">` dans la page.
 
 L'étalonnage (sépia, noirs relevés, vignette) est appliqué en CSS (`.photo`).
 Il n'y a donc pas besoin de retoucher les fichiers. Le grain est une tuile de
@@ -102,3 +135,15 @@ dessinées sur un `<canvas>`.
 L'entrée : la façade gravée (SVG fait main) se trace, le lockup s'écrit, puis
 deux volets s'ouvrent sur la cuisine. Elle est plus courte au retour dans la même session.
 Avec `prefers-reduced-motion`, ou sans JavaScript, il n'y a ni écran d'entrée ni animation, et tout le contenu est visible.
+
+La soirée de l'accueil est une scène épinglée : un cadre au format cinéma
+(2,39:1), une horloge qui roule d'une heure à l'autre, cinq plans qui se
+balaient dans le sens du temps, et un index cliquable.
+
+Les grands titres posent leurs deux mots de part et d'autre d'une colonne
+(l'accroche sur trois lignes, puis la signature en dessous). La colonne prend
+la largeur de son texte, et si l'ensemble dépasse, la taille du titre baisse :
+rien ne mord sur les mots.
+
+D'une page à l'autre, un rideau noir descend avant de partir et se lève à
+l'arrivée. Il n'y a pas de deuxième générique, et l'arrivée sur `#reserver` tombe directement sur la section.
