@@ -209,7 +209,11 @@ const SANS_SCRIPT = `
   [role=tabpanel][hidden]{display:block!important}
 </style></noscript>`;
 
-const FAVICON = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23FFFFFF'/%3E%3Ctext x='50' y='68' font-family='Arial' font-weight='700' font-size='54' fill=%27%230071E3%27 text-anchor='middle'%3EMJ%3C/text%3E%3C/svg%3E";
+/* Les icônes du site : vrais fichiers à la racine (favicon.ico, favicon.svg,
+   apple-touch-icon.png), que Google sait lire pour ses résultats. */
+const FAVICON = `<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">`;
 
 /* LE NOM DU SITE DANS LES RÉSULTATS GOOGLE
 
@@ -272,7 +276,7 @@ function tete({ url, titre, desc, geo, placename, ld = [], classeBody = '', prec
      formulaire et des ascenseurs, pas celle de la barre d'adresse. -->
 <meta name="theme-color" content="#0071E3">
 <meta name="color-scheme" content="light">
-<link rel="icon" href="${FAVICON}">
+${FAVICON}
 <!-- La police du premier texte, préchargée. Sans cela le navigateur ne
      la découvre qu'après avoir lu la feuille de style, et le titre
      s'affiche d'abord en police système avant de sauter. crossorigin

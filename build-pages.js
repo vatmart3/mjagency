@@ -2394,6 +2394,7 @@ function blocLdAccueil() {
     description: "Agence web et studio créatif à Sète : création de sites internet sur mesure, identité de marque, design d'interface et motion design. Prix annoncé d'avance, le site appartient au client.",
     url: `${SITE}/`,
     image: `${SITE}/assets/img/og.png`,
+    logo: `${SITE}/favicon-192x192.png`,
     email: MAIL,
     telephone: TEL_URI,
     priceRange: '€€',
