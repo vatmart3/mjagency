@@ -247,7 +247,7 @@ async function contact(req: Request) {
       `Bonjour${qui ? ' ' + qui : ''},`, '',
       'Nous avons bien reçu votre demande, merci.', delai, '',
       'Si c’est urgent, appelez-nous au 06 47 57 13 70.', '',
-      'Jérémy et Mathéïs', 'MJ Agency — 54 rue Marceau, 34200 Sète', 'https://www.mjagency.eu',
+      'Jérémy et Mathéïs', 'MJ Agency — Sète 34200', 'https://www.mjagency.eu',
     ];
     try {
       const a = await envoyerMail(cle, {

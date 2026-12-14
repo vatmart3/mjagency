@@ -2424,7 +2424,8 @@ function blocLdAccueil() {
     currenciesAccepted: 'EUR',
     paymentAccepted: 'Virement, carte bancaire',
     address: {
-      '@type': 'PostalAddress', streetAddress: '54 rue Marceau',
+      /* Pas de rue : l'agence affiche seulement « Sète 34200 ». */
+      '@type': 'PostalAddress',
       addressLocality: 'Sète', postalCode: '34200',
       addressRegion: 'Occitanie', addressCountry: 'FR'
     },
