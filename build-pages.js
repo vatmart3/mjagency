@@ -624,7 +624,15 @@ function pageServices() {
     'refonte-site-internet': 'refonte', 'referencement-local': 'local',
     'fiche-google-business': 'fiche', 'identite-de-marque': 'marque'
   };
-  const deService = slug => { const s = svc(slug); return { href: `/${slug}.html`, ico: ICO[slug], nom: s.nom.replace(/^Création de /, '').replace(/^./, c => c.toUpperCase()), ligne: LIGNES[slug], prix: prixDe(s) }; };
+  /* Référencement local est rattaché à la formule Vitrine (sa page la
+     présente) ; dans ce catalogue, on affiche son propre prix, celui de
+     l'option mensuelle de la grille (contenu/offres.js). */
+  const PRIX_PROPRE = { 'referencement-local': 'seo-local' };
+  const prixService = (slug, s) => {
+    const o = PRIX_PROPRE[slug] && optionParCle[PRIX_PROPRE[slug]];
+    return o && prixConnu(o) ? prixTexte(o) : prixDe(s);
+  };
+  const deService = slug => { const s = svc(slug); return { slug, href: `/${slug}.html`, ico: ICO[slug], nom: s.nom.replace(/^Création de /, '').replace(/^./, c => c.toUpperCase()), ligne: LIGNES[slug], prix: prixService(slug, s) }; };
   const opt = cle => optionParCle[cle];
   const abo = offreParCle.abonnement;
 
@@ -664,15 +672,30 @@ function pageServices() {
     'referencement-local', 'fiche-google-business', 'identite-de-marque']
     .map(slug => { const d = deService(slug); return { slug, nom: d.nom, prix: d.prix, court: COURT[slug] }; });
 
-  let n = 0;
-  const ligne = l => {
-    n++;
-    return `        <li><a href="${l.href}" class="svl">
-          <span class="svl__n" aria-hidden="true">${String(n).padStart(2, '0')}</span>
-          <span class="svl__i" aria-hidden="true">${ICONES[l.ico] || ''}</span>
-          <span class="svl__x"><span class="svl__t">${l.nom}</span><span class="svl__d">${l.ligne}</span></span>
-          <span class="svl__p">${l.prix ? l.prix.replace(/^à partir de /, '<small>dès</small> ') : '<small>Voir</small>'}</span>
-          <span class="svl__f" aria-hidden="true">&#8594;</span>
+  /* Le catalogue : une carte par service, rangées par famille. En haut
+     de la carte, la photo du service quand il en a une (les six de
+     PHOTOS_SVC), sinon son pictogramme en grand sur fond bleu pâle :
+     toutes les cartes ont la même structure et la même hauteur de
+     visuel. Toute la carte est le lien. */
+  const carte = l => {
+    const ph = l.slug && PHOTOS_SVC[l.slug];
+    const visuel = ph
+      ? `<img src="${photoSvc(l.slug, 800)}" width="${ph.m[0]}" height="${ph.m[1]}" alt="" loading="lazy" decoding="async">
+            <span class="svc__ico svc__ico--pose" aria-hidden="true">${ICONES[l.ico] || ''}</span>`
+      : `<span class="svc__ico svc__ico--grand" aria-hidden="true">${ICONES[l.ico] || ''}</span>`;
+    const prix = l.prix ? l.prix.replace(/^à partir de /, '<small>dès</small> ') : '<small>Découvrir</small>';
+    return `        <li><a href="${l.href}" class="svc">
+          <span class="svc__v${ph ? '' : ' svc__v--ico'}">
+            ${visuel}
+          </span>
+          <span class="svc__x">
+            <span class="svc__t">${l.nom}</span>
+            <span class="svc__d">${l.ligne}</span>
+          </span>
+          <span class="svc__b">
+            <span class="svc__p">${prix}</span>
+            <span class="svc__f" aria-hidden="true">&#8594;</span>
+          </span>
         </a></li>`;
   };
 
@@ -700,7 +723,7 @@ function pageServices() {
     <div class="sv__in">
       <h1 class="sv__h" id="sv-t">Nos services</h1>
       <ul class="sv__l">
-${PLEIN.map((x, k) => `        <li><a href="/${x.slug}.html" class="sv__a" data-i="${k}" data-photo="${photoSvc(x.slug, 1920)}" data-photo-m="${photoSvc(x.slug, 800)}" data-alt="${PHOTOS_SVC[x.slug].alt.replace(/"/g, '&quot;')}"><span class="sv__t">${x.nom}</span><span class="sv__m">${x.prix ? x.prix.replace(/^à partir de /, 'dès ') + ' · ' : ''}${x.court}</span></a></li>`).join('\n')}
+${PLEIN.map((x, k) => `        <li><a href="/${x.slug}.html" class="sv__a" data-i="${k}" data-photo="${photoSvc(x.slug, 1920)}" data-photo-m="${photoSvc(x.slug, 800)}" data-alt="${PHOTOS_SVC[x.slug].alt.replace(/"/g, '&quot;')}"><span class="sv__t">${x.nom}</span><span class="sv__m">${x.court}</span></a></li>`).join('\n')}
       </ul>
       <a href="#detail" class="sv__bas">Le détail et les prix <span class="arw" aria-hidden="true">&#8595;</span></a>
     </div>
@@ -712,13 +735,13 @@ ${filAriane([['Accueil', '/'], ['Services', null]])}
     <p class="lead">Un site, être trouvé sur Google, une image qui vous ressemble, des outils pour faire revenir vos clients. Choisissez ce dont vous avez besoin, on vous dit le reste.</p>
   </div>
 
-${GROUPES.map(([titre, sous, lignes], gi) => `  <section class="container svg-gr${gi ? ' sep' : ''}" aria-labelledby="svg-${gi}">
-    <div class="svg-gr__h reveal">
+${GROUPES.map(([titre, sous, lignes], gi) => `  <section class="container svc-gr" aria-labelledby="svg-${gi}">
+    <div class="svc-gr__h reveal">
       <h2 class="h3" id="svg-${gi}">${titre}</h2>
       <p>${sous}</p>
     </div>
-    <ul class="svl-l reveal">
-${lignes.filter(Boolean).map(ligne).join('\n')}
+    <ul class="svc-l reveal">
+${lignes.filter(Boolean).map(carte).join('\n')}
     </ul>
   </section>`).join('\n\n')}
 
@@ -2516,7 +2539,7 @@ function recoller() {
 
     /* Deux sections de l'accueil sont remplies entre balises. */
     const balises = f === 'index.html'
-      ? [['QUIZ', blocQuestionnaire()], ['RESS', blocRessourcesAccueil()], ['LD', blocLdAccueil()]]
+      ? [['RESS', blocRessourcesAccueil()], ['LD', blocLdAccueil()]]   /* questionnaire retiré de l'accueil (déc. 2026) */
       : f === 'work.html' ? [['PORTF', blocPortfolio()], ['AVISW', blocAvisWork()]]
       : [];
     if (balises.length) {

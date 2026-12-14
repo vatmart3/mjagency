@@ -272,8 +272,7 @@
             <span class="eux-ici__i" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21.2s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z"/><circle cx="12" cy="10.1" r="2.6"/></svg></span>
             Le studio
           </span>
-          <span class="eux-ici__l">54 rue Marceau</span>
-          <span class="eux-ici__l">34200 Sète</span>
+          <span class="eux-ici__l">Sète 34200</span>
           <span class="eux-ici__h">Lun — Ven · 9 h à 18 h</span>
           <a href="tel:+33647571370" class="eux-ici__tel">06 47 57 13 70</a>
         </address>
@@ -377,7 +376,7 @@
     <div class="sec-head reveal">
       <span class="eyebrow">Ce qu’on fait pour vous</span>
       <h2 class="h2">Trois leviers,<br>et un seul interlocuteur.</h2>
-      <p class="lead">Être vu, être choisi, être reconnu. Chacun demande un travail différent — on les mène depuis Sète, pour tout l’Hérault.</p>
+      <p class="lead">Être vu, être choisi, être reconnu. Chacun demande un travail différent, et on les mène depuis Sète, pour tout l’Hérault.</p>
     </div>
 
 
@@ -594,105 +593,6 @@
     </div>
   </section>
 
-  <!-- QUIZ — bloc généré par build-pages.js, ne pas éditer à la main -->
-  <section class="container quest" aria-labelledby="quest-t">
-    <div class="quest__b reveal">
-      <div class="quest__x">
-        <h2 class="quest__t" id="quest-t">Vous hésitez entre plusieurs formules&nbsp;?</h2>
-        <p class="quest__d">Quatre questions, trente secondes, et une réponse argumentée.
-        Sans adresse e-mail à donner.</p>
-      </div>
-      <button type="button" class="btn quest__cta" data-quiz>Répondre au questionnaire</button>
-    </div>
-  </section>
-
-  <!-- Le questionnaire lui-même : caché, sorti par le script au clic.
-       Il vit dans la page et non dans le script pour que ses prix
-       viennent de contenu/offres.js comme partout ailleurs. -->
-  <div class="pop quiz" id="quiz" hidden>
-    <div class="pop__boite quiz__boite" role="dialog" aria-modal="true" aria-labelledby="quiz-t">
-      <button type="button" class="pop__fermer" aria-label="Fermer le questionnaire">&#10005;</button>
-      <h2 class="pop__t" id="quiz-t">Quelle formule pour vous&nbsp;?</h2>
-
-      <div class="quiz__barre" role="progressbar" aria-valuemin="1" aria-valuemax="4" aria-valuenow="1" aria-label="Avancement">
-        <span class="quiz__jauge" style="width:25%"></span>
-      </div>
-      <p class="quiz__n"><span data-no>1</span> sur 4</p>
-
-      <form class="quiz__f" novalidate>
-        <fieldset class="quiz__e" data-etape="0">
-          <legend class="quiz__q">Votre activité</legend>
-          <div class="quiz__c">
-            <button type="button" class="quiz__ch" data-cle="activite" data-val="commerce">Commerce de proximité</button>
-            <button type="button" class="quiz__ch" data-cle="activite" data-val="artisan">Artisan du bâtiment</button>
-            <button type="button" class="quiz__ch" data-cle="activite" data-val="restaurant">Restaurant ou café</button>
-            <button type="button" class="quiz__ch" data-cle="activite" data-val="independant">Indépendant ou profession libérale</button>
-            <button type="button" class="quiz__ch" data-cle="activite" data-val="autre">Autre chose</button>
-          </div>
-        </fieldset>
-        <fieldset class="quiz__e" hidden data-etape="1">
-          <legend class="quiz__q">Avez-vous déjà un site ?</legend>
-          <div class="quiz__c">
-            <button type="button" class="quiz__ch" data-cle="site" data-val="non">Non, rien en ligne</button>
-            <button type="button" class="quiz__ch" data-cle="site" data-val="vieux">Oui, mais il date</button>
-            <button type="button" class="quiz__ch" data-cle="site" data-val="refonte">Oui, et il est à refaire entièrement</button>
-          </div>
-        </fieldset>
-        <fieldset class="quiz__e" hidden data-etape="2">
-          <legend class="quiz__q">Que doit faire votre site, d’abord ?</legend>
-          <div class="quiz__c">
-            <button type="button" class="quiz__ch" data-cle="but" data-val="trouve">Qu’on me trouve quand on me cherche</button>
-            <button type="button" class="quiz__ch" data-cle="but" data-val="presenter">Présenter plusieurs prestations ou communes</button>
-            <button type="button" class="quiz__ch" data-cle="but" data-val="vendre">Vendre en ligne</button>
-            <button type="button" class="quiz__ch" data-cle="but" data-val="fideliser">Faire revenir mes clients</button>
-          </div>
-        </fieldset>
-        <fieldset class="quiz__e" hidden data-etape="3">
-          <legend class="quiz__q">Comment préférez-vous payer ?</legend>
-          <div class="quiz__c">
-            <button type="button" class="quiz__ch" data-cle="paiement" data-val="unique">En une fois</button>
-            <button type="button" class="quiz__ch" data-cle="paiement" data-val="mensuel">Mensuellement, sans frais au démarrage</button>
-          </div>
-        </fieldset>
-      </form>
-
-      <div class="quiz__res" hidden>
-        <div class="quiz__r" data-offre="essentiel" hidden>
-          <p class="quiz__rt">Ce qui vous correspond</p>
-          <h3 class="quiz__rn">Essentiel</h3>
-          <p class="quiz__rp"><span>à partir de</span> <b>690&nbsp;€</b></p>
-          <p class="quiz__rd">Une page, mais une vraie. Tout ce qu'un client cherche avant d'appeler.</p>
-          <p class="quiz__rm" data-mensuel hidden>En abonnement, aucun frais au démarrage,
-          à partir de 99&nbsp;€/mois selon la formule, et le site est à vous au bout de 24&nbsp;mois.</p>
-          <a href="/contact?offre=Essentiel" class="btn btn--glow quiz__rb" data-devis="Essentiel">Demander mon devis gratuit</a>
-        </div>
-        <div class="quiz__r" data-offre="vitrine" hidden>
-          <p class="quiz__rt">Ce qui vous correspond</p>
-          <h3 class="quiz__rn">Vitrine</h3>
-          <p class="quiz__rp"><span>à partir de</span> <b>1 490&nbsp;€</b></p>
-          <p class="quiz__rd">Cinq à huit pages, une par chose que vous vendez. C'est ce qui vous fait sortir sur Google.</p>
-          <p class="quiz__rm" data-mensuel hidden>En abonnement, aucun frais au démarrage,
-          à partir de 99&nbsp;€/mois selon la formule, et le site est à vous au bout de 24&nbsp;mois.</p>
-          <a href="/contact?offre=Vitrine" class="btn btn--glow quiz__rb" data-devis="Vitrine">Demander mon devis gratuit</a>
-        </div>
-        <div class="quiz__r" data-offre="boutique" hidden>
-          <p class="quiz__rt">Ce qui vous correspond</p>
-          <h3 class="quiz__rn">Boutique</h3>
-          <p class="quiz__rp"><span>à partir de</span> <b>2 990&nbsp;€</b></p>
-          <p class="quiz__rd">Une boutique qui vous appartient, sans commission sur vos ventes.</p>
-          <p class="quiz__rm" data-mensuel hidden>En abonnement, aucun frais au démarrage,
-          à partir de 99&nbsp;€/mois selon la formule, et le site est à vous au bout de 24&nbsp;mois.</p>
-          <a href="/contact?offre=Boutique" class="btn btn--glow quiz__rb" data-devis="Boutique">Demander mon devis gratuit</a>
-        </div>
-        <p class="quiz__note">Une recommandation, pas un devis. Le prix définitif est
-        écrit après le premier échange, et il ne bouge plus ensuite.</p>
-        <button type="button" class="link-t quiz__rec">Recommencer</button>
-      </div>
-
-      <button type="button" class="link-t quiz__prec" hidden>&#8592; Question précédente</button>
-    </div>
-  </div>
-  <!-- /QUIZ -->
 
   <!-- OUTILS CONNECTÉS — bande défilante
        Deux pistes identiques côte à côte, translatées de -50 % en
@@ -926,7 +826,7 @@
         <address class="pdp__nap">
           <a href="tel:+33647571370">06 47 57 13 70</a>
           <a href="mailto:mjagency.officiel@gmail.com">mjagency.officiel@gmail.com</a>
-          <span>54 rue Marceau, 34200 Sète</span>
+          <span>Sète 34200</span>
           <span>Lun — Ven · 9 h à 18 h</span>
         </address>
       </div>
@@ -957,7 +857,7 @@
     </nav>
 
     <div class="pdp__bas">
-      <span>© 2026 MJ Agency · 54 rue Marceau, 34200 Sète · SIRET 104&nbsp;629&nbsp;019&nbsp;00019</span>
+      <span>© 2026 MJ Agency · Sète 34200 · SIRET 104&nbsp;629&nbsp;019&nbsp;00019</span>
       <span>TVA non applicable, art.&nbsp;293&nbsp;B du CGI</span>
     </div>
   </div>
@@ -988,7 +888,7 @@
         <span>Combien coûte un site ?</span><span class="asq__p" aria-hidden="true"></span>
       </button>
       <div class="asr" id="asr-prix" role="region" aria-labelledby="asq-prix" hidden>
-        <p>Trois formules, de la page unique à la boutique en ligne. Le prix de chacune est écrit sur la page Tarifs — pas « sur demande », pas « à partir de » sans suite. Après le premier échange, vous recevez un chiffre ferme qui ne bouge plus.</p>
+        <p>Trois formules, de la page unique à la boutique en ligne. Le prix de chacune est écrit sur la page Tarifs. Pas « sur demande », pas « à partir de » sans suite. Après le premier échange, vous recevez un chiffre ferme qui ne bouge plus.</p>
         <p class="asr__l"><a href="/tarifs" class="link-t">Voir les tarifs <span class="arw" aria-hidden="true">&#8594;</span></a></p>
       </div>
     </li>
@@ -997,7 +897,7 @@
         <span>En combien de temps ?</span><span class="asq__p" aria-hidden="true"></span>
       </button>
       <div class="asr" id="asr-delai" role="region" aria-labelledby="asq-delai" hidden>
-        <p>Cela dépend de la formule, et le délai de chacune est annoncé sur sa fiche. Le retard vient presque toujours des contenus — vos textes, vos photos. On vous aide à les rassembler, c'est compris.</p>
+        <p>Cela dépend de la formule, et le délai de chacune est annoncé sur sa fiche. Le retard vient presque toujours des contenus, vos textes et vos photos. On vous aide à les rassembler, c'est compris.</p>
         <p class="asr__l"><a href="/tarifs" class="link-t">Voir les délais par formule <span class="arw" aria-hidden="true">&#8594;</span></a></p>
       </div>
     </li>
