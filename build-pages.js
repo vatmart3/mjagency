@@ -79,15 +79,16 @@ const PHOTOS_SERVICES = {
 
 /* =========================================================
    LES SIX PHOTOS DE SERVICE (fond au survol de /services, hero des
-   six pages). Pexels, licence libre, usage commercial autorisé : voir
-   images/services/SOURCES.md. Deux tailles en WebP (qualité 75) :
-   1920 px de large, et 800 px pour le mobile.
+   six pages). Voir images/services/SOURCES.md. Deux tailles en WebP
+   (qualité 75) : la grande (fichier « -1920 », 1920 px de large au plus,
+   moins si la photo d'origine est plus petite ; l = ses vraies
+   dimensions) et 800 px pour le mobile (m).
    ========================================================= */
 const PHOTOS_SVC = {
-  'creation-site-vitrine':      { img: 'site-vitrine',          alt: 'Panneau "ouvert" sur la vitrine d’un commerce',       l: [1920, 2880], m: [800, 1200] },
-  'creation-boutique-en-ligne': { img: 'boutique-en-ligne',     alt: 'Commerçante emballant une commande en ligne',         l: [1920, 1280], m: [800, 534] },
-  'refonte-site-internet':      { img: 'refonte-site',          alt: 'Maquettes de pages web dessinées à la main',          l: [1920, 1280], m: [800, 534] },
-  'identite-de-marque':         { img: 'identite-de-marque',    alt: 'Cartes de visite pour une identité de marque',        l: [1920, 1280], m: [800, 534] },
+  'creation-site-vitrine':      { img: 'site-vitrine',          alt: 'Vitrine d’une boutique de bijoux et de décoration, décorée pour Noël', l: [1500, 2000], m: [800, 1066] },
+  'creation-boutique-en-ligne': { img: 'boutique-en-ligne',     alt: 'Petit chariot de courses, souris et téléphone affichant « Shop now »', l: [1333, 2000], m: [800, 1200] },
+  'refonte-site-internet':      { img: 'refonte-site',          alt: 'Ordinateur portable ouvert sur un site internet, dans un intérieur chaleureux', l: [1126, 2000], m: [800, 1420] },
+  'identite-de-marque':         { img: 'identite-de-marque',    alt: 'Gobelets à café aux couleurs d’une marque, empilés sur un comptoir', l: [1127, 2000], m: [800, 1420] },
   'fiche-google-business':      { img: 'fiche-google-business', alt: 'Itinéraire vers un commerce local sur smartphone',    l: [1920, 2874], m: [800, 1198] },
   'referencement-local':        { img: 'referencement-local',   alt: 'Recherche Google locale sur smartphone',              l: [1920, 1080], m: [800, 450] }
 };
@@ -450,14 +451,14 @@ function pageService(s) {
   const photo = ph ? `        <figure class="sg-hero__photo" id="sg-photo">
           <picture>
             <source type="image/webp" media="(max-width: 800px)" srcset="${photoSvc(s.slug, 800)}" width="${ph.m[0]}" height="${ph.m[1]}">
-            <img src="${photoSvc(s.slug, 1920)}" srcset="${photoSvc(s.slug, 800)} 800w, ${photoSvc(s.slug, 1920)} 1920w" sizes="(max-width: 900px) 92vw, 46vw"
+            <img src="${photoSvc(s.slug, 1920)}" srcset="${photoSvc(s.slug, 800)} 800w, ${photoSvc(s.slug, 1920)} ${ph.l[0]}w" sizes="(max-width: 900px) 92vw, 46vw"
                  width="${ph.l[0]}" height="${ph.l[1]}" alt="${ph.alt.replace(/"/g, '&quot;')}" decoding="async" fetchpriority="high">
           </picture>
         </figure>` : '';
   const prechargement = ph ? [
     TETE_VT,
     `<link rel="preload" as="image" type="image/webp" fetchpriority="high" media="(max-width: 800px)" href="${photoSvc(s.slug, 800)}">`,
-    `<link rel="preload" as="image" type="image/webp" fetchpriority="high" media="(min-width: 801px)" imagesrcset="${photoSvc(s.slug, 800)} 800w, ${photoSvc(s.slug, 1920)} 1920w" imagesizes="46vw">`,
+    `<link rel="preload" as="image" type="image/webp" fetchpriority="high" media="(min-width: 801px)" imagesrcset="${photoSvc(s.slug, 800)} 800w, ${photoSvc(s.slug, 1920)} ${ph.l[0]}w" imagesizes="46vw">`,
     `<link rel="expect" href="#sg-photo" blocking="render">`
   ].join('\n') : '';
 

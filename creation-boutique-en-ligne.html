@@ -45,7 +45,7 @@ addEventListener('pageswap',function(e){if(!e.viewTransition)return;var ok=false
 addEventListener('pagereveal',function(e){if(!e.viewTransition)return;if(vt!==p||matchMedia('(prefers-reduced-motion: reduce)').matches){e.viewTransition.skipTransition();return}h.classList.add('vt-svc');e.viewTransition.finished.finally(function(){setTimeout(function(){h.classList.remove('vt-svc')},1200)})});
 if(ri&&ri===p){h.classList.add('vt-svc','vt-rideau');setTimeout(function(){h.classList.remove('vt-svc','vt-rideau')},1600)}})();</script>
 <link rel="preload" as="image" type="image/webp" fetchpriority="high" media="(max-width: 800px)" href="/images/services/boutique-en-ligne-800.webp">
-<link rel="preload" as="image" type="image/webp" fetchpriority="high" media="(min-width: 801px)" imagesrcset="/images/services/boutique-en-ligne-800.webp 800w, /images/services/boutique-en-ligne-1920.webp 1920w" imagesizes="46vw">
+<link rel="preload" as="image" type="image/webp" fetchpriority="high" media="(min-width: 801px)" imagesrcset="/images/services/boutique-en-ligne-800.webp 800w, /images/services/boutique-en-ligne-1920.webp 1333w" imagesizes="46vw">
 <link rel="expect" href="#sg-photo" blocking="render">
 <link rel="stylesheet" href="/assets/css/style.min.css">
 
@@ -152,9 +152,9 @@ if(ri&&ri===p){h.classList.add('vt-svc','vt-rideau');setTimeout(function(){h.cla
         </div>
         <figure class="sg-hero__photo" id="sg-photo">
           <picture>
-            <source type="image/webp" media="(max-width: 800px)" srcset="/images/services/boutique-en-ligne-800.webp" width="800" height="534">
-            <img src="/images/services/boutique-en-ligne-1920.webp" srcset="/images/services/boutique-en-ligne-800.webp 800w, /images/services/boutique-en-ligne-1920.webp 1920w" sizes="(max-width: 900px) 92vw, 46vw"
-                 width="1920" height="1280" alt="Commerçante emballant une commande en ligne" decoding="async" fetchpriority="high">
+            <source type="image/webp" media="(max-width: 800px)" srcset="/images/services/boutique-en-ligne-800.webp" width="800" height="1200">
+            <img src="/images/services/boutique-en-ligne-1920.webp" srcset="/images/services/boutique-en-ligne-800.webp 800w, /images/services/boutique-en-ligne-1920.webp 1333w" sizes="(max-width: 900px) 92vw, 46vw"
+                 width="1333" height="2000" alt="Petit chariot de courses, souris et téléphone affichant « Shop now »" decoding="async" fetchpriority="high">
           </picture>
         </figure>
       </div>
