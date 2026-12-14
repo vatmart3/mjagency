@@ -2039,7 +2039,7 @@ ${AVIS.map(carte).join('\n')}
     <div class="container">
       <p class="avg__m">Avis publi&eacute;s sur notre fiche Google et reproduits ici mot pour mot,
       sans correction. Nous n&rsquo;en modifions ni le contenu ni l&rsquo;ordre.</p>${LIEN_AVIS_GOOGLE ? `
-      <p class="avg__m"><a class="btn" href="${LIEN_AVIS_GOOGLE}" target="_blank" rel="noopener">Laisser un avis sur Google</a></p>` : ''}
+      <p class="avg__m"><a class="btn btn--glow" href="${LIEN_AVIS_GOOGLE}" target="_blank" rel="noopener">Ajouter un avis<span class="vh"> sur notre fiche Google</span> <span class="arw" aria-hidden="true">&#8599;</span></a></p>` : ''}
     </div>
   </section>`;
 }
