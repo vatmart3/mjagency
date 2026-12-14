@@ -52,6 +52,11 @@
       "source": "/c",
       "destination": "/?src=carte-visite",
       "permanent": false
+    },
+    {
+      "source": "/avis",
+      "destination": "https://share.google/gMKgbAPnaJYP6L7bf",
+      "permanent": false
     }
   ],
   "headers": [
