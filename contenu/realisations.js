@@ -94,11 +94,11 @@ const REALISATIONS = [
     action: 'Voir le site'
   },
   /* Les démonstrations : des sites faits par l'agence pour des marques
-     ou des commerces fictifs. Nocturne, Asme, Maison Ambre, Mainframe et
-     Wildline sont en ligne sur ce site (/nocturne, /asme, /maison-ambre,
-     /mainframe, /wildline). Maison Nacre ne l'est pas encore, donc pas
-     de lien : le remettre (action « Voir le site ») le jour où elle est
-     publiée.
+     ou des commerces fictifs. Nocturne, Asme, Aurai, Maison Ambre,
+     Mainframe et Wildline sont en ligne sur ce site (/nocturne, /asme,
+     /aurai, /maison-ambre, /mainframe, /wildline). Maison Nacre ne l'est
+     pas encore, donc pas de lien : le remettre (action « Voir le site »)
+     le jour où elle est publiée.
      La capture de Maison Nacre masque l’encadré « 4,9/5
      sur Google » de la démo : une note inventée n'a rien à faire dans
      notre portfolio. */
@@ -124,6 +124,18 @@ const REALISATIONS = [
     image: '/assets/img/realisations/asme',
     alt: 'Page d’accueil d’Asme : « Pensé pour les curieux » au-dessus d’un champ e-mail, devant une vidéo d’une jeune femme à son ordinateur entourée d’anneaux de lumière et de fleurs jaunes',
     lien: '/asme',
+    action: 'Voir le site'
+  },
+  {
+    cle: 'aurai',
+    nom: 'Aurai',
+    genre: 'Landing page vidéo',
+    detail: 'Accueil plein écran pour une application de bien-être fictive',
+    statut: 'demo',
+    site: 'mjagency.eu/aurai',
+    image: '/assets/img/realisations/aurai',
+    alt: 'Page d’accueil d’Aurai : « Votre calme est toujours en vous. » au-dessus d’un champ e-mail, devant une vidéo d’une jeune femme de profil, casque sur les oreilles, dans un ciel bleu brumeux',
+    lien: '/aurai',
     action: 'Voir le site'
   },
   {
