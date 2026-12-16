@@ -4223,14 +4223,58 @@ main > section:first-of-type .rs > *{
   display:grid;grid-template-columns:1.05fr .95fr;
   gap:clamp(32px,5vw,72px);align-items:center;margin-top:var(--s3);
 }
-.sg-hero__txt .display{font-size:clamp(30px,3.9vw,50px);line-height:1.06;color:#FFFFFF;margin-top:10px}
+.sg-hero__txt .display{font-size:clamp(30px,3.9vw,50px);line-height:1.06;color:#0A0A0A;margin-top:10px}
 .sg-hero__txt .lead{margin-top:var(--s3);max-width:42ch}
 .sg-hero__txt .prix-ligne{margin-top:var(--s2);color:var(--violet-clair);font-family:var(--titre);font-weight:600}
-.sg-hero .fil a,.sg-hero .fil [aria-current]{color:#FFFFFF}
+.sg-hero .fil a{color:#1A1A1A}
+.sg-hero .fil [aria-current]{color:#1A1A1A;font-weight:600}
 .sg-hero__viz{display:grid;place-items:center;min-height:min(44vw,340px)}
 @media (max-width:900px){
   .sg-hero__in{grid-template-columns:1fr}
   .sg-hero__viz{order:2;min-height:0}
+}
+
+/* Les six pages services : la photo du service à droite, à la place
+   de l'illustration. Le fond du haut est clair (bleu pâle) : le titre
+   et le fil d'Ariane, autrefois blancs, sont en noir (plus haut). */
+.sg-hero--photo{position:relative}
+.sg-hero--photo .sg-hero__in{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:stretch}
+.sg-hero--photo .sg-hero__txt{align-self:center}
+.sg-hero--photo .hero__actions{justify-content:flex-start;gap:12px}
+.sg-hero__photo{margin:0;position:relative;overflow:hidden;border-radius:28px;background:#D6E2F0;
+  height:clamp(360px,64vh,620px);box-shadow:0 40px 80px -48px rgba(10,37,64,.55);view-transition-name:svc-photo}
+.sg-hero__photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+@media (max-width:900px){
+  .sg-hero--photo .sg-hero__in{grid-template-columns:minmax(0,1fr)}
+  .sg-hero__photo{height:clamp(240px,62vw,420px);border-radius:22px}
+}
+
+/* L'arrivée depuis /services. vt-svc est posée par le script de tête
+   pendant la transition (ou après le rideau) : le texte du haut entre
+   en fondu, en glissant vers le haut, 80 ms d'écart entre chaque
+   élément, une fois la photo arrivée à sa place. */
+@keyframes vt-monte{from{opacity:0;transform:translateY(18px)}}
+.vt-svc .sg-hero .reveal{transition:none}
+.vt-svc .sg-hero .fil,
+.vt-svc .sg-hero__txt > *{animation:vt-monte 600ms cubic-bezier(0.22,1,0.36,1) both;animation-delay:calc(480ms + var(--k,0) * 80ms)}
+.vt-svc .sg-hero__txt > :nth-child(1){--k:1}
+.vt-svc .sg-hero__txt > :nth-child(2){--k:2}
+.vt-svc .sg-hero__txt > :nth-child(3){--k:3}
+.vt-svc .sg-hero__txt > :nth-child(4){--k:4}
+.vt-svc .sg-hero__txt > :nth-child(5){--k:5}
+.vt-rideau .sg-hero__photo img{animation:vt-photo 650ms cubic-bezier(0.7,0,0.2,1) both}
+@keyframes vt-photo{from{opacity:0;transform:scale(1.06)}}
+
+/* La transition elle-même : la photo survolée devient celle du haut de
+   page (650 ms), le reste de l'ancienne page s'efface. */
+::view-transition-group(svc-photo){animation-duration:650ms;animation-timing-function:cubic-bezier(0.7,0,0.2,1)}
+::view-transition-old(svc-photo),::view-transition-new(svc-photo){animation-duration:650ms;animation-timing-function:cubic-bezier(0.7,0,0.2,1);height:100%;object-fit:cover;overflow:clip}
+.vt-svc::view-transition-old(root){animation:260ms cubic-bezier(0.4,0,1,1) both vt-efface}
+.vt-svc::view-transition-new(root){animation:420ms 160ms cubic-bezier(0.22,1,0.36,1) both vt-apparait}
+@keyframes vt-efface{to{opacity:0}}
+@keyframes vt-apparait{from{opacity:0}}
+@media (prefers-reduced-motion:reduce){
+  .vt-svc .sg-hero .fil,.vt-svc .sg-hero__txt > *,.vt-rideau .sg-hero__photo img{animation:none}
 }
 
 /* ---------- 1 · Site vitrine : le navigateur qui se construit ---------- */
@@ -7745,41 +7789,55 @@ a.pf__a:hover .pf__go{text-decoration-color:currentColor}
 @media (prefers-reduced-motion:reduce){ .fvl__a,.fvl__f{transition:none} .fvl__a:hover .fvl__f{transform:none} }
 
 /* =========================================================
-   PAGE SERVICES : la liste en lignes
-   Le nom et sa ligne à gauche, le prix aligné à droite, une flèche qui
-   avance au survol. Sur téléphone le prix passe sous le nom.
+   PAGE SERVICES : le catalogue en cartes
+   Une carte par service, rangées par famille. En haut, la photo du
+   service (ou son pictogramme en grand sur bleu pâle), puis le nom, sa
+   ligne, et en pied le prix et une flèche. Toute la carte est le lien :
+   au survol elle se soulève, la photo avance un peu, la flèche part.
    ========================================================= */
-.svg-gr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);gap:var(--gutter) clamp(32px,5vw,72px);padding-block:clamp(40px,6vw,72px);align-items:start}
-.svg-gr__h{position:sticky;top:110px}
-.svg-gr__h h2{margin:0 0 8px;font-size:clamp(22px,2.2vw,28px);letter-spacing:-.02em;line-height:1.2}
-.svg-gr__h p{margin:0;color:#515154;font-size:15px;line-height:1.55;max-width:32ch}
-.svl-l{list-style:none;margin:0;padding:0;border-top:1px solid #E3E8EF}
-.svl{display:grid;grid-template-columns:36px 44px minmax(0,1fr) auto 24px;align-items:center;gap:16px;padding:20px 12px;border-bottom:1px solid #E3E8EF;color:#1D1D1F;text-decoration:none;border-radius:12px;transition:background-color .25s cubic-bezier(.2,.8,.2,1)}
-.svl__n{font-size:13px;color:#86868B;font-variant-numeric:tabular-nums}
-.svl__i{width:44px;height:44px;border-radius:12px;background:#EDF4FC;color:#0071E3;display:grid;place-items:center}
-.svl__i svg{width:22px;height:22px}
-.svl__x{display:flex;flex-direction:column;gap:4px;min-width:0}
-.svl__t{font-weight:700;font-size:17px;letter-spacing:-.01em;transition:color .2s}
-.svl__d{color:#515154;font-size:14.5px;line-height:1.45}
-.svl__p{font-weight:700;font-size:16px;white-space:nowrap;text-align:right}
-.svl__p small{font-weight:500;font-size:12.5px;color:#6E6E73;margin-right:4px}
-.svl__f{color:#0071E3;font-size:18px;transition:transform .25s cubic-bezier(.2,.8,.2,1)}
-.svl:hover,.svl:focus-visible{background:#F4F8FD}
-.svl:hover .svl__t,.svl:focus-visible .svl__t{color:#0066CC}
-.svl:hover .svl__f,.svl:focus-visible .svl__f{transform:translateX(5px)}
-@media (max-width:900px){
-  .svg-gr{grid-template-columns:1fr}
-  .svg-gr__h{position:static}
-}
+.svc-gr{padding-block:clamp(36px,5vw,64px)}
+.svc-gr + .svc-gr{border-top:1px solid #E3E8EF}
+.svc-gr__h{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 32px;margin-bottom:clamp(20px,2.6vw,28px)}
+.svc-gr__h h2{margin:0;font-size:clamp(22px,2.2vw,28px);letter-spacing:-.02em;line-height:1.2}
+.svc-gr__h p{margin:0;color:#515154;font-size:15px;line-height:1.55;max-width:46ch}
+.svc-l{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+@media (max-width:1100px){.svc-l{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:800px){.svc-l{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.svc-l > li{display:flex}
+.svc{position:relative;display:flex;flex-direction:column;width:100%;overflow:hidden;border-radius:22px;
+  background:#FFFFFF;border:1px solid #E3E8EF;color:#1D1D1F;text-decoration:none;
+  box-shadow:0 1px 2px rgba(10,37,64,.04);
+  transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s cubic-bezier(.22,1,.36,1),border-color .25s}
+.svc__v{position:relative;display:block;aspect-ratio:4/3;overflow:hidden;background:#D6E2F0}
+.svc__v img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.22,1,.36,1)}
+.svc__v--ico{display:grid;place-items:center;background:linear-gradient(150deg,#EDF4FC 0%,#DCEAFB 100%)}
+.svc__ico{display:grid;place-items:center;color:#0071E3}
+.svc__ico svg{width:100%;height:100%}
+.svc__ico--grand{width:72px;height:72px;transition:transform .5s cubic-bezier(.22,1,.36,1)}
+.svc__ico--pose{position:absolute;left:14px;bottom:14px;width:44px;height:44px;padding:10px;border-radius:14px;background:#FFFFFF;box-shadow:0 6px 18px -8px rgba(10,37,64,.45)}
+.svc__x{display:flex;flex-direction:column;gap:6px;padding:18px 20px 0;flex:1}
+.svc__t{font-family:var(--titre);font-weight:700;font-size:18px;letter-spacing:-.01em;line-height:1.25;transition:color .2s}
+.svc__d{color:#515154;font-size:14.5px;line-height:1.5}
+.svc__b{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px 18px}
+.svc__p{font-weight:700;font-size:16px;white-space:nowrap}
+.svc__p small{font-weight:500;font-size:13px;color:#6E6E73;margin-right:4px}
+.svc__f{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#EDF4FC;color:#0066CC;font-size:16px;
+  transition:background-color .25s,color .25s,transform .3s cubic-bezier(.22,1,.36,1)}
+.svc:hover,.svc:focus-visible{transform:translateY(-4px);border-color:#BFD6F2;box-shadow:0 24px 48px -28px rgba(10,37,64,.45)}
+.svc:hover .svc__v img,.svc:focus-visible .svc__v img{transform:scale(1.04)}
+.svc:hover .svc__ico--grand,.svc:focus-visible .svc__ico--grand{transform:scale(1.08)}
+.svc:hover .svc__t,.svc:focus-visible .svc__t{color:#0066CC}
+.svc:hover .svc__f,.svc:focus-visible .svc__f{background:#0071E3;color:#FFFFFF;transform:translateX(3px)}
+.svc:focus-visible{outline:3px solid #0071E3;outline-offset:3px}
 @media (max-width:600px){
-  .svl{grid-template-columns:40px minmax(0,1fr) 20px;gap:6px 14px;padding:16px 8px}
-  .svl__n{display:none}
-  .svl__i{grid-row:1/3;width:40px;height:40px}
-  .svl__x{grid-column:2}
-  .svl__p{grid-column:2;grid-row:2;text-align:left;font-size:15px}
-  .svl__f{grid-column:3;grid-row:1/3}
+  .svc-l{grid-template-columns:minmax(0,1fr)}
+  .svc__v{aspect-ratio:16/9}
 }
-@media (prefers-reduced-motion:reduce){.svl,.svl__f,.svl__t{transition:none}}
+@media (prefers-reduced-motion:reduce){
+  .svc,.svc__v img,.svc__ico--grand,.svc__f,.svc__t{transition:none}
+  .svc:hover,.svc:focus-visible{transform:none}
+  .svc:hover .svc__v img,.svc:focus-visible .svc__v img,.svc:hover .svc__ico--grand{transform:none}
+}
 
 /* =========================================================
    ACCUEIL : LE PREMIER ÉCRAN EN PHOTO
@@ -7853,58 +7911,104 @@ body.p-home .nav{transition:transform .4s cubic-bezier(.2,.8,.2,1),background-co
 @media (min-width:901px){.hp__bas.container{padding-right:clamp(190px,14vw,220px)}}
 
 /* =========================================================
-   RÉALISATIONS : L'ANNEAU 3D
-   --w largeur d'une carte, --r rayon de l'anneau. Pour dix cartes,
-   un rayon de 1,8 fois la largeur laisse un léger jour entre elles.
-   L'anneau est reculé de son rayon : la carte de face garde sa taille.
+   /work · LES RÉALISATIONS EN CARTES QUI S'EMPILENT
+
+   Fond : le dégradé des bleus de la maison. Chaque projet est une
+   carte blanche collante, décalée de --pas sous la précédente : la
+   suivante vient s'y poser. main.js écrit --p (0 → 1) sur la carte
+   recouverte, qui recule (scale) et s'assombrit (voile en opacity).
+   Pas de valeur entre accolades dans les commentaires : le minifieur
+   compte les accolades.
    ========================================================= */
-.pf3{position:relative;overflow:hidden;color:#FFFFFF;padding-block:var(--sec);
+.pfs{
+  position:relative;color:#FFFFFF;padding-block:clamp(120px,14vw,168px) var(--sec);
   background:
-    radial-gradient(90% 70% at 85% 0%,rgba(90,169,245,.55) 0%,rgba(90,169,245,0) 60%),
-    radial-gradient(70% 60% at 0% 100%,rgba(0,36,79,.65) 0%,rgba(0,36,79,0) 70%),
-    linear-gradient(160deg,#00244F 0%,#004C9E 40%,#0071E3 78%,#3D96EE 100%)}
-.pf3__h{text-align:center;display:flex;flex-direction:column;align-items:center;gap:var(--s2)}
-.pf3__h .eyebrow{color:#CFE4FB}
-.pf3__h .h2,.pf3__h .display{color:#FFFFFF;margin:0}
-.pf3__h .lead{color:rgba(255,255,255,.86);max-width:60ch;margin:0}
-.pf3__scene{--w:clamp(250px,34vw,520px);--r:calc(var(--w) * 1.8);position:relative;height:calc(var(--w) * .625 + 160px);margin-top:clamp(24px,4vw,48px);display:grid;place-items:center;perspective:2200px;perspective-origin:50% 35%}
-.pf3__incl{transform-style:preserve-3d;transform:rotateZ(-8deg) rotateX(9deg)}
-.pf3__anneau{list-style:none;margin:0;padding:0;position:relative;width:var(--w);height:calc(var(--w) * .625);transform-style:preserve-3d;transform:translateZ(calc(var(--r) * -1));animation:pf3-tour 80s linear infinite}
-@keyframes pf3-tour{
-  from{transform:translateZ(calc(var(--r) * -1)) rotateY(0deg)}
-  to{transform:translateZ(calc(var(--r) * -1)) rotateY(360deg)}
+    radial-gradient(90% 60% at 85% 0%,rgba(90,169,245,.55) 0%,rgba(90,169,245,0) 60%),
+    radial-gradient(70% 50% at 0% 100%,rgba(0,36,79,.6) 0%,rgba(0,36,79,0) 70%),
+    linear-gradient(170deg,#00244F 0%,#004C9E 38%,#0071E3 80%,#3D96EE 100%);
 }
-.pf3__c{position:absolute;inset:0;transform:rotateY(calc(var(--i) * -360deg / var(--n))) translateZ(var(--r));-webkit-backface-visibility:hidden;backface-visibility:hidden}
-.pf3__a{display:block;color:#FFFFFF;text-decoration:none}
-.pf3__c .pf__v{border-radius:16px;border:1px solid rgba(255,255,255,.22);box-shadow:0 40px 70px -40px rgba(0,16,40,.9)}
-.pf3__l{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-top:14px;font-size:14px;line-height:1.35}
-.pf3__l b{font-size:16px;font-weight:700}
-.pf3__l span{color:rgba(255,255,255,.78)}
-a.pf3__a:focus-visible{outline:none}
-a.pf3__a:focus-visible .pf__v{outline:3px solid #FFFFFF;outline-offset:3px}
-.pf3__scene:hover .pf3__anneau,.pf3__scene:focus-within .pf3__anneau,
-.pf3--pause .pf3__anneau,.pf3--hors .pf3__anneau{animation-play-state:paused}
-.pf3__b{display:flex;justify-content:center;align-items:center;gap:24px;flex-wrap:wrap;margin-top:8px}
-.pf3__pause{appearance:none;display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.08);color:#FFFFFF;font:600 14px/1 var(--titre);cursor:pointer;transition:background-color .2s}
-.pf3__pause:hover{background:rgba(255,255,255,.16)}
-.pf3__pause:focus-visible{outline:3px solid #FFFFFF;outline-offset:2px}
-.pf3__tout{color:#FFFFFF;font-weight:600;text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(255,255,255,.5)}
-.pf3__tout:hover{text-decoration-color:#FFFFFF}
-@media (max-width:700px){
-  .pf3__scene{--w:72vw;--r:calc(var(--w) * 1.8);perspective:1300px;height:calc(var(--w) * .625 + 120px)}
-  .pf3__incl{transform:rotateZ(-6deg) rotateX(7deg)}
+.pfs__h{text-align:center;display:flex;flex-direction:column;align-items:center;gap:var(--s2);margin-bottom:clamp(40px,6vw,72px)}
+.pfs__h .eyebrow{color:#CFE4FB}
+.pfs__h .display{color:#FFFFFF;margin:0}
+.pfs__h .lead{color:rgba(255,255,255,.86);max-width:56ch;margin:0}
+
+.pfs__l{--haut:88px;--pas:18px;list-style:none;margin:0 auto;padding-top:0;padding-bottom:0;max-width:1200px}
+.pfs__i{position:sticky;top:calc(var(--haut) + var(--k) * var(--pas));margin-bottom:clamp(40px,8vh,80px)}
+.pfs__i:last-child{margin-bottom:0}
+.pfs__c{
+  --p:0;position:relative;overflow:hidden;
+  display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center;
+  gap:clamp(24px,4vw,56px);
+  min-height:min(560px,calc(100vh - 140px));
+  padding:clamp(22px,3.6vw,48px);border-radius:32px;
+  background:#FFFFFF;color:#1D1D1F;
+  box-shadow:0 -10px 40px -20px rgba(0,20,50,.35),0 50px 90px -50px rgba(0,20,50,.8);
+  transform:scale(calc(1 - var(--p) * .06));transform-origin:50% 0;
+  will-change:transform;
 }
-/* Mouvement réduit : une rangée qu'on fait défiler soi-même. */
+.pfs__c::after{
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:#00244F;opacity:calc(var(--p) * .45);
+}
+.pfs__x{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.pfs__n{margin:0 0 6px;font-family:var(--titre);font-size:15px;font-weight:700;color:#0071E3;font-variant-numeric:tabular-nums}
+.pfs__n span{color:#6E7781;font-weight:500}
+.pfs__g{margin:0;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#4D5864}
+.pfs__t{margin:0;font-family:var(--titre);font-size:clamp(30px,3.8vw,52px);line-height:1.02;font-weight:700;letter-spacing:-.03em;color:#1D1D1F}
+.pfs__d{margin:0;font-size:17px;line-height:1.5;color:#4D5864;max-width:34ch}
+.pfs__s{
+  margin:4px 0 0;display:inline-flex;align-items:center;gap:8px;
+  padding:6px 12px;border-radius:999px;background:#EDF4FC;
+  font-size:13px;font-weight:600;color:#0A2540;
+}
+.pfs__s::before{content:"";width:7px;height:7px;border-radius:50%;background:#0071E3}
+.pfs__s--maison::before{background:#0A2540}
+.pfs__s--demo::before{background:#8A97A6}
+.pfs__a{
+  margin-top:12px;display:inline-flex;align-items:center;gap:10px;
+  min-height:48px;padding:12px 22px;border-radius:999px;
+  background:#0071E3;color:#FFFFFF;text-decoration:none;
+  font-family:var(--titre);font-size:15px;font-weight:600;
+  transition:background-color .2s var(--ease),transform .15s var(--ease);
+}
+.pfs__a .arw{transition:transform .3s var(--ease)}
+.pfs__a:hover{background:#005BBF}
+.pfs__a:hover .arw{transform:translateX(3px)}
+.pfs__a:active{transform:scale(.97)}
+.pfs__a:focus-visible{outline:3px solid #0071E3;outline-offset:3px}
+/* Toute la carte mène au projet : le lien s'étend sur elle. */
+.pfs__a::after{content:"";position:absolute;inset:0;border-radius:32px;z-index:1}
+
+.pfs__v{border-radius:18px;overflow:hidden;background:#F2F5F9;border:1px solid rgba(10,37,64,.10);box-shadow:0 30px 60px -38px rgba(0,30,70,.55)}
+.pfs__barre{display:flex;align-items:center;gap:6px;height:34px;padding:0 14px;background:#F2F5F9;border-bottom:1px solid rgba(10,37,64,.08)}
+.pfs__barre i{width:10px;height:10px;border-radius:50%;background:#D5DCE4}
+.pfs__barre span{
+  margin-left:12px;flex:1;max-width:280px;height:22px;border-radius:7px;background:#FFFFFF;
+  display:flex;align-items:center;padding:0 10px;
+  font-size:12px;color:#4D5864;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.pfs__v .pf__v{border:0;border-radius:0;box-shadow:none}
+.pfs__v .pf__v img{transition:transform .9s var(--ease)}
+.pfs__c:hover .pf__v img{transform:scale(1.03)}
+
+@media (max-width:860px){
+  .pfs__l{--haut:72px;--pas:12px}
+  .pfs__c{grid-template-columns:minmax(0,1fr);min-height:0;gap:20px;padding:18px 18px 22px;border-radius:24px}
+  .pfs__a::after{border-radius:24px}
+  .pfs__v{order:-1;border-radius:14px}
+  .pfs__barre{height:28px;padding:0 10px}
+  .pfs__barre i{width:8px;height:8px}
+  .pfs__t{font-size:30px}
+  .pfs__d{font-size:15.5px}
+  .pfs__n{margin:0}
+  .pfs__x{gap:8px}
+  .pfs__a{margin-top:8px}
+}
 @media (prefers-reduced-motion:reduce){
-  .pf3__scene{perspective:none;height:auto;display:block;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 clamp(18px,4vw,44px) 8px}
-  .pf3__incl{transform:none}
-  .pf3__anneau{animation:none;transform:none;display:flex;gap:20px;width:max-content;height:auto}
-  .pf3__c{position:static;transform:none;width:var(--w);scroll-snap-align:center}
-  .pf3__c[aria-hidden="true"]{display:none}
-  .pf3__pause{display:none}
+  .pfs__c{transform:none;will-change:auto}
+  .pfs__c::after{opacity:0}
+  .pfs__v .pf__v img,.pfs__a,.pfs__a .arw{transition:none}
 }
-@media (max-width:700px){.pf3__scene{height:calc(var(--w) * .625 + 170px)}}
-main > .pf3:first-child{padding-top:calc(var(--sec) + 72px)}
 
 /* =========================================================
    « COMMENT ÇA SE PASSE » : ONGLETS QUI AVANCENT SEULS
@@ -7975,11 +8079,6 @@ main > .pf3:first-child{padding-top:calc(var(--sec) + 72px)}
 /* Sur téléphone en portrait, la photo est un recadrage centré sur le
    phare et les chalutiers (port-phare-portrait.webp). */
 @media (max-width:700px) and (orientation:portrait){.hp__img img{object-position:55% 50%}}
-/* L'anneau ne coûte rien tant qu'on ne l'a pas atteint : le navigateur
-   saute son rendu hors écran, et la rotation n'est lancée que lorsqu'il
-   est visible (classe pf3--vu, posée par main.js). */
-.pf3{content-visibility:auto;contain-intrinsic-size:auto 900px}
-.pf3:not(.pf3--vu) .pf3__anneau{animation-play-state:paused}
 /* Pas de flou d'arrière-plan sur la pastille : sur la photo du premier
    écran il coûtait du rendu au pire moment. Un fond plus dense suffit. */
 .hp__offre{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(10,20,34,.66)}
@@ -8004,28 +8103,32 @@ main > .pf3:first-child{padding-top:calc(var(--sec) + 72px)}
 
 /* =========================================================
    PAGE SERVICES : LE PREMIER ÉCRAN
-   Une photo plein écran par service. Au survol d'un nom, sa photo
-   remplace la précédente en fondu, le nom passe devant et grandit, les
-   autres s'estompent. Sur un écran tactile, les services s'allument
-   l'un après l'autre (main.js).
+   Au repos, le fond neutre. Au survol d'un service (souris seulement),
+   sa photo couvre le fond : fondu enchaîné de 450 ms avec un léger
+   zoom de 1,06 à 1, entre deux calques superposés (main.js), puis
+   retour au fond neutre en fondu quand la souris quitte la liste.
+   Écran tactile : jamais de photo, le doigt ouvre la page.
    ========================================================= */
-.sv{position:relative;isolation:isolate;min-height:calc(100svh - var(--bandeau-h,0px));display:flex;align-items:flex-end;color:#FFFFFF;background:#14202C;overflow:hidden}
+.sv{--sv-e:cubic-bezier(0.22,1,0.36,1);--sv-d:450ms;
+  position:relative;isolation:isolate;min-height:calc(100svh - var(--bandeau-h,0px));display:flex;align-items:flex-end;color:#FFFFFF;background:#14202C;overflow:hidden}
 .sv__fonds{position:absolute;inset:0;z-index:-1}
-.sv__f{position:absolute;inset:0;opacity:0;transition:opacity .9s cubic-bezier(.2,.8,.2,1)}
-.sv__f img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.06);transition:transform 6s cubic-bezier(.2,.8,.2,1)}
-.sv__f.est-actif{opacity:1}
-.sv__f.est-actif img{transform:scale(1)}
-.sv__voile{position:absolute;inset:0;
+.sv__c{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1);
+  transition:opacity var(--sv-d) var(--sv-e),transform var(--sv-d) var(--sv-e)}
+.sv__c.prep{transition:none;transform:scale(1.06);opacity:0}
+.sv__c.est-vu{opacity:1;transform:scale(1)}
+.sv__c:not([src]){visibility:hidden}
+.sv__voile{position:absolute;inset:0;z-index:3;opacity:0;transition:opacity var(--sv-d) var(--sv-e);
   background:
-    linear-gradient(90deg,rgba(6,14,26,.62) 0%,rgba(6,14,26,.32) 45%,rgba(6,14,26,0) 78%),
-    linear-gradient(180deg,rgba(6,14,26,.50) 0%,rgba(6,14,26,0) 24%,rgba(6,14,26,0) 52%,rgba(6,14,26,.55) 100%)}
+    linear-gradient(90deg,rgba(6,14,26,.88) 0%,rgba(6,14,26,.78) 45%,rgba(6,14,26,.45) 75%,rgba(6,14,26,.22) 100%),
+    linear-gradient(180deg,rgba(6,14,26,.5) 0%,rgba(6,14,26,.12) 28%,rgba(6,14,26,.22) 55%,rgba(6,14,26,.72) 100%)}
+.sv--image .sv__voile{opacity:1}
 .sv__in{width:100%;padding:calc(52px + clamp(64px,12vh,140px)) clamp(18px,4vw,44px) clamp(32px,6vh,64px)}
 .sv__h{margin:0 0 clamp(14px,2.4vh,24px);font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.82)}
 .sv__l{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:clamp(0px,.5vh,6px)}
-.sv__a{display:inline-flex;align-items:baseline;flex-wrap:wrap;gap:4px 16px;color:#FFFFFF;text-decoration:none;transform-origin:left center;transition:opacity .45s cubic-bezier(.2,.8,.2,1),transform .55s cubic-bezier(.2,.8,.2,1)}
+.sv__a{display:inline-flex;align-items:baseline;flex-wrap:wrap;gap:4px 16px;color:#FFFFFF;text-decoration:none;transform-origin:left center;transition:opacity .45s var(--sv-e),transform .55s var(--sv-e)}
 .sv__t{font-family:var(--titre);font-weight:500;font-size:min(6.4vw,9vh);line-height:1.04;letter-spacing:-.04em;text-shadow:0 2px 24px rgba(0,0,0,.18)}
 .sv__m{font-size:14px;color:rgba(255,255,255,.86);white-space:nowrap}
-.sv__l.a-un-actif .sv__a{opacity:.36}
+.sv__l.a-un-actif .sv__a{opacity:.45}
 .sv__l.a-un-actif .sv__a.est-actif{opacity:1;transform:translateX(14px) scale(1.05)}
 .sv__a:focus-visible{outline:3px solid #FFFFFF;outline-offset:6px;border-radius:8px}
 .sv__bas{display:inline-block;margin-top:clamp(22px,4vh,40px);color:#FFFFFF;font-weight:600;font-size:15px;text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(255,255,255,.5)}
@@ -8036,15 +8139,34 @@ main > .pf3:first-child{padding-top:calc(var(--sec) + 72px)}
 @media (max-width:700px){
   .sv__t{font-size:clamp(32px,10vw,44px)}
   .sv__m{font-size:12.5px}
-  .sv__voile{background:linear-gradient(180deg,rgba(6,14,26,.55) 0%,rgba(6,14,26,.25) 35%,rgba(6,14,26,.45) 65%,rgba(6,14,26,.72) 100%)}
-  .sv__l.a-un-actif .sv__a.est-actif{transform:translateX(8px)}
 }
+/* Pas de survol (tactile) : pas de photo, pas de mise en avant. */
+@media (hover:none),(pointer:coarse){
+  .sv__fonds .sv__c{display:none}
+  .sv__l.a-un-actif .sv__a{opacity:1}
+  .sv__l.a-un-actif .sv__a.est-actif{transform:none}
+}
+/* Mouvement réduit : un simple fondu de 150 ms, sans zoom. */
 @media (prefers-reduced-motion:reduce){
-  .sv__f{transition-duration:.01s}
-  .sv__f img{transform:none;transition:none}
+  .sv{--sv-d:150ms}
+  .sv__c,.sv__c.prep,.sv__c.est-vu{transform:none}
+  /* Le site coupe toutes les transitions en mouvement réduit ; ici on
+     garde exprès un fondu court, sans zoom. */
+  .sv .sv__c{transition:opacity 150ms linear!important}
+  .sv .sv__c.prep{transition:none!important}
+  .sv .sv__voile{transition:opacity 150ms linear!important}
   .sv__a{transition:none}
   .sv__l.a-un-actif .sv__a.est-actif{transform:none}
 }
+
+/* Le rideau, quand le navigateur ne connaît pas les View Transitions :
+   la photo survolée monte et couvre l'écran, puis la page change. */
+.sv-rideau{position:fixed;inset:0;z-index:3000;pointer-events:none;background:#14202C;
+  clip-path:inset(100% 0 0 0);animation:sv-rideau 560ms cubic-bezier(0.7,0,0.2,1) forwards}
+.sv-rideau img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.06);animation:sv-rideau-img 560ms cubic-bezier(0.7,0,0.2,1) forwards}
+.sv-rideau::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,14,26,.25),rgba(6,14,26,.45))}
+@keyframes sv-rideau{to{clip-path:inset(0 0 0 0)}}
+@keyframes sv-rideau-img{to{transform:scale(1)}}
 
 /* Le menu transparent posé sur une photo : aussi sur la page Services. */
 body.nav-photo .nav:not(.nav--descendu):not(.open){background:transparent;border-bottom-color:transparent;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
@@ -8059,7 +8181,3 @@ body.nav-photo .nav:not(.nav--descendu):not(.open) .nav__tel{border-color:rgba(2
 body.nav-photo .nav:not(.nav--descendu):not(.open) .nav__co{text-decoration-color:rgba(255,255,255,.5)}
 body.nav-photo .nav:not(.nav--descendu):not(.open) .nav__burger span{background:#FFFFFF}
 body.nav-photo .nav{transition:transform .4s cubic-bezier(.2,.8,.2,1),background-color .3s,border-color .3s,box-shadow .3s}
-.sv__voile{background:
-    linear-gradient(90deg,rgba(6,14,26,.72) 0%,rgba(6,14,26,.42) 48%,rgba(6,14,26,.08) 80%),
-    linear-gradient(180deg,rgba(6,14,26,.50) 0%,rgba(6,14,26,0) 24%,rgba(6,14,26,0) 52%,rgba(6,14,26,.55) 100%)}
-@media (max-width:700px){.sv__voile{background:linear-gradient(180deg,rgba(6,14,26,.6) 0%,rgba(6,14,26,.4) 35%,rgba(6,14,26,.55) 65%,rgba(6,14,26,.78) 100%)}}
