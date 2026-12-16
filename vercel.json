@@ -92,6 +92,16 @@
       "source": "/mainframe-src/:path*",
       "destination": "/mainframe",
       "permanent": false
+    },
+    {
+      "source": "/matheis-farrieux-src",
+      "destination": "/matheis-farrieux",
+      "permanent": false
+    },
+    {
+      "source": "/matheis-farrieux-src/:path*",
+      "destination": "/matheis-farrieux",
+      "permanent": false
     }
   ],
   "headers": [

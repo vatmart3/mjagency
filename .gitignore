@@ -11,3 +11,6 @@ node_modules/
 
 # Copie de démonstration produite par build-apercu.js — dérivée, pas une source.
 apercu/
+
+# Photographe Mathéïs Farrieux : les originaux ne sont jamais publiés.
+matheis-farrieux-src/photos/

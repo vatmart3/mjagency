@@ -7,3 +7,4 @@ Disallow: /panier
 Disallow: /stats
 
 Sitemap: https://www.mjagency.eu/sitemap.xml
+Sitemap: https://www.mjagency.eu/matheis-farrieux/sitemap.xml

@@ -21,6 +21,7 @@ serverless, pour l'envoi du formulaire.
 | `maison-ambre/` | Démo : restaurant et bar fictifs à Sète (GSAP), servi depuis `/maison-ambre` |
 | `wildline/` | Démo en français : série animalière en trois épisodes (fictive), WebGL et transitions en portail, servie depuis `/wildline` |
 | `sapheira/` | Démo en français : parcours d'une bague au saphir en 4 sections (marque fictive), servi depuis `/sapheira` |
+| `matheis-farrieux/` | Site d'un photographe événementiel rattaché à MJAGENCY (Three.js + GSAP), servi depuis `/matheis-farrieux`. Fichiers construits depuis `matheis-farrieux-src/` (`npm run all` ; originaux dans `matheis-farrieux-src/photos/`, jamais publiés) |
 
 ## Direction artistique
 

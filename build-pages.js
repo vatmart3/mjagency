@@ -2676,6 +2676,7 @@ Disallow: /panier
 Disallow: /stats
 
 Sitemap: ${SITE}/sitemap.xml
+Sitemap: ${SITE}/matheis-farrieux/sitemap.xml
 `);
 
 const n = recoller();
