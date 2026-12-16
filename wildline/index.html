@@ -119,25 +119,27 @@ button{font:inherit;color:inherit;background:none;border:0;-webkit-tap-highlight
 /* ================= data ================= */
 const IMG = id => 'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2F' + id + '.png&w=2688&q=92';
 const VID = id => 'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/' + id + '.mp4';
+/* the same plate, unresized, straight from the CDN: used if the resizer fails or refuses CORS */
+const PNG = id => 'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/' + id + '.png';
 
 const EPS = [
   { title: ['La dernière', 'des', 'glaces'],
     body: 'Dans un monde qui se réchauffe, l’Arctique change plus vite que jamais. Suivez la dernière génération d’ours polaires, qui se bat pour un avenir sur une glace qui disparaît.',
     cap: ['Une histoire arctique', 'au bord de demain'],
     color: '#F8806E', hz: .554, r: .119, foot: .581, place: [.496, .276, .347, .347],
-    plate: IMG('hf_20261207_085806_4cc260f9-7682-4b72-9290-d930279bda1d'),
+    plate: IMG('hf_20261207_085806_4cc260f9-7682-4b72-9290-d930279bda1d'), plateAlt: PNG('hf_20261207_085806_4cc260f9-7682-4b72-9290-d930279bda1d'),
     clip: VID('hf_20261207_090924_8b976ac9-755f-4beb-829d-c4e379db11e4'), start: 2 },
   { title: ['Le fantôme', 'de la', 'montagne'],
     body: 'Bien au-dessus des nuages rôde un prédateur solitaire. Dans le silence des sommets, la survie est une histoire qui s’écrit dans l’ombre.',
     cap: ['Dans l’ombre des sommets,', 'la panthère des neiges tient bon.'],
     color: '#A9C8EE', hz: .549, r: .150, foot: .565, place: [.435, .232, .363, .363],
-    plate: IMG('hf_20261207_085908_1d84a715-98b8-4d5b-846e-e151d44ba245'),
+    plate: IMG('hf_20261207_085908_1d84a715-98b8-4d5b-846e-e151d44ba245'), plateAlt: PNG('hf_20261207_085908_1d84a715-98b8-4d5b-846e-e151d44ba245'),
     clip: VID('hf_20261207_090854_2e2917bb-9e6f-4d23-b3f6-5a27bd1f13a4'), start: 2 },
   { title: ['Le', 'long', 'chant'],
     body: 'Sous la surface, un autre monde avance en cadence. Suivez les baleines qui chantent d’un océan à l’autre, et découvrez ce qui nous relie tous.',
     cap: ['Le voyage de la baleine à bosse', 'au bord des profondeurs.'],
     color: '#33D2CF', hz: .571, r: .155, foot: .578, place: [.301, .188, .522, .522],
-    plate: IMG('hf_20261207_085951_2819795b-59c3-42f5-b411-5c63dcb16db1'),
+    plate: IMG('hf_20261207_085951_2819795b-59c3-42f5-b411-5c63dcb16db1'), plateAlt: PNG('hf_20261207_085951_2819795b-59c3-42f5-b411-5c63dcb16db1'),
     clip: VID('hf_20261207_090504_b2565a3d-9cf5-4cd5-97e5-7a1bcea42e39'), start: 0 }
 ];
 const N = EPS.length;
@@ -313,7 +315,8 @@ function initGL(ep) {
   gl.uniform4f(U.uV, ep.place[0], ep.place[1], ep.place[2], ep.place[3]);
 }
 
-function loadPlate(ep) {
+function loadPlate(ep, src) {
+  src = src || ep.plate;
   const img = new Image();
   img.crossOrigin = 'anonymous';
   img.decoding = 'async';
@@ -328,8 +331,11 @@ function loadPlate(ep) {
     }
     ep.plateReady = true; ep.predrawn = false;
   };
-  img.onerror = () => console.warn('Wildline: plate failed to load', ep.plate);
-  img.src = ep.plate;
+  img.onerror = () => {
+    if (src !== ep.plateAlt) loadPlate(ep, ep.plateAlt);
+    else console.warn('Wildline: plate failed to load', src);
+  };
+  img.src = src;
 }
 
 /* ================= clips ================= */

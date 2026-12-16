@@ -94,8 +94,8 @@ const REALISATIONS = [
     action: 'Voir le site'
   },
   /* Les démonstrations : des sites faits par l'agence pour des marques
-     ou des commerces fictifs. Nocturne et Asme sont en ligne sur ce
-     site (/nocturne, /asme). Maison Nacre et Mainframe ne le sont pas encore, donc
+     ou des commerces fictifs. Nocturne, Asme et Wildline sont en ligne
+     sur ce site (/nocturne, /asme, /wildline). Maison Nacre et Mainframe ne le sont pas encore, donc
      pas de lien : les remettre (action « Voir le site ») le jour où ils
      sont publiés. La capture de Maison Nacre masque l'encadré « 4,9/5
      sur Google » de la démo : une note inventée n'a rien à faire dans
@@ -122,6 +122,18 @@ const REALISATIONS = [
     image: '/assets/img/realisations/asme',
     alt: 'Page d’accueil d’Asme : « Pensé pour les curieux » au-dessus d’un champ e-mail, devant une vidéo d’une jeune femme à son ordinateur entourée d’anneaux de lumière et de fleurs jaunes',
     lien: '/asme',
+    action: 'Voir le site'
+  },
+  {
+    cle: 'wildline',
+    nom: 'Wildline',
+    genre: 'Site immersif',
+    detail: 'Série animalière fictive, transitions en portail à travers le soleil',
+    statut: 'demo',
+    site: 'mjagency.eu/wildline',
+    image: '/assets/img/realisations/wildline',
+    alt: 'Page d’accueil de Wildline : « La dernière des glaces » à côté d’un soleil rose posé sur une mer arctique, un ours polaire debout sur la banquise et son reflet dans l’eau',
+    lien: '/wildline',
     action: 'Voir le site'
   },
   {

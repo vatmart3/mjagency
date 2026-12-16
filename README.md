@@ -16,6 +16,7 @@ serverless, pour l'envoi du formulaire.
 | `au-bon-pain/` | Site client, servi depuis `/au-bon-pain` |
 | `nocturne/` | Démo en français : slider produit cold brew (marque fictive), servi depuis `/nocturne` |
 | `asme/` | Démo en français : accueil vidéo en verre liquide (marque fictive), servi depuis `/asme`. Fichiers construits depuis `hero/` (Vite + React) |
+| `wildline/` | Démo en français : série animalière en trois épisodes (fictive), WebGL et transitions en portail, servie depuis `/wildline` |
 
 ## Direction artistique
 
