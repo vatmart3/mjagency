@@ -69,6 +69,16 @@
       "permanent": false
     },
     {
+      "source": "/aurai-src",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/aurai-src/:path*",
+      "destination": "/",
+      "permanent": false
+    },
+    {
       "source": "/mainframe-src",
       "destination": "/mainframe",
       "permanent": false
