@@ -19,6 +19,7 @@ serverless, pour l'envoi du formulaire.
 | `aurai/` | Démo en français : accueil vidéo d'une application de bien-être (marque fictive), servi depuis `/aurai`. Fichiers construits depuis `aurai-src/` (Vite + React) |
 | `mainframe/` | Démo en français : accueil d'agence créative (fictive), vidéo qui avance et recule avec la souris, servi depuis `/mainframe`. Fichiers construits depuis `mainframe-src/` (Vite + React, `npm run build:site`) |
 | `maison-ambre/` | Démo : restaurant et bar fictifs à Sète (GSAP), servi depuis `/maison-ambre` |
+| `wildline/` | Démo en français : série animalière en trois épisodes (fictive), WebGL et transitions en portail, servie depuis `/wildline` |
 
 ## Direction artistique
 
