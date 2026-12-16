@@ -21,6 +21,7 @@ serverless, pour l'envoi du formulaire.
 | `maison-ambre/` | Démo : restaurant et bar fictifs à Sète (GSAP), servi depuis `/maison-ambre` |
 | `wildline/` | Démo en français : série animalière en trois épisodes (fictive), WebGL et transitions en portail, servie depuis `/wildline` |
 | `sapheira/` | Démo en français : parcours d'une bague au saphir en 4 sections (marque fictive), servi depuis `/sapheira` |
+| `ember-et-bun/` | Démo en français : récit au défilement d'un smash burger en 3 sections (cuisine fictive), film précalculé dessiné sur un canvas, servi depuis `/ember-et-bun` |
 | `halden-peaks/` | Démo en français : montée en ascenseur au fil du défilement dans une tour résidentielle alpine (fictive), clips décodés image par image (WebCodecs), servie depuis `/halden-peaks` |
 
 ## Direction artistique
