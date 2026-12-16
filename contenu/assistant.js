@@ -31,7 +31,7 @@ const ASSISTANT = [
     barre: 'Combien',
     q: 'Combien coûte un site ?',
     r: "Trois formules, de la page unique à la boutique en ligne. Le prix de chacune " +
-       "est écrit sur la page Tarifs — pas « sur demande », pas « à partir de » sans suite. " +
+       "est écrit sur la page Tarifs. Pas « sur demande », pas « à partir de » sans suite. " +
        "Après le premier échange, vous recevez un chiffre ferme qui ne bouge plus.",
     lien: ['Voir les tarifs', '/tarifs.html'],
     /* Hauteur de la barre dans la section de l'accueil, en pourcentage.
@@ -44,7 +44,7 @@ const ASSISTANT = [
     barre: 'Quand',
     q: 'En combien de temps ?',
     r: "Cela dépend de la formule, et le délai de chacune est annoncé sur sa fiche. " +
-       "Le retard vient presque toujours des contenus — vos textes, vos photos. " +
+       "Le retard vient presque toujours des contenus, vos textes et vos photos. " +
        "On vous aide à les rassembler, c'est compris.",
     lien: ['Voir les délais par formule', '/tarifs.html'],
     h: 58

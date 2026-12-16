@@ -377,7 +377,7 @@ ${col('L’agence', [
         <address class="pdp__nap">
           <a href="tel:${TEL_URI}">${TEL_AFF}</a>
           <a href="mailto:${MAIL}">${MAIL}</a>
-          <span>54 rue Marceau, 34200 Sète</span>
+          <span>Sète 34200</span>
           <span>Lun — Ven · 9 h à 18 h</span>
         </address>
       </div>
@@ -402,7 +402,7 @@ ${PAIEMENTS_MOTS.map(m => `      <li class="pdp__pt">${m}</li>`).join('\n')}
     </nav>
 
     <div class="pdp__bas">
-      <span>© 2026 MJ Agency · 54 rue Marceau, 34200 Sète · SIRET 104&nbsp;629&nbsp;019&nbsp;00019</span>
+      <span>© 2026 MJ Agency · Sète 34200 · SIRET 104&nbsp;629&nbsp;019&nbsp;00019</span>
       <span>TVA non applicable, art.&nbsp;293&nbsp;B du CGI</span>
     </div>
   </div>

@@ -50,8 +50,8 @@ const REALISATIONS = [
     site: 'couvreurproximite34.fr',
     image: '/assets/img/realisations/couvreur',
     alt: 'Page d’accueil du site Couvreur Proximité 34, couvreur zingueur à Frontignan',
-    lien: '/realisation-couvreur-proximite-34',
-    action: 'Lire l’étude de cas'
+    lien: 'https://couvreurproximite34.fr/',
+    action: 'Voir le site'
   },
   {
     cle: 'vatuone',
@@ -78,8 +78,8 @@ const REALISATIONS = [
     site: 'mjform-zeta.vercel.app',
     image: '/assets/img/realisations/mjform',
     alt: 'Page d’accueil du site MJ FORM : « Maîtrisez l’IA qui fait gagner du temps à votre commerce », ateliers IA à Sète',
-    lien: '/mj-form',
-    action: 'Découvrir MJ FORM'
+    lien: 'https://mjform-zeta.vercel.app/',
+    action: 'Voir le site'
   },
   {
     cle: 'frescy',
@@ -93,11 +93,37 @@ const REALISATIONS = [
     lien: 'https://www.frescy.fr/',
     action: 'Voir le site'
   },
-  /* Les démonstrations : des sites complets, faits par l'agence pour
-     des commerces fictifs. Pas encore en ligne, donc pas de lien : les
-     remettre (action « Voir le site ») le jour où ils sont publiés. La
-     capture de Maison Nacre masque l'encadré « 4,9/5 sur Google » de la
-     démo : une note inventée n'a rien à faire dans notre portfolio. */
+  /* Les démonstrations : des sites faits par l'agence pour des marques
+     ou des commerces fictifs. Nocturne et Asme sont en ligne sur ce
+     site (/nocturne, /asme). Maison Nacre et Mainframe ne le sont pas encore, donc
+     pas de lien : les remettre (action « Voir le site ») le jour où ils
+     sont publiés. La capture de Maison Nacre masque l'encadré « 4,9/5
+     sur Google » de la démo : une note inventée n'a rien à faire dans
+     notre portfolio. */
+  {
+    cle: 'nocturne',
+    nom: 'Nocturne',
+    genre: 'Landing page produit',
+    detail: 'Slider de canettes pour une marque de cold brew fictive',
+    statut: 'demo',
+    site: 'mjagency.eu/nocturne',
+    image: '/assets/img/realisations/nocturne',
+    alt: 'Page d’accueil de Nocturne : une canette de cold brew « Crème froide » à côté d’un verre de café glacé, et les flèches du slider',
+    lien: '/nocturne',
+    action: 'Voir le site'
+  },
+  {
+    cle: 'asme',
+    nom: 'Asme',
+    genre: 'Landing page vidéo',
+    detail: 'Vidéo plein écran et verre liquide pour une newsletter fictive',
+    statut: 'demo',
+    site: 'mjagency.eu/asme',
+    image: '/assets/img/realisations/asme',
+    alt: 'Page d’accueil d’Asme : « Pensé pour les curieux » au-dessus d’un champ e-mail, devant une vidéo d’une jeune femme à son ordinateur entourée d’anneaux de lumière et de fleurs jaunes',
+    lien: '/asme',
+    action: 'Voir le site'
+  },
   {
     cle: 'nacre',
     nom: 'Maison Nacre',
