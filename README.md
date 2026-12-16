@@ -16,6 +16,8 @@ serverless, pour l'envoi du formulaire.
 | `au-bon-pain/` | Site client, servi depuis `/au-bon-pain` |
 | `nocturne/` | Démo en français : slider produit cold brew (marque fictive), servi depuis `/nocturne` |
 | `asme/` | Démo en français : accueil vidéo en verre liquide (marque fictive), servi depuis `/asme`. Fichiers construits depuis `hero/` (Vite + React) |
+| `mainframe/` | Démo en français : accueil d'agence créative (fictive), vidéo qui avance et recule avec la souris, servi depuis `/mainframe`. Fichiers construits depuis `mainframe-src/` (Vite + React, `npm run build:site`) |
+| `maison-ambre/` | Démo : restaurant et bar fictifs à Sète (GSAP), servi depuis `/maison-ambre` |
 | `wildline/` | Démo en français : série animalière en trois épisodes (fictive), WebGL et transitions en portail, servie depuis `/wildline` |
 
 ## Direction artistique
@@ -156,6 +158,7 @@ inconnue dans `vercel.json` : les redirections sont donc expliquées ici.
 |---|---|---|
 | `/offre-noel` | `/tarifs` | Page retirée avec le thème de fin d'année. Elle était au plan du site, donc indexée, et des liens peuvent subsister ailleurs. Les tarifs sont la page la plus proche de ce qu'y cherchait un visiteur. |
 | `/hero` et `/hero/…` | `/` | `hero/` est la source (Vite + React) de la démo Asme, pas une page : sans build, elle s'afficherait vide. La démo construite est servie depuis `/asme`. |
+| `/mainframe-src` et `/mainframe-src/…` | `/mainframe` | `mainframe-src/` est la source de la démo Mainframe, même raison. |
 
 `node verifier-vercel.js` vérifie que `vercel.json` ne contient que des
 clés que Vercel accepte. Il tourne à la fin de `node build-locales.js`.

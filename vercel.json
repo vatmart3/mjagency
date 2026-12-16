@@ -67,6 +67,16 @@
       "source": "/hero/:path*",
       "destination": "/",
       "permanent": false
+    },
+    {
+      "source": "/mainframe-src",
+      "destination": "/mainframe",
+      "permanent": false
+    },
+    {
+      "source": "/mainframe-src/:path*",
+      "destination": "/mainframe",
+      "permanent": false
     }
   ],
   "headers": [
