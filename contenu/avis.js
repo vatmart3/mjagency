@@ -68,7 +68,12 @@ const AVIS = [
    fiche, « Demander des avis » → copier le lien (g.page/r/… ). Tant
    qu'il est vide, le bouton n'apparaît nulle part : un bouton qui mène
    au mauvais endroit est pire que pas de bouton. */
-const LIEN_AVIS_GOOGLE = '';
+/* Déc. 2026 : lien de partage de la fiche, donné par l'agence. Il ouvre
+   la fiche ; le jour où le lien direct « Demander des avis »
+   (g.page/r/…/review) est connu, le mettre ici à la place : il ouvre
+   directement la fenêtre d'avis. Même lien derrière mjagency.eu/avis
+   (vercel.json). */
+const LIEN_AVIS_GOOGLE = 'https://share.google/gMKgbAPnaJYP6L7bf';
 
 const NOMBRE = AVIS.length;
 const MOYENNE = NOMBRE ? AVIS.reduce((s, a) => s + a.note, 0) / NOMBRE : 0;

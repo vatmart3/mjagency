@@ -50,11 +50,17 @@ const RACINE = __dirname;
    au-bon-pain/  — ce n'est pas le site de l'agence, c'est le site d'un
                    client hébergé dans le même dépôt. Ses ancres sont
                    les siennes.
+   nocturne/     — démo autonome (slider produit d'une marque fictive),
+                   même raison.
+   asme/         — démo autonome (accueil vidéo d'une marque fictive),
+                   même raison. hero/ est sa source (Vite + React).
+   mainframe/    — démo autonome (accueil vidéo d'une agence fictive),
+                   même raison. mainframe-src/ est sa source.
 
    La liste vient de git plutôt que du disque : ce qui n'est pas suivi
    n'est pas déployé, et n'a donc pas à être vérifié. */
 const IGNORE = new Set(['onepage.html']);
-const DOSSIERS_HORS = ['apercu/', 'au-bon-pain/', 'mainframe/'];
+const DOSSIERS_HORS = ['apercu/', 'au-bon-pain/', 'nocturne/', 'asme/', 'hero/', 'mainframe/', 'mainframe-src/'];
 
 const fichiers = require('child_process')
   .execFileSync('git', ['ls-files', '*.html'], { cwd: RACINE, encoding: 'utf8' })

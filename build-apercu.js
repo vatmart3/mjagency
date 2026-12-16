@@ -25,8 +25,8 @@ const path = require('path');
 const racine = __dirname;
 const sortie = path.join(racine, 'apercu');
 
-const IGNORE = new Set(['node_modules', '.git', 'apercu', 'au-bon-pain',
-                        'contenu', 'api', '.vercel', 'mainframe']);
+const IGNORE = new Set(['node_modules', '.git', 'apercu', 'au-bon-pain', 'nocturne', 'asme', 'hero', 'mainframe', 'mainframe-src',
+                        'contenu', 'api', '.vercel']);
 const COPIER = new Set(['.html', '.css', '.js', '.png', '.webp', '.avif',
                         '.jpg', '.jpeg', '.svg', '.ico', '.xml', '.txt']);
 
