@@ -50,8 +50,8 @@ const REALISATIONS = [
     site: 'couvreurproximite34.fr',
     image: '/assets/img/realisations/couvreur',
     alt: 'Page d’accueil du site Couvreur Proximité 34, couvreur zingueur à Frontignan',
-    lien: '/realisation-couvreur-proximite-34',
-    action: 'Lire l’étude de cas'
+    lien: 'https://couvreurproximite34.fr/',
+    action: 'Voir le site'
   },
   {
     cle: 'vatuone',
@@ -78,8 +78,8 @@ const REALISATIONS = [
     site: 'mjform-zeta.vercel.app',
     image: '/assets/img/realisations/mjform',
     alt: 'Page d’accueil du site MJ FORM : « Maîtrisez l’IA qui fait gagner du temps à votre commerce », ateliers IA à Sète',
-    lien: '/mj-form',
-    action: 'Découvrir MJ FORM'
+    lien: 'https://mjform-zeta.vercel.app/',
+    action: 'Voir le site'
   },
   {
     cle: 'frescy',
@@ -110,7 +110,7 @@ const REALISATIONS = [
     image: '/assets/img/realisations/nocturne',
     alt: 'Page d’accueil de Nocturne : une canette de cold brew « Crème froide » à côté d’un verre de café glacé, et les flèches du slider',
     lien: '/nocturne',
-    action: 'Voir la démo'
+    action: 'Voir le site'
   },
   {
     cle: 'asme',
@@ -122,7 +122,7 @@ const REALISATIONS = [
     image: '/assets/img/realisations/asme',
     alt: 'Page d’accueil d’Asme : « Pensé pour les curieux » au-dessus d’un champ e-mail, devant une vidéo d’une jeune femme à son ordinateur entourée d’anneaux de lumière et de fleurs jaunes',
     lien: '/asme',
-    action: 'Voir la démo'
+    action: 'Voir le site'
   },
   {
     cle: 'nacre',

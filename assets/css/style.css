@@ -7974,7 +7974,9 @@ body.p-home .nav{transition:transform .4s cubic-bezier(.2,.8,.2,1),background-co
 .pfs__a .arw{transition:transform .3s var(--ease)}
 .pfs__a:hover{background:#005BBF}
 .pfs__a:hover .arw{transform:translateX(3px)}
-.pfs__a:active{transform:scale(.97)}
+/* Pas d'effet d'appui (transform) sur ce lien : il ferait de lui le
+   bloc de son ::after, qui couvre toute la carte ; la zone cliquable
+   rétrécirait sous le doigt et le clic sur la photo serait perdu. */
 .pfs__a:focus-visible{outline:3px solid #0071E3;outline-offset:3px}
 /* Toute la carte mène au projet : le lien s'étend sur elle. */
 .pfs__a::after{content:"";position:absolute;inset:0;border-radius:32px;z-index:1}
