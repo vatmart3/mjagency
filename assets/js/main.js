@@ -456,6 +456,10 @@
            sur le document — et emmenait le visiteur sur la page contact
            pendant que la fenêtre attendait son tour. */
         if (a.hasAttribute('data-devis')) return;
+        /* Les six services du haut de /services ont leur propre
+           transition (la photo devient celle de la page) ; au doigt,
+           ils ouvrent la page directement. */
+        if (a.closest('[data-sv]')) return;
         if (reduced) return;
         e.preventDefault();
         wipe(() => { location.href = href; });
@@ -2374,43 +2378,123 @@
     }
   });
 
-  /* ---------- Page Services : la photo suit le nom survolé ----------
-     Souris : le nom survolé (ou atteint au clavier) allume sa photo.
-     Écran tactile, sans survol : les services s'allument l'un après
-     l'autre tant que la section est à l'écran. Mouvement réduit : pas
-     d'enchaînement automatique. */
+  /* ---------- Page Services : la photo du service survolé en fond ----------
+     Souris seulement (survol fin). Deux calques <img> superposés : la
+     nouvelle photo arrive sur le calque du dessus pendant que l'autre
+     reste affichée dessous — un vrai fondu enchaîné, jamais de passage
+     par le blanc. Les six photos sont préchargées (et décodées) dès que
+     la section est à l'écran. Quitter la liste ramène le fond neutre.
+     Tactile : rien de tout ça, le doigt ouvre la page.
+     Clic sur un service dont la photo est affichée : View Transition
+     vers la page (la photo devient celle du haut de page), ou à défaut
+     un rideau qui reprend la photo, puis la navigation. */
   document.querySelectorAll('[data-sv]').forEach(sec => {
-    const fonds = [...sec.querySelectorAll('.sv__f')];
     const liens = [...sec.querySelectorAll('.sv__a')];
     const liste = sec.querySelector('.sv__l');
-    if (!liste || !liens.length) return;
-    /* Les photos 2 à 6 arrivent une fois la page affichée. */
-    const poser = () => sec.querySelectorAll('[data-srcset], [data-src]').forEach(e => {
-      if (e.dataset.srcset) { e.srcset = e.dataset.srcset; e.removeAttribute('data-srcset'); }
-      if (e.dataset.src) { e.src = e.dataset.src; e.removeAttribute('data-src'); }
-    });
-    if (document.readyState === 'complete') setTimeout(poser, 300);
-    else addEventListener('load', () => setTimeout(poser, 300), { once: true });
-    let actif = 0, minuteur = null;
-    const montrer = i => {
-      actif = i;
-      fonds.forEach((f, k) => f.classList.toggle('est-actif', k === i));
-      liens.forEach((a, k) => a.classList.toggle('est-actif', k === i));
-      liste.classList.add('a-un-actif');
+    const calques = [...sec.querySelectorAll('.sv__c')];
+    if (!liste || !liens.length || calques.length < 2) return;
+    const survol = matchMedia('(hover: hover) and (pointer: fine)');
+    const reduit = matchMedia('(prefers-reduced-motion: reduce)');
+    const duree = () => reduit.matches ? 150 : 450;
+    const adresse = a => (innerWidth * (devicePixelRatio || 1) > 1000 ? a.dataset.photo : a.dataset.photoM);
+
+    /* Préchargement : une fois la page chargée, pour ne pas retarder
+       le premier affichage ; ou tout de suite si la souris arrive. */
+    const gardees = [];
+    let precharge = false;
+    const precharger = () => {
+      if (precharge || !survol.matches) return;
+      precharge = true;
+      liens.forEach(a => {
+        const im = new Image();
+        im.decoding = 'async';
+        im.src = adresse(a);
+        if (im.decode) im.decode().catch(() => {});
+        gardees.push(im);
+      });
     };
-    const arreter = () => { clearInterval(minuteur); minuteur = null; };
+    const quandCharge = f => { if (document.readyState === 'complete') f(); else addEventListener('load', f, { once: true }); };
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(e => { if (e[0].isIntersecting) { io.disconnect(); quandCharge(precharger); } });
+      io.observe(sec);
+    } else quandCharge(precharger);
+    sec.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') precharger(); });
+
+    let haut = 0, courant = -1, efface = null;
+    const montrer = i => {
+      if (!survol.matches || i === courant) return;
+      courant = i;
+      const a = liens[i];
+      liens.forEach((x, k) => x.classList.toggle('est-actif', k === i));
+      liste.classList.add('a-un-actif');
+      const neuf = calques[1 - haut], ancien = calques[haut];
+      haut = 1 - haut;
+      clearTimeout(efface);
+      neuf.classList.add('prep'); neuf.classList.remove('est-vu');
+      neuf.style.zIndex = '2'; ancien.style.zIndex = '1';
+      neuf.alt = a.dataset.alt || '';
+      neuf.src = adresse(a);
+      const partir = () => {
+        if (courant !== i || calques[haut] !== neuf) return;
+        void neuf.offsetWidth;
+        neuf.classList.remove('prep'); neuf.classList.add('est-vu');
+        sec.classList.add('sv--image');
+        /* L'ancienne photo, maintenant couverte, disparaît sans fondu. */
+        efface = setTimeout(() => { if (calques[haut] === neuf) { ancien.classList.add('prep'); ancien.classList.remove('est-vu'); } }, duree() + 40);
+      };
+      (neuf.decode ? neuf.decode() : Promise.resolve()).then(partir, partir);
+    };
+    const neutre = () => {
+      courant = -1;
+      clearTimeout(efface);
+      calques.forEach(c => { c.classList.remove('prep'); c.classList.remove('est-vu'); });
+      sec.classList.remove('sv--image');
+      liste.classList.remove('a-un-actif');
+      liens.forEach(x => x.classList.remove('est-actif'));
+    };
     liens.forEach((a, i) => {
-      a.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { arreter(); montrer(i); } });
-      a.addEventListener('focus', () => { arreter(); montrer(i); });
+      a.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') montrer(i); });
+      a.addEventListener('focus', () => { if (survol.matches) montrer(i); });
     });
-    liste.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') liste.classList.remove('a-un-actif'); });
-    const auto = matchMedia('(hover: none)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (auto && 'IntersectionObserver' in window) {
-      new IntersectionObserver(e => {
-        arreter();
-        if (e[0].isIntersecting) { montrer(actif); minuteur = setInterval(() => montrer((actif + 1) % liens.length), 3200); }
-      }, { threshold: 0.4 }).observe(sec);
-    }
+    liste.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') neutre(); });
+    liste.addEventListener('focusout', e => { if (!liste.contains(e.relatedTarget)) neutre(); });
+
+    /* Le clic. Seulement si la photo de CE service est à l'écran :
+       sinon (tactile, clavier sans photo, mouvement réduit), lien normal. */
+    const vtNatif = 'CSSViewTransitionRule' in window && 'onpageswap' in window;
+    liens.forEach((a, i) => a.addEventListener('click', e => {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      if (!survol.matches || reduit.matches || courant !== i || !sec.classList.contains('sv--image')) return;
+      const dest = new URL(a.href, location.href).pathname.replace(/\.html$/, '');
+      const calque = calques[haut];
+      if (vtNatif) {
+        try { sessionStorage.setItem('mj-vt', dest); } catch (x) { return; }
+        calque.style.viewTransitionName = 'svc-photo';
+        return;                                   // le navigateur fait la suite
+      }
+      e.preventDefault();
+      try { sessionStorage.setItem('mj-rideau', dest); } catch (x) { /* pas grave */ }
+      const rideau = document.createElement('div');
+      rideau.className = 'sv-rideau';
+      rideau.setAttribute('aria-hidden', 'true');
+      const im = new Image();
+      im.alt = ''; im.decoding = 'async'; im.src = calque.currentSrc || calque.src;
+      rideau.append(im);
+      document.body.append(rideau);
+      let parti = false;
+      const aller = () => { if (!parti) { parti = true; location.href = a.href; } };
+      rideau.addEventListener('animationend', aller, { once: true });
+      setTimeout(aller, 800);
+    }));
+
+    /* Retour arrière : la page revient du cache telle qu'on l'a quittée.
+       On retire le rideau et le nom de transition, et on remet le fond
+       neutre : rien ne bloque l'écran ni le défilement. */
+    addEventListener('pageshow', () => {
+      document.querySelectorAll('.sv-rideau').forEach(r => r.remove());
+      calques.forEach(c => { c.style.viewTransitionName = ''; });
+      neutre();
+    });
   });
 
   /* ---------- Les guides : le panneau survolé s'ouvre ---------- */

@@ -213,7 +213,7 @@ const SERVICES = [
     nom: 'Identité de marque',
     lienNav: 'Identité de marque',
     titre: "Identité de marque et logo dans l'Hérault | MJ Agency",
-    desc: "Création d'identité de marque : logo, palette, typographies et règles d'usage. À partir de 790 €. Studio sétois, travail sur mesure.",
+    desc: "Création d'identité de marque : logo, palette, typographies et règles d'usage. À partir de 290 €. Studio sétois, travail sur mesure.",
     h1: 'Identité<br>de marque',
     intro: "Un logo ne suffit pas. Ce qui fait qu'on vous reconnaît, c'est que tout se ressemble. L'enseigne, le site, la carte, le camion, la page Instagram.",
     offre: null,
