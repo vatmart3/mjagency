@@ -262,7 +262,7 @@ const GUIDES = [
        ]],
       ["Rendre la chose facile : le lien direct",
        [
-         "Dans votre fiche Google Business, l'option « Demander des avis » donne un lien court qui ouvre directement la fenêtre de notation. C'est ce lien qu'il faut partager, pas l'adresse de la fiche, qui oblige le client à chercher le bouton.",
+         "Dans votre <a href=\"/fiche-google-business\">fiche Google Business</a>, l'option « Demander des avis » donne un lien court qui ouvre directement la fenêtre de notation. C'est ce lien qu'il faut partager, pas l'adresse de la fiche, qui oblige le client à chercher le bouton.",
          "Mettez-le partout où le client passe : dans le SMS ou l'e-mail qui suit la prestation, en bas de vos factures, sur un QR code au comptoir, sur votre site. Un client qui doit chercher abandonne.",
          "Une carte ou un présentoir avec un QR code posé près de la caisse fonctionne bien dans un commerce. Le client scanne pendant qu'il attend sa monnaie, sans avoir à retenir quoi que ce soit."
        ]],
@@ -330,7 +330,7 @@ const GUIDES = [
       ["Un travail qui se suit dans le temps",
        [
          "Le référencement local ne se fait pas en une fois. Les avis arrivent au fil des mois, les publications de la fiche doivent rester récentes, les pages s'enrichissent, les concurrents bougent aussi.",
-         "Google Search Console, gratuit, montre pour quelles recherches votre site apparaît et combien de fois on clique. Les statistiques de votre fiche Google montrent les appels, les itinéraires et les visites. Ce sont les deux tableaux de bord à regarder.",
+         "<a href=\"/guides/google-search-console-guide-commercant\">Google Search Console</a>, gratuit, montre pour quelles recherches votre site apparaît et combien de fois on clique. Les statistiques de votre fiche Google montrent les appels, les itinéraires et les visites. Ce sont les deux tableaux de bord à regarder.",
          "Nous proposons ce suivi à partir de 190 € par mois. Nous ne garantissons aucune position : personne ne peut honnêtement le faire. Nous garantissons le travail, et nous montrons les chiffres chaque mois."
        ]]
     ]
@@ -379,7 +379,7 @@ const GUIDES = [
       ["7. Il ne ressemble plus à votre entreprise",
        [
          "Votre activité a évolué, vous avez changé de logo, de positionnement, de clientèle. Le site raconte encore l'entreprise d'il y a cinq ans.",
-         "C'est souvent le bon moment pour revoir l'identité visuelle en même temps, afin que l'enseigne, le site et les documents se ressemblent à nouveau."
+         "C'est souvent le bon moment pour revoir l'<a href=\"/identite-de-marque\">identité visuelle</a> en même temps, afin que l'enseigne, le site et les documents se ressemblent à nouveau."
        ]],
       ["Refaire sans perdre le référencement",
        [
@@ -461,7 +461,7 @@ const GUIDES = [
        ]],
       ["Ce que la loi impose",
        [
-         "Une boutique en ligne doit afficher des mentions légales, des conditions générales de vente et une politique de confidentialité. Les prix doivent être indiqués toutes taxes comprises, avec les frais de livraison avant la validation de la commande.",
+         "Une boutique en ligne doit afficher des mentions légales, des conditions générales de vente et une politique de confidentialité (voir <a href=\"/guides/mentions-legales-rgpd-cookies-site-commercant\">ce que doit contenir votre site</a>). Les prix doivent être indiqués toutes taxes comprises, avec les frais de livraison avant la validation de la commande.",
          "Pour la vente à distance à des particuliers, le client dispose en principe d'un délai de rétractation de quatorze jours, avec des exceptions prévues par la loi, par exemple pour les produits périssables ou personnalisés.",
          "Vous devez aussi indiquer un médiateur de la consommation auquel le client peut s'adresser en cas de litige. Ce sont des obligations simples, mais il ne faut pas les oublier."
        ]],
@@ -519,6 +519,256 @@ const GUIDES = [
        [
          "Nous commençons par vos clients, votre métier et ce qui vous distingue, avant de dessiner quoi que ce soit. Puis nous proposons des pistes, nous affinons celle que vous choisissez, et nous livrons tous les fichiers et la charte.",
          "Une identité de marque commence à 290 €. Elle peut se faire seule ou en même temps que le site, pour que les deux se ressemblent dès le premier jour."
+       ]]
+    ]
+  },
+
+  {
+    slug: 'creer-un-site-internet-a-sete-les-etapes',
+    titre: "Créer un site internet à Sète : les étapes, de l'idée à la mise en ligne",
+    titreSeo: "Créer un site internet à Sète : les étapes | MJ Agency",
+    desc: "Les étapes pour créer le site internet d'un commerce ou d'un artisan à Sète : préparation, contenus, conception, mise en ligne, délais réels et ce qu'il faut prévoir.",
+    date: '2026-12-16',
+    resume: "Un site ne se fait pas en un clic, mais il ne prend pas non plus des mois. Voici comment se passe la création d'un site, étape par étape, et ce qui dépend de vous.",
+    lecture: '6 min',
+    service: 'creation-site-vitrine',
+    corps: [
+      ["Avant de commencer : trois questions",
+       [
+         "À qui s'adresse le site ? Un client local qui cherche un artisan en urgence ne lit pas un site comme un touriste qui prépare ses vacances à Sète. Tout le reste en découle.",
+         "Que doit faire le visiteur ? Appeler, réserver, demander un devis, venir en boutique, acheter en ligne. Un site qui a un objectif clair convertit mieux qu'un site qui veut tout faire.",
+         "De quoi avez-vous besoin ? Une page unique peut suffire pour démarrer. Un <a href=\"/creation-site-vitrine\">site vitrine</a> de plusieurs pages est utile dès que vous avez plusieurs prestations. Une <a href=\"/creation-boutique-en-ligne\">boutique en ligne</a> s'impose si vous vendez des produits."
+       ]],
+      ["Les contenus : l'étape qui prend le plus de temps",
+       [
+         "Textes, photos, liste des prestations, zone d'intervention, horaires : c'est presque toujours ce qui fixe le rythme d'un projet. Le design se fait vite, les contenus beaucoup moins.",
+         "Préparez de vraies photos de votre travail, de votre boutique, de votre équipe. Elles valent mieux que n'importe quelle image de banque d'images, et elles rassurent bien davantage.",
+         "Pour les textes, partez des questions que vos clients vous posent au téléphone. Ce sont exactement celles qu'ils se posent devant votre site."
+       ]],
+      ["La conception",
+       [
+         "On dessine d'abord la structure : les pages, ce que chacune contient, le chemin du visiteur jusqu'au bouton d'appel ou de réservation. Puis le design, aux couleurs de votre <a href=\"/identite-de-marque\">identité</a>.",
+         "Le site est conçu d'abord pour le téléphone, puisque c'est là que la majorité de vos visiteurs le consulteront, puis adapté aux écrans plus larges.",
+         "Vous voyez le site avant sa mise en ligne, et vous demandez les ajustements. C'est le moment de tout relire."
+       ]],
+      ["La mise en ligne",
+       [
+         "Le site est publié sur votre nom de domaine, avec le certificat de sécurité HTTPS. Le domaine doit être enregistré à votre nom : nous l'expliquons dans notre article sur le <a href=\"/guides/nom-de-domaine-et-adresse-e-mail-professionnelle\">nom de domaine et l'e-mail professionnel</a>.",
+         "On déclare ensuite le site à Google via la Search Console, on relie la <a href=\"/fiche-google-business\">fiche Google Business</a> au site, et on vérifie que tout s'affiche correctement sur téléphone.",
+         "Les mentions légales et la politique de confidentialité sont en place dès le premier jour : ce sont des obligations, pas des options."
+       ]],
+      ["Combien de temps ça prend",
+       [
+         "Chez nous, comptez deux à trois semaines pour un site d'une page, trois à quatre semaines pour un site vitrine, et six à huit semaines pour une boutique en ligne, à partir du moment où nous avons vos textes et vos photos.",
+         "Le référencement prend davantage de temps. Les premiers appels venus de la fiche Google peuvent arriver en quelques semaines ; pour le site lui-même, il faut plutôt compter plusieurs mois. Personne ne peut honnêtement promettre mieux."
+       ]],
+      ["Et après",
+       [
+         "Un site n'est pas terminé le jour de sa mise en ligne. Il faut le tenir à jour : horaires, tarifs, nouvelles réalisations. Un site qui vit est mieux perçu par les visiteurs comme par Google.",
+         "Nos prix sont publiés sur la page <a href=\"/tarifs\">Tarifs</a> et annoncés par écrit avant de commencer. Si vous avez un projet à Sète ou dans l'Hérault, le plus simple est d'en parler : le premier échange est gratuit."
+       ]]
+    ]
+  },
+
+  {
+    slug: 'site-vitrine-ou-boutique-en-ligne',
+    titre: "Site vitrine ou boutique en ligne : lequel choisir ?",
+    titreSeo: "Site vitrine ou boutique en ligne : que choisir ? | MJ Agency",
+    desc: "Site vitrine ou boutique en ligne : les différences, les coûts, le travail que chacun demande, et comment savoir lequel convient à votre commerce.",
+    date: '2026-12-16',
+    resume: "Un site vitrine fait venir les clients chez vous. Une boutique en ligne vend à leur place. Ce ne sont pas deux niveaux du même produit, ce sont deux outils différents.",
+    lecture: '5 min',
+    service: 'creation-boutique-en-ligne',
+    corps: [
+      ["Ce que fait un site vitrine",
+       [
+         "Un <a href=\"/creation-site-vitrine\">site vitrine</a> présente votre activité : vos prestations, vos réalisations, votre zone, vos horaires, vos coordonnées. Son but est de déclencher un contact : un appel, un devis, une réservation, une visite.",
+         "Il convient à tous ceux qui vendent un service ou dont la vente se conclut en personne : artisans, restaurants, salons, professions libérales, commerces de proximité.",
+         "Une fois en ligne, il demande peu de travail au quotidien : quelques mises à jour quand les horaires, les tarifs ou l'offre changent."
+       ]],
+      ["Ce que fait une boutique en ligne",
+       [
+         "Une <a href=\"/creation-boutique-en-ligne\">boutique en ligne</a> permet de commander et de payer directement sur le site. Elle gère un catalogue, un stock, un panier, le paiement, la livraison ou le retrait.",
+         "Elle convient si vous vendez des produits que le client peut choisir seul : épicerie fine, vêtements, cosmétiques, décoration, cartes cadeaux, coffrets.",
+         "Elle demande un travail régulier : stock à jour, commandes à préparer, questions des clients, retours. C'est un vrai canal de vente, avec ses contraintes."
+       ]],
+      ["La différence de coût",
+       [
+         "Chez nous, un site vitrine commence à 1 490 € et une boutique en ligne à 2 990 €. L'écart vient du catalogue, du paiement, de la livraison, des emails de commande et des obligations légales propres à la vente à distance.",
+         "Ajoutez au coût de la boutique le temps que vous passerez à la faire vivre. C'est souvent ce poste, plus que le prix de départ, qui décide de la rentabilité."
+       ]],
+      ["Comment choisir",
+       [
+         "Posez-vous une question : est-ce qu'un client peut acheter chez vous sans vous parler ? Si la réponse est non, parce que chaque devis est différent, que vous devez voir le chantier ou conseiller la personne, un site vitrine suffit et la boutique serait un coût inutile.",
+         "Si la réponse est oui pour une partie de votre offre, une boutique peut avoir du sens. Commencez petit : quelques produits, le retrait en magasin, comme nous l'expliquons dans <a href=\"/guides/vendre-en-ligne-quand-on-est-commercant\">vendre en ligne quand on est commerçant</a>."
+       ]],
+      ["La solution du milieu",
+       [
+         "Beaucoup de commerces commencent par un site vitrine, puis ajoutent quelques produits en vente quand le besoin se confirme : des cartes cadeaux, un coffret, une précommande.",
+         "Si le site est bien construit dès le départ, cette évolution se fait sans tout refaire. C'est une question à poser avant de commencer, pour ne pas payer deux fois."
+       ]]
+    ]
+  },
+
+  {
+    slug: 'pourquoi-mon-site-n-apparait-pas-sur-google',
+    titre: "Pourquoi mon site n'apparaît pas sur Google ?",
+    titreSeo: "Pourquoi mon site n'apparaît pas sur Google ? | MJ Agency",
+    desc: "Votre site est en ligne mais introuvable sur Google ? Les causes les plus fréquentes, comment les vérifier vous-même, et quoi faire pour chacune.",
+    date: '2026-12-16',
+    resume: "Un site peut être en ligne et rester invisible. Le plus souvent, la cause est simple à trouver. Voici les vérifications à faire, dans l'ordre, avant de penser que Google vous en veut.",
+    lecture: '6 min',
+    service: 'referencement-local',
+    corps: [
+      ["D'abord, vérifier si Google connaît le site",
+       [
+         "Tapez dans Google : site:votre-domaine.fr. S'il n'y a aucun résultat, Google n'a pas encore enregistré vos pages. Si des pages apparaissent, le site est connu, et le problème est son classement, pas sa présence.",
+         "Cette distinction change tout. Un site absent a un problème technique ou est trop récent. Un site présent mais mal classé a un problème de contenu, de concurrence ou de notoriété."
+       ]],
+      ["Le site est trop récent",
+       [
+         "Un nouveau site peut mettre de quelques jours à quelques semaines à être découvert, et bien plus longtemps à bien se classer. C'est normal.",
+         "Pour accélérer la découverte, déclarez le site dans Google Search Console et envoyez-y votre plan du site, le fichier sitemap.xml. Nous détaillons la marche à suivre dans notre <a href=\"/guides/google-search-console-guide-commercant\">guide de la Search Console</a>."
+       ]],
+      ["Le site interdit à Google de l'indexer",
+       [
+         "C'est plus fréquent qu'on ne le croit, surtout après une refonte. Une balise noindex oubliée dans les pages, ou un fichier robots.txt qui bloque tout le site, et Google obéit.",
+         "Ces réglages sont souvent posés volontairement pendant la construction du site, pour qu'une version inachevée n'apparaisse pas, puis oubliés à la mise en ligne. La Search Console les signale clairement."
+       ]],
+      ["Les pages ne répondent à aucune recherche précise",
+       [
+         "Si votre page d'accueil dit « Bienvenue sur notre site » et liste vaguement vos services, elle ne répond à aucune recherche réelle. Personne ne tape « bienvenue ».",
+         "Chaque page importante doit viser une recherche que font vos clients : votre métier et votre ville, une prestation précise. Le titre de la page, son premier paragraphe et son contenu doivent y répondre clairement."
+       ]],
+      ["La concurrence locale est mieux installée",
+       [
+         "Sur une recherche comme « agence immobilière Sète » ou « restaurant Sète », la concurrence est forte. Les établissements installés depuis longtemps ont des avis, des liens et un historique que Google prend en compte.",
+         "Pour une entreprise locale, la porte d'entrée la plus rapide reste souvent la carte, via la fiche Google Business, plutôt que les résultats classiques. Voir nos conseils pour <a href=\"/guides/fiche-google-business-sortir-dans-le-pack-local\">sortir dans le pack local</a>."
+       ]],
+      ["Le site est lent ou mal adapté au téléphone",
+       [
+         "Google évalue d'abord la version mobile des sites. Une page lente, illisible sur téléphone ou qui bouge pendant le chargement est désavantagée face à une page équivalente plus rapide.",
+         "L'outil gratuit PageSpeed Insights de Google mesure la vitesse d'une page et liste ce qui la ralentit."
+       ]],
+      ["Quand faire appel à quelqu'un",
+       [
+         "Si vous avez fait ces vérifications sans trouver la cause, ou si vous n'avez pas accès aux réglages de votre site, un regard extérieur fait gagner du temps.",
+         "Nous proposons un suivi en <a href=\"/referencement-local\">référencement local</a> à partir de 190 € par mois, sans promesse de position, avec les chiffres réels chaque mois. Et parfois, la bonne réponse est une <a href=\"/refonte-site-internet\">refonte</a>."
+       ]]
+    ]
+  },
+
+  {
+    slug: 'google-search-console-guide-commercant',
+    titre: "Google Search Console : le guide simple pour commerçants",
+    titreSeo: "Google Search Console expliquée aux commerçants | MJ Agency",
+    desc: "Google Search Console expliquée simplement : à quoi elle sert, comment l'installer, quels chiffres regarder et quoi en faire, pour un commerce ou un artisan.",
+    date: '2026-12-16',
+    resume: "La Search Console est l'outil gratuit de Google qui montre comment votre site apparaît dans les recherches. Dix minutes par mois suffisent pour en tirer l'essentiel.",
+    lecture: '6 min',
+    service: 'referencement-local',
+    corps: [
+      ["À quoi elle sert",
+       [
+         "La Search Console montre ce que Google voit de votre site : quelles pages il connaît, pour quelles recherches elles apparaissent, combien de fois on les a vues et combien de fois on a cliqué.",
+         "Elle signale aussi les problèmes : pages qu'il n'arrive pas à lire, erreurs sur mobile, pages exclues. C'est le seul endroit où Google vous le dit directement.",
+         "Elle est gratuite et ne ralentit pas le site. Il n'y a aucune raison de s'en passer."
+       ]],
+      ["L'installer",
+       [
+         "Connectez-vous avec un compte Google sur la Search Console et ajoutez votre site. Le plus complet est d'ajouter le domaine entier, ce qui demande d'ajouter un enregistrement dans la configuration du domaine pour prouver qu'il vous appartient.",
+         "Envoyez ensuite votre plan du site, le fichier sitemap.xml, dans la rubrique prévue. Google saura ainsi quelles pages existent.",
+         "Si vous changez un jour de prestataire, gardez la propriété de la Search Console à votre nom. Vous pouvez y ajouter d'autres utilisateurs sans leur céder le contrôle."
+       ]],
+      ["Les chiffres à regarder",
+       [
+         "Le rapport Performances donne quatre chiffres. Les impressions : combien de fois une de vos pages est apparue dans les résultats. Les clics : combien de fois on a cliqué. Le taux de clic : la proportion des deux. La position moyenne.",
+         "Le plus utile est la liste des requêtes : les mots exacts tapés par les gens qui ont vu votre site. Vous y découvrirez des recherches auxquelles vous n'aviez pas pensé, et des pages à créer pour y répondre mieux."
+       ]],
+      ["Ce qu'il faut en faire",
+       [
+         "Une page avec beaucoup d'impressions et peu de clics a souvent un titre ou une description peu engageants dans les résultats. Réécrivez-les pour qu'ils disent clairement ce que la personne trouvera.",
+         "Une requête qui revient souvent sans page dédiée est une idée de page ou d'article. C'est exactement comme ça que se construit un blog utile.",
+         "Une page signalée comme non indexée mérite qu'on regarde pourquoi : contenu trop proche d'une autre page, erreur technique, balise oubliée. Voir aussi <a href=\"/guides/pourquoi-mon-site-n-apparait-pas-sur-google\">pourquoi mon site n'apparaît pas sur Google</a>."
+       ]],
+      ["Ce qu'elle ne montre pas",
+       [
+         "La Search Console ne dit rien de ce que font les visiteurs une fois sur le site, ni des appels reçus. Pour la carte et la fiche, ce sont les statistiques de la fiche Google Business qu'il faut regarder : appels, demandes d'itinéraire, visites du site.",
+         "Les deux ensemble donnent une image fidèle de votre visibilité locale. C'est ce que nous suivons chaque mois pour nos clients en <a href=\"/referencement-local\">référencement local</a>."
+       ]]
+    ]
+  },
+
+  {
+    slug: 'mentions-legales-rgpd-cookies-site-commercant',
+    titre: "Mentions légales, RGPD, cookies : ce que doit contenir votre site",
+    titreSeo: "Mentions légales, RGPD et cookies d'un site pro | MJ Agency",
+    desc: "Les obligations légales du site d'un commerçant ou d'un artisan en France : mentions légales, politique de confidentialité, cookies, formulaires et vente en ligne.",
+    date: '2026-12-16',
+    resume: "Un site professionnel a des obligations légales, même s'il ne vend rien en ligne. Elles sont simples à respecter, à condition de ne pas les oublier. Voici l'essentiel.",
+    lecture: '6 min',
+    service: 'creation-site-vitrine',
+    corps: [
+      ["Les mentions légales",
+       [
+         "Tout site professionnel doit permettre d'identifier qui l'édite. La loi pour la confiance dans l'économie numérique impose une page de mentions légales accessible depuis toutes les pages, généralement en pied de page.",
+         "On y trouve notamment le nom ou la dénomination de l'entreprise, sa forme juridique, l'adresse du siège, le numéro SIRET ou d'immatriculation, un moyen de contact, le nom du directeur de la publication et les coordonnées de l'hébergeur du site.",
+         "Selon l'activité, d'autres mentions s'ajoutent : numéro de TVA intracommunautaire, assurance professionnelle pour certains métiers du bâtiment, ordre professionnel pour les professions réglementées."
+       ]],
+      ["La politique de confidentialité",
+       [
+         "Dès que le site collecte des données personnelles, et un simple formulaire de contact en collecte, le RGPD impose d'informer les personnes : quelles données, pour quoi faire, combien de temps elles sont gardées, qui y a accès et comment exercer ses droits.",
+         "Ne collectez que ce qui est nécessaire. Un formulaire de devis n'a pas besoin de la date de naissance. Moins de données, c'est moins de risques et moins d'obligations."
+       ]],
+      ["Les cookies",
+       [
+         "Les cookies et traceurs qui ne sont pas indispensables au fonctionnement du site, publicité ou réseaux sociaux par exemple, ne peuvent être déposés qu'après l'accord du visiteur. La CNIL demande que refuser soit aussi simple qu'accepter.",
+         "Certains outils de mesure d'audience peuvent être exemptés de consentement s'ils respectent les conditions fixées par la CNIL. Le plus simple reste souvent de limiter les traceurs au strict nécessaire.",
+         "Un site sans traceur publicitaire n'a pas besoin d'un bandeau compliqué. C'est le choix que nous faisons pour nos propres sites."
+       ]],
+      ["Si vous vendez en ligne",
+       [
+         "Une <a href=\"/creation-boutique-en-ligne\">boutique en ligne</a> ajoute ses propres obligations : conditions générales de vente, prix toutes taxes comprises, frais de livraison annoncés avant la commande, information sur le droit de rétractation et coordonnées d'un médiateur de la consommation.",
+         "Nous les détaillons dans <a href=\"/guides/vendre-en-ligne-quand-on-est-commercant\">vendre en ligne quand on est commerçant</a>."
+       ]],
+      ["Ce que nous mettons en place",
+       [
+         "Chaque site que nous livrons part en ligne avec ses mentions légales, sa politique de confidentialité et une gestion des cookies conforme. Nous rédigeons ces pages à partir des informations que vous nous donnez sur votre entreprise.",
+         "Ce guide est une présentation générale, pas un conseil juridique. Pour une situation particulière, une activité réglementée ou un traitement de données sensibles, l'avis d'un professionnel du droit reste la bonne référence."
+       ]]
+    ]
+  },
+
+  {
+    slug: 'instagram-ou-site-internet',
+    titre: "Instagram ou site internet : faut-il vraiment les deux ?",
+    titreSeo: "Instagram ou site internet pour un commerce ? | MJ Agency",
+    desc: "Instagram suffit-il pour un commerce ou un artisan ? Ce que fait un réseau social, ce que fait un site, et pourquoi les deux se complètent au lieu de se remplacer.",
+    date: '2026-12-16',
+    resume: "Beaucoup de commerces démarrent sur Instagram, et c'est souvent une bonne idée. Mais un compte Instagram n'est pas un site, et il ne travaille pas au même moment du parcours du client.",
+    lecture: '5 min',
+    service: 'creation-site-vitrine',
+    corps: [
+      ["Ce que fait Instagram",
+       [
+         "Instagram montre votre travail à des gens qui vous suivent déjà ou que l'algorithme choisit de toucher. C'est idéal pour donner envie, entretenir le lien avec vos clients et montrer la vie de votre commerce.",
+         "En revanche, on y arrive rarement en cherchant un besoin précis. Quelqu'un qui tape « fleuriste Sète » ou « réparation volet roulant Frontignan » sur Google ne tombera pas sur votre compte."
+       ]],
+      ["Ce que fait un site",
+       [
+         "Un site répond à une recherche. Il est trouvé sur Google par des gens qui ont un besoin maintenant, et il leur donne les informations pour passer à l'action : prestations, prix, zone, horaires, téléphone.",
+         "Il vous appartient. Un compte peut être suspendu, l'algorithme peut changer, la plateforme peut décider de mettre en avant autre chose. Votre site et votre nom de domaine restent à vous."
+       ]],
+      ["Les deux se complètent",
+       [
+         "Le parcours typique : quelqu'un découvre votre travail sur Instagram, cherche votre nom sur Google, tombe sur votre fiche Google et votre site, et appelle. Ou l'inverse : il vous trouve sur Google, puis va voir votre compte pour juger votre travail récent.",
+         "Reliez-les : le lien du site dans la bio, le lien du compte sur le site, les mêmes photos et le même ton. Votre <a href=\"/identite-de-marque\">identité de marque</a> doit se reconnaître d'un support à l'autre."
+       ]],
+      ["Si vous ne devez en choisir qu'un",
+       [
+         "Si vos clients vous cherchent quand ils ont un besoin, comme pour un artisan, un dépannage ou un service, commencez par la <a href=\"/fiche-google-business\">fiche Google Business</a> et un site, même d'une seule page.",
+         "Si votre activité vit de l'envie et de l'image, comme une boutique de mode, un salon de beauté ou un restaurant, Instagram est un excellent point de départ, mais une fiche Google bien tenue reste indispensable pour être trouvé sur la carte.",
+         "Un site d'une page commence chez nous à 690 €. C'est souvent le bon compromis pour exister sur Google sans lourd investissement."
        ]]
     ]
   }

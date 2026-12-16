@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<title>Pourquoi mon site n'apparaît pas sur Google ? | MJ Agency</title>
+<meta name="description" content="Votre site est en ligne mais introuvable sur Google ? Les causes les plus fréquentes, comment les vérifier vous-même, et quoi faire pour chacune.">
+<link rel="canonical" href="https://www.mjagency.eu/guides/pourquoi-mon-site-n-apparait-pas-sur-google">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="MJ Agency">
+<meta property="og:title" content="Pourquoi mon site n'apparaît pas sur Google ? | MJ Agency">
+<meta property="og:description" content="Votre site est en ligne mais introuvable sur Google ? Les causes les plus fréquentes, comment les vérifier vous-même, et quoi faire pour chacune.">
+<meta property="og:url" content="https://www.mjagency.eu/guides/pourquoi-mon-site-n-apparait-pas-sur-google">
+<meta property="og:image" content="https://www.mjagency.eu/assets/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<!-- La couleur que le navigateur donne à sa propre interface sur
+     mobile : barre d'adresse sur Android, zone sous l'encoche sur iOS.
+     Elle était blanche alors que le haut de CHAQUE page est l'en-tête
+     noir. Sur un téléphone, ça faisait un bandeau blanc posé au-dessus
+     d'un en-tête noir — exactement le genre de raccord qui trahit un
+     site assemblé vite. On prend la couleur de l'en-tête.
+
+     color-scheme reste « light » : il décrit le document, dont le fond
+     général est clair, et il commande l'apparence des champs de
+     formulaire et des ascenseurs, pas celle de la barre d'adresse. -->
+<meta name="theme-color" content="#0071E3">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<!-- La police du premier texte, préchargée. Sans cela le navigateur ne
+     la découvre qu'après avoir lu la feuille de style, et le titre
+     s'affiche d'abord en police système avant de sauter. crossorigin
+     est obligatoire même en même origine : une police est toujours
+     récupérée en mode anonyme, et sans lui le fichier est téléchargé
+     deux fois. Seul le latin est préchargé — le latin étendu ne sert
+     qu'à de rares caractères. -->
+<link rel="preload" as="font" type="font/woff2" crossorigin
+      href="/assets/fonts/dmsans-latin.woff2">
+<link rel="stylesheet" href="/assets/css/style.min.css">
+
+<noscript><style>
+  .reveal,.rs>*{opacity:1!important;transform:none!important}
+  .masque>span,.hero__title .line>span{transform:none!important}
+  [role=tabpanel][hidden]{display:block!important}
+</style></noscript>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","@id":"https://www.mjagency.eu/#site","name":"MJ Agency","url":"https://www.mjagency.eu/","inLanguage":"fr-FR","publisher":{"@id":"https://www.mjagency.eu/#agence"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Pourquoi mon site n'apparaît pas sur Google ?","description":"Votre site est en ligne mais introuvable sur Google ? Les causes les plus fréquentes, comment les vérifier vous-même, et quoi faire pour chacune.","datePublished":"2026-12-16","dateModified":"2026-12-16","author":{"@type":"Organization","name":"MJ Agency","url":"https://www.mjagency.eu/"},"publisher":{"@type":"Organization","name":"MJ Agency","url":"https://www.mjagency.eu/"},"mainEntityOfPage":"https://www.mjagency.eu/guides/pourquoi-mon-site-n-apparait-pas-sur-google","inLanguage":"fr-FR","image":"https://www.mjagency.eu/assets/img/og.png"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://www.mjagency.eu/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://www.mjagency.eu/guides/"},{"@type":"ListItem","position":3,"name":"Pourquoi mon site n'apparaît pas sur Google ?","item":"https://www.mjagency.eu/guides/pourquoi-mon-site-n-apparait-pas-sur-google"}]}</script>
+</head>
+<body>
+<!-- id="annonce" : aucune offre en cours -->
+<!-- /annonce -->
+
+<header class="nav">
+  <a href="/" class="nav__logo"><span class="dot"></span> MJ <em>Agency</em></a>
+
+  <nav class="nav__links" aria-label="Navigation principale">
+
+    <!-- « Services » est une page, plus un menu déroulant : tous les
+         services y sont présentés, avec leur prix quand il existe.
+         « Ressources » a quitté la barre à la demande ; les guides, MJ
+         FORM et la zone restent dans le pied de page. -->
+    <a href="/services">Services</a>
+    <a href="/work">Réalisations</a>
+    <a href="/tarifs">Tarifs</a>
+    <a href="/guides">Blog</a>
+
+    <!-- « Le studio » : page retirée. « Contact » : il est dans le pied
+         de page, et chaque écran porte déjà le bouton de devis. -->
+  </nav>
+
+  <div class="nav__droite">
+    <!-- « Connexion » mène à l'espace stagiaire de MJ FORM, qui existe
+         vraiment et demande un identifiant. C'est le seul espace
+         connecté de la maison : il n'y en a pas sur ce site, et un
+         bouton de connexion qui ne connecte à rien coûte plus cher
+         qu'un bouton en moins. -->
+    <!-- Trois éléments ont quitté cette barre à la demande : la pilule
+         « Assistant » (elle est en bas à droite de l'écran, à la place
+         de « Une question ? »), la mention « FR » et le panier. La
+         barre ne porte plus que ce qui sert à agir : la connexion, le
+         devis, le téléphone. -->
+    <!-- L'aria-label disait « Espace client » quand le texte visible
+         dit « Connexion ». C'est la règle 2.5.3 de WCAG : le nom
+         accessible doit CONTENIR le texte visible, sinon quelqu'un qui
+         pilote son navigateur à la voix dit « cliquer Connexion » et
+         rien ne se passe. Le label reprend donc le mot affiché, et le
+         complète pour ceux qui n'ont que le picto de clé sous 1 280 px. -->
+    <a href="/espace-client" class="nav__co" aria-label="Connexion à l’espace client">
+      <span class="nav__co-i" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="8" cy="15.8" r="4"/><path d="m10.9 13 8.3-8.3"/><path d="m16.4 7.5 2 2M14.2 9.7l2 2"/></svg></span>
+      <span class="nav__co-t">Connexion</span>
+    </a>
+    <button type="button" class="nav__cta" data-devis data-magnetic="0.3">Devis gratuit</button>
+    <!-- aria-label : sous 1180 px le numéro est masqué en CSS et il ne
+         reste que le pictogramme, qui est aria-hidden. Le lien n'avait
+         alors plus aucun nom. -->
+    <a href="tel:+33647571370" class="nav__tel" aria-label="Nous appeler au 06 47 57 13 70">
+      <span class="nav__tel-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8.1 3.6H5.8A2.2 2.2 0 0 0 3.6 6c.5 7.6 6.8 13.9 14.4 14.4a2.2 2.2 0 0 0 2.4-2.2v-2.3a1.5 1.5 0 0 0-1.2-1.5l-3-.6a1.5 1.5 0 0 0-1.5.6l-.9 1.2a12.6 12.6 0 0 1-5.4-5.4l1.2-.9a1.5 1.5 0 0 0 .6-1.5l-.6-3a1.5 1.5 0 0 0-1.5-1.2Z"/></svg></span>
+      <span class="nav__tel-n">06 47 57 13 70</span>
+    </a>
+  </div>
+
+  <button class="nav__burger" aria-label="Ouvrir le menu" aria-expanded="false"><span></span><span></span><span></span></button>
+</header>
+
+<nav class="mobile-menu" aria-label="Menu mobile">
+  <a href="/services" class="mobile-menu__l"><small>01</small>Services</a>
+  <a href="/work" class="mobile-menu__l"><small>02</small>Réalisations</a>
+  <a href="/tarifs" class="mobile-menu__l"><small>03</small>Tarifs</a>
+  <a href="/guides" class="mobile-menu__l"><small>04</small>Blog</a>
+  <a href="/espace-client" class="mobile-menu__l"><small>05</small>Espace client</a>
+
+  <a href="tel:+33647571370" class="mobile-menu__tel">06 47 57 13 70</a>
+  <a href="/boutique" class="mobile-menu__a">Boutique</a>
+  <!-- L'assistant a quitté l'en-tête ; sur ordinateur il est en bas à
+       droite de l'écran. Sur téléphone ce coin est pris par la barre
+       d'appel : son entrée est donc ici, dans le menu. -->
+  <button type="button" class="mobile-menu__a mobile-menu__ia" data-assistant
+          aria-expanded="false" aria-controls="assistant">Assistant</button>
+  <button type="button" class="btn btn--glow mobile-menu__cta" data-devis>Demander mon devis gratuit</button>
+</nav>
+
+<main class="wrap">
+
+  <section class="container" style="padding-top:clamp(130px,18vh,200px);padding-bottom:clamp(28px,4vw,44px)">
+    <ul class="fil reveal" aria-label="Fil d’Ariane">
+      <li><a href="/">Accueil</a></li>
+      <li><a href="/guides">Blog</a></li>
+      <li><span aria-current="page">Pourquoi mon site n'apparaît pas sur Goo…</span></li>
+    </ul>
+    <div class="legal-tete">
+      <span class="eyebrow reveal"><time datetime="2026-12-16">16 décembre 2026</time> · 6 min de lecture</span>
+      <h1 class="h2 reveal">Pourquoi mon site n'apparaît pas sur Google ?</h1>
+      <p class="article__chapo reveal" style="margin-top:var(--s2)">Un site peut être en ligne et rester invisible. Le plus souvent, la cause est simple à trouver. Voici les vérifications à faire, dans l'ordre, avant de penser que Google vous en veut.</p>
+    </div>
+  </section>
+
+  <section class="container pad-y sep">
+    <div class="article reveal">
+      <div class="article__bloc">
+        <h2>D'abord, vérifier si Google connaît le site</h2>
+        <p>Tapez dans Google : site:votre-domaine.fr. S'il n'y a aucun résultat, Google n'a pas encore enregistré vos pages. Si des pages apparaissent, le site est connu, et le problème est son classement, pas sa présence.</p>
+        <p>Cette distinction change tout. Un site absent a un problème technique ou est trop récent. Un site présent mais mal classé a un problème de contenu, de concurrence ou de notoriété.</p>
+      </div>
+      <div class="article__bloc">
+        <h2>Le site est trop récent</h2>
+        <p>Un nouveau site peut mettre de quelques jours à quelques semaines à être découvert, et bien plus longtemps à bien se classer. C'est normal.</p>
+        <p>Pour accélérer la découverte, déclarez le site dans Google Search Console et envoyez-y votre plan du site, le fichier sitemap.xml. Nous détaillons la marche à suivre dans notre <a href="/guides/google-search-console-guide-commercant">guide de la Search Console</a>.</p>
+      </div>
+      <div class="article__bloc">
+        <h2>Le site interdit à Google de l'indexer</h2>
+        <p>C'est plus fréquent qu'on ne le croit, surtout après une refonte. Une balise noindex oubliée dans les pages, ou un fichier robots.txt qui bloque tout le site, et Google obéit.</p>
+        <p>Ces réglages sont souvent posés volontairement pendant la construction du site, pour qu'une version inachevée n'apparaisse pas, puis oubliés à la mise en ligne. La Search Console les signale clairement.</p>
+      </div>
+      <div class="article__bloc">
+        <h2>Les pages ne répondent à aucune recherche précise</h2>
+        <p>Si votre page d'accueil dit « Bienvenue sur notre site » et liste vaguement vos services, elle ne répond à aucune recherche réelle. Personne ne tape « bienvenue ».</p>
+        <p>Chaque page importante doit viser une recherche que font vos clients : votre métier et votre ville, une prestation précise. Le titre de la page, son premier paragraphe et son contenu doivent y répondre clairement.</p>
+      </div>
+      <div class="article__bloc">
+        <h2>La concurrence locale est mieux installée</h2>
+        <p>Sur une recherche comme « agence immobilière Sète » ou « restaurant Sète », la concurrence est forte. Les établissements installés depuis longtemps ont des avis, des liens et un historique que Google prend en compte.</p>
+        <p>Pour une entreprise locale, la porte d'entrée la plus rapide reste souvent la carte, via la fiche Google Business, plutôt que les résultats classiques. Voir nos conseils pour <a href="/guides/fiche-google-business-sortir-dans-le-pack-local">sortir dans le pack local</a>.</p>
+      </div>
+      <div class="article__bloc">
+        <h2>Le site est lent ou mal adapté au téléphone</h2>
+        <p>Google évalue d'abord la version mobile des sites. Une page lente, illisible sur téléphone ou qui bouge pendant le chargement est désavantagée face à une page équivalente plus rapide.</p>
+        <p>L'outil gratuit PageSpeed Insights de Google mesure la vitesse d'une page et liste ce qui la ralentit.</p>
+      </div>
+      <div class="article__bloc">
+        <h2>Quand faire appel à quelqu'un</h2>
+        <p>Si vous avez fait ces vérifications sans trouver la cause, ou si vous n'avez pas accès aux réglages de votre site, un regard extérieur fait gagner du temps.</p>
+        <p>Nous proposons un suivi en <a href="/referencement-local">référencement local</a> à partir de 190 € par mois, sans promesse de position, avec les chiffres réels chaque mois. Et parfois, la bonne réponse est une <a href="/refonte-site-internet">refonte</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="container pad-y sep">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Pour aller plus loin</span>
+      <h2 class="h2">La suite logique</h2>
+    </div>
+    <div class="secteurs reveal">
+      <a href="/tarifs" class="secteur">
+        <span class="secteur__n">Nos tarifs</span>
+        <span class="secteur__d">Les prix annoncés d’avance, offre par offre, avec ce qui est compris.</span>
+        <span class="guide__go">Voir les tarifs ↗</span>
+      </a>
+      <a href="/referencement-local" class="secteur">
+        <span class="secteur__n">Référencement local</span>
+        <span class="secteur__d">Sortir quand quelqu'un tape votre métier suivi du nom de votre commune. C'est la recherche qui amène des clients, pas celle qui flatte.</span>
+        <span class="guide__go">En savoir plus ↗</span>
+      </a>
+      <a href="/guides" class="secteur">
+        <span class="secteur__n">Les autres articles</span>
+        <span class="secteur__d">Tout ce qu’on explique avant qu’on nous le demande.</span>
+        <span class="guide__go">Voir le blog ↗</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="container pad-y--serre sep">
+    <div class="cta-band reveal">
+      <span class="eyebrow">Devis gratuit · Réponse sous 24 h</span>
+      <h2 class="h2">Un projet&nbsp;?<br>Parlons-en.</h2>
+      <div class="hero__actions">
+        <a href="/contact" class="btn btn--glow" data-devis>Demander mon devis gratuit</a>
+        <a href="tel:+33647571370" class="link-t">06 47 57 13 70</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="pdp">
+  <div class="container">
+    <div class="pdp__cols">
+      <div class="pdp__col">
+        <h2>Services</h2>
+        <ul>
+          <li><a href="/creation-site-vitrine">Site vitrine</a></li>
+          <li><a href="/creation-boutique-en-ligne">Boutique en ligne</a></li>
+          <li><a href="/refonte-site-internet">Refonte</a></li>
+          <li><a href="/referencement-local">Référencement local</a></li>
+          <li><a href="/fiche-google-business">Fiche Google</a></li>
+          <li><a href="/identite-de-marque">Identité de marque</a></li>
+          <li><a href="/outils-commercants">Outils commerçants</a></li>
+        </ul>
+      </div>
+      <div class="pdp__col">
+        <h2>Villes</h2>
+        <ul>
+          <li><a href="/creation-site-internet-sete">Sète</a></li>
+          <li><a href="/creation-site-internet-frontignan-bassin-de-thau">Frontignan</a></li>
+          <li><a href="/creation-site-internet-balaruc-les-bains">Balaruc-les-Bains</a></li>
+          <li><a href="/creation-site-internet-meze">Mèze</a></li>
+          <li><a href="/creation-site-internet-marseillan">Marseillan</a></li>
+          <li><a href="/agence-web-montpellier">Montpellier</a></li>
+          <li><a href="/creation-site-internet-beziers">Béziers</a></li>
+          <li><a href="/agence-web-agde-cap-d-agde">Agde</a></li>
+          <li><a href="/creation-site-internet-pezenas">Pézenas</a></li>
+        </ul>
+      </div>
+      <div class="pdp__col">
+        <h2>Secteurs</h2>
+        <ul>
+          <li><a href="/agence-web-bassin-de-thau">Bassin de Thau</a></li>
+          <li><a href="/agence-web-montpellier-metropole">Montpellier Métropole</a></li>
+          <li><a href="/agence-web-biterrois">Biterrois</a></li>
+          <li><a href="/agence-web-agde-pezenas">Agde & Pézenas</a></li>
+          <li><a href="/agence-web-lunellois">Lunellois</a></li>
+          <li><a href="/agence-web-coeur-herault">Cœur d’Hérault</a></li>
+        </ul>
+      </div>
+      <div class="pdp__col">
+        <h2>Ressources</h2>
+        <ul>
+          <li><a href="/guides">Blog</a></li>
+          <li><a href="/tarifs">Tarifs</a></li>
+          <li><a href="/boutique">Boutique</a></li>
+          <li><a href="/carte-cadeau">Carte cadeau</a></li>
+          <li><a href="/mj-form">Formations IA — MJ FORM</a></li>
+          <li><a href="/zone-intervention">Zone d’intervention</a></li>
+        </ul>
+      </div>
+      <div class="pdp__col">
+        <h2>L’agence</h2>
+        <ul>
+          <li><a href="/work">Réalisations</a></li>
+          <li><a href="/methode">Notre méthode</a></li>
+          <li><a href="/contact">Contact</a></li>
+          <li><a href="/espace-client">Espace client</a></li>
+          <li><a href="/index#questions">Questions fréquentes</a></li>
+        </ul>
+      </div>
+      <div class="pdp__col pdp__col--joindre">
+        <h2>Nous joindre</h2>
+        <address class="pdp__nap">
+          <a href="tel:+33647571370">06 47 57 13 70</a>
+          <a href="mailto:mjagency.officiel@gmail.com">mjagency.officiel@gmail.com</a>
+          <span>Sète 34200</span>
+          <span>Lun — Ven · 9 h à 18 h</span>
+        </address>
+      </div>
+    </div>
+
+    <div class="pdp__m">
+      <a href="/" class="pdp__logo" aria-label="MJ Agency — retour à l’accueil">
+        <span class="dot" aria-hidden="true"></span>MJ <em>Agency</em>
+      </a>
+      <ul class="pdp__soc" aria-label="Nos réseaux">
+        <li><a href="https://www.instagram.com/mjagency.eu/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="3.9"/><circle cx="17.1" cy="6.9" r="1" fill="currentColor" stroke="none"/></svg></a></li>
+      </ul>
+    </div>
+
+    <ul class="pdp__pay" aria-label="Moyens de paiement acceptés">
+      <li class="pdp__pm"><span class="vh">Carte bancaire CB</span><svg viewBox="0 0 46 30" aria-hidden="true"><rect width="46" height="30" rx="5" fill="#fff"/><rect x="5" y="6" width="36" height="18" rx="3.500" fill="#0B4F9E"/><path d="M5 15h36v5.500a3.500 3.500 0 0 1-3.500 3.500h-29A3.500 3.500 0 0 1 5 20.500V15Z" fill="#2E9E5B"/><text x="23" y="19.200" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="11" fill="#fff">CB</text></svg></li>
+      <li class="pdp__pm"><span class="vh">Visa</span><svg viewBox="0 0 46 30" aria-hidden="true"><rect width="46" height="30" rx="5" fill="#fff"/><text x="23" y="20" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-style="italic" font-weight="700" font-size="13.500" letter-spacing=".5" fill="#1A1F71">VISA</text></svg></li>
+      <li class="pdp__pm"><span class="vh">Mastercard</span><svg viewBox="0 0 46 30" aria-hidden="true"><rect width="46" height="30" rx="5" fill="#fff"/><circle cx="18.500" cy="15" r="7.500" fill="#EB001B"/><circle cx="27.500" cy="15" r="7.500" fill="#F79E1B"/><path d="M23 9a7.500 7.500 0 0 1 0 12 7.500 7.500 0 0 1 0-12Z" fill="#FF5F00"/></svg></li>
+      <li class="pdp__pt">Virement</li>
+      <li class="pdp__pt">Chèque</li>
+      <li class="pdp__pn">Paiement en 2 ou 3 fois, sans prélèvement automatique</li>
+    </ul>
+
+    <nav class="pdp__leg" aria-label="Informations légales">
+      <a href="/mentions-legales">Mentions légales</a>
+      <a href="/confidentialite">Politique de confidentialité</a>
+      <a href="/contact">Contact</a>
+    </nav>
+
+    <div class="pdp__bas">
+      <span>© 2026 MJ Agency · Sète 34200 · SIRET 104&nbsp;629&nbsp;019&nbsp;00019</span>
+      <span>TVA non applicable, art.&nbsp;293&nbsp;B du CGI</span>
+    </div>
+  </div>
+</footer>
+
+<nav class="barre-m" id="barre-m" aria-label="Nous joindre" hidden>
+  <a href="tel:+33647571370" class="barre-m__a">
+    <span class="barre-m__i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8.1 3.6H5.8A2.2 2.2 0 0 0 3.6 6c.5 7.6 6.8 13.9 14.4 14.4a2.2 2.2 0 0 0 2.4-2.2v-2.3a1.5 1.5 0 0 0-1.2-1.5l-3-.6a1.5 1.5 0 0 0-1.5.6l-.9 1.2a12.6 12.6 0 0 1-5.4-5.4l1.2-.9a1.5 1.5 0 0 0 .6-1.5l-.6-3a1.5 1.5 0 0 0-1.5-1.2Z"/></svg></span>Appeler
+  </a>
+  <button type="button" class="barre-m__b" data-devis>Devis gratuit</button>
+</nav>
+<button type="button" class="assist-f" data-assistant
+        aria-expanded="false" aria-controls="assistant">
+  <span class="assist-f__i" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13.4 2.8 4.6 13.4h6.2l-1.2 7.8 8.8-10.6h-6.2Z"/></svg></span>
+  <span class="assist-f__t">Assistant</span>
+</button>
+<aside class="assist" id="assistant" hidden>
+  <div class="assist__b" role="dialog" aria-modal="false" aria-labelledby="assist-t">
+    <div class="assist__h">
+      <span class="assist__m" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13.4 2.8 4.6 13.4h6.2l-1.2 7.8 8.8-10.6h-6.2Z"/></svg></span>
+      <p class="assist__t" id="assist-t">Les questions qu’on nous pose</p>
+      <button type="button" class="assist__x" aria-label="Fermer l’assistant">&#10005;</button>
+    </div>
+    <ul class="assist__l">
+    <li>
+      <button type="button" class="asq" id="asq-prix" aria-expanded="false" aria-controls="asr-prix">
+        <span>Combien coûte un site ?</span><span class="asq__p" aria-hidden="true"></span>
+      </button>
+      <div class="asr" id="asr-prix" role="region" aria-labelledby="asq-prix" hidden>
+        <p>Trois formules, de la page unique à la boutique en ligne. Le prix de chacune est écrit sur la page Tarifs. Pas « sur demande », pas « à partir de » sans suite. Après le premier échange, vous recevez un chiffre ferme qui ne bouge plus.</p>
+        <p class="asr__l"><a href="/tarifs" class="link-t">Voir les tarifs <span class="arw" aria-hidden="true">&#8594;</span></a></p>
+      </div>
+    </li>
+    <li>
+      <button type="button" class="asq" id="asq-delai" aria-expanded="false" aria-controls="asr-delai">
+        <span>En combien de temps ?</span><span class="asq__p" aria-hidden="true"></span>
+      </button>
+      <div class="asr" id="asr-delai" role="region" aria-labelledby="asq-delai" hidden>
+        <p>Cela dépend de la formule, et le délai de chacune est annoncé sur sa fiche. Le retard vient presque toujours des contenus, vos textes et vos photos. On vous aide à les rassembler, c'est compris.</p>
+        <p class="asr__l"><a href="/tarifs" class="link-t">Voir les délais par formule <span class="arw" aria-hidden="true">&#8594;</span></a></p>
+      </div>
+    </li>
+    <li>
+      <button type="button" class="asq" id="asq-zone" aria-expanded="false" aria-controls="asr-zone">
+        <span>Vous vous déplacez ?</span><span class="asq__p" aria-hidden="true"></span>
+      </button>
+      <div class="asr" id="asr-zone" role="region" aria-labelledby="asq-zone" hidden>
+        <p>Oui, et sans frais, dans tout le bassin de Thau et l'Hérault. Voir votre local, vos produits et votre façon de travailler change tout au moment de concevoir le site. Ailleurs en France, on travaille entièrement à distance.</p>
+        <p class="asr__l"><a href="/zone-intervention" class="link-t">Les communes où l’on se déplace <span class="arw" aria-hidden="true">&#8594;</span></a></p>
+      </div>
+    </li>
+    <li>
+      <button type="button" class="asq" id="asq-refonte" aria-expanded="false" aria-controls="asr-refonte">
+        <span>J’ai déjà un site, je le perds ?</span><span class="asq__p" aria-hidden="true"></span>
+      </button>
+      <div class="asr" id="asr-refonte" role="region" aria-labelledby="asq-refonte" hidden>
+        <p>Non. Une refonte reprend ce que le site a mis des années à gagner. Ses adresses, ses positions sur Google, ses contenus qui marchent. Les redirections sont comprises, et c'est précisément ce qui fait qu'une refonte ne vous coûte pas vos visiteurs.</p>
+        <p class="asr__l"><a href="/refonte-site-internet" class="link-t">Comment se passe une refonte <span class="arw" aria-hidden="true">&#8594;</span></a></p>
+      </div>
+    </li>
+    <li>
+      <button type="button" class="asq" id="asq-debut" aria-expanded="false" aria-controls="asr-debut">
+        <span>Par où on commence ?</span><span class="asq__p" aria-hidden="true"></span>
+      </button>
+      <div class="asr" id="asr-debut" role="region" aria-labelledby="asq-debut" hidden>
+        <p>Par un audit gratuit, ou par trente minutes au téléphone. On regarde ce que vous avez déjà, on dit ce qui manque, et vous décidez ensuite. Rien n'est engagé tant qu'un devis n'est pas signé.</p>
+        <p class="asr__l"><button type="button" class="link-t" data-audit>Demander l’audit gratuit <span class="arw" aria-hidden="true">&#8594;</span></button></p>
+      </div>
+    </li>
+    </ul>
+    <p class="assist__n">Ce ne sont pas des réponses d’une intelligence artificielle.
+    Ce sont celles qu’on écrit nous-mêmes, reprises de la FAQ. Pour une question
+    qui n’est pas dans la liste, <a href="/contact">écrivez-nous</a>
+    ou appelez le <a href="tel:+33647571370">06 47 57 13 70</a>.</p>
+  </div>
+</aside>
+<!-- /barre-m -->
+
+<script src="/assets/js/main.min.js" defer></script>
+</body>
+</html>
