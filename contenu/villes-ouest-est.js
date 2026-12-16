@@ -184,7 +184,7 @@ const VILLES_OUEST_EST = [
       ["Mon site doit-il être aussi soigné que ma boutique&nbsp;?",
        "À Pézenas plus qu'ailleurs, oui. Un site approximatif contredit directement ce que vous vendez."],
       ["Faites-vous aussi l’identité visuelle&nbsp;?",
-       "Oui. Logo, palette, typographies et les règles pour que tout reste cohérent d'un support à l'autre, à partir de 790 €."],
+       "Oui. Logo, palette, typographies et les règles pour que tout reste cohérent d'un support à l'autre, à partir de 290 €."],
       ["Vous venez à Pézenas&nbsp;?",
        "Oui, sans frais. Trente-cinq minutes depuis le studio."]
     ]
