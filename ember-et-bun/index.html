@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ember &amp; Bun — Smash burgers montés couche par couche</title>
+<meta name="description" content="Ember &amp; Bun, cuisine de smash burgers (démo fictive) : bœuf frais, vrais produits, montés couche par couche et smashés minute.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#110E09">
+<link rel="preload" href="/ember-et-bun/polices/castoro-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/ember-et-bun/polices/jost-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://d8j0ntlcm91z4.cloudfront.net" crossorigin>
+<link rel="preconnect" href="https://images.higgs.ai" crossorigin>
+<link rel="preconnect" href="https://unpkg.com" crossorigin>
+<style>
+/* Polices auto-hébergées (sous-ensemble latin de Google Fonts) */
+@font-face{font-family:Castoro;font-style:normal;font-weight:400;font-display:block;src:url(/ember-et-bun/polices/castoro-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Castoro;font-style:italic;font-weight:400;font-display:block;src:url(/ember-et-bun/polices/castoro-italique-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Jost;font-style:normal;font-weight:400 700;font-display:block;src:url(/ember-et-bun/polices/jost-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+:root{
+  --bg:#110E09;--ink:#F6EEDC;--mus:#E3B23C;--dk:#17130F;
+  /* 1 unité = 1 px du cadre de 1440 × 810 ; recalculée en JS */
+  --u:min(100vw / 1440, 100svh / 810);
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{background:var(--bg);scrollbar-width:none}
+html::-webkit-scrollbar{display:none}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+.lenis.lenis-stopped{overflow:hidden}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Castoro,Georgia,serif;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+a,button{-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:2px solid var(--mus);outline-offset:4px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- Nav fixe ---------- */
+#nav{position:fixed;top:0;left:0;right:0;z-index:20;height:calc(64*var(--u));padding:0 calc(28*var(--u));display:flex;align-items:center;pointer-events:none}
+#nav>*{pointer-events:auto}
+.menu{width:calc(30*var(--u));height:calc(20*var(--u));display:flex;flex-direction:column;justify-content:space-between;flex:none}
+.menu i{display:block;height:2px;border-radius:1px;background:var(--ink)}
+.wm{margin-left:calc(30*var(--u));font-size:calc(25*var(--u));line-height:1;letter-spacing:.01em;white-space:nowrap;-webkit-text-stroke:.2px currentColor}
+.logo{position:absolute;left:50%;top:calc(37*var(--u));transform:translate(-50%,-50%);font-size:calc(42.5*var(--u));line-height:1;letter-spacing:.02em;white-space:nowrap;-webkit-text-stroke:.2px currentColor}
+.fx{position:relative;display:inline-block}
+.fl{position:absolute;top:-.36em;left:.05em;width:.32em;height:.42em;fill:var(--mus);pointer-events:none}
+.fl.e2{left:.12em}
+.links{margin-left:auto;display:flex;gap:calc(35*var(--u))}
+.links a{font:600 calc(13.5*var(--u))/1 Jost,sans-serif;letter-spacing:.14em}
+.pill{margin-left:calc(28*var(--u));height:calc(40*var(--u));padding:0 calc(20*var(--u));display:inline-flex;align-items:center;font:600 calc(13*var(--u))/1 Jost,sans-serif;letter-spacing:.14em;color:var(--mus);border:1.5px solid var(--mus);border-radius:999px;white-space:nowrap;flex:none}
+.search{margin-left:calc(24*var(--u));width:calc(26*var(--u));height:calc(26*var(--u));display:block;flex:none}
+.search svg{width:100%;height:100%;fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linecap:round}
+
+#chat{position:fixed;z-index:21;right:calc(26*var(--u));bottom:calc(50vh - 392*var(--u));width:calc(72*var(--u));height:calc(72*var(--u));border-radius:50%;background:var(--mus);display:grid;place-items:center}
+#chat svg{width:44%;height:44%;fill:none;stroke:var(--dk);stroke-width:1.9;stroke-linejoin:round}
+
+/* ---------- Scène ---------- */
+#story{position:relative;height:700svh}
+#stage{position:sticky;top:0;height:100svh;overflow:hidden;background:var(--bg)}
+#plate{position:absolute;left:0;top:0;width:100%;z-index:0;opacity:0;visibility:hidden;user-select:none;pointer-events:none;
+  -webkit-mask-image:linear-gradient(to right,transparent,#000 3%,#000 97%,transparent),linear-gradient(to bottom,#000 94%,transparent);
+  -webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent,#000 3%,#000 97%,transparent),linear-gradient(to bottom,#000 94%,transparent);mask-composite:intersect}
+#cv{position:absolute;left:0;top:0;z-index:1;display:block}
+.ui{position:absolute;inset:0;z-index:2;pointer-events:none}
+.ui a,.ui button{pointer-events:auto}
+
+/* ---------- Typo partagée ---------- */
+.eb{margin:0;font:600 calc(17.5*var(--u))/1 Jost,sans-serif;letter-spacing:.16em;color:var(--mus);text-transform:uppercase}
+.h{margin:0;font-family:Castoro,Georgia,serif;font-weight:400;text-transform:uppercase;font-size:calc(55*var(--u));line-height:1.02;letter-spacing:-.008em;-webkit-text-stroke:.2px currentColor;white-space:nowrap}
+.p{margin:0;font-size:calc(25.5*var(--u));line-height:1.36;color:rgba(246,238,220,.86)}
+.btn{display:flex;width:max-content;align-items:center;gap:calc(14*var(--u));height:calc(54*var(--u));padding:0 calc(26*var(--u));font:600 calc(15.5*var(--u))/1 Jost,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--mus);border:1.5px solid var(--mus);border-radius:999px;white-space:nowrap}
+.btn svg{width:calc(22*var(--u));height:calc(12*var(--u));flex:none;fill:none;stroke:currentColor;stroke-width:1.6;overflow:visible}
+.btn.fill{background:var(--mus);color:var(--dk);height:calc(55*var(--u));padding:0 calc(34*var(--u))}
+.reveal{opacity:0}
+.mobonly{display:none}
+
+/* Section 1 */
+#s1a{position:absolute;left:calc(50% - 646*var(--u));top:calc(50% - 187*var(--u))}
+#s1a h1{margin-top:calc(26*var(--u));font-size:calc(52.5*var(--u));line-height:1.067}
+#s1a .btn{margin-top:calc(22*var(--u));padding:0 calc(30*var(--u)) 0 calc(29*var(--u));gap:calc(22*var(--u))}
+#s1b{position:absolute;left:calc(50% + 268*var(--u));top:calc(50% - 150*var(--u))}
+#s1b h2{font-size:calc(52.5*var(--u));line-height:1.067;letter-spacing:.088em}
+#s1b .p{margin-top:calc(20*var(--u));width:calc(380*var(--u));white-space:nowrap}
+
+/* Section 2 */
+#s2t{position:absolute;left:0;right:0;top:calc(50% - 347*var(--u));text-align:center;opacity:0;visibility:hidden}
+#s2t .h{margin-top:calc(29*var(--u));letter-spacing:.04em}
+.lab{position:absolute;left:0;top:0;display:flex;align-items:center;gap:calc(12*var(--u));transform:translateY(-50%);white-space:nowrap;opacity:0;visibility:hidden}
+.lab i{display:block;height:1.5px;background:var(--ink);transform-origin:100% 50%;flex:none}
+.lab span{font:600 calc(18.5*var(--u))/1 Jost,sans-serif;letter-spacing:.15em;text-transform:uppercase}
+#arrows{position:absolute;inset:0;opacity:0;visibility:hidden}
+.arr{position:absolute;top:calc(50% + 47*var(--u));transform:translateY(-50%);width:calc(20*var(--u));height:calc(40*var(--u))}
+.arr svg{display:block;width:100%;height:100%;fill:none;stroke:var(--ink);stroke-width:2;overflow:visible}
+.arr::after{content:"";position:absolute;inset:-12px -14px}
+#prev{left:calc(28*var(--u))}
+#next{right:calc(28*var(--u))}
+#dash{position:absolute;z-index:3;left:0;right:0;top:calc(50% + 388*var(--u));display:flex;justify-content:center;gap:calc(16*var(--u));pointer-events:none}
+#dash i{display:block;width:calc(44*var(--u));height:2.5px;background:rgba(246,238,220,.85);transition:background .4s}
+#dash i.on{background:var(--mus)}
+
+/* Section 3 */
+#s3t{position:absolute;left:calc(50% - 644*var(--u));top:calc(50% - 321*var(--u));opacity:0;visibility:hidden}
+#s3t .h{letter-spacing:.045em}
+#s3t .it{margin:calc(-4*var(--u)) 0 0;font-style:italic;font-size:calc(31*var(--u));line-height:1.2}
+#s3t .btn{margin-top:calc(24*var(--u))}
+.tag{position:absolute;left:0;top:0;display:flex;flex-direction:column;align-items:center;opacity:0;visibility:hidden}
+.tag span{font:600 calc(17*var(--u))/1 Jost,sans-serif;letter-spacing:.15em;text-indent:.15em;text-transform:uppercase;white-space:nowrap}
+.tag i{display:block;width:1.5px;height:calc(20*var(--u));margin-top:calc(8*var(--u));background:var(--ink)}
+
+/* ---------- Téléphones et portrait étroit ---------- */
+@media (max-width:820px){
+  :root{--u:1px}
+  #nav{height:64px;padding:0 18px}
+  .menu{width:24px;height:16px}
+  .wm,.links,.search{display:none}
+  .logo{left:47%;top:32px;font-size:clamp(19px,5.2vw,26px)}
+  .pill{margin-left:auto;height:30px;padding:0 11px;font-size:9.5px;letter-spacing:.12em}
+  .h,#s1a h1,#s1b h2{font-size:clamp(29px,6.4vw,50px);line-height:1.06;letter-spacing:normal}
+  .eb{font-size:11px}
+  .p{font-size:clamp(15px,2.3vw,19px);line-height:1.4}
+  .btn,.btn.fill,#s1a .btn{height:40px;padding:0 18px;font-size:11.5px;gap:12px}
+  .btn svg{width:18px;height:10px}
+  .mobonly{display:flex}
+  #s1a{left:22px;top:84px}
+  #s1a h1{margin-top:14px}
+  #s1a .btn{display:none}
+  #s1b{left:22px;top:auto;bottom:70px}
+  #s1b h2{display:none}
+  #s1b .p{margin-top:0;width:auto;max-width:330px;white-space:normal}
+  #s1b .btn{margin-top:16px}
+  #s2t{top:84px;padding:0 16px}
+  #s2t .h{margin-top:12px;font-size:clamp(22px,5.6vw,42px);letter-spacing:.02em;white-space:normal}
+  #arrows{display:none}
+  .lab{gap:7px}
+  .lab span{font-size:10.5px}
+  #s3t{left:22px;top:84px}
+  #s3t .h{letter-spacing:normal}
+  #s3t .it{margin-top:2px;font-size:19px}
+  #s3t .btn{margin-top:14px}
+  .tag span{font-size:9.5px}
+  .tag i{height:8px;margin-top:5px}
+  #dash{top:auto;bottom:22px;gap:10px}
+  #dash i{width:28px}
+  #chat{width:52px;height:52px;right:16px;bottom:16px}
+}
+@media (prefers-reduced-motion:reduce){
+  .reveal{opacity:1}
+  #dash i{transition:none}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="flame" viewBox="0 0 12 16"><path d="M6 0c1 3 5 5 5 9.5A5 5 0 0 1 1 9.5C1 7 3 6 3 3.5 4.5 5 4.8 6 5 7 6 5 6.5 3 6 0z"/></symbol>
+  <symbol id="arrow" viewBox="0 0 22 12"><path d="M0 6h20M15 1l5 5-5 5"/></symbol>
+</svg>
+
+<header id="nav">
+  <button class="menu" type="button" aria-label="Ouvrir le menu"><i></i><i></i><i></i></button>
+  <a class="wm" href="/" aria-label="Ember &amp; Bun">EMBER <span class="fx">&amp;<svg class="fl" aria-hidden="true"><use href="#flame"/></svg></span> BUN</a>
+  <a class="logo" href="/" aria-label="Ember &amp; Bun, accueil">EMB<span class="fx">E<svg class="fl e2" aria-hidden="true"><use href="#flame"/></svg></span>R <span class="fx">&amp;<svg class="fl" aria-hidden="true"><use href="#flame"/></svg></span> BUN</a>
+  <nav class="links" aria-label="Carte">
+    <a href="/">BURGERS</a>
+    <a href="/">FRITES</a>
+    <a href="/">BOISSONS</a>
+  </nav>
+  <a class="pill" href="/">COMMANDER</a>
+  <a class="search" href="/" aria-label="Rechercher"><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="M16 16l6 6"/></svg></a>
+</header>
+
+<main>
+  <section id="story" aria-label="Ember &amp; Bun, le burger couche par couche">
+    <div id="stage">
+      <img id="plate" alt="La carte Ember &amp; Bun : six burgers sur des socles de pierre — classique, bacon, truffe, poulet, piquant et potager"  decoding="async">
+      <canvas id="cv" aria-hidden="true"></canvas>
+
+      <div class="ui" id="u1">
+        <div id="s1a">
+          <p class="eb reveal">Section 1 — Le burger</p>
+          <h1 class="h reveal">Des burgers,<br>couche<br>par couche.</h1>
+          <a class="btn reveal" href="/">Commander<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
+        <div id="s1b">
+          <h2 class="h reveal">Smashés<br>minute.</h2>
+          <p class="p reveal">Bœuf frais, vrais produits,<br>assemblés avec soin et<br>smashés sur la plaque pour<br>du goût à chaque bouchée.</p>
+          <a class="btn mobonly reveal" href="/">Commander<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
+      </div>
+
+      <div class="ui" id="u2">
+        <div id="s2t">
+          <p class="eb">Section 2 — Le montage</p>
+          <h2 class="h">Du goût à chaque étage.</h2>
+        </div>
+        <div class="lab"><i></i><span>Brioche</span></div>
+        <div class="lab"><i></i><span>Sauce maison</span></div>
+        <div class="lab"><i></i><span>Double smash</span></div>
+        <div class="lab"><i></i><span>Cornichons</span></div>
+        <div id="arrows">
+          <button class="arr" id="prev" type="button" aria-label="Étape précédente"><svg viewBox="0 0 26 44" aria-hidden="true"><path d="M24 2L3 22l21 20"/></svg></button>
+          <button class="arr" id="next" type="button" aria-label="Étape suivante"><svg viewBox="0 0 26 44" aria-hidden="true"><path d="M2 2l21 20L2 42"/></svg></button>
+        </div>
+      </div>
+
+      <div class="ui" id="u3">
+        <div id="s3t">
+          <h2 class="h">Un burger pour<br>chaque envie.</h2>
+          <p class="it">La carte maison.</p>
+          <a class="btn fill" href="/">Voir la carte<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
+        <div class="tag"><span>Classique</span><i></i></div>
+        <div class="tag"><span>Bacon</span><i></i></div>
+        <div class="tag"><span>Truffe</span><i></i></div>
+        <div class="tag"><span>Poulet</span><i></i></div>
+        <div class="tag"><span>Piquant</span><i></i></div>
+        <div class="tag"><span>Potager</span><i></i></div>
+      </div>
+
+      <div id="dash" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+    </div>
+  </section>
+</main>
+
+<button id="chat" type="button" aria-label="Discuter avec nous"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v10.5H10l-4.5 3.5V16H4z"/></svg></button>
+
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" async onload="window.__ebLenis&&window.__ebLenis()"></script>
+<script>
+(() => {
+  'use strict';
+
+  /* ================= Ressources ================= */
+  const CDN = 'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/';
+  const URLS = {
+    a: CDN + 'hf_20261212_185835_f1253cbc-996a-490c-905d-677c6da14425.mp4', // la chute (au chargement)
+    b: CDN + 'hf_20261212_185836_305ff7ff-0eaa-40a9-8ebd-80013923a8f3.mp4', // sauce + éclaté
+    c: CDN + 'hf_20261212_185838_789c527a-dfa7-4c0e-b4c7-0dfcd9f9d5cc.mp4'  // fermeture + nappage
+  };
+  const STILL = 'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261212_185633_233ef90f-8e7e-4053-b048-5912caa9ab42.png&w=1920&q=85';
+  const PLATE = 'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261212_185641_f515eecd-aa12-4321-bd19-745355e006db.png&w=1920&q=85';
+  const MP4BOX = 'https://unpkg.com/mp4box@0.5.2/dist/mp4box.all.min.js';
+
+  const FPS = 25, LAST = 105, CACHE_MAX = 60;
+  const BG = '#110E09', BG0 = 'rgba(17,14,9,0)';
+  const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ================= Outils ================= */
+  const clamp = (v, a = 0, b = 1) => (v < a ? a : v > b ? b : v);
+  const seg = (v, a, b) => clamp((v - a) / (b - a));
+  const ss = t => t * t * (3 - 2 * t);
+  const eio = t => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+  const eo = t => 1 - Math.pow(1 - t, 3);
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const $ = id => document.getElementById(id);
+
+  const root = document.documentElement;
+  const story = $('story'), stage = $('stage'), cv = $('cv'), plate = $('plate');
+  const ctx = cv.getContext('2d', { alpha: true });
+  const s1a = $('s1a'), s1b = $('s1b'), s2t = $('s2t'), s3t = $('s3t');
+  const arrows = $('arrows'), dash = $('dash'), dashes = [...dash.children];
+  const labs = [...document.querySelectorAll('.lab')].map(el => ({ el, line: el.querySelector('i') }));
+  const tags = [...document.querySelectorAll('.tag')];
+
+  // Étiquettes : départ du trait (x du cadre de design), centre (y), point du cadre film sur téléphone
+  const LABS = [
+    [874, 239, 0.612, 0.232],
+    [866, 335, 0.595, 0.357],
+    [898, 531, 0.617, 0.598],
+    [866, 623, 0.598, 0.710]
+  ];
+  const TAGS = [[0.0993, 0.479], [0.268, 0.421], [0.4174, 0.495], [0.568, 0.321], [0.720, 0.509], [0.8917, 0.396]];
+
+  history.scrollRestoration = 'manual';
+
+  /* ================= Mise en page ================= */
+  let W = 0, H = 0, u = 1, mob = false, dpr = 1, scrollLen = 1;
+  let P = { x: 0, y: 0, w: 1, h: 1 };       // rectangle du plateau (line-up)
+  let dirty = true, uiDirty = true;
+
+  function frameRect(k2) {
+    if (mob) {
+      const fw = 2.2 * W, fh = fw * 9 / 16;
+      const cx = W * lerp(0.5, 0.30, k2), cy = H * lerp(0.48, 0.53, k2);
+      return { x: cx - 0.485 * fw, y: cy - fh / 2, w: fw, h: fh };
+    }
+    const fw = lerp(1394, 1477, k2) * u, fh = fw * 9 / 16;
+    return {
+      x: W / 2 + lerp(4, -16, k2) * u - lerp(0.492, 0.48, k2) * fw,
+      y: H / 2 + lerp(-431, -374, k2) * u,
+      w: fw, h: fh
+    };
+  }
+
+  function placePlate() {
+    const ratio = plate.naturalWidth ? plate.naturalHeight / plate.naturalWidth : 1086 / 1920;
+    if (mob) {
+      const w = 1.04 * W, h = w * ratio;
+      const top = s3t.offsetTop + s3t.offsetHeight + 24, bot = H - 70;
+      P = { x: (W - w) / 2, y: (top + bot) / 2 - h / 2, w, h };
+    } else {
+      const w = 1440 * u;
+      P = { x: W / 2 - 720 * u, y: H / 2 - 405 * u, w, h: w * ratio };
+    }
+    plate.style.width = P.w + 'px';
+    plate.style.transform = `translate(${P.x}px,${P.y}px)`;
+    tags.forEach((t, i) => {
+      t.style.left = P.x + TAGS[i][0] * P.w + 'px';
+      t.style.top = P.y + TAGS[i][1] * P.h + 'px';
+    });
+  }
+
+  function placeLabels() {
+    if (mob) {
+      const R = frameRect(1);
+      labs.forEach((l, i) => {
+        const x0 = R.x + LABS[i][2] * R.w + 7, y = R.y + LABS[i][3] * R.h;
+        l.el.style.left = x0 + 'px';
+        l.el.style.top = y + 'px';
+        l.line.style.width = Math.max(12, 0.655 * W - x0) + 'px';
+      });
+    } else {
+      labs.forEach((l, i) => {
+        l.el.style.left = W / 2 + (LABS[i][0] - 720) * u + 'px';
+        l.el.style.top = H / 2 + (LABS[i][1] - 405) * u + 'px';
+        l.line.style.width = (960 - LABS[i][0]) * u + 'px';
+      });
+    }
+  }
+
+  function layout() {
+    W = stage.clientWidth;
+    H = stage.clientHeight;
+    mob = innerWidth <= 820;
+    u = mob ? 1 : Math.min(W / 1440, H / 810);
+    root.style.setProperty('--u', u + 'px');
+    scrollLen = (mob ? 5.2 : 6) * H;
+    story.style.height = H + scrollLen + 'px';
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    cv.width = Math.round(W * dpr);
+    cv.height = Math.round(H * dpr);
+    cv.style.width = W + 'px';
+    cv.style.height = H + 'px';
+    placePlate();
+    placeLabels();
+    dirty = uiDirty = true;
+  }
+
+  function denom() {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    return Math.max(1, max > 0 ? Math.min(scrollLen, max) : scrollLen);
+  }
+  const progress = () => clamp((window.scrollY || 0) / denom());
+
+  /* ================= Images fixes ================= */
+  const still = new Image();
+  still.crossOrigin = 'anonymous';
+  still.onload = () => { dirty = true; };
+  plate.onload = () => { placePlate(); uiDirty = true; dirty = true; };
+  plate.src = PLATE;
+  still.src = STILL;
+  const stillOk = () => still.complete && still.naturalWidth > 0;
+
+  /* ================= Décodage des clips ================= */
+  // Chaque clip n'a qu'une image clé : on décode tout d'avance en JPEG, image par image.
+  const store = { a: [], b: [], c: [] };
+  const WORKER_SRC = `
+    importScripts(${JSON.stringify(MP4BOX)});
+    onmessage = async (e) => {
+      const { key, url } = e.data;
+      try {
+        if (typeof VideoDecoder === 'undefined' || typeof OffscreenCanvas === 'undefined') throw new Error('webcodecs');
+        const res = await fetch(url, { mode: 'cors' });
+        if (!res.ok) throw new Error('http ' + res.status);
+        const buf = await res.arrayBuffer();
+        const file = MP4Box.createFile();
+        let track = null, demuxError = null;
+        const samples = [];
+        file.onError = (err) => { demuxError = err; };
+        file.onReady = (info) => {
+          track = info.videoTracks[0];
+          if (!track) return;
+          file.setExtractionOptions(track.id, null, { nbSamples: 1e9 });
+          file.start();
+        };
+        file.onSamples = (id, user, list) => { for (const s of list) samples.push(s); };
+        buf.fileStart = 0;
+        file.appendBuffer(buf);
+        file.flush();
+        if (demuxError || !track || !samples.length) throw new Error('demux');
+
+        let description;
+        const trak = file.getTrackById(track.id);
+        for (const entry of trak.mdia.minf.stbl.stsd.entries) {
+          const box = entry.avcC || entry.hvcC;
+          if (box) {
+            const ds = new DataStream(undefined, 0, DataStream.BIG_ENDIAN);
+            box.write(ds);
+            description = new Uint8Array(ds.buffer, 8); // sans l'en-tête de boîte (8 octets)
+            break;
+          }
+        }
+
+        let t0 = Infinity;
+        for (const s of samples) t0 = Math.min(t0, s.cts);
+        const jobs = [];
+        let decodeError = null;
+        const dec = new VideoDecoder({
+          output: (frame) => {
+            const i = Math.round((frame.timestamp / 1e6) * ${FPS});
+            const oc = new OffscreenCanvas(1600, 900);
+            oc.getContext('2d').drawImage(frame, 0, 0, 1600, 900);
+            frame.close();
+            jobs.push(oc.convertToBlob({ type: 'image/jpeg', quality: 0.9 }).then((blob) => postMessage({ key, i, blob })));
+          },
+          error: (err) => { decodeError = err; }
+        });
+        const config = { codec: track.codec, codedWidth: track.video.width, codedHeight: track.video.height };
+        if (description) config.description = description;
+        dec.configure(config);
+        for (const s of samples) {
+          dec.decode(new EncodedVideoChunk({
+            type: s.is_sync ? 'key' : 'delta',
+            timestamp: Math.round(((s.cts - t0) * 1e6) / s.timescale),
+            duration: Math.round((s.duration * 1e6) / s.timescale),
+            data: s.data
+          }));
+        }
+        await dec.flush();
+        await Promise.all(jobs);
+        dec.close();
+        if (decodeError) throw decodeError;
+        postMessage({ key, done: true });
+      } catch (err) {
+        postMessage({ key, error: String((err && err.message) || err) });
+      }
+    };`;
+  let workerURL = null;
+  try { workerURL = URL.createObjectURL(new Blob([WORKER_SRC], { type: 'text/javascript' })); } catch (e) { /* repli plus bas */ }
+
+  function onBlob(key, i, blob) {
+    if (i < 0 || i > LAST || !blob) return;
+    store[key][i] = blob;
+    dirty = true;
+  }
+
+  // Repli sans WebCodecs : on lit la vidéo et on capture chaque image présentée.
+  function fallbackDecode(key) {
+    return new Promise(done => {
+      const v = document.createElement('video');
+      v.muted = true; v.playsInline = true; v.crossOrigin = 'anonymous'; v.preload = 'auto';
+      const oc = document.createElement('canvas');
+      oc.width = 1600; oc.height = 900;
+      const c = oc.getContext('2d');
+      let finished = false;
+      const finish = () => { if (finished) return; finished = true; v.removeAttribute('src'); v.load(); done(); };
+      const grab = t => {
+        const i = Math.round(t * FPS);
+        c.drawImage(v, 0, 0, 1600, 900);
+        return new Promise(r => oc.toBlob(b => { onBlob(key, i, b); r(); }, 'image/jpeg', 0.9));
+      };
+      const bySeek = async () => {
+        v.pause();
+        for (let i = 0; i <= LAST; i++) {
+          if (store[key][i]) continue;
+          await new Promise(r => { v.onseeked = r; v.currentTime = i / FPS + 0.001; });
+          await grab(i / FPS);
+        }
+        finish();
+      };
+      v.onerror = finish;
+      v.onended = () => { if (store[key].filter(Boolean).length > LAST - 4) finish(); else bySeek(); };
+      v.src = URLS[key];
+      if ('requestVideoFrameCallback' in v) {
+        const cb = (now, md) => { grab(md.mediaTime); if (!v.ended && !finished) v.requestVideoFrameCallback(cb); };
+        v.requestVideoFrameCallback(cb);
+        v.play().catch(() => { v.addEventListener('loadeddata', bySeek, { once: true }); if (v.readyState >= 2) bySeek(); });
+      } else {
+        v.addEventListener('loadeddata', bySeek, { once: true });
+      }
+    });
+  }
+
+  function decode(key) {
+    return new Promise(done => {
+      let w = null, failed = false;
+      const fail = () => {
+        if (failed) return;
+        failed = true;
+        try { w && w.terminate(); } catch (e) { /* rien */ }
+        fallbackDecode(key).then(done);
+      };
+      if (!workerURL || typeof Worker === 'undefined') return fail();
+      try { w = new Worker(workerURL); } catch (e) { return fail(); }
+      w.onmessage = e => {
+        const d = e.data;
+        if (d.blob) onBlob(d.key, d.i, d.blob);
+        else if (d.done) { w.terminate(); done(); }
+        else if (d.error) fail();
+      };
+      w.onerror = ev => { ev.preventDefault(); fail(); };
+      w.postMessage({ key, url: URLS[key] });
+    });
+  }
+
+  /* ================= Cache d'ImageBitmap (LRU) ================= */
+  const cache = new Map(), pend = new Set();
+  let lastImg = null;
+
+  function get(key, i) {
+    if (i < 0 || i > LAST) return null;
+    const id = key + i, b = cache.get(id);
+    if (!b) return null;
+    cache.delete(id); cache.set(id, b);
+    return b;
+  }
+  function load(key, i) {
+    if (i < 0 || i > LAST) return;
+    const id = key + i;
+    if (cache.has(id) || pend.has(id)) return;
+    const blob = store[key][i];
+    if (!blob) return;
+    pend.add(id);
+    createImageBitmap(blob).then(b => {
+      pend.delete(id);
+      cache.set(id, b);
+      for (const [k, v] of cache) {
+        if (cache.size <= CACHE_MAX) break;
+        if (v === lastImg) continue;
+        v.close();
+        cache.delete(k);
+      }
+      dirty = true;
+    }, () => pend.delete(id));
+  }
+
+  const PREV = { b: 'a', c: 'b' };
+  let dir = 1;
+
+  // Image à afficher pour la vue i : l'exacte si prête, sinon la plus proche déjà décodée (avant de préférence).
+  function resolve(key, i) {
+    let b = get(key, i);
+    if (b) return { img: b, exact: true };
+    load(key, i);
+    for (let d = 1; d <= 12; d++) {
+      if ((b = get(key, i - d))) return { img: b };
+      if ((b = get(key, i + d))) return { img: b };
+    }
+    const arr = store[key];
+    for (let j = Math.min(i, LAST); j >= 0; j--) {
+      if (arr[j]) { load(key, j); if ((b = get(key, j))) return { img: b }; break; }
+    }
+    if (PREV[key]) {
+      if ((b = get(PREV[key], LAST))) return { img: b };
+      load(PREV[key], LAST);
+    }
+    return null;
+  }
+
+  function frames(key, t) {
+    const f = clamp(t * FPS, 0, LAST), i = Math.floor(f), fr = f - i;
+    for (let d = -3; d <= 8; d++) load(key, i + d * dir);
+    const r = resolve(key, i);
+    if (!r) {
+      if (lastImg) return { a: lastImg, b: null, fr: 0 };
+      return stillOk() ? { a: still, b: null, fr: 0 } : null;
+    }
+    let b = null;
+    if (r.exact && fr > 0.001 && i < LAST) {
+      b = get(key, i + 1);
+      if (!b) load(key, i + 1);
+    }
+    lastImg = r.img;
+    return { a: r.img, b, fr };
+  }
+
+  /* ================= Film ================= */
+  function timeline(s) {
+    if (s < 0.30) return { key: 'b', t: 2.0 * (s / 0.30) };
+    if (s < 0.40) return { key: 'b', t: 2.0 + 2.2 * eo((s - 0.30) / 0.10) };
+    if (s < 0.55) return { key: 'b', t: 4.2 };
+    if (s < 0.75) return { key: 'c', t: 3.3 * ((s - 0.55) / 0.20) };
+    return { key: 'c', t: 3.3 };
+  }
+
+  const cropCache = new WeakMap();
+  function crop(img) {
+    let c = cropCache.get(img);
+    if (c) return c;
+    const w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
+    if (w / h > 16 / 9) { const sw = h * 16 / 9; c = [(w - sw) / 2, 0, sw, h]; }
+    else { const sh = w * 9 / 16; c = [0, (h - sh) / 2, w, sh]; }
+    if (img instanceof HTMLImageElement) cropCache.set(img, c);
+    return c;
+  }
+
+  function blit(img, R, alpha, stretch) {
+    const c = crop(img);
+    ctx.globalAlpha = alpha;
+    ctx.drawImage(img, c[0], c[1], c[2], c[3], R.x, R.y, R.w, R.h);
+    // Étirement du haut : les 2 premières lignes de la source montent jusqu'au bord de la page
+    if (stretch && R.y > 0) ctx.drawImage(img, c[0], c[1], c[2], c[3] * 2 / 900, R.x, 0, R.w, R.y + 1);
+  }
+
+  function paint(F, R, stretch) {
+    blit(F.a, R, 1, stretch);
+    if (F.b && F.fr > 0.001) blit(F.b, R, F.fr, stretch);
+  }
+
+  function feather(R) {
+    const f = Math.max(40, 0.04 * R.w), r = R.x + R.w, bot = R.y + R.h;
+    ctx.globalAlpha = 1;
+    ctx.fillStyle = BG;
+    if (R.x > 0) ctx.fillRect(0, 0, R.x + 0.5, H);
+    if (r < W) ctx.fillRect(r - 0.5, 0, W - r + 0.5, H);
+    if (bot < H) ctx.fillRect(0, bot - 0.5, W, H - bot + 0.5);
+    let g;
+    if (R.x + f > 0) {
+      g = ctx.createLinearGradient(R.x, 0, R.x + f, 0);
+      g.addColorStop(0, BG); g.addColorStop(1, BG0);
+      ctx.fillStyle = g; ctx.fillRect(R.x, 0, f, Math.min(bot, H));
+    }
+    if (r - f < W) {
+      g = ctx.createLinearGradient(r, 0, r - f, 0);
+      g.addColorStop(0, BG); g.addColorStop(1, BG0);
+      ctx.fillStyle = g; ctx.fillRect(r - f, 0, f, Math.min(bot, H));
+    }
+    if (bot - f < H) {
+      g = ctx.createLinearGradient(0, bot, 0, bot - f);
+      g.addColorStop(0, BG); g.addColorStop(1, BG0);
+      ctx.fillStyle = g; ctx.fillRect(R.x, bot - f, R.w, f);
+    }
+  }
+
+  // Intro : le clip A se joue au temps, puis tient sa dernière image
+  let introStart = null, introDone = false;
+  const introT = now => (RM ? 4.24 : introStart === null ? 0 : Math.min((now - introStart) / 1000, 4.24));
+
+  function draw(s, intro, it) {
+    dirty = false;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.globalAlpha = 1;
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'high';
+
+    let key, t;
+    if (intro) { key = 'a'; t = it; } else ({ key, t } = timeline(s));
+    const R = frameRect(intro ? 0 : eio(seg(s, 0.02, 0.14)));
+    const land = intro ? 0 : eio(seg(s, 0.75, 0.85));
+
+    let F;
+    if (intro && introStart === null) F = stillOk() ? { a: still, b: null, fr: 0 } : null;
+    else F = frames(key, t);
+
+    // Fondu de raccord : la dernière image du clip précédent s'efface sur 0,5 s
+    let seam = null, sa = 0;
+    if (!intro && t < 0.5 && PREV[key]) {
+      seam = get(PREV[key], LAST);
+      if (!seam) load(PREV[key], LAST);
+      sa = 1 - ss(t / 0.5);
+    }
+
+    if (land <= 0) {
+      ctx.fillStyle = BG;
+      ctx.fillRect(0, 0, W, H);
+      if (F) paint(F, R, true);
+      if (seam && sa > 0.001) blit(seam, R, sa, true);
+      feather(R);
+      ctx.globalAlpha = 1;
+      return;
+    }
+
+    // Atterrissage : le burger rétrécit et vole sur le socle TRUFFE
+    const fw = R.w, fh = R.h;
+    const bx = R.x + 0.493 * fw, by = R.y + 0.53 * fh;
+    const k = (0.151 * P.w) / (0.346 * fw);
+    const tx = P.x + 0.4155 * P.w;
+    const ty = P.y + 0.808 * P.h - (0.833 - 0.53) * fh * k;
+    const sc = lerp(1, k, land), cx = lerp(bx, tx, land), cy = lerp(by, ty, land);
+    const D = { x: cx - 0.493 * fw * sc, y: cy - 0.53 * fh * sc, w: fw * sc, h: fh * sc };
+
+    ctx.clearRect(0, 0, W, H);
+    if (F) paint(F, D, false);
+
+    // Découpe en ellipse douce (opaque jusqu'à 80 %, transparente à 100 %)
+    const m = clamp(land * 3), rs = lerp(3, 1, m);
+    const rx = 0.2 * D.w * rs, ry = 0.36 * D.h * rs;
+    ctx.globalAlpha = 1;
+    ctx.globalCompositeOperation = 'destination-in';
+    ctx.setTransform(dpr * rx, 0, 0, dpr * ry, dpr * cx, dpr * cy);
+    const g = ctx.createRadialGradient(0, 0, 0, 0, 0, 1);
+    g.addColorStop(0, '#000'); g.addColorStop(0.8, '#000'); g.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = g;
+    ctx.fillRect(-cx / rx, -cy / ry, W / rx, H / ry);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.globalCompositeOperation = 'source-over';
+  }
+
+  /* ================= Interface au fil du défilement ================= */
+  function put(el, o, y) {
+    el.style.opacity = o;
+    el.style.visibility = o <= 0.001 ? 'hidden' : 'visible';
+    if (y !== undefined) el.style.transform = `translate3d(0,${y}px,0)`;
+  }
+
+  let activeDash = 0;
+  function ui(s) {
+    uiDirty = false;
+    const U = mob ? 1 : u;
+
+    const o1 = 1 - ss(seg(s, 0.02, 0.085)), y1 = -seg(s, 0, 0.1) * 60 * U;
+    put(s1a, o1, y1);
+    put(s1b, o1, y1);
+
+    let o2 = ss(seg(s, 0.06, 0.12)) * (1 - ss(seg(s, 0.60, 0.72)));
+    let y2 = 26 * U * (1 - eo(seg(s, 0.06, 0.13))) - eio(seg(s, 0.60, 0.72)) * 0.28 * H;
+    put(s2t, o2, y2);
+
+    const out = 1 - ss(seg(s, 0.555, 0.585));
+    labs.forEach((l, i) => {
+      const p = seg(s, 0.36 + 0.012 * i, 0.40 + 0.012 * i);
+      put(l.el, ss(p) * out);
+      l.line.style.transform = `scaleX(${0.2 + 0.8 * eo(p)})`;
+    });
+
+    put(arrows, ss(seg(s, 0.10, 0.14)) * (1 - ss(seg(s, 0.58, 0.66))));
+
+    const a = s < 0.08 ? 0 : 1;
+    if (a !== activeDash) {
+      dashes[activeDash].classList.remove('on');
+      dashes[a].classList.add('on');
+      activeDash = a;
+    }
+    put(dash, 1 - ss(seg(s, 0.68, 0.76)));
+
+    const p3 = seg(s, 0.80, 0.88);
+    put(s3t, ss(p3), 30 * U * (1 - eo(p3)));
+
+    const half = (mob ? 9.5 : 17 * u) / 2;
+    tags.forEach((t, i) => {
+      const p = seg(s, 0.83 + 0.01 * i, 0.89 + 0.01 * i);
+      put(t, ss(p));
+      t.style.transform = `translate(-50%,${-half + 10 * (1 - eo(p))}px)`;
+    });
+
+    put(plate, ss(seg(s, 0.765, 0.845)));
+  }
+
+  /* ================= Défilement doux ================= */
+  let lenis = null;
+  function initLenis() {
+    if (lenis || RM || !window.Lenis) return;
+    lenis = new window.Lenis({
+      duration: 1.35,
+      easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      smoothWheel: true
+    });
+  }
+  window.__ebLenis = initLenis;
+
+  function go(target) {
+    const y = target * denom();
+    if (lenis) lenis.scrollTo(y, { duration: 1.2 });
+    else window.scrollTo({ top: y, behavior: RM ? 'auto' : 'smooth' });
+  }
+  $('next').addEventListener('click', () => go(0.40));
+  $('prev').addEventListener('click', () => go(0.30));
+
+  // Liens de démonstration : ils ne mènent nulle part
+  document.addEventListener('click', e => {
+    const link = e.target.closest && e.target.closest('a[href="/"]');
+    if (link) e.preventDefault();
+  });
+
+  /* ================= Boucle ================= */
+  let lastS = -1, lastIt = -1;
+  function tick(now) {
+    if (lenis) lenis.raf(now);
+    const s = progress();
+    if (s > 0) introDone = true;
+    const intro = !introDone;
+    const it = intro ? introT(now) : 0;
+    if (s !== lastS) { if (s > lastS) dir = 1; else if (s < lastS) dir = -1; }
+    if (dirty || s !== lastS || (intro && it !== lastIt)) draw(s, intro, it);
+    if (uiDirty || s !== lastS) ui(s);
+    lastS = s;
+    lastIt = it;
+    requestAnimationFrame(tick);
+  }
+
+  /* ================= Démarrage ================= */
+  window.scrollTo(0, 0);
+  layout();
+  addEventListener('resize', layout);
+  initLenis();
+  requestAnimationFrame(tick);
+
+  // Apparition du texte de la section 1, une fois les polices prêtes
+  const reveals = [...document.querySelectorAll('.reveal')];
+  let revealStarted = false;
+  const showAll = () => reveals.forEach(el => { el.style.opacity = 1; });
+  if (RM || !Element.prototype.animate) { revealStarted = true; showAll(); }
+  setTimeout(() => { revealStarted = true; showAll(); }, 2600); // filet de sécurité
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => {
+    layout();
+    if (revealStarted) return;
+    revealStarted = true;
+    reveals.forEach((el, i) => {
+      el.animate(
+        [{ opacity: 0, transform: 'translateY(16px)' }, { opacity: 1, transform: 'none' }],
+        { duration: 1000, delay: 150 + 80 * i, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'forwards' }
+      );
+    });
+  });
+
+  // Clip A d'abord (15 s au plus), puis l'intro démarre ; B et C se décodent ensuite
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  Promise.race([decode('a'), wait(15000)]).then(() => {
+    introStart = performance.now();
+    dirty = true;
+    decode('b');
+    decode('c');
+  });
+})();
+</script>
+</body>
+</html>
