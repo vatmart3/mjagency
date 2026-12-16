@@ -1031,6 +1031,11 @@ ${PIEDS_DE_PAGE}`;
 /* =========================================================
    GUIDES
    ========================================================= */
+/* Le blog : les articles du plus récent au plus ancien. */
+const MOIS = ['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
+const dateFr = d => { const [a, m, j] = d.split('-').map(Number); return `${j} ${MOIS[m - 1]} ${a}`; };
+const ARTICLES = [...GUIDES].sort((a, b) => b.date.localeCompare(a.date));
+
 function pageGuide(g) {
   const url = `${SITE}/guides/${g.slug}`;
   const svc = serviceParSlug[g.service];
@@ -1048,14 +1053,14 @@ function pageGuide(g) {
 
   return tete({
     url, titre: g.titreSeo, desc: g.desc,
-    ld: [ld, crumbLd([['Accueil', `${SITE}/`], ['Guides', `${SITE}/guides/`], [g.titre, url]])]
+    ld: [ld, crumbLd([['Accueil', `${SITE}/`], ['Blog', `${SITE}/guides/`], [g.titre, url]])]
   }) + `
 <main class="wrap">
 
   <section class="container" style="padding-top:clamp(130px,18vh,200px);padding-bottom:clamp(28px,4vw,44px)">
-${filAriane([['Accueil', '/'], ['Guides', '/guides'], [g.titre.length > 42 ? g.titre.slice(0, 40) + '…' : g.titre, null]])}
+${filAriane([['Accueil', '/'], ['Blog', '/guides'], [g.titre.length > 42 ? g.titre.slice(0, 40) + '…' : g.titre, null]])}
     <div class="legal-tete">
-      <span class="eyebrow reveal">Guide · ${g.lecture} de lecture</span>
+      <span class="eyebrow reveal"><time datetime="${g.date}">${dateFr(g.date)}</time> · ${g.lecture} de lecture</span>
       <h1 class="h2 reveal">${g.titre}</h1>
       <p class="article__chapo reveal" style="margin-top:var(--s2)">${g.resume}</p>
     </div>
@@ -1087,9 +1092,9 @@ ${ps.map(p => `        <p>${p}</p>`).join('\n')}
         <span class="guide__go">En savoir plus ↗</span>
       </a>` : ''}
       <a href="/guides/index.html" class="secteur">
-        <span class="secteur__n">Les autres guides</span>
+        <span class="secteur__n">Les autres articles</span>
         <span class="secteur__d">Tout ce qu’on explique avant qu’on nous le demande.</span>
-        <span class="guide__go">Voir les guides ↗</span>
+        <span class="guide__go">Voir le blog ↗</span>
       </a>
     </div>
   </section>
@@ -1104,15 +1109,15 @@ function pageGuidesIndex() {
   const url = `${SITE}/guides/`;
   return tete({
     url,
-    titre: "Guides — prix, SEO local, bien choisir | MJ Agency",
-    desc: "Nos guides pour les commerçants et artisans de l'Hérault : combien coûte un site, comment sortir dans le pack local Google, location ou achat d'un site.",
-    ld: [crumbLd([['Accueil', `${SITE}/`], ['Guides', url]])]
+    titre: "Blog : sites internet, SEO local et avis Google | MJ Agency",
+    desc: "Le blog de MJ Agency pour les commerçants et artisans de l'Hérault : prix d'un site, référencement local, avis Google, refonte, boutique en ligne, identité de marque.",
+    ld: [crumbLd([['Accueil', `${SITE}/`], ['Blog', url]])]
   }) + `
 <main class="wrap">
 
   <section class="container" style="padding-top:clamp(130px,18vh,200px);padding-bottom:clamp(28px,4vw,48px)">
     <div class="stack">
-      <span class="eyebrow reveal">Guides</span>
+      <span class="eyebrow reveal">Blog</span>
       <h1 class="display reveal">Ce qu’on explique<br>avant qu’on nous<br>le demande.</h1>
       <p class="lead reveal">Des réponses complètes aux questions qu’on nous pose en rendez-vous. Vous pouvez les lire sans nous appeler, c’est fait pour.</p>
     </div>
@@ -1120,11 +1125,11 @@ function pageGuidesIndex() {
 
   <section class="container" style="padding-bottom:var(--sec)">
     <div class="guides reveal">
-${GUIDES.map(g => `      <a href="/guides/${g.slug}.html" class="guide">
-        <span class="guide__meta">${g.lecture} de lecture</span>
+${ARTICLES.map(g => `      <a href="/guides/${g.slug}.html" class="guide">
+        <span class="guide__meta"><time datetime="${g.date}">${dateFr(g.date)}</time> · ${g.lecture} de lecture</span>
         <span class="guide__t">${g.titre}</span>
         <span class="guide__r">${g.resume}</span>
-        <span class="guide__go">Lire le guide ↗</span>
+        <span class="guide__go">Lire l’article ↗</span>
       </a>`).join('\n')}
     </div>
   </section>
@@ -2144,10 +2149,10 @@ function blocRessourcesAccueil() {
           <a href="/guides/${g.slug}" class="gx__a">
             <span class="gx__n" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span>
             <span class="gx__x">
-              <span class="gx__m">Guide · ${g.lecture} de lecture</span>
+              <span class="gx__m">${dateFr(g.date)} · ${g.lecture}</span>
               <span class="gx__t">${g.titre}</span>
               <span class="gx__d">${g.resume}</span>
-              <span class="gx__f">Lire le guide <span class="arw" aria-hidden="true">&#8594;</span></span>
+              <span class="gx__f">Lire l’article <span class="arw" aria-hidden="true">&#8594;</span></span>
             </span>
           </a>
         </li>`;
@@ -2158,10 +2163,10 @@ function blocRessourcesAccueil() {
         <span class="eyebrow">À lire avant de choisir</span>
         <h2 class="h2" id="ress-t">Ce qu’on aurait aimé<br>nous dire au début.</h2>
       </div>
-      <a href="/guides" class="btn">Tous les guides <span class="arw" aria-hidden="true">&#8594;</span></a>
+      <a href="/guides" class="btn">Tout le blog <span class="arw" aria-hidden="true">&#8594;</span></a>
     </div>
     <ul class="gx reveal" data-gx>
-${GUIDES.map(panneau).join('\n')}
+${ARTICLES.slice(0, 4).map(panneau).join('\n')}
     </ul>
   </section>`;
 }

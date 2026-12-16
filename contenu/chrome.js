@@ -204,6 +204,7 @@ function nav(actif = '') {
     ${lien('/services.html', 'Services', 'services')}
     ${lien('/work.html', 'Réalisations', 'work')}
     ${lien('/tarifs.html', 'Tarifs', 'tarifs')}
+    ${lien('/guides/index.html', 'Blog', 'guides')}
 
     <!-- « Le studio » : page retirée. « Contact » : il est dans le pied
          de page, et chaque écran porte déjà le bouton de devis. -->
@@ -258,7 +259,8 @@ function menuMobile() {
   <a href="/services.html" class="mobile-menu__l"><small>01</small>Services</a>
   <a href="/work.html" class="mobile-menu__l"><small>02</small>Réalisations</a>
   <a href="/tarifs.html" class="mobile-menu__l"><small>03</small>Tarifs</a>
-  <a href="/espace-client.html" class="mobile-menu__l"><small>04</small>Espace client</a>
+  <a href="/guides/index.html" class="mobile-menu__l"><small>04</small>Blog</a>
+  <a href="/espace-client.html" class="mobile-menu__l"><small>05</small>Espace client</a>
 
   <a href="tel:${TEL_URI}" class="mobile-menu__tel">${TEL_AFF}</a>
   <a href="/boutique.html" class="mobile-menu__a">Boutique</a>
@@ -358,7 +360,7 @@ ${col('Services', [
 ${col('Villes', n1.map(v => [`/${v.slug}.html`, v.villeCourt || v.ville]))}
 ${col('Secteurs', SECTEURS.map(s => [`/${s.slug}.html`, s.lienPied]))}
 ${col('Ressources', [
-    ['/guides/index.html', 'Guides'],
+    ['/guides/index.html', 'Blog'],
     ['/tarifs.html', 'Tarifs'],
     ['/boutique.html', 'Boutique'],
     ['/carte-cadeau.html', 'Carte cadeau'],

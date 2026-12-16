@@ -4,6 +4,11 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/blog",
+      "destination": "/guides",
+      "permanent": true
+    },
+    {
       "source": "/reservation",
       "destination": "/maison-nacre#reservation",
       "permanent": false

@@ -1,7 +1,7 @@
 /* =========================================================
    MJ AGENCY — Les guides
 
-   Quatre articles qui répondent à des questions que les gens tapent
+   Les articles du blog. Ils répondent à des questions que les gens tapent
    vraiment avant de choisir un prestataire.
 
    Règle tenue d'un bout à l'autre : on explique un modèle économique,
@@ -236,7 +236,293 @@ const GUIDES = [
          "Si vous voulez un regard extérieur, nous relisons gratuitement le site d'un artisan sur ces points et vous envoyons ce que nous changerions, sans engagement."
        ]]
     ]
+  },
+
+  {
+    slug: 'avis-google-en-obtenir-sans-tricher',
+    titre: "Avis Google : comment en obtenir plus, sans tricher",
+    titreSeo: "Obtenir des avis Google sans tricher : le guide | MJ Agency",
+    desc: "Comment obtenir plus d'avis Google quand on est commerçant ou artisan : le bon moment pour demander, le lien direct, les réponses, et ce qui est interdit.",
+    date: '2026-12-16',
+    resume: "Les avis pèsent dans le classement de votre fiche et dans la décision de celui qui la lit. La plupart des clients contents n'en laissent pas, simplement parce que personne ne le leur a demandé.",
+    lecture: '6 min',
+    service: 'fiche-google-business',
+    corps: [
+      ["Pourquoi les avis comptent autant",
+       [
+         "Google explique lui-même que le classement local repose sur trois critères : la pertinence, la distance et la notoriété. Les avis font partie de la notoriété. Leur nombre, leur note et leur régularité comptent.",
+         "Ils comptent aussi pour la personne qui compare deux fiches. Entre deux artisans à la même distance, celui qui a des avis récents et détaillés inspire davantage confiance que celui dont le dernier avis date de trois ans.",
+         "Un avis n'a pas besoin d'être long pour être utile. Mais un avis qui cite la prestation et la ville, « pose de carrelage à Frontignan », aide à la fois le lecteur et la pertinence de votre fiche."
+       ]],
+      ["Demander au bon moment",
+       [
+         "Le meilleur moment, c'est quand le client vient de vous dire qu'il est content. À la remise des clés, à la fin d'une coupe, quand il vous remercie au téléphone. Une heure plus tard, il est déjà passé à autre chose.",
+         "Demandez à tous les clients, pas seulement à ceux dont vous êtes sûr. C'est la règle de Google, et c'est aussi ce qui rend vos avis crédibles : une fiche où tout est parfait se lit avec méfiance.",
+         "Dites simplement pourquoi vous demandez. « Ça nous aide beaucoup à être trouvés par d'autres clients du coin » suffit. Les gens aident volontiers un commerce qu'ils apprécient, à condition que ce soit facile."
+       ]],
+      ["Rendre la chose facile : le lien direct",
+       [
+         "Dans votre fiche Google Business, l'option « Demander des avis » donne un lien court qui ouvre directement la fenêtre de notation. C'est ce lien qu'il faut partager, pas l'adresse de la fiche, qui oblige le client à chercher le bouton.",
+         "Mettez-le partout où le client passe : dans le SMS ou l'e-mail qui suit la prestation, en bas de vos factures, sur un QR code au comptoir, sur votre site. Un client qui doit chercher abandonne.",
+         "Une carte ou un présentoir avec un QR code posé près de la caisse fonctionne bien dans un commerce. Le client scanne pendant qu'il attend sa monnaie, sans avoir à retenir quoi que ce soit."
+       ]],
+      ["Répondre à tous les avis, y compris les mauvais",
+       [
+         "Répondre montre que la fiche est tenue et que quelqu'un lit. Un merci personnalisé suffit pour un bon avis, en reprenant un détail de ce que le client a écrit.",
+         "Un avis négatif se traite à froid, en une réponse courte, polie et factuelle. Reconnaissez ce qui est fondé, expliquez ce qui ne l'est pas, proposez d'en parler directement. La réponse s'adresse moins à l'auteur de l'avis qu'aux futurs clients qui la liront.",
+         "Si un avis est faux, injurieux ou ne concerne pas votre établissement, vous pouvez le signaler à Google depuis la fiche. Ne répondez jamais sous le coup de la colère : la réponse reste en ligne."
+       ]],
+      ["Ce qui est interdit, et pourquoi c'est risqué",
+       [
+         "Offrir une remise, un cadeau ou une participation à un tirage au sort en échange d'un avis est interdit par les règles de Google. Demander les avis uniquement aux clients satisfaits, en filtrant les autres, l'est aussi.",
+         "Acheter des avis, en écrire soi-même ou en faire écrire par des proches est à la fois contraire aux règles de Google et à la loi française. Publier de faux avis est une pratique commerciale trompeuse au sens du code de la consommation, passible de sanctions pénales.",
+         "Google supprime régulièrement les avis qu'il juge suspects, et peut suspendre une fiche. Le jeu n'en vaut pas la chandelle : dix vrais avis valent mieux que cinquante faux qui disparaissent du jour au lendemain."
+       ]],
+      ["Faire vivre les avis sur votre site",
+       [
+         "Vos avis Google peuvent aussi apparaître sur votre site, à condition de les reproduire tels quels, sans les corriger ni les trier, et d'indiquer d'où ils viennent. Un lien vers la fiche permet au visiteur de vérifier.",
+         "Ajoutez sous ces avis un bouton qui mène directement à la fenêtre de notation. Un client qui revient sur votre site après une prestation a là une occasion toute trouvée de laisser le sien.",
+         "C'est ce que nous faisons pour nos propres avis, sur notre page Réalisations, et c'est ce que nous mettons en place sur les sites de nos clients."
+       ]]
+    ]
+  },
+
+  {
+    slug: 'referencement-local-apparaitre-sur-google-a-sete',
+    titre: "Référencement local : apparaître sur Google à Sète et dans l'Hérault",
+    titreSeo: "Référencement local à Sète et dans l'Hérault | MJ Agency",
+    desc: "Comment un commerce ou un artisan de Sète et de l'Hérault peut apparaître quand on tape son métier et sa ville sur Google : site, fiche Google, citations, avis.",
+    date: '2026-12-16',
+    resume: "Quelqu'un tape « votre métier + votre ville ». Ce qu'il voit en premier, c'est la carte et trois fiches, puis les sites. Le référencement local, c'est le travail qui vous fait apparaître à ces deux endroits.",
+    lecture: '7 min',
+    service: 'referencement-local',
+    corps: [
+      ["Deux classements, pas un seul",
+       [
+         "Une recherche locale affiche deux types de résultats. En haut, la carte et ses trois établissements, qu'on appelle le pack local. En dessous, les résultats classiques, qui sont des pages de sites.",
+         "Les deux se travaillent différemment. Le pack local dépend surtout de votre fiche Google Business. Les résultats classiques dépendent surtout de votre site. Les deux se renforcent : une fiche qui renvoie vers un bon site, et un site qui confirme les informations de la fiche.",
+         "Viser les deux à la fois, c'est occuper deux places sur la même page pour la même recherche."
+       ]],
+      ["Une page par service et par lieu qui compte",
+       [
+         "Google classe des pages, pas des entreprises. Si votre site n'a qu'une page d'accueil qui liste tout, aucune page ne répond précisément à « électricien Sète » ou à « fleuriste Frontignan ».",
+         "Créez une page par prestation importante, et, si vous travaillez vraiment dans plusieurs communes, une page par commune. Chacune doit avoir un vrai contenu propre : ce que vous y faites, des exemples, les quartiers desservis, les délais.",
+         "Des pages copiées où seul le nom de la ville change ne servent à rien, et peuvent nuire. Mieux vaut trois pages utiles que trente pages identiques."
+       ]],
+      ["Les bases techniques qui ne se voient pas",
+       [
+         "Chaque page doit avoir un titre et une description qui disent ce qu'elle contient et où. C'est ce qui s'affiche dans les résultats de recherche, et c'est souvent ce qui décide du clic.",
+         "Le site doit être rapide sur téléphone. Google mesure trois indicateurs, les Core Web Vitals : le temps d'affichage du contenu principal, qui doit rester sous 2,5 secondes, la réactivité aux interactions, et la stabilité de la page pendant le chargement.",
+         "Enfin, des données structurées décrivent votre activité à Google dans un format qu'il lit directement : nom, adresse, horaires, téléphone, zone desservie. Elles ne garantissent rien, mais elles évitent les erreurs d'interprétation."
+       ]],
+      ["Les mêmes informations partout",
+       [
+         "Votre nom, votre adresse et votre téléphone doivent être écrits exactement de la même façon sur votre site, votre fiche Google, vos réseaux sociaux et les annuaires où vous figurez. C'est ce qu'on appelle la cohérence NAP, pour Name, Address, Phone.",
+         "Une ancienne adresse sur un annuaire, un numéro différent sur Facebook, un nom écrit de deux façons : chaque incohérence sème le doute, chez Google comme chez le client.",
+         "Faites la liste des endroits où votre entreprise apparaît, et corrigez-les un par un. C'est fastidieux, mais c'est à faire une fois."
+       ]],
+      ["Les liens qui viennent d'ailleurs",
+       [
+         "Un lien vers votre site depuis un autre site est un vote de confiance. Pour une entreprise locale, les liens les plus utiles sont locaux et pertinents : l'annuaire de votre fédération professionnelle, un fournisseur, une association que vous soutenez, un article de presse locale, le site d'un partenaire avec qui vous travaillez réellement.",
+         "Inscrivez-vous dans les annuaires sérieux : Pages Jaunes, l'annuaire de votre chambre de métiers ou de commerce si vous y êtes inscrit, les plateformes de votre secteur. Évitez les annuaires de liens créés uniquement pour le référencement.",
+         "N'achetez pas de liens. C'est contraire aux règles de Google, et un lien acheté sur un site sans rapport avec votre activité n'apporte rien de durable."
+       ]],
+      ["Un travail qui se suit dans le temps",
+       [
+         "Le référencement local ne se fait pas en une fois. Les avis arrivent au fil des mois, les publications de la fiche doivent rester récentes, les pages s'enrichissent, les concurrents bougent aussi.",
+         "Google Search Console, gratuit, montre pour quelles recherches votre site apparaît et combien de fois on clique. Les statistiques de votre fiche Google montrent les appels, les itinéraires et les visites. Ce sont les deux tableaux de bord à regarder.",
+         "Nous proposons ce suivi à partir de 190 € par mois. Nous ne garantissons aucune position : personne ne peut honnêtement le faire. Nous garantissons le travail, et nous montrons les chiffres chaque mois."
+       ]]
+    ]
+  },
+
+  {
+    slug: 'refaire-son-site-internet-les-signes',
+    titre: "Refaire son site internet : 7 signes qu'il est temps",
+    titreSeo: "Refonte de site internet : 7 signes qu'il est temps | MJ Agency",
+    desc: "Votre site a quelques années ? Sept signes concrets qu'une refonte s'impose, et comment la mener sans perdre le référencement acquis.",
+    date: '2026-12-16',
+    resume: "Un site vieillit sans prévenir. Il ne tombe pas en panne : il convainc un peu moins chaque année. Voici comment savoir s'il est temps de le refaire, et comment le faire sans tout perdre.",
+    lecture: '6 min',
+    service: 'refonte-site-internet',
+    corps: [
+      ["1. Il est pénible à lire sur un téléphone",
+       [
+         "Texte minuscule, boutons trop petits, page qui dépasse de l'écran : si vous devez zoomer pour lire votre propre site, vos clients aussi. Et la plupart d'entre eux le consultent sur téléphone.",
+         "Google indexe d'abord la version mobile des sites. Un site pensé pour l'ordinateur et simplement rétréci part avec un handicap."
+       ]],
+      ["2. Il est lent",
+       [
+         "Ouvrez-le sur votre téléphone, en 4G, hors de chez vous. S'il faut plusieurs secondes avant de voir quelque chose, une partie des visiteurs est déjà repartie.",
+         "Les causes sont souvent les mêmes : photos trop lourdes, extensions accumulées au fil des ans, thème générique qui charge des fonctions dont vous ne vous servez pas."
+       ]],
+      ["3. Vous n'osez plus le montrer",
+       [
+         "Quand vous donnez votre carte en précisant « le site n'est pas à jour », le site travaille contre vous. Les tarifs ont changé, l'équipe aussi, les photos montrent un local que vous avez quitté.",
+         "Un site qui dit des choses fausses fait plus de tort qu'un site absent."
+       ]],
+      ["4. Vous ne pouvez pas le modifier",
+       [
+         "Le prestataire ne répond plus, vous n'avez pas les accès, chaque changement de texte est facturé ou prend des semaines. C'est un signe que le site ne vous appartient pas vraiment.",
+         "Avant une refonte, récupérez au minimum l'accès à votre nom de domaine. C'est la seule chose qu'il est vraiment difficile de remplacer."
+       ]],
+      ["5. Il ne vous apporte aucune demande",
+       [
+         "Si personne ne vous a jamais dit « je vous ai trouvé sur votre site », la question se pose. Regardez combien de visites il reçoit et combien de demandes il génère.",
+         "Souvent, le problème n'est pas le design mais la structure : pas de page par service, pas de ville mentionnée, un numéro difficile à trouver, aucun appel à l'action."
+       ]],
+      ["6. Il n'est pas sécurisé",
+       [
+         "Si votre navigateur affiche « Non sécurisé » à côté de l'adresse, le site n'a pas de certificat HTTPS. Les visiteurs le voient, et certains navigateurs les avertissent avant même d'afficher la page.",
+         "Un site dont le système de gestion et les extensions ne sont plus mis à jour est aussi une porte ouverte. Ce n'est pas une question d'esthétique, c'est une question de risque."
+       ]],
+      ["7. Il ne ressemble plus à votre entreprise",
+       [
+         "Votre activité a évolué, vous avez changé de logo, de positionnement, de clientèle. Le site raconte encore l'entreprise d'il y a cinq ans.",
+         "C'est souvent le bon moment pour revoir l'identité visuelle en même temps, afin que l'enseigne, le site et les documents se ressemblent à nouveau."
+       ]],
+      ["Refaire sans perdre le référencement",
+       [
+         "Un site ancien a parfois gagné des positions sur Google. Une refonte mal préparée peut les faire perdre du jour au lendemain. La règle : chaque ancienne adresse de page doit renvoyer vers la nouvelle page équivalente, par une redirection permanente.",
+         "On commence donc par l'inventaire de l'existant : les pages qui reçoivent des visites, celles qui sont bien classées, les liens qui pointent vers le site. Puis on garde les contenus qui fonctionnent, on améliore les autres, et on vérifie après la mise en ligne que rien ne s'est perdu.",
+         "C'est la méthode que nous suivons pour chaque refonte. Le prix est annoncé avant de commencer, après avoir regardé le site actuel."
+       ]]
+    ]
+  },
+
+  {
+    slug: 'nom-de-domaine-et-adresse-e-mail-professionnelle',
+    titre: "Nom de domaine et e-mail professionnel : ce qu'il faut savoir",
+    titreSeo: "Nom de domaine et e-mail pro : le guide simple | MJ Agency",
+    desc: "Choisir son nom de domaine, à qui il doit appartenir, .fr ou .com, et comment avoir une adresse e-mail professionnelle qui n'arrive pas dans les spams.",
+    date: '2026-12-16',
+    resume: "Le nom de domaine est la seule partie de votre présence en ligne qu'il est vraiment difficile de remplacer. Il mérite cinq minutes d'attention, et surtout d'être à votre nom.",
+    lecture: '5 min',
+    service: 'creation-site-vitrine',
+    corps: [
+      ["Le domaine doit être à votre nom",
+       [
+         "C'est la règle la plus importante de ce guide. Le titulaire du nom de domaine, celui qui figure dans l'enregistrement, doit être votre entreprise, pas votre prestataire.",
+         "Si le domaine est au nom du prestataire, vous ne pouvez pas partir avec. Changer de nom de domaine, c'est perdre l'adresse que vos clients connaissent, les liens qui pointent vers vous et une partie du référencement acquis.",
+         "Demandez à votre prestataire actuel le nom du titulaire et l'accès au compte du registraire. Si vous ne les obtenez pas, c'est un signal d'alerte."
+       ]],
+      ["Choisir le nom",
+       [
+         "Court, facile à dicter au téléphone, sans ambiguïté d'orthographe. Évitez les tirets multiples et les chiffres qu'on ne sait pas s'il faut écrire en lettres.",
+         "Le nom de votre entreprise est presque toujours le meilleur choix. Un nom composé de mots-clés, du type « plombier-sete-pas-cher », n'apporte pas d'avantage de référencement notable et fait moins sérieux.",
+         "Réservez aussi les variantes évidentes si elles sont disponibles, pour éviter qu'un tiers les prenne."
+       ]],
+      [".fr, .com ou .eu ?",
+       [
+         "Pour une entreprise qui travaille en France, le .fr est un choix naturel et rassurant. Il est géré par l'Afnic et réservé aux personnes et entreprises établies dans l'Union européenne ou dans certains pays voisins.",
+         "Le .com reste universel. Le .eu convient aux entreprises tournées vers l'Europe. Aucune de ces extensions n'est favorisée par Google pour une recherche locale : c'est le contenu et la fiche Google qui comptent.",
+         "Le coût annuel d'un nom de domaine se compte en euros ou en dizaines d'euros. Méfiez-vous des offres où il est « offert » mais enregistré au nom du vendeur."
+       ]],
+      ["Une adresse e-mail professionnelle",
+       [
+         "Une adresse du type contact@votre-entreprise.fr inspire davantage confiance qu'une adresse de messagerie gratuite. Elle survit aussi aux changements de personne : quand un salarié part, l'adresse reste.",
+         "Elle se crée chez un service de messagerie que vous reliez à votre domaine. Gardez les accès vous-même, comme pour le domaine.",
+         "Prévoyez au moins une adresse générale, contact ou bonjour, et éventuellement une adresse par personne."
+       ]],
+      ["Pour ne pas finir dans les spams",
+       [
+         "Trois réglages techniques, invisibles mais indispensables, prouvent aux messageries que vos e-mails viennent bien de vous : SPF, DKIM et DMARC. Sans eux, vos devis et vos factures risquent d'arriver dans les courriers indésirables, voire pas du tout.",
+         "Les grandes messageries exigent désormais ces réglages pour les expéditeurs qui envoient beaucoup de messages, et les prennent en compte pour tous les autres.",
+         "Ce sont quelques lignes à ajouter dans la configuration du domaine. Elles se posent une fois, et nous les mettons en place pour chaque site que nous livrons."
+       ]]
+    ]
+  },
+
+  {
+    slug: 'vendre-en-ligne-quand-on-est-commercant',
+    titre: "Vendre en ligne quand on est commerçant : par où commencer",
+    titreSeo: "Vendre en ligne pour un commerçant : par où commencer | MJ Agency",
+    desc: "Boutique en ligne, retrait en magasin, livraison locale : comment un commerce de proximité de l'Hérault peut vendre en ligne sans s'y épuiser.",
+    date: '2026-12-16',
+    resume: "Vendre en ligne n'oblige pas à expédier dans toute la France. Pour un commerce de proximité, le plus rentable est souvent de commencer petit : quelques produits, le retrait en boutique, et une gestion qui tient en dix minutes par jour.",
+    lecture: '6 min',
+    service: 'creation-boutique-en-ligne',
+    corps: [
+      ["Commencer par la question du temps",
+       [
+         "Une boutique en ligne demande du travail chaque jour : mettre à jour le stock, préparer les commandes, répondre aux questions, gérer les retours. Avant de parler de design, demandez-vous combien de temps vous pouvez y consacrer.",
+         "Si la réponse est « peu », ce n'est pas un problème. Il suffit de dimensionner la boutique en conséquence."
+       ]],
+      ["Quelques produits plutôt que tout le magasin",
+       [
+         "Mettre en ligne tout son catalogue est rarement la bonne idée pour démarrer. Choisissez les produits qui se vendent bien, qui se photographient bien et dont le stock est simple à suivre.",
+         "Une bonne fiche produit vaut mieux que dix fiches bâclées : de vraies photos, une description précise, les dimensions ou la composition, le prix, la disponibilité.",
+         "Les cartes cadeaux, les coffrets et les produits de saison sont souvent un excellent point de départ."
+       ]],
+      ["Le retrait en boutique d'abord",
+       [
+         "Le retrait en magasin évite l'emballage, le transport et les colis perdus. Le client réserve et paie en ligne, et passe chercher sa commande. Il en profite parfois pour acheter autre chose sur place.",
+         "La livraison locale, dans votre ville et les communes voisines, est une étape suivante naturelle. L'expédition nationale vient en dernier, quand le reste fonctionne."
+       ]],
+      ["Ce que la loi impose",
+       [
+         "Une boutique en ligne doit afficher des mentions légales, des conditions générales de vente et une politique de confidentialité. Les prix doivent être indiqués toutes taxes comprises, avec les frais de livraison avant la validation de la commande.",
+         "Pour la vente à distance à des particuliers, le client dispose en principe d'un délai de rétractation de quatorze jours, avec des exceptions prévues par la loi, par exemple pour les produits périssables ou personnalisés.",
+         "Vous devez aussi indiquer un médiateur de la consommation auquel le client peut s'adresser en cas de litige. Ce sont des obligations simples, mais il ne faut pas les oublier."
+       ]],
+      ["Une boutique à vous, ou une place de marché",
+       [
+         "Les places de marché apportent du trafic, mais prennent une commission sur chaque vente et gardent la relation avec le client. Votre propre boutique vous laisse vos marges et vos clients, mais c'est à vous de la faire connaître.",
+         "Les deux ne s'excluent pas. Beaucoup de commerces combinent leur propre boutique, mise en avant auprès de leur clientèle existante, et une présence sur une place de marché pour toucher de nouveaux acheteurs."
+       ]],
+      ["Faire venir les premiers clients",
+       [
+         "Vos premiers acheteurs en ligne sont souvent vos clients en boutique. Parlez-en au comptoir, affichez un QR code, ajoutez le lien sur votre fiche Google et vos réseaux.",
+         "Chaque fiche produit peut aussi être trouvée sur Google si elle est bien rédigée. C'est un trafic lent à venir, mais durable.",
+         "Nous créons des boutiques en ligne à partir de 2 990 €, sans commission sur vos ventes. La boutique vous appartient."
+       ]]
+    ]
+  },
+
+  {
+    slug: 'identite-de-marque-plus-qu-un-logo',
+    titre: "Identité de marque : pourquoi un logo ne suffit pas",
+    titreSeo: "Identité de marque pour un commerce : au-delà du logo | MJ Agency",
+    desc: "Ce que contient une identité de marque, pourquoi la cohérence compte plus que le logo, et ce qu'il faut recevoir à la fin pour s'en servir partout.",
+    date: '2026-12-16',
+    resume: "Un logo seul ne fait pas qu'on vous reconnaisse. Ce qui le fait, c'est que tout se ressemble : l'enseigne, le site, la carte de visite, la page Instagram, le camion.",
+    lecture: '5 min',
+    service: 'identite-de-marque',
+    corps: [
+      ["Ce qu'on appelle une identité de marque",
+       [
+         "Une identité de marque, c'est l'ensemble des éléments visuels qui font qu'on vous reconnaît avant même de lire votre nom. Un logo, mais aussi deux ou trois couleurs, une ou deux polices de caractères, un style de photos, une façon de mettre en page.",
+         "Ces éléments sont réunis dans une charte graphique, un document court qui dit comment les utiliser. C'est lui qui permet à n'importe qui, un imprimeur, un graphiste, vous-même, de produire un document qui vous ressemble."
+       ]],
+      ["La cohérence avant l'originalité",
+       [
+         "Un logo très original utilisé de cinq façons différentes se reconnaît moins bien qu'un logo simple utilisé partout de la même manière. C'est la répétition qui crée la reconnaissance.",
+         "Regardez vos supports actuels côte à côte : enseigne, cartes de visite, site, réseaux sociaux, devis. S'ils semblent venir de cinq entreprises différentes, c'est là que se trouve le vrai problème."
+       ]],
+      ["Un logo qui marche en petit",
+       [
+         "Votre logo apparaîtra en très petit : icône d'onglet du navigateur, photo de profil ronde sur les réseaux, tampon sur un ticket. S'il devient illisible à cette taille, il faut une version simplifiée.",
+         "Il doit aussi fonctionner en une seule couleur, sur fond clair comme sur fond foncé, pour la gravure, la broderie ou le marquage d'un véhicule."
+       ]],
+      ["Ce que vous devez recevoir à la fin",
+       [
+         "Les fichiers sources, modifiables, et pas seulement une image. Le logo en vectoriel, au format SVG ou PDF, qui s'agrandit sans perte pour une enseigne. Des versions en PNG pour le web et les documents bureautiques.",
+         "Les déclinaisons : version horizontale, version carrée, icône seule, version monochrome. Les codes exacts des couleurs pour l'écran et pour l'impression. Le nom des polices et leur licence.",
+         "Et les droits : la cession des droits d'utilisation doit être écrite. Sans elle, le logo appartient juridiquement à celui qui l'a dessiné."
+       ]],
+      ["Protéger son nom",
+       [
+         "Avant de choisir un nom ou un logo, vérifiez qu'une marque identique ou proche n'est pas déjà déposée dans votre secteur. La base de l'INPI se consulte gratuitement en ligne.",
+         "Déposer sa marque à l'INPI la protège en France pour dix ans, renouvelables. Ce n'est pas obligatoire pour exercer, mais c'est la meilleure protection si quelqu'un utilise votre nom."
+       ]],
+      ["Comment nous travaillons",
+       [
+         "Nous commençons par vos clients, votre métier et ce qui vous distingue, avant de dessiner quoi que ce soit. Puis nous proposons des pistes, nous affinons celle que vous choisissez, et nous livrons tous les fichiers et la charte.",
+         "Une identité de marque commence à 290 €. Elle peut se faire seule ou en même temps que le site, pour que les deux se ressemblent dès le premier jour."
+       ]]
+    ]
   }
+
 ];
 
 module.exports = { GUIDES };
