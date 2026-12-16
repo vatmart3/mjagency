@@ -94,8 +94,8 @@ const REALISATIONS = [
     action: 'Voir le site'
   },
   /* Les démonstrations : des sites faits par l'agence pour des marques
-     ou des commerces fictifs. Nocturne et Asme sont en ligne sur ce
-     site (/nocturne, /asme). Maison Nacre et Mainframe ne le sont pas encore, donc
+     ou des commerces fictifs. Nocturne, Asme et Maison Ambre sont en
+     ligne sur ce site (/nocturne, /asme, /maison-ambre). Maison Nacre et Mainframe ne le sont pas encore, donc
      pas de lien : les remettre (action « Voir le site ») le jour où ils
      sont publiés. La capture de Maison Nacre masque l'encadré « 4,9/5
      sur Google » de la démo : une note inventée n'a rien à faire dans
@@ -122,6 +122,18 @@ const REALISATIONS = [
     image: '/assets/img/realisations/asme',
     alt: 'Page d’accueil d’Asme : « Pensé pour les curieux » au-dessus d’un champ e-mail, devant une vidéo d’une jeune femme à son ordinateur entourée d’anneaux de lumière et de fleurs jaunes',
     lien: '/asme',
+    action: 'Voir le site'
+  },
+  {
+    cle: 'ambre',
+    nom: 'Maison Ambre',
+    genre: 'Site restaurant',
+    detail: 'Table au feu de bois et bar à Sète, réservation en ligne',
+    statut: 'demo',
+    site: 'mjagency.eu/maison-ambre',
+    image: '/assets/img/realisations/ambre',
+    alt: 'Page d’accueil de Maison Ambre : « Maison Ambre » en grandes lettres, « au feu de bois, à Sète, sur les quais » entre les deux mots, devant une cuisine ouverte floutée par le mouvement',
+    lien: '/maison-ambre',
     action: 'Voir le site'
   },
   {
