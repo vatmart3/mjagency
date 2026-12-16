@@ -186,7 +186,7 @@ const REALISATIONS = [
   },
   {
     cle: 'mainframe',
-    nom: 'Mainframe',
+    nom: 'MJ Agency',
     genre: 'Landing page vidéo',
     detail: 'Une vidéo qui suit la souris, en page d’accueil d’agence',
     statut: 'demo',
