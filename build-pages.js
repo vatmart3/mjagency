@@ -2105,7 +2105,7 @@ function blocPortfolio() {
             <p class="pfs__g">${r.genre}</p>
             <h2 class="pfs__t" id="pfs-${r.cle}">${r.nom}</h2>
             <p class="pfs__d">${r.detail}</p>
-            ${r.statut === 'demo' ? '' : `<p class="pfs__s pfs__s--${r.statut}">${STATUTS[r.statut]}</p>`}
+            <p class="pfs__s pfs__s--${r.statut}">${STATUTS[r.statut]}</p>
             ${action}
           </div>
           <div class="pfs__v">
@@ -2122,7 +2122,7 @@ function blocPortfolio() {
     <div class="container pfs__h">
       <span class="eyebrow reveal">Réalisations</span>
       <h1 class="display reveal" id="pfs-t">Nos réalisations.</h1>
-      <p class="lead reveal">Les projets livrés à des clients, et les nôtres. Cliquez sur un projet pour ouvrir le site.</p>
+      <p class="lead reveal">Les projets livrés à des clients, et les nôtres. Chacun est signalé comme tel.</p>
     </div>
 
     <ol class="container pfs__l" data-pfs>
