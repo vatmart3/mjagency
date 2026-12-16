@@ -4,6 +4,11 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/reservation",
+      "destination": "/maison-nacre#reservation",
+      "permanent": false
+    },
+    {
       "source": "/offre-noel",
       "destination": "/tarifs",
       "permanent": true

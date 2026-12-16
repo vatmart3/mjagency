@@ -96,12 +96,10 @@ const REALISATIONS = [
   /* Les démonstrations : des sites faits par l'agence pour des marques
      ou des commerces fictifs. Nocturne, Asme, Aurai, Maison Ambre,
      Mainframe et Wildline sont en ligne sur ce site (/nocturne, /asme,
-     /aurai, /maison-ambre, /mainframe, /wildline). Maison Nacre ne l'est
-     pas encore, donc pas de lien : le remettre (action « Voir le site »)
-     le jour où elle est publiée.
-     La capture de Maison Nacre masque l’encadré « 4,9/5
-     sur Google » de la démo : une note inventée n'a rien à faire dans
-     notre portfolio. */
+     /aurai, /maison-ambre, /mainframe, /wildline). Maison Nacre l'est
+     aussi (/maison-nacre) : la note « 4,9/5 sur Google » et les avis
+     d'exemple de la démo en ont été retirés, une note inventée n'a rien
+     à faire sur notre site. */
   {
     cle: 'nocturne',
     nom: 'Nocturne',
@@ -180,9 +178,11 @@ const REALISATIONS = [
     genre: 'Site premium',
     detail: 'Prothésiste ongulaire, nuancier de teintes en 3D',
     statut: 'demo',
+    site: 'mjagency.eu/maison-nacre',
     image: '/assets/img/realisations/nacre',
     alt: 'Page d’accueil de Maison Nacre : « Des mains qu’on remarque. » et un éventail de 22 teintes de vernis en 3D',
-    lien: null
+    lien: '/maison-nacre',
+    action: 'Voir le site'
   },
   {
     cle: 'mainframe',
