@@ -19,6 +19,7 @@ import {
   LinearMipmapLinearFilter, Color, Vector3,
 } from 'three';
 import { emplacementsHero } from './composition.js';
+import { chemin } from './donnees.js';
 
 const FOV = 40;
 const TAN = Math.tan((FOV / 2) * Math.PI / 180);
@@ -397,7 +398,7 @@ export async function creerScene({ canvas, photos, base, graduations }) {
   }
 
   /* ----- Chargement progressif ----- */
-  const url = (p, n) => `${base}photos/${p.id}-${n === 0 ? '1080' : 'f' + n}.webp`;
+  const url = (p, n) => chemin(`photos/${p.id}-${n === 0 ? '1080' : 'f' + n}.webp`);
   let enCours = 0;
   const file = [];
   function demander(it, n) {

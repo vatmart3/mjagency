@@ -5,7 +5,8 @@
   "scripts": {
     "photos": "node scripts/photos.mjs",
     "build": "node scripts/build.mjs",
-    "all": "node scripts/photos.mjs && node scripts/build.mjs"
+    "all": "node scripts/photos.mjs && node scripts/build.mjs",
+    "apercu": "node scripts/apercu.mjs"
   },
   "devDependencies": {
     "@fontsource-variable/archivo": "^5.3.1",
