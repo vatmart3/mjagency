@@ -52,11 +52,13 @@ const RACINE = __dirname;
                    les siennes.
    nocturne/     — démo autonome (slider produit d'une marque fictive),
                    même raison.
+   asme/         — démo autonome (accueil vidéo d'une marque fictive),
+                   même raison. hero/ est sa source (Vite + React).
 
    La liste vient de git plutôt que du disque : ce qui n'est pas suivi
    n'est pas déployé, et n'a donc pas à être vérifié. */
 const IGNORE = new Set(['onepage.html']);
-const DOSSIERS_HORS = ['apercu/', 'au-bon-pain/', 'nocturne/'];
+const DOSSIERS_HORS = ['apercu/', 'au-bon-pain/', 'nocturne/', 'asme/', 'hero/'];
 
 const fichiers = require('child_process')
   .execFileSync('git', ['ls-files', '*.html'], { cwd: RACINE, encoding: 'utf8' })

@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "build:site": "tsc -b && VITE_VIDEO_SRC=/asme/hero.mp4 vite build --base=/asme/ --outDir ../asme --emptyOutDir && cp media/hero.mp4 ../asme/hero.mp4"
   },
   "dependencies": {
     "lucide-react": "^0.460.0",
