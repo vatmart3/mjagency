@@ -99,7 +99,8 @@ const REALISATIONS = [
      /aurai, /maison-ambre, /mainframe, /wildline). Maison Nacre l'est
      aussi (/maison-nacre) : la note « 4,9/5 sur Google » et les avis
      d'exemple de la démo en ont été retirés, une note inventée n'a rien
-     à faire sur notre site. */
+     à faire sur notre site.
+     Halden Peaks est servie depuis /halden-peaks. */
   {
     cle: 'nocturne',
     nom: 'Nocturne',
@@ -182,6 +183,18 @@ const REALISATIONS = [
     image: '/assets/img/realisations/nacre',
     alt: 'Page d’accueil de Maison Nacre : « Des mains qu’on remarque. » et un éventail de 22 teintes de vernis en 3D',
     lien: '/maison-nacre',
+    action: 'Voir le site'
+  },
+  {
+    cle: 'halden',
+    nom: 'Halden Peaks',
+    genre: 'Site immersif',
+    detail: 'Résidence alpine fictive, une montée en ascenseur au fil du défilement',
+    statut: 'demo',
+    site: 'mjagency.eu/halden-peaks',
+    image: '/assets/img/realisations/halden',
+    alt: 'Page d’accueil de Halden Peaks : « Au-dessus des pins. » au-dessus d’une tour de verre et de bois éclairée au crépuscule, entre des sapins enneigés',
+    lien: '/halden-peaks',
     action: 'Voir le site'
   },
   {
