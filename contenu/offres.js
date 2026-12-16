@@ -127,7 +127,7 @@ const OPTIONS = [
     desc: "Posée près de la caisse. Le client approche son téléphone, l'avis s'ouvre. C'est ce qui transforme une bonne journée en avis écrit." },
   { cle: 'fidelite', nom: 'Carte de fidélité digitale', prix: null, unite: '/mois',
     desc: "Sans application à installer. Le client scanne un QR code ou approche son téléphone, ses points sont comptés." },
-  { cle: 'identite', nom: 'Identité de marque', prix: 790, prixTexte: 'à partir de 790 €',
+  { cle: 'identite', nom: 'Identité de marque', prix: 290, prixTexte: 'à partir de 290 €',
     desc: "Logo, palette, typographies, et les règles pour que tout reste cohérent d'un support à l'autre." },
   { cle: 'page-sup', nom: 'Page supplémentaire', prix: 180, prixTexte: 'à partir de 180 €',
     desc: "Une prestation de plus, une commune de plus. Rédigée, pas dupliquée." },

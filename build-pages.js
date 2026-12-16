@@ -15,7 +15,7 @@ const G = require('./build-locales.js');
    d'avis réellement montrés — il l'avait déjà fait une fois. */
 const { LIEN_AVIS_GOOGLE, AVIS, MOYENNE, MOYENNE_FR, NOTE_AFFICHABLE, LIBELLE_COMPTE, etoiles } = require('./contenu/avis.js');
 const { REALISATIONS, STATUTS } = require('./contenu/realisations.js');
-const { MJFORM } = require('./contenu/chrome');
+const { MJFORM, ESPACE_MJFORM } = require('./contenu/chrome');
 const { ICONES } = require('./contenu/icones');
 const { ASSISTANT } = require('./contenu/assistant');
 
@@ -76,6 +76,37 @@ const PHOTOS_SERVICES = {
     txt: "C'est ce qui fait qu'on vous reconnaît sur une enseigne, sur une étiquette et sur un écran, sans avoir à lire le nom."
   }
 };
+
+/* =========================================================
+   LES SIX PHOTOS DE SERVICE (fond au survol de /services, hero des
+   six pages). Voir images/services/SOURCES.md. Deux tailles en WebP
+   (qualité 75) : la grande (fichier « -1920 », 1920 px de large au plus,
+   moins si la photo d'origine est plus petite ; l = ses vraies
+   dimensions) et 800 px pour le mobile (m).
+   ========================================================= */
+const PHOTOS_SVC = {
+  'creation-site-vitrine':      { img: 'site-vitrine',          alt: 'Vitrine d’une boutique de bijoux et de décoration, décorée pour Noël', l: [1500, 2000], m: [800, 1066] },
+  'creation-boutique-en-ligne': { img: 'boutique-en-ligne',     alt: 'Petit chariot de courses, souris et téléphone affichant « Shop now »', l: [1333, 2000], m: [800, 1200] },
+  'refonte-site-internet':      { img: 'refonte-site',          alt: 'Ordinateur portable ouvert sur un site internet, dans un intérieur chaleureux', l: [1126, 2000], m: [800, 1420] },
+  'identite-de-marque':         { img: 'identite-de-marque',    alt: 'Gobelets à café aux couleurs d’une marque, empilés sur un comptoir', l: [1127, 2000], m: [800, 1420] },
+  'fiche-google-business':      { img: 'fiche-google-business', alt: 'Itinéraire vers un commerce local sur smartphone',    l: [1920, 2874], m: [800, 1198] },
+  'referencement-local':        { img: 'referencement-local',   alt: 'Recherche Google locale sur smartphone',              l: [1920, 1080], m: [800, 450] }
+};
+const photoSvc = (slug, taille) => `/images/services/${PHOTOS_SVC[slug].img}-${taille}.webp`;
+
+/* La transition /services → page service (View Transitions entre deux
+   documents). Elle n'existe que sur ces sept pages, et pour une seule
+   navigation : un clic sur un service dont la photo est affichée. Le
+   script, dans la tête (il doit écouter pagereveal avant le premier
+   affichage), annule toute autre transition entre ces pages — retour
+   arrière compris : le reste du site ne change pas.
+   Sans View Transitions (Firefox), main.js joue un rideau, et la page
+   d'arrivée fait seulement apparaître son contenu (classe vt-rideau). */
+const TETE_VT = `<style>@view-transition{navigation:auto}</style>
+<script>(function(){var h=document.documentElement,p=location.pathname.replace(/\\.html$/,'').replace(/\\/$/,'')||'/',vt='',ri='';try{vt=sessionStorage.getItem('mj-vt')||'';ri=sessionStorage.getItem('mj-rideau')||'';sessionStorage.removeItem('mj-vt');sessionStorage.removeItem('mj-rideau')}catch(e){}
+addEventListener('pageswap',function(e){if(!e.viewTransition)return;var ok=false;try{var d=sessionStorage.getItem('mj-vt');ok=!!d&&!!e.activation&&new URL(e.activation.entry.url).pathname.replace(/\\.html$/,'')===d}catch(x){}if(!ok)e.viewTransition.skipTransition()});
+addEventListener('pagereveal',function(e){if(!e.viewTransition)return;if(vt!==p||matchMedia('(prefers-reduced-motion: reduce)').matches){e.viewTransition.skipTransition();return}h.classList.add('vt-svc');e.viewTransition.finished.finally(function(){setTimeout(function(){h.classList.remove('vt-svc')},1200)})});
+if(ri&&ri===p){h.classList.add('vt-svc','vt-rideau');setTimeout(function(){h.classList.remove('vt-svc','vt-rideau')},1600)}})();</script>`;
 
 function bandePhoto(service) {
   const slug = service.slug;
@@ -414,15 +445,32 @@ function pageService(s) {
     };
   }
 
+  /* La photo du service remplace l'illustration du haut, et porte le
+     même view-transition-name que la photo survolée sur /services. */
+  const ph = PHOTOS_SVC[s.slug];
+  const photo = ph ? `        <figure class="sg-hero__photo" id="sg-photo">
+          <picture>
+            <source type="image/webp" media="(max-width: 800px)" srcset="${photoSvc(s.slug, 800)}" width="${ph.m[0]}" height="${ph.m[1]}">
+            <img src="${photoSvc(s.slug, 1920)}" srcset="${photoSvc(s.slug, 800)} 800w, ${photoSvc(s.slug, 1920)} ${ph.l[0]}w" sizes="(max-width: 900px) 92vw, 46vw"
+                 width="${ph.l[0]}" height="${ph.l[1]}" alt="${ph.alt.replace(/"/g, '&quot;')}" decoding="async" fetchpriority="high">
+          </picture>
+        </figure>` : '';
+  const prechargement = ph ? [
+    TETE_VT,
+    `<link rel="preload" as="image" type="image/webp" fetchpriority="high" media="(max-width: 800px)" href="${photoSvc(s.slug, 800)}">`,
+    `<link rel="preload" as="image" type="image/webp" fetchpriority="high" media="(min-width: 801px)" imagesrcset="${photoSvc(s.slug, 800)} 800w, ${photoSvc(s.slug, 1920)} ${ph.l[0]}w" imagesizes="46vw">`,
+    `<link rel="expect" href="#sg-photo" blocking="render">`
+  ].join('\n') : '';
+
   return tete({
-    url, titre: s.titre, desc: s.desc,
+    url, titre: s.titre, desc: s.desc, prechargement,
     ld: [ld, faqLd(s.faq), crumbLd([
       ['Accueil', `${SITE}/`], ['Services', `${SITE}/zone-intervention`], [s.nom, url]
     ])]
   }) + `
 <main class="wrap">
 
-  <section class="sur-nuit bloc-rond--bas fond-motif sg-hero ${sg.classe}">
+  <section class="sur-nuit bloc-rond--bas ${ph ? 'sg-hero sg-hero--photo' : 'fond-motif sg-hero'} ${sg.classe}">
     <div class="container">
 ${filAriane([['Accueil', '/'], ['Services', '/zone-intervention'], [s.nom, null]])}
       <div class="sg-hero__in">
@@ -436,9 +484,9 @@ ${filAriane([['Accueil', '/'], ['Services', '/zone-intervention'], [s.nom, null]
             <a href="/tarifs.html" class="btn">Voir tous les tarifs</a>
           </div>
         </div>
-        <div class="sg-hero__viz reveal" aria-hidden="true">
+${ph ? photo : `        <div class="sg-hero__viz reveal" aria-hidden="true">
 ${sg.viz}
-        </div>
+        </div>`}
       </div>
     </div>
   </section>
@@ -577,7 +625,15 @@ function pageServices() {
     'refonte-site-internet': 'refonte', 'referencement-local': 'local',
     'fiche-google-business': 'fiche', 'identite-de-marque': 'marque'
   };
-  const deService = slug => { const s = svc(slug); return { href: `/${slug}.html`, ico: ICO[slug], nom: s.nom.replace(/^Création de /, '').replace(/^./, c => c.toUpperCase()), ligne: LIGNES[slug], prix: prixDe(s) }; };
+  /* Référencement local est rattaché à la formule Vitrine (sa page la
+     présente) ; dans ce catalogue, on affiche son propre prix, celui de
+     l'option mensuelle de la grille (contenu/offres.js). */
+  const PRIX_PROPRE = { 'referencement-local': 'seo-local' };
+  const prixService = (slug, s) => {
+    const o = PRIX_PROPRE[slug] && optionParCle[PRIX_PROPRE[slug]];
+    return o && prixConnu(o) ? prixTexte(o) : prixDe(s);
+  };
+  const deService = slug => { const s = svc(slug); return { slug, href: `/${slug}.html`, ico: ICO[slug], nom: s.nom.replace(/^Création de /, '').replace(/^./, c => c.toUpperCase()), ligne: LIGNES[slug], prix: prixService(slug, s) }; };
   const opt = cle => optionParCle[cle];
   const abo = offreParCle.abonnement;
 
@@ -605,8 +661,9 @@ function pageServices() {
     ]]
   ];
 
-  /* Les six services du premier écran, chacun avec sa photo plein
-     écran (Pexels, voir assets/img/services/SOURCES.md). */
+  /* Les six services du premier écran. Au repos : le fond neutre.
+     Au survol (souris seulement), la photo du service en fond, en
+     fondu enchaîné entre deux calques (main.js). Photos : PHOTOS_SVC. */
   const COURT = {
     'creation-site-vitrine': 'Site internet', 'creation-boutique-en-ligne': 'Vente en ligne',
     'refonte-site-internet': 'Site internet', 'referencement-local': 'Google',
@@ -616,15 +673,30 @@ function pageServices() {
     'referencement-local', 'fiche-google-business', 'identite-de-marque']
     .map(slug => { const d = deService(slug); return { slug, nom: d.nom, prix: d.prix, court: COURT[slug] }; });
 
-  let n = 0;
-  const ligne = l => {
-    n++;
-    return `        <li><a href="${l.href}" class="svl">
-          <span class="svl__n" aria-hidden="true">${String(n).padStart(2, '0')}</span>
-          <span class="svl__i" aria-hidden="true">${ICONES[l.ico] || ''}</span>
-          <span class="svl__x"><span class="svl__t">${l.nom}</span><span class="svl__d">${l.ligne}</span></span>
-          <span class="svl__p">${l.prix ? l.prix.replace(/^à partir de /, '<small>dès</small> ') : '<small>Voir</small>'}</span>
-          <span class="svl__f" aria-hidden="true">&#8594;</span>
+  /* Le catalogue : une carte par service, rangées par famille. En haut
+     de la carte, la photo du service quand il en a une (les six de
+     PHOTOS_SVC), sinon son pictogramme en grand sur fond bleu pâle :
+     toutes les cartes ont la même structure et la même hauteur de
+     visuel. Toute la carte est le lien. */
+  const carte = l => {
+    const ph = l.slug && PHOTOS_SVC[l.slug];
+    const visuel = ph
+      ? `<img src="${photoSvc(l.slug, 800)}" width="${ph.m[0]}" height="${ph.m[1]}" alt="" loading="lazy" decoding="async">
+            <span class="svc__ico svc__ico--pose" aria-hidden="true">${ICONES[l.ico] || ''}</span>`
+      : `<span class="svc__ico svc__ico--grand" aria-hidden="true">${ICONES[l.ico] || ''}</span>`;
+    const prix = l.prix ? l.prix.replace(/^à partir de /, '<small>dès</small> ') : '<small>Découvrir</small>';
+    return `        <li><a href="${l.href}" class="svc">
+          <span class="svc__v${ph ? '' : ' svc__v--ico'}">
+            ${visuel}
+          </span>
+          <span class="svc__x">
+            <span class="svc__t">${l.nom}</span>
+            <span class="svc__d">${l.ligne}</span>
+          </span>
+          <span class="svc__b">
+            <span class="svc__p">${prix}</span>
+            <span class="svc__f" aria-hidden="true">&#8594;</span>
+          </span>
         </a></li>`;
   };
 
@@ -637,7 +709,7 @@ function pageServices() {
     url,
     titre: 'Nos services — sites, Google, identité, outils | MJ Agency',
     classeBody: 'nav-photo',
-    prechargement: '<link rel="preload" as="image" type="image/webp" fetchpriority="high" media="(max-width: 700px) and (orientation: portrait)" href="/assets/img/services/grand/creation-site-vitrine-portrait.webp">\n<link rel="preload" as="image" type="image/webp" fetchpriority="high" media="not all and (max-width: 700px) and (orientation: portrait)" imagesizes="100vw" imagesrcset="/assets/img/services/grand/creation-site-vitrine-1440.webp 1440w, /assets/img/services/grand/creation-site-vitrine-2400.webp 2400w">',
+    prechargement: TETE_VT,
     desc: "Tous les services de MJ Agency à Sète : site vitrine, boutique en ligne, refonte, référencement local, fiche Google, identité de marque, cartes NFC et fidélité. Prix affichés.",
     ld: [ld, crumbLd([['Accueil', `${SITE}/`], ['Services', url]])]
   }) + `
@@ -645,24 +717,14 @@ function pageServices() {
 
   <section class="sv" aria-labelledby="sv-t" data-sv>
     <div class="sv__fonds" aria-hidden="true">
-${PLEIN.map((x, k) => {
-    /* Seule la première photo se charge avec la page ; les cinq autres
-       portent leurs adresses en data-* et main.js les pose une fois la
-       page affichée. Sinon les six partent ensemble et retardent la
-       première. */
-    const d = k === 0 ? '' : 'data-';
-    return `      <picture class="sv__f${k === 0 ? ' est-actif' : ''}">
-        <source type="image/webp" media="(max-width: 700px) and (orientation: portrait)" ${d}srcset="/assets/img/services/grand/${x.slug}-portrait.webp">
-        <img ${d}src="/assets/img/services/grand/${x.slug}-1440.webp" ${d}srcset="/assets/img/services/grand/${x.slug}-1440.webp 1440w, /assets/img/services/grand/${x.slug}-2400.webp 2400w"
-             sizes="100vw" width="2400" height="1350" alt=""${k === 0 ? ' fetchpriority="high"' : ''} decoding="async">
-      </picture>`;
-  }).join('\n')}
+      <img class="sv__c" alt="" width="1920" height="1280" decoding="async">
+      <img class="sv__c" alt="" width="1920" height="1280" decoding="async">
       <div class="sv__voile"></div>
     </div>
     <div class="sv__in">
       <h1 class="sv__h" id="sv-t">Nos services</h1>
       <ul class="sv__l">
-${PLEIN.map((x, k) => `        <li><a href="/${x.slug}.html" class="sv__a" data-i="${k}"><span class="sv__t">${x.nom}</span><span class="sv__m">${x.prix ? x.prix.replace(/^à partir de /, 'dès ') + ' · ' : ''}${x.court}</span></a></li>`).join('\n')}
+${PLEIN.map((x, k) => `        <li><a href="/${x.slug}.html" class="sv__a" data-i="${k}" data-photo="${photoSvc(x.slug, 1920)}" data-photo-m="${photoSvc(x.slug, 800)}" data-alt="${PHOTOS_SVC[x.slug].alt.replace(/"/g, '&quot;')}"><span class="sv__t">${x.nom}</span><span class="sv__m">${x.court}</span></a></li>`).join('\n')}
       </ul>
       <a href="#detail" class="sv__bas">Le détail et les prix <span class="arw" aria-hidden="true">&#8595;</span></a>
     </div>
@@ -674,13 +736,13 @@ ${filAriane([['Accueil', '/'], ['Services', null]])}
     <p class="lead">Un site, être trouvé sur Google, une image qui vous ressemble, des outils pour faire revenir vos clients. Choisissez ce dont vous avez besoin, on vous dit le reste.</p>
   </div>
 
-${GROUPES.map(([titre, sous, lignes], gi) => `  <section class="container svg-gr${gi ? ' sep' : ''}" aria-labelledby="svg-${gi}">
-    <div class="svg-gr__h reveal">
+${GROUPES.map(([titre, sous, lignes], gi) => `  <section class="container svc-gr" aria-labelledby="svg-${gi}">
+    <div class="svc-gr__h reveal">
       <h2 class="h3" id="svg-${gi}">${titre}</h2>
       <p>${sous}</p>
     </div>
-    <ul class="svl-l reveal">
-${lignes.filter(Boolean).map(ligne).join('\n')}
+    <ul class="svc-l reveal">
+${lignes.filter(Boolean).map(carte).join('\n')}
     </ul>
   </section>`).join('\n\n')}
 
@@ -1114,7 +1176,7 @@ function pageMjForm() {
         <p class="lead reveal">Des ateliers à Sète et en ligne, en petit groupe, sans jargon. On y apprend à se servir de l’IA dans son activité — pas à en parler.</p>
         <div class="hero__actions reveal">
           <a href="${MJFORM}" target="_blank" rel="noopener" class="btn btn--glow">Voir les ateliers et les dates <span class="arw" aria-hidden="true">&#8599;</span></a>
-          <a href="${MJFORM}/espace" target="_blank" rel="noopener" class="btn">Espace stagiaire</a>
+          <a href="${ESPACE_MJFORM}" target="_blank" rel="noopener" class="btn">Espace stagiaire</a>
         </div>
         <p class="mjf-hero__n reveal">MJ FORM a son propre site. Le lien ouvre un nouvel onglet.</p>
       </div>
@@ -1978,7 +2040,7 @@ ${AVIS.map(carte).join('\n')}
     <div class="container">
       <p class="avg__m">Avis publi&eacute;s sur notre fiche Google et reproduits ici mot pour mot,
       sans correction. Nous n&rsquo;en modifions ni le contenu ni l&rsquo;ordre.</p>${LIEN_AVIS_GOOGLE ? `
-      <p class="avg__m"><a class="btn" href="${LIEN_AVIS_GOOGLE}" target="_blank" rel="noopener">Laisser un avis sur Google</a></p>` : ''}
+      <p class="avg__m"><a class="btn btn--glow" href="${LIEN_AVIS_GOOGLE}" target="_blank" rel="noopener">Ajouter un avis<span class="vh"> sur notre fiche Google</span> <span class="arw" aria-hidden="true">&#8599;</span></a></p>` : ''}
     </div>
   </section>`;
 }
@@ -1986,8 +2048,8 @@ ${AVIS.map(carte).join('\n')}
 /* =========================================================
    /work · LE BANDEAU DES RÉALISATIONS
 
-   Le haut de la page : un titre, puis les projets qui défilent sur
-   toute la largeur. Chaque vignette vient de contenu/realisations.js.
+   Le haut de la page : un titre, puis les projets en cartes qui
+   s'empilent. Chaque vignette vient de contenu/realisations.js.
 
    Le visuel dessiné en HTML (la carte de fidélité) reste tel quel,
    parce qu'une vignette dessinée reste nette à toutes les définitions. Ils sont décoratifs — aria-hidden — et c'est la légende
@@ -2012,78 +2074,62 @@ const VIGNETTES = {
 };
 
 /* =========================================================
-   LES RÉALISATIONS EN ANNEAU 3D
+   LES RÉALISATIONS EN CARTES QUI S'EMPILENT
 
-   Les projets sont posés sur un anneau vu de l'extérieur, incliné, qui
-   tourne tout seul : la carte du milieu est de face, celles des côtés
-   s'éloignent en courbe. Fond en dégradé des bleus de la maison.
+   Un projet par carte, en grand : la capture dans un cadre de
+   navigateur, le nom, ce qu'on a fait, pour qui, et le lien. Les cartes
+   sont collantes (position: sticky) et décalées de quelques pixels :
+   en défilant, chacune vient se poser sur la précédente, qui recule
+   un peu et s'assombrit (main.js, transform et opacity seulement).
 
-   Comment ça tourne : un seul élément animé (l'anneau, rotateY), les
-   cartes sont placées une fois pour toutes autour de lui. C'est une
-   transformation pure, que le navigateur confie à la carte graphique.
-   L'anneau s'arrête quand il sort de l'écran (main.js), au survol et au
-   clavier pour qu'on puisse cliquer, et avec le bouton « Arrêter ».
-   Mouvement réduit demandé par le système : pas d'anneau, une simple
-   rangée qu'on fait défiler.
-
-   Il faut au moins une dizaine de cartes pour fermer l'anneau : les
-   projets sont donc répétés, et les copies sont cachées aux lecteurs
-   d'écran et au clavier. On n'ajoute aucun projet pour faire nombre.
+   Chaque projet apparaît une seule fois : on ne répète rien pour
+   remplir, et on n'ajoute aucun projet pour faire nombre.
+   Mouvement réduit demandé : les cartes restent à plat, sans recul.
    ========================================================= */
-function blocAnneau({ niveau = 'h2', accueil = false } = {}) {
-  const N_MIN = 10;
-  const tours = Math.max(1, Math.ceil(N_MIN / REALISATIONS.length));
-  const cartes = [];
-  for (let t = 0; t < tours; t++) REALISATIONS.forEach(r => cartes.push({ r, copie: t > 0 }));
-  const n = cartes.length;
+function blocPortfolio() {
+  const n = REALISATIONS.length;
+  const visuel = r => r.vignette
+    ? VIGNETTES[r.vignette]
+    : `<img src="${r.image}.webp" srcset="${r.image}-640.webp 640w, ${r.image}.webp 1040w"
+                     sizes="(max-width:860px) 82vw, 620px" width="1040" height="650"${r === REALISATIONS[0] ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async" alt="${r.alt}">`;
 
-  const visuel = (r, copie) => {
-    if (r.vignette) return VIGNETTES[r.vignette];
-    return `<img src="${r.image}.webp" srcset="${r.image}-640.webp 640w, ${r.image}.webp 1040w"
-                   sizes="(max-width:700px) 72vw, 520px" width="1040" height="650" loading="lazy" decoding="async" alt="${copie ? '' : r.alt}">`;
-  };
-  const carte = ({ r, copie }, i) => {
+  const carte = (r, i) => {
     const externe = r.lien && /^https?:/.test(r.lien);
-    const cache = copie ? ' tabindex="-1"' : '';
-    const ouvre = r.lien
-      ? `<a class="pf3__a" href="${r.lien}"${externe ? ' target="_blank" rel="noopener"' : ''}${cache}>`
-      : `<div class="pf3__a">`;
-    return `        <li class="pf3__c" style="--i:${i}"${copie ? ' aria-hidden="true"' : ''}>
-          ${ouvre}
+    const action = r.lien
+      ? `<a class="pfs__a" href="${r.lien}"${externe ? ' target="_blank" rel="noopener"' : ''}>${r.action || 'Voir le projet'}<span class="vh"> — ${r.nom}</span> <span class="arw" aria-hidden="true">${externe ? '&#8599;' : '&#8594;'}</span></a>`
+      : '';
+    return `      <li class="pfs__i" style="--k:${i}">
+        <article class="pfs__c" aria-labelledby="pfs-${r.cle}">
+          <div class="pfs__x">
+            <p class="pfs__n" aria-hidden="true">${String(i + 1).padStart(2, '0')}<span> / ${String(n).padStart(2, '0')}</span></p>
+            <p class="pfs__g">${r.genre}</p>
+            <h2 class="pfs__t" id="pfs-${r.cle}">${r.nom}</h2>
+            <p class="pfs__d">${r.detail}</p>
+            <p class="pfs__s pfs__s--${r.statut}">${STATUTS[r.statut]}</p>
+            ${action}
+          </div>
+          <div class="pfs__v">
+            <div class="pfs__barre" aria-hidden="true"><i></i><i></i><i></i>${r.site ? `<span>${r.site}</span>` : ''}</div>
             <div class="pf__v">
-              ${visuel(r, copie)}
+              ${visuel(r)}
             </div>
-            <span class="pf3__l"><b>${r.nom}</b><span>${r.genre} &middot; ${STATUTS[r.statut]}</span></span>
-          ${r.lien ? '</a>' : '</div>'}
-        </li>`;
+          </div>
+        </article>
+      </li>`;
   };
 
-  return `  <section class="pf3" aria-labelledby="pf3-t">
-    <div class="container pf3__h">
+  return `  <section class="pfs" aria-labelledby="pfs-t">
+    <div class="container pfs__h">
       <span class="eyebrow reveal">Réalisations</span>
-      <${niveau} class="${niveau === 'h1' ? 'display' : 'h2'} reveal" id="pf3-t">${accueil ? 'Ce qu’on a mis en ligne.' : 'Nos réalisations.'}</${niveau}>
-      <p class="lead reveal">Tout ce qui tourne ici est réellement en ligne&nbsp;: les projets livrés à des clients, les nôtres, et les sites de démonstration, chacun signalé comme tel.</p>
+      <h1 class="display reveal" id="pfs-t">Nos réalisations.</h1>
+      <p class="lead reveal">Les projets livrés à des clients, et les nôtres. Chacun est signalé comme tel.</p>
     </div>
 
-    <div class="pf3__scene" data-pf3>
-      <div class="pf3__incl">
-        <ul class="pf3__anneau" style="--n:${n}" aria-label="Nos réalisations">
-${cartes.map(carte).join('\n')}
-        </ul>
-      </div>
-    </div>
-
-    <div class="container pf3__b">
-      <button type="button" class="pf3__pause" data-pf3-pause aria-pressed="false">
-        <span class="pf__pi" aria-hidden="true"></span>
-        <span data-pf3-libelle>Arrêter le défilement</span>
-      </button>
-      ${accueil ? '<a href="/work.html" class="pf3__tout">Toutes nos réalisations <span class="arw" aria-hidden="true">&#8594;</span></a>' : ''}
-    </div>
+    <ol class="container pfs__l" data-pfs>
+${REALISATIONS.map(carte).join('\n')}
+    </ol>
   </section>`;
 }
-
-function blocPortfolio() { return blocAnneau({ niveau: 'h1' }); }
 
 /* =========================================================
    « À LIRE AVANT DE CHOISIR » : DES PANNEAUX QUI S'OUVRENT
@@ -2372,13 +2418,15 @@ function blocLdAccueil() {
     description: "Agence web et studio créatif à Sète : création de sites internet sur mesure, identité de marque, design d'interface et motion design. Prix annoncé d'avance, le site appartient au client.",
     url: `${SITE}/`,
     image: `${SITE}/assets/img/og.png`,
+    logo: `${SITE}/favicon-192x192.png`,
     email: MAIL,
     telephone: TEL_URI,
     priceRange: '€€',
     currenciesAccepted: 'EUR',
     paymentAccepted: 'Virement, carte bancaire',
     address: {
-      '@type': 'PostalAddress', streetAddress: '54 rue Marceau',
+      /* Pas de rue : l'agence affiche seulement « Sète 34200 ». */
+      '@type': 'PostalAddress',
       addressLocality: 'Sète', postalCode: '34200',
       addressRegion: 'Occitanie', addressCountry: 'FR'
     },
@@ -2493,7 +2541,7 @@ function recoller() {
 
     /* Deux sections de l'accueil sont remplies entre balises. */
     const balises = f === 'index.html'
-      ? [['QUIZ', blocQuestionnaire()], ['RESS', blocRessourcesAccueil()], ['LD', blocLdAccueil()]]
+      ? [['RESS', blocRessourcesAccueil()], ['LD', blocLdAccueil()]]   /* questionnaire retiré de l'accueil (déc. 2026) */
       : f === 'work.html' ? [['PORTF', blocPortfolio()], ['AVISW', blocAvisWork()]]
       : [];
     if (balises.length) {

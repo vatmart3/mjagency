@@ -33,7 +33,10 @@
      que « MJ Agency ». Les 62 pages générées le reçoivent par le
      gabarit ; ces six-là sont écrites à la main. -->
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","@id":"https://www.mjagency.eu/#site","name":"MJ Agency","url":"https://www.mjagency.eu/","inLanguage":"fr-FR","publisher":{"@id":"https://www.mjagency.eu/#agence"}}</script>
-<meta name="color-scheme" content="light"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23FFFFFF'/%3E%3Ctext x='50' y='68' font-family='Arial' font-weight='700' font-size='54' fill=%27%230071E3%27 text-anchor='middle'%3EMJ%3C/text%3E%3C/svg%3E">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/dmsans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/style.min.css">
 
@@ -57,22 +60,7 @@
 </script>
 </head>
 <body>
-<aside class="promo" id="annonce" aria-label="Offre en cours" data-fin="2026-12-31T23:59:59+01:00" hidden>
-  <div class="promo__in">
-    <span class="promo__i" aria-hidden="true">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0l-7.2-7.2A2 2 0 0 1 2.8 12V4.8A2 2 0 0 1 4.8 2.8H12a2 2 0 0 1 1.4.6l7.2 7.2a2 2 0 0 1 0 2.8Z"/><circle cx="7.6" cy="7.6" r="1.2" fill="currentColor"/></svg>
-    </span>
-    <span class="promo__t"><b>Offre de fin d’année</b><span class="promo__long">, jusqu’à −30 % sur votre site</span></span>
-    <a href="/tarifs#offres" class="promo__l">Voir les offres</a>
-    <span class="promo__cd" data-compte hidden aria-label="Temps restant">
-      <b data-cd-j>—</b><i>j</i><b data-cd-h>—</b><i>h</i><b data-cd-m>—</b><i>min</i>
-    </span>
-  </div>
-  <button type="button" class="promo__x" aria-label="Fermer l’annonce">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
-  </button>
-</aside>
-<script>/* Ouvert ici, avant le premier affichage, et non par main.js une fois la page peinte : sinon tout le contenu descend d'un cran au chargement. */(function(){var b=document.getElementById('annonce');if(!b)return;try{if(localStorage.getItem('mj-annonce-fermee')==='1')return}catch(e){}var f=Date.parse(b.getAttribute('data-fin')||'');if(f&&f<Date.now())return;b.hidden=false;var c=b.querySelector('[data-compte]');if(c&&f){var n=Math.floor((f-Date.now())/60000),q=function(k,v){var e=c.querySelector('[data-cd-'+k+']');if(e)e.textContent=v};q('j',Math.floor(n/1440));q('h',Math.floor(n%1440/60));q('m',n%60);c.hidden=false}document.documentElement.style.setProperty('--bandeau-h',b.offsetHeight+'px')})();</script>
+<!-- id="annonce" : aucune offre en cours -->
 <!-- /annonce -->
 
 <header class="nav">
@@ -148,27 +136,45 @@
        à partir de contenu/realisations.js : c'est là qu'on ajoute un
        projet, pas ici. -->
   <!-- PORTF — bloc généré par build-pages.js, ne pas éditer à la main -->
-  <section class="pf3" aria-labelledby="pf3-t">
-    <div class="container pf3__h">
+  <section class="pfs" aria-labelledby="pfs-t">
+    <div class="container pfs__h">
       <span class="eyebrow reveal">Réalisations</span>
-      <h1 class="display reveal" id="pf3-t">Nos réalisations.</h1>
-      <p class="lead reveal">Tout ce qui tourne ici est réellement en ligne&nbsp;: les projets livrés à des clients, les nôtres, et les sites de démonstration, chacun signalé comme tel.</p>
+      <h1 class="display reveal" id="pfs-t">Nos réalisations.</h1>
+      <p class="lead reveal">Les projets livrés à des clients, et les nôtres. Chacun est signalé comme tel.</p>
     </div>
 
-    <div class="pf3__scene" data-pf3>
-      <div class="pf3__incl">
-        <ul class="pf3__anneau" style="--n:10" aria-label="Nos réalisations">
-        <li class="pf3__c" style="--i:0">
-          <a class="pf3__a" href="/realisation-couvreur-proximite-34">
+    <ol class="container pfs__l" data-pfs>
+      <li class="pfs__i" style="--k:0">
+        <article class="pfs__c" aria-labelledby="pfs-couvreur">
+          <div class="pfs__x">
+            <p class="pfs__n" aria-hidden="true">01<span> / 08</span></p>
+            <p class="pfs__g">Site internet</p>
+            <h2 class="pfs__t" id="pfs-couvreur">Couvreur Proximité 34</h2>
+            <p class="pfs__d">Couvreur zingueur à Frontignan</p>
+            <p class="pfs__s pfs__s--client">Client</p>
+            <a class="pfs__a" href="https://couvreurproximite34.fr/" target="_blank" rel="noopener">Voir le site<span class="vh"> — Couvreur Proximité 34</span> <span class="arw" aria-hidden="true">&#8599;</span></a>
+          </div>
+          <div class="pfs__v">
+            <div class="pfs__barre" aria-hidden="true"><i></i><i></i><i></i><span>couvreurproximite34.fr</span></div>
             <div class="pf__v">
               <img src="/assets/img/realisations/couvreur.webp" srcset="/assets/img/realisations/couvreur-640.webp 640w, /assets/img/realisations/couvreur.webp 1040w"
-                   sizes="(max-width:700px) 72vw, 520px" width="1040" height="650" loading="lazy" decoding="async" alt="Page d’accueil du site Couvreur Proximité 34, couvreur zingueur à Frontignan">
+                     sizes="(max-width:860px) 82vw, 620px" width="1040" height="650" fetchpriority="high" decoding="async" alt="Page d’accueil du site Couvreur Proximité 34, couvreur zingueur à Frontignan">
             </div>
-            <span class="pf3__l"><b>Couvreur Proximité 34</b><span>Site internet &middot; Client</span></span>
-          </a>
-        </li>
-        <li class="pf3__c" style="--i:1">
-          <div class="pf3__a">
+          </div>
+        </article>
+      </li>
+      <li class="pfs__i" style="--k:1">
+        <article class="pfs__c" aria-labelledby="pfs-vatuone">
+          <div class="pfs__x">
+            <p class="pfs__n" aria-hidden="true">02<span> / 08</span></p>
+            <p class="pfs__g">Programme de fidélité</p>
+            <h2 class="pfs__t" id="pfs-vatuone">Boucherie Vatuone</h2>
+            <p class="pfs__d">Boucherie, carte de fidélité en ligne</p>
+            <p class="pfs__s pfs__s--client">Client</p>
+            
+          </div>
+          <div class="pfs__v">
+            <div class="pfs__barre" aria-hidden="true"><i></i><i></i><i></i><span>boucherievatuonefidelite.fr</span></div>
             <div class="pf__v">
               <div class="ph ph-fidelite"></div>
               <div class="fid" aria-hidden="true">
@@ -183,102 +189,124 @@
                 <div class="fid__pied"><span></span></div>
               </div>
             </div>
-            <span class="pf3__l"><b>Boucherie Vatuone</b><span>Programme de fidélité &middot; Client</span></span>
           </div>
-        </li>
-        <li class="pf3__c" style="--i:2">
-          <a class="pf3__a" href="/mj-form">
+        </article>
+      </li>
+      <li class="pfs__i" style="--k:2">
+        <article class="pfs__c" aria-labelledby="pfs-mjform">
+          <div class="pfs__x">
+            <p class="pfs__n" aria-hidden="true">03<span> / 08</span></p>
+            <p class="pfs__g">Site et espace stagiaire</p>
+            <h2 class="pfs__t" id="pfs-mjform">MJ FORM</h2>
+            <p class="pfs__d">Nos ateliers d’IA à Sète</p>
+            <p class="pfs__s pfs__s--maison">Projet maison</p>
+            <a class="pfs__a" href="https://mjform-zeta.vercel.app/" target="_blank" rel="noopener">Voir le site<span class="vh"> — MJ FORM</span> <span class="arw" aria-hidden="true">&#8599;</span></a>
+          </div>
+          <div class="pfs__v">
+            <div class="pfs__barre" aria-hidden="true"><i></i><i></i><i></i><span>mjform-zeta.vercel.app</span></div>
             <div class="pf__v">
               <img src="/assets/img/realisations/mjform.webp" srcset="/assets/img/realisations/mjform-640.webp 640w, /assets/img/realisations/mjform.webp 1040w"
-                   sizes="(max-width:700px) 72vw, 520px" width="1040" height="650" loading="lazy" decoding="async" alt="Page d’accueil du site MJ FORM, ateliers et formations IA à Sète">
+                     sizes="(max-width:860px) 82vw, 620px" width="1040" height="650" loading="lazy" decoding="async" alt="Page d’accueil du site MJ FORM : « Maîtrisez l’IA qui fait gagner du temps à votre commerce », ateliers IA à Sète">
             </div>
-            <span class="pf3__l"><b>MJ FORM</b><span>Site et espace stagiaire &middot; Projet maison</span></span>
-          </a>
-        </li>
-        <li class="pf3__c" style="--i:3">
-          <div class="pf3__a">
-            <div class="pf__v">
-              <img src="/assets/img/realisations/nacre.webp" srcset="/assets/img/realisations/nacre-640.webp 640w, /assets/img/realisations/nacre.webp 1040w"
-                   sizes="(max-width:700px) 72vw, 520px" width="1040" height="650" loading="lazy" decoding="async" alt="Page d’accueil du site Maison Nacre : grand titre « La peau, comme une perle. » et une perle en 3D">
-            </div>
-            <span class="pf3__l"><b>Maison Nacre</b><span>Site premium &middot; Démo</span></span>
           </div>
-        </li>
-        <li class="pf3__c" style="--i:4">
-          <a class="pf3__a" href="https://www.frescy.fr/" target="_blank" rel="noopener">
+        </article>
+      </li>
+      <li class="pfs__i" style="--k:3">
+        <article class="pfs__c" aria-labelledby="pfs-frescy">
+          <div class="pfs__x">
+            <p class="pfs__n" aria-hidden="true">04<span> / 08</span></p>
+            <p class="pfs__g">Application</p>
+            <h2 class="pfs__t" id="pfs-frescy">Frescy</h2>
+            <p class="pfs__d">Anti-gaspillage pour les commerces alimentaires</p>
+            <p class="pfs__s pfs__s--maison">Projet maison</p>
+            <a class="pfs__a" href="https://www.frescy.fr/" target="_blank" rel="noopener">Voir le site<span class="vh"> — Frescy</span> <span class="arw" aria-hidden="true">&#8599;</span></a>
+          </div>
+          <div class="pfs__v">
+            <div class="pfs__barre" aria-hidden="true"><i></i><i></i><i></i><span>frescy.fr</span></div>
             <div class="pf__v">
               <img src="/assets/img/realisations/frescy.webp" srcset="/assets/img/realisations/frescy-640.webp 640w, /assets/img/realisations/frescy.webp 1040w"
-                   sizes="(max-width:700px) 72vw, 520px" width="1040" height="650" loading="lazy" decoding="async" alt="Page d’accueil de Frescy : « Avec Frescy, rien ne se perd. » et un téléphone qui scanne la date limite d’un yaourt">
+                     sizes="(max-width:860px) 82vw, 620px" width="1040" height="650" loading="lazy" decoding="async" alt="Page d’accueil de Frescy : « Avec Frescy, rien ne se perd. » et un téléphone qui scanne la date limite d’un yaourt">
             </div>
-            <span class="pf3__l"><b>Frescy</b><span>Application &middot; Projet maison</span></span>
-          </a>
-        </li>
-        <li class="pf3__c" style="--i:5" aria-hidden="true">
-          <a class="pf3__a" href="/realisation-couvreur-proximite-34" tabindex="-1">
-            <div class="pf__v">
-              <img src="/assets/img/realisations/couvreur.webp" srcset="/assets/img/realisations/couvreur-640.webp 640w, /assets/img/realisations/couvreur.webp 1040w"
-                   sizes="(max-width:700px) 72vw, 520px" width="1040" height="650" loading="lazy" decoding="async" alt="">
-            </div>
-            <span class="pf3__l"><b>Couvreur Proximité 34</b><span>Site internet &middot; Client</span></span>
-          </a>
-        </li>
-        <li class="pf3__c" style="--i:6" aria-hidden="true">
-          <div class="pf3__a">
-            <div class="pf__v">
-              <div class="ph ph-fidelite"></div>
-              <div class="fid" aria-hidden="true">
-                <div class="fid__tete">
-                  <span class="fid__nom">Carte de fidélité</span>
-                  <span class="fid__compte">7 / 10</span>
-                </div>
-                <div class="fid__tampons">
-                  <i class="plein"></i><i class="plein"></i><i class="plein"></i><i class="plein"></i>
-                  <i class="plein"></i><i class="plein"></i><i class="plein"></i><i></i><i></i><i></i>
-                </div>
-                <div class="fid__pied"><span></span></div>
-              </div>
-            </div>
-            <span class="pf3__l"><b>Boucherie Vatuone</b><span>Programme de fidélité &middot; Client</span></span>
           </div>
-        </li>
-        <li class="pf3__c" style="--i:7" aria-hidden="true">
-          <a class="pf3__a" href="/mj-form" tabindex="-1">
+        </article>
+      </li>
+      <li class="pfs__i" style="--k:4">
+        <article class="pfs__c" aria-labelledby="pfs-nocturne">
+          <div class="pfs__x">
+            <p class="pfs__n" aria-hidden="true">05<span> / 08</span></p>
+            <p class="pfs__g">Landing page produit</p>
+            <h2 class="pfs__t" id="pfs-nocturne">Nocturne</h2>
+            <p class="pfs__d">Slider de canettes pour une marque de cold brew fictive</p>
+            <p class="pfs__s pfs__s--demo">Démo</p>
+            <a class="pfs__a" href="/nocturne">Voir le site<span class="vh"> — Nocturne</span> <span class="arw" aria-hidden="true">&#8594;</span></a>
+          </div>
+          <div class="pfs__v">
+            <div class="pfs__barre" aria-hidden="true"><i></i><i></i><i></i><span>mjagency.eu/nocturne</span></div>
             <div class="pf__v">
-              <img src="/assets/img/realisations/mjform.webp" srcset="/assets/img/realisations/mjform-640.webp 640w, /assets/img/realisations/mjform.webp 1040w"
-                   sizes="(max-width:700px) 72vw, 520px" width="1040" height="650" loading="lazy" decoding="async" alt="">
+              <img src="/assets/img/realisations/nocturne.webp" srcset="/assets/img/realisations/nocturne-640.webp 640w, /assets/img/realisations/nocturne.webp 1040w"
+                     sizes="(max-width:860px) 82vw, 620px" width="1040" height="650" loading="lazy" decoding="async" alt="Page d’accueil de Nocturne : une canette de cold brew « Crème froide » à côté d’un verre de café glacé, et les flèches du slider">
             </div>
-            <span class="pf3__l"><b>MJ FORM</b><span>Site et espace stagiaire &middot; Projet maison</span></span>
-          </a>
-        </li>
-        <li class="pf3__c" style="--i:8" aria-hidden="true">
-          <div class="pf3__a">
+          </div>
+        </article>
+      </li>
+      <li class="pfs__i" style="--k:5">
+        <article class="pfs__c" aria-labelledby="pfs-asme">
+          <div class="pfs__x">
+            <p class="pfs__n" aria-hidden="true">06<span> / 08</span></p>
+            <p class="pfs__g">Landing page vidéo</p>
+            <h2 class="pfs__t" id="pfs-asme">Asme</h2>
+            <p class="pfs__d">Vidéo plein écran et verre liquide pour une newsletter fictive</p>
+            <p class="pfs__s pfs__s--demo">Démo</p>
+            <a class="pfs__a" href="/asme">Voir le site<span class="vh"> — Asme</span> <span class="arw" aria-hidden="true">&#8594;</span></a>
+          </div>
+          <div class="pfs__v">
+            <div class="pfs__barre" aria-hidden="true"><i></i><i></i><i></i><span>mjagency.eu/asme</span></div>
+            <div class="pf__v">
+              <img src="/assets/img/realisations/asme.webp" srcset="/assets/img/realisations/asme-640.webp 640w, /assets/img/realisations/asme.webp 1040w"
+                     sizes="(max-width:860px) 82vw, 620px" width="1040" height="650" loading="lazy" decoding="async" alt="Page d’accueil d’Asme : « Pensé pour les curieux » au-dessus d’un champ e-mail, devant une vidéo d’une jeune femme à son ordinateur entourée d’anneaux de lumière et de fleurs jaunes">
+            </div>
+          </div>
+        </article>
+      </li>
+      <li class="pfs__i" style="--k:6">
+        <article class="pfs__c" aria-labelledby="pfs-nacre">
+          <div class="pfs__x">
+            <p class="pfs__n" aria-hidden="true">07<span> / 08</span></p>
+            <p class="pfs__g">Site premium</p>
+            <h2 class="pfs__t" id="pfs-nacre">Maison Nacre</h2>
+            <p class="pfs__d">Prothésiste ongulaire, nuancier de teintes en 3D</p>
+            <p class="pfs__s pfs__s--demo">Démo</p>
+            
+          </div>
+          <div class="pfs__v">
+            <div class="pfs__barre" aria-hidden="true"><i></i><i></i><i></i></div>
             <div class="pf__v">
               <img src="/assets/img/realisations/nacre.webp" srcset="/assets/img/realisations/nacre-640.webp 640w, /assets/img/realisations/nacre.webp 1040w"
-                   sizes="(max-width:700px) 72vw, 520px" width="1040" height="650" loading="lazy" decoding="async" alt="">
+                     sizes="(max-width:860px) 82vw, 620px" width="1040" height="650" loading="lazy" decoding="async" alt="Page d’accueil de Maison Nacre : « Des mains qu’on remarque. » et un éventail de 22 teintes de vernis en 3D">
             </div>
-            <span class="pf3__l"><b>Maison Nacre</b><span>Site premium &middot; Démo</span></span>
           </div>
-        </li>
-        <li class="pf3__c" style="--i:9" aria-hidden="true">
-          <a class="pf3__a" href="https://www.frescy.fr/" target="_blank" rel="noopener" tabindex="-1">
+        </article>
+      </li>
+      <li class="pfs__i" style="--k:7">
+        <article class="pfs__c" aria-labelledby="pfs-mainframe">
+          <div class="pfs__x">
+            <p class="pfs__n" aria-hidden="true">08<span> / 08</span></p>
+            <p class="pfs__g">Landing page</p>
+            <h2 class="pfs__t" id="pfs-mainframe">Mainframe</h2>
+            <p class="pfs__d">Page d’accueil en vidéo pour une agence créative fictive</p>
+            <p class="pfs__s pfs__s--demo">Démo</p>
+            
+          </div>
+          <div class="pfs__v">
+            <div class="pfs__barre" aria-hidden="true"><i></i><i></i><i></i></div>
             <div class="pf__v">
-              <img src="/assets/img/realisations/frescy.webp" srcset="/assets/img/realisations/frescy-640.webp 640w, /assets/img/realisations/frescy.webp 1040w"
-                   sizes="(max-width:700px) 72vw, 520px" width="1040" height="650" loading="lazy" decoding="async" alt="">
+              <img src="/assets/img/realisations/mainframe.webp" srcset="/assets/img/realisations/mainframe-640.webp 640w, /assets/img/realisations/mainframe.webp 1040w"
+                     sizes="(max-width:860px) 82vw, 620px" width="1040" height="650" loading="lazy" decoding="async" alt="Page d’accueil de Mainframe : un personnage en feutrine sur fond rouge, un message de bienvenue et des boutons en pilule">
             </div>
-            <span class="pf3__l"><b>Frescy</b><span>Application &middot; Projet maison</span></span>
-          </a>
-        </li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="container pf3__b">
-      <button type="button" class="pf3__pause" data-pf3-pause aria-pressed="false">
-        <span class="pf__pi" aria-hidden="true"></span>
-        <span data-pf3-libelle>Arrêter le défilement</span>
-      </button>
-      
-    </div>
+          </div>
+        </article>
+      </li>
+    </ol>
   </section>
   <!-- /PORTF -->
 
@@ -320,6 +348,7 @@
     <div class="container">
       <p class="avg__m">Avis publi&eacute;s sur notre fiche Google et reproduits ici mot pour mot,
       sans correction. Nous n&rsquo;en modifions ni le contenu ni l&rsquo;ordre.</p>
+      <p class="avg__m"><a class="btn btn--glow" href="https://share.google/gMKgbAPnaJYP6L7bf" target="_blank" rel="noopener">Ajouter un avis<span class="vh"> sur notre fiche Google</span> <span class="arw" aria-hidden="true">&#8599;</span></a></p>
     </div>
   </section>
   <!-- /AVISW -->
@@ -400,7 +429,7 @@
         <address class="pdp__nap">
           <a href="tel:+33647571370">06 47 57 13 70</a>
           <a href="mailto:mjagency.officiel@gmail.com">mjagency.officiel@gmail.com</a>
-          <span>54 rue Marceau, 34200 Sète</span>
+          <span>Sète 34200</span>
           <span>Lun — Ven · 9 h à 18 h</span>
         </address>
       </div>
@@ -431,13 +460,13 @@
     </nav>
 
     <div class="pdp__bas">
-      <span>© 2026 MJ Agency · 54 rue Marceau, 34200 Sète · SIRET 104&nbsp;629&nbsp;019&nbsp;00019</span>
+      <span>© 2026 MJ Agency · Sète 34200 · SIRET 104&nbsp;629&nbsp;019&nbsp;00019</span>
       <span>TVA non applicable, art.&nbsp;293&nbsp;B du CGI</span>
     </div>
   </div>
 </footer>
 
-<script src="assets/js/main.js" defer></script>
+<script src="/assets/js/main.min.js" defer></script>
 <nav class="barre-m" id="barre-m" aria-label="Nous joindre" hidden>
   <a href="tel:+33647571370" class="barre-m__a">
     <span class="barre-m__i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8.1 3.6H5.8A2.2 2.2 0 0 0 3.6 6c.5 7.6 6.8 13.9 14.4 14.4a2.2 2.2 0 0 0 2.4-2.2v-2.3a1.5 1.5 0 0 0-1.2-1.5l-3-.6a1.5 1.5 0 0 0-1.5.6l-.9 1.2a12.6 12.6 0 0 1-5.4-5.4l1.2-.9a1.5 1.5 0 0 0 .6-1.5l-.6-3a1.5 1.5 0 0 0-1.5-1.2Z"/></svg></span>Appeler
@@ -462,7 +491,7 @@
         <span>Combien coûte un site ?</span><span class="asq__p" aria-hidden="true"></span>
       </button>
       <div class="asr" id="asr-prix" role="region" aria-labelledby="asq-prix" hidden>
-        <p>Trois formules, de la page unique à la boutique en ligne. Le prix de chacune est écrit sur la page Tarifs — pas « sur demande », pas « à partir de » sans suite. Après le premier échange, vous recevez un chiffre ferme qui ne bouge plus.</p>
+        <p>Trois formules, de la page unique à la boutique en ligne. Le prix de chacune est écrit sur la page Tarifs. Pas « sur demande », pas « à partir de » sans suite. Après le premier échange, vous recevez un chiffre ferme qui ne bouge plus.</p>
         <p class="asr__l"><a href="/tarifs" class="link-t">Voir les tarifs <span class="arw" aria-hidden="true">&#8594;</span></a></p>
       </div>
     </li>
@@ -471,7 +500,7 @@
         <span>En combien de temps ?</span><span class="asq__p" aria-hidden="true"></span>
       </button>
       <div class="asr" id="asr-delai" role="region" aria-labelledby="asq-delai" hidden>
-        <p>Cela dépend de la formule, et le délai de chacune est annoncé sur sa fiche. Le retard vient presque toujours des contenus — vos textes, vos photos. On vous aide à les rassembler, c'est compris.</p>
+        <p>Cela dépend de la formule, et le délai de chacune est annoncé sur sa fiche. Le retard vient presque toujours des contenus, vos textes et vos photos. On vous aide à les rassembler, c'est compris.</p>
         <p class="asr__l"><a href="/tarifs" class="link-t">Voir les délais par formule <span class="arw" aria-hidden="true">&#8594;</span></a></p>
       </div>
     </li>

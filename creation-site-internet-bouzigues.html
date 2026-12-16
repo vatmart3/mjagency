@@ -30,7 +30,9 @@
      formulaire et des ascenseurs, pas celle de la barre d'adresse. -->
 <meta name="theme-color" content="#0071E3">
 <meta name="color-scheme" content="light">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23FFFFFF'/%3E%3Ctext x='50' y='68' font-family='Arial' font-weight='700' font-size='54' fill=%27%230071E3%27 text-anchor='middle'%3EMJ%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <!-- La police du premier texte, préchargée. Sans cela le navigateur ne
      la découvre qu'après avoir lu la feuille de style, et le titre
      s'affiche d'abord en police système avant de sauter. crossorigin
@@ -53,22 +55,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://www.mjagency.eu/"},{"@type":"ListItem","position":2,"name":"Zone d'intervention","item":"https://www.mjagency.eu/zone-intervention"},{"@type":"ListItem","position":3,"name":"Bassin de Thau","item":"https://www.mjagency.eu/agence-web-bassin-de-thau"},{"@type":"ListItem","position":4,"name":"Site internet à Bouzigues","item":"https://www.mjagency.eu/creation-site-internet-bouzigues"}]}</script>
 </head>
 <body>
-<aside class="promo" id="annonce" aria-label="Offre en cours" data-fin="2026-12-31T23:59:59+01:00" hidden>
-  <div class="promo__in">
-    <span class="promo__i" aria-hidden="true">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0l-7.2-7.2A2 2 0 0 1 2.8 12V4.8A2 2 0 0 1 4.8 2.8H12a2 2 0 0 1 1.4.6l7.2 7.2a2 2 0 0 1 0 2.8Z"/><circle cx="7.6" cy="7.6" r="1.2" fill="currentColor"/></svg>
-    </span>
-    <span class="promo__t"><b>Offre de fin d’année</b><span class="promo__long">, jusqu’à −30 % sur votre site</span></span>
-    <a href="/tarifs#offres" class="promo__l">Voir les offres</a>
-    <span class="promo__cd" data-compte hidden aria-label="Temps restant">
-      <b data-cd-j>—</b><i>j</i><b data-cd-h>—</b><i>h</i><b data-cd-m>—</b><i>min</i>
-    </span>
-  </div>
-  <button type="button" class="promo__x" aria-label="Fermer l’annonce">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
-  </button>
-</aside>
-<script>/* Ouvert ici, avant le premier affichage, et non par main.js une fois la page peinte : sinon tout le contenu descend d'un cran au chargement. */(function(){var b=document.getElementById('annonce');if(!b)return;try{if(localStorage.getItem('mj-annonce-fermee')==='1')return}catch(e){}var f=Date.parse(b.getAttribute('data-fin')||'');if(f&&f<Date.now())return;b.hidden=false;var c=b.querySelector('[data-compte]');if(c&&f){var n=Math.floor((f-Date.now())/60000),q=function(k,v){var e=c.querySelector('[data-cd-'+k+']');if(e)e.textContent=v};q('j',Math.floor(n/1440));q('h',Math.floor(n%1440/60));q('m',n%60);c.hidden=false}document.documentElement.style.setProperty('--bandeau-h',b.offsetHeight+'px')})();</script>
+<!-- id="annonce" : aucune offre en cours -->
 <!-- /annonce -->
 
 <header class="nav">
@@ -430,7 +417,7 @@
         <address class="pdp__nap">
           <a href="tel:+33647571370">06 47 57 13 70</a>
           <a href="mailto:mjagency.officiel@gmail.com">mjagency.officiel@gmail.com</a>
-          <span>54 rue Marceau, 34200 Sète</span>
+          <span>Sète 34200</span>
           <span>Lun — Ven · 9 h à 18 h</span>
         </address>
       </div>
@@ -461,7 +448,7 @@
     </nav>
 
     <div class="pdp__bas">
-      <span>© 2026 MJ Agency · 54 rue Marceau, 34200 Sète · SIRET 104&nbsp;629&nbsp;019&nbsp;00019</span>
+      <span>© 2026 MJ Agency · Sète 34200 · SIRET 104&nbsp;629&nbsp;019&nbsp;00019</span>
       <span>TVA non applicable, art.&nbsp;293&nbsp;B du CGI</span>
     </div>
   </div>
@@ -491,7 +478,7 @@
         <span>Combien coûte un site ?</span><span class="asq__p" aria-hidden="true"></span>
       </button>
       <div class="asr" id="asr-prix" role="region" aria-labelledby="asq-prix" hidden>
-        <p>Trois formules, de la page unique à la boutique en ligne. Le prix de chacune est écrit sur la page Tarifs — pas « sur demande », pas « à partir de » sans suite. Après le premier échange, vous recevez un chiffre ferme qui ne bouge plus.</p>
+        <p>Trois formules, de la page unique à la boutique en ligne. Le prix de chacune est écrit sur la page Tarifs. Pas « sur demande », pas « à partir de » sans suite. Après le premier échange, vous recevez un chiffre ferme qui ne bouge plus.</p>
         <p class="asr__l"><a href="/tarifs" class="link-t">Voir les tarifs <span class="arw" aria-hidden="true">&#8594;</span></a></p>
       </div>
     </li>
@@ -500,7 +487,7 @@
         <span>En combien de temps ?</span><span class="asq__p" aria-hidden="true"></span>
       </button>
       <div class="asr" id="asr-delai" role="region" aria-labelledby="asq-delai" hidden>
-        <p>Cela dépend de la formule, et le délai de chacune est annoncé sur sa fiche. Le retard vient presque toujours des contenus — vos textes, vos photos. On vous aide à les rassembler, c'est compris.</p>
+        <p>Cela dépend de la formule, et le délai de chacune est annoncé sur sa fiche. Le retard vient presque toujours des contenus, vos textes et vos photos. On vous aide à les rassembler, c'est compris.</p>
         <p class="asr__l"><a href="/tarifs" class="link-t">Voir les délais par formule <span class="arw" aria-hidden="true">&#8594;</span></a></p>
       </div>
     </li>

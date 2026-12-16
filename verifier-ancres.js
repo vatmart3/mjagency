@@ -50,13 +50,17 @@ const RACINE = __dirname;
    au-bon-pain/  — ce n'est pas le site de l'agence, c'est le site d'un
                    client hébergé dans le même dépôt. Ses ancres sont
                    les siennes.
-   aurai/        — page de démonstration (React), compilée depuis
-                   aurai-src/ ; même logique que au-bon-pain/.
+   nocturne/     — démo autonome (slider produit d'une marque fictive),
+                   même raison.
+   asme/         — démo autonome (accueil vidéo d'une marque fictive),
+                   même raison. hero/ est sa source (Vite + React).
+   aurai/        — démo autonome (accueil vidéo d'une marque fictive),
+                   même raison. aurai-src/ est sa source (Vite + React).
 
    La liste vient de git plutôt que du disque : ce qui n'est pas suivi
    n'est pas déployé, et n'a donc pas à être vérifié. */
 const IGNORE = new Set(['onepage.html']);
-const DOSSIERS_HORS = ['apercu/', 'au-bon-pain/', 'aurai/', 'aurai-src/'];
+const DOSSIERS_HORS = ['apercu/', 'au-bon-pain/', 'nocturne/', 'asme/', 'hero/', 'aurai/', 'aurai-src/'];
 
 const fichiers = require('child_process')
   .execFileSync('git', ['ls-files', '*.html'], { cwd: RACINE, encoding: 'utf8' })
