@@ -1053,7 +1053,7 @@ function pageGuide(g) {
 
   return tete({
     url, titre: g.titreSeo, desc: g.desc,
-    ld: [ld, crumbLd([['Accueil', `${SITE}/`], ['Blog', `${SITE}/guides/`], [g.titre, url]])]
+    ld: [ld, crumbLd([['Accueil', `${SITE}/`], ['Blog', `${SITE}/guides`], [g.titre, url]])]
   }) + `
 <main class="wrap">
 
@@ -1106,7 +1106,7 @@ ${PIEDS_DE_PAGE}`;
 }
 
 function pageGuidesIndex() {
-  const url = `${SITE}/guides/`;
+  const url = `${SITE}/guides`;
   return tete({
     url,
     titre: "Blog : sites internet, SEO local et avis Google | MJ Agency",
@@ -2635,7 +2635,7 @@ const urls = [
   ['/boutique', 'monthly', '0.8'],
   ['/carte-cadeau', 'monthly', '0.6'],
   ['/mj-form', 'monthly', '0.6'],
-  ['/guides/', 'monthly', '0.7'],
+  ['/guides', 'monthly', '0.7'],
   ...GUIDES.map(g => [`/guides/${g.slug}`, 'yearly', '0.6']),
   ...SERVICES.map(s => [`/${s.slug}`, 'monthly', '0.8']),
   ...SECTEURS.map(s => [`/${s.slug}`, 'monthly', '0.7']),
