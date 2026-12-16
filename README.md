@@ -20,6 +20,7 @@ serverless, pour l'envoi du formulaire.
 | `mainframe/` | Démo en français : accueil d'agence créative (fictive), vidéo qui avance et recule avec la souris, servi depuis `/mainframe`. Fichiers construits depuis `mainframe-src/` (Vite + React, `npm run build:site`) |
 | `maison-ambre/` | Démo : restaurant et bar fictifs à Sète (GSAP), servi depuis `/maison-ambre` |
 | `wildline/` | Démo en français : série animalière en trois épisodes (fictive), WebGL et transitions en portail, servie depuis `/wildline` |
+| `sapheira/` | Démo en français : parcours d'une bague au saphir en 4 sections (marque fictive), servi depuis `/sapheira` |
 
 ## Direction artistique
 
