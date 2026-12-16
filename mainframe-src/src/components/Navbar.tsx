@@ -14,7 +14,7 @@ export default function Navbar() {
             className="text-[21px] tracking-tight sm:text-[26px]"
             style={{ fontFamily: 'var(--font-heading)' }}
           >
-            Mainframe®
+            MJ Agency
           </span>
           <span
             aria-hidden="true"

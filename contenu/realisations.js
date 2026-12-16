@@ -164,11 +164,11 @@ const REALISATIONS = [
     cle: 'mainframe',
     nom: 'Mainframe',
     genre: 'Landing page vidéo',
-    detail: 'Une vidéo qui suit la souris, pour une agence créative fictive',
+    detail: 'Une vidéo qui suit la souris, en page d’accueil d’agence',
     statut: 'demo',
     site: 'mjagency.eu/mainframe',
     image: '/assets/img/realisations/mainframe',
-    alt: 'Page d’accueil de Mainframe : un personnage en feutrine sur fond rouge, un message de bienvenue et des boutons en pilule',
+    alt: 'Page d’accueil vidéo au nom de MJ Agency : un personnage en feutrine sur fond rouge, un message de bienvenue et des boutons en pilule',
     lien: '/mainframe',
     action: 'Voir le site'
   }
