@@ -16,6 +16,7 @@ serverless, pour l'envoi du formulaire.
 | `au-bon-pain/` | Site client, servi depuis `/au-bon-pain` |
 | `nocturne/` | Démo en français : slider produit cold brew (marque fictive), servi depuis `/nocturne` |
 | `asme/` | Démo en français : accueil vidéo en verre liquide (marque fictive), servi depuis `/asme`. Fichiers construits depuis `hero/` (Vite + React) |
+| `aurai/` | Démo en français : accueil vidéo d'une application de bien-être (marque fictive), servi depuis `/aurai`. Fichiers construits depuis `aurai-src/` (Vite + React) |
 
 ## Direction artistique
 
@@ -155,6 +156,7 @@ inconnue dans `vercel.json` : les redirections sont donc expliquées ici.
 |---|---|---|
 | `/offre-noel` | `/tarifs` | Page retirée avec le thème de fin d'année. Elle était au plan du site, donc indexée, et des liens peuvent subsister ailleurs. Les tarifs sont la page la plus proche de ce qu'y cherchait un visiteur. |
 | `/hero` et `/hero/…` | `/` | `hero/` est la source (Vite + React) de la démo Asme, pas une page : sans build, elle s'afficherait vide. La démo construite est servie depuis `/asme`. |
+| `/aurai-src` et `/aurai-src/…` | `/` | Même raison : `aurai-src/` est la source de la démo Aurai, servie depuis `/aurai`. |
 
 `node verifier-vercel.js` vérifie que `vercel.json` ne contient que des
 clés que Vercel accepte. Il tourne à la fin de `node build-locales.js`.
@@ -174,12 +176,15 @@ version en ligne restait figée sur le dernier déploiement accepté.
 
 ## Aurai (`aurai/`)
 
-Page d'accueil plein écran de démonstration (React + Tailwind), servie
-depuis `/aurai`. Les sources sont dans `aurai-src/` ; `aurai/` est la
-version compilée, à régénérer après chaque modification :
+Démo d'accueil plein écran (React + Tailwind), servie depuis `/aurai`,
+noindex comme Nocturne et Asme. Les sources sont dans `aurai-src/` ;
+`aurai/` est la version compilée, à régénérer après chaque modification :
 
 ```bash
 cd aurai-src && npm install && npm run build
 ```
 
-`aurai-src/` est exclu du déploiement par `.vercelignore`.
+La vidéo est servie par le site (`aurai-src/public/hero.mp4`, copiée
+dans `aurai/` au build) : la vidéo d'origine du CDN, recompressée en
+1080p sans son (1,5 Mo au lieu de 11,8). `/aurai-src` redirige vers
+l'accueil (voir les redirections).

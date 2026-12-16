@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { Menu, X } from 'lucide-react'
 
-const VIDEO_URL =
-  'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260618_174853_aac61aa2-0f3f-4cf1-bc78-7f657dd11164.mp4'
+// Servie par le site (copie recompressée de la vidéo d'origine, 1080p, sans son).
+const VIDEO_URL = `${import.meta.env.BASE_URL}hero.mp4`
 
 const FEATURES = ['Thérapie intelligente', 'Soin en temps réel', 'Suivi de vos résultats']
 const NAV_LINKS = ['Notre histoire', 'Bienfaits', 'Contact']
