@@ -17,6 +17,7 @@ serverless, pour l'envoi du formulaire.
 | `nocturne/` | Démo en français : slider produit cold brew (marque fictive), servi depuis `/nocturne` |
 | `asme/` | Démo en français : accueil vidéo en verre liquide (marque fictive), servi depuis `/asme`. Fichiers construits depuis `hero/` (Vite + React) |
 | `mainframe/` | Démo en français : accueil d'agence créative (fictive), vidéo qui avance et recule avec la souris, servi depuis `/mainframe`. Fichiers construits depuis `mainframe-src/` (Vite + React, `npm run build:site`) |
+| `maison-ambre/` | Démo : restaurant et bar fictifs à Sète (GSAP), servi depuis `/maison-ambre` |
 
 ## Direction artistique
 

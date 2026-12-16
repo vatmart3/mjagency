@@ -56,11 +56,12 @@ const RACINE = __dirname;
                    même raison. hero/ est sa source (Vite + React).
    mainframe/    — démo autonome (accueil vidéo d'une agence fictive),
                    même raison. mainframe-src/ est sa source.
+   maison-ambre/ — démo autonome (restaurant fictif), même raison.
 
    La liste vient de git plutôt que du disque : ce qui n'est pas suivi
    n'est pas déployé, et n'a donc pas à être vérifié. */
 const IGNORE = new Set(['onepage.html']);
-const DOSSIERS_HORS = ['apercu/', 'au-bon-pain/', 'nocturne/', 'asme/', 'hero/', 'mainframe/', 'mainframe-src/'];
+const DOSSIERS_HORS = ['apercu/', 'au-bon-pain/', 'nocturne/', 'asme/', 'hero/', 'maison-ambre/', 'mainframe/', 'mainframe-src/'];
 
 const fichiers = require('child_process')
   .execFileSync('git', ['ls-files', '*.html'], { cwd: RACINE, encoding: 'utf8' })
