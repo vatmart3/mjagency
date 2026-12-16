@@ -387,7 +387,7 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 :focus-visible{outline:3px solid rgba(0,113,227,.5);outline-offset:3px;border-radius:6px}
 
 /* Éléments hérités de l'ancienne direction, sans objet ici */
-.loader,.curtain,.frame,.rail,.status,.guides,.cursor-dot,.cursor-ring{display:none!important}
+.loader,.curtain,.frame,.rail,.status,.guides:not(.reveal),.cursor-dot,.cursor-ring{display:none!important}
 
 /* L'orbe 3D du fond a été retirée.
 

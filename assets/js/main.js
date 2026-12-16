@@ -8,11 +8,16 @@
   const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
 
   /* ---------------- Scroll reveal ---------------- */
+  /* Un bloc très haut (la liste du blog, 16 cartes sur une colonne)
+     n'atteint jamais 12 % de visibilité : il restait invisible. On le
+     révèle aussi dès qu'il occupe un cinquième de l'écran. */
   const io = new IntersectionObserver(entries => {
     entries.forEach(en => {
-      if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+      if (en.isIntersecting && (en.intersectionRatio >= 0.12 || en.intersectionRect.height >= innerHeight * 0.2)) {
+        en.target.classList.add('in'); io.unobserve(en.target);
+      }
     });
-  }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+  }, { threshold: [0, 0.05, 0.12], rootMargin: '0px 0px -6% 0px' });
   document.querySelectorAll('.reveal, .rs').forEach(el => io.observe(el));
 
   /* ---------------- Les chiffres ----------------
