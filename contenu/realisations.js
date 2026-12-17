@@ -100,7 +100,8 @@ const REALISATIONS = [
      aussi (/maison-nacre) : la note « 4,9/5 sur Google » et les avis
      d'exemple de la démo en ont été retirés, une note inventée n'a rien
      à faire sur notre site.
-     Halden Peaks est servie depuis /halden-peaks. */
+     Halden Peaks est servie depuis /halden-peaks, Ember & Bun depuis
+     /ember-et-bun. */
   {
     cle: 'nocturne',
     nom: 'Nocturne',
@@ -195,6 +196,18 @@ const REALISATIONS = [
     image: '/assets/img/realisations/halden',
     alt: 'Page d’accueil de Halden Peaks : « Au-dessus des pins. » au-dessus d’une tour de verre et de bois éclairée au crépuscule, entre des sapins enneigés',
     lien: '/halden-peaks',
+    action: 'Voir le site'
+  },
+  {
+    cle: 'ember',
+    nom: 'Ember &amp; Bun',
+    genre: 'Site immersif',
+    detail: 'Cuisine de smash burgers fictive, le burger se monte au fil du défilement',
+    statut: 'demo',
+    site: 'mjagency.eu/ember-et-bun',
+    image: '/assets/img/realisations/ember',
+    alt: 'Page d’accueil d’Ember &amp; Bun : « Des burgers, couche par couche. » à côté d’un smash burger monté sur fond noir',
+    lien: '/ember-et-bun',
     action: 'Voir le site'
   },
   {
