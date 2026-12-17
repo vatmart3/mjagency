@@ -6,7 +6,7 @@
 <title>Photographe événementiel à Sète et Montpellier | Mathéïs Farrieux</title>
 <meta name="description" content="Mathéïs Farrieux, photographe événementiel dans le Bassin de Thau : soirées, concerts, DJ sets, spectacles, marchés et fêtes à Sète, Frontignan, Balaruc et Montpellier. Commerces et artisans aussi.">
 <link rel="canonical" href="{{URL}}">
-<meta name="theme-color" content="#767676">
+<meta name="theme-color" content="#0b0b0c">
 <meta name="color-scheme" content="dark">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
@@ -20,16 +20,10 @@
 <meta property="og:image:alt" content="{{ALT_PARTAGE}}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/site.css?v={{V}}">
-<script>
-/* Avant tout affichage : la scène 3D est-elle possible ? On fixe la
-   mise en page tout de suite, pour qu'elle ne bouge plus ensuite. */
-(function (d) {
-  var e = d.documentElement, calme = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  e.className = 'js' + ('WebGL2RenderingContext' in window && !calme ? ' mode-3d' : ' mode-liste');
-})(document);
-</script>
+<script>document.documentElement.className = 'js' + (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches ? ' calme' : '');</script>
 <script type="module" src="assets/js/main.js?v={{V}}"></script>
 <script type="application/ld+json">{{JSONLD}}</script>
 </head>
@@ -37,98 +31,95 @@
 <a class="evitement" href="#contenu">Aller au contenu</a>
 
 <header class="bandeau">
-  <a class="bandeau__nom" href="#haut">Mathéïs Farrieux</a>
-  <div class="mesure" aria-hidden="true">
-    <div class="mesure__fenetre"><div class="mesure__echelle"></div><span class="mesure__repere"></span></div>
-    <span class="mesure__valeur">∞</span>
-  </div>
+  <a class="bandeau__nom" href="#haut">Math<span class="ea">é</span>ïs Farrieux</a>
+  <nav class="bandeau__nav" aria-label="Sections">
+    <a href="#photos">Photos</a>
+    <a href="#prestations">Prestations</a>
+    <a href="#a-propos">À propos</a>
+  </nav>
   <a class="bouton bouton--petit bandeau__cta" href="#contact">Réserver une date</a>
 </header>
-
-<canvas class="scene" aria-hidden="true"></canvas>
 
 <main id="contenu">
 
   <section class="hero" id="haut" aria-labelledby="titre">
-    <div class="hero__fond" aria-hidden="true">{{HERO_FOND}}</div>
+    <div class="hero__photos" aria-hidden="true">
+{{HERO}}
+    </div>
     <div class="hero__texte">
-      <h1 id="titre" class="hero__titre"><span class="hero__nom">Mathéïs Farrieux,</span> <span class="hero__metier">photographe événementiel à Sète et dans le Bassin de&nbsp;Thau</span></h1>
-      <p class="hero__accroche">De loin, puis de tout près.</p>
-      <div class="hero__actions">
-        <div class="cta hero__cta">
+      <p class="surtitre" data-entree>Photographe événementiel · Bassin de Thau</p>
+      <h1 id="titre" class="hero__titre">
+        <span class="ligne-masque"><span data-entree>Math<span class="ea">é</span>ïs</span></span>
+        <span class="ligne-masque"><span data-entree><em>Farrieux</em></span></span>
+        <span class="invisible">, photographe événementiel à Sète et dans le Bassin de Thau</span>
+      </h1>
+      <p class="hero__accroche" data-entree>De loin, puis de tout près.<br>Soirées, concerts, DJ sets, fêtes et marchés à Sète, Frontignan, Balaruc et Montpellier.</p>
+      <div class="hero__actions" data-entree>
+        <div class="cta">
           <a class="bouton" href="#contact">Réserver une date</a>
           <p class="rassure">Demande gratuite, sans engagement</p>
         </div>
-        <a class="lien" href="#portfolio">Voir les photos</a>
+        <a class="lien-fleche" href="#photos">Voir les photos</a>
       </div>
     </div>
   </section>
 
-  <section class="portfolio" id="portfolio" aria-labelledby="pf-titre" style="--n: {{N}}">
-    <h2 id="pf-titre" class="invisible">Les photos</h2>
-    <div class="pf-scene">
-      <a class="lien pf-passer" href="#prestations">Passer le portfolio</a>
-      <div class="pf-legende" aria-hidden="true">
-        <p class="pf-legende__titre"></p>
-        <p class="pf-legende__meta"></p>
-      </div>
-      <p class="pf-consigne">Tournez pour faire la mise au point</p>
-      <div class="bague" role="slider" tabindex="0" aria-label="Bague de mise au point" aria-valuemin="1" aria-valuemax="{{N}}" aria-valuenow="1" aria-valuetext="" aria-describedby="pf-aide"></div>
-      <p id="pf-aide" class="invisible">Faites défiler, glissez sur la bague ou utilisez les flèches du clavier pour passer d'une photo à l'autre.</p>
-      <ul class="gardees" aria-label="Photos gardées, trois au plus"></ul>
-      <div class="declencheur">
-        <span class="declencheur__texte" aria-hidden="true">Garder</span>
-        <button class="declencheur__bouton" type="button" aria-pressed="false"><span class="invisible">Garder cette photo</span></button>
-      </div>
-      <p class="pf-message" role="status"></p>
-      <div class="obturateur" aria-hidden="true"><span></span><span></span></div>
-      <p class="invisible" aria-live="polite" data-annonce></p>
+  <section class="photos" id="photos" aria-labelledby="photos-titre">
+    <div class="photos__intro">
+      <p class="surtitre" data-apparait>Le travail</p>
+      <h2 id="photos-titre" class="titre" data-apparait>Les photos</h2>
+      <p class="photos__texte" data-apparait>Faites défiler. Si une image vous parle, gardez-la&nbsp;: elle partira avec votre demande, pour que Mathéïs sache ce qui vous plaît.</p>
     </div>
-    <a class="lien pf-passer-liste" href="#prestations">Passer le portfolio</a>
-    <ol class="pf-liste">
+    <ol class="diapos">
 {{PHOTOS}}
     </ol>
   </section>
 
   <section class="prestations" id="prestations" aria-labelledby="prestations-titre">
-    <h2 id="prestations-titre" class="titre" data-net>Prestations</h2>
-    <ul class="lignes">
-      <li class="ligne" data-net>
-        <h3 class="ligne__titre">Soirées, concerts et DJ sets</h3>
-        <dl class="ligne__infos">
+    <div class="entete">
+      <p class="surtitre" data-apparait>Ce que je propose</p>
+      <h2 id="prestations-titre" class="titre" data-apparait>Prestations</h2>
+    </div>
+    <ul class="offres">
+      <li class="offre" data-apparait>
+        <p class="offre__numero">01</p>
+        <h3 class="offre__titre">Soirées, concerts et DJ&nbsp;sets</h3>
+        <dl class="offre__infos">
           <div><dt>Durée</dt><dd>[DURÉE]</dd></div>
           <div><dt>Photos livrées</dt><dd>[NOMBRE DE PHOTOS]</dd></div>
           <div><dt>Délai</dt><dd>[DÉLAI DE LIVRAISON]</dd></div>
           <div><dt>Prix</dt><dd>[PRIX]</dd></div>
         </dl>
-        <div class="cta ligne__cta">
-          <a class="bouton" href="#contact" data-choix="Soirée, concert ou DJ set">Choisir<span class="invisible"> : soirées, concerts et DJ sets</span></a>
+        <div class="cta">
+          <a class="bouton bouton--contour" href="#contact" data-choix="Soirée, concert ou DJ set">Choisir<span class="invisible"> : soirées, concerts et DJ sets</span></a>
           <p class="rassure">Demande gratuite, sans engagement</p>
         </div>
       </li>
-      <li class="ligne" data-net>
-        <h3 class="ligne__titre">Fêtes, spectacles et marchés</h3>
-        <dl class="ligne__infos">
+      <li class="offre" data-apparait>
+        <p class="offre__numero">02</p>
+        <h3 class="offre__titre">Fêtes, spectacles et marchés</h3>
+        <dl class="offre__infos">
           <div><dt>Durée</dt><dd>[DURÉE]</dd></div>
           <div><dt>Photos livrées</dt><dd>[NOMBRE DE PHOTOS]</dd></div>
           <div><dt>Délai</dt><dd>[DÉLAI DE LIVRAISON]</dd></div>
           <div><dt>Prix</dt><dd>[PRIX]</dd></div>
         </dl>
-        <div class="cta ligne__cta">
-          <a class="bouton" href="#contact" data-choix="Fête, spectacle ou marché">Choisir<span class="invisible"> : fêtes, spectacles et marchés</span></a>
+        <div class="cta">
+          <a class="bouton bouton--contour" href="#contact" data-choix="Fête, spectacle ou marché">Choisir<span class="invisible"> : fêtes, spectacles et marchés</span></a>
           <p class="rassure">Demande gratuite, sans engagement</p>
         </div>
       </li>
-      <li class="ligne" data-net>
-        <h3 class="ligne__titre">Commerces et artisans</h3>
-        <dl class="ligne__infos">
+      <li class="offre" data-apparait>
+        <p class="offre__numero">03</p>
+        <h3 class="offre__titre">Commerces et artisans</h3>
+        <dl class="offre__infos">
           <div><dt>Durée</dt><dd>[DURÉE]</dd></div>
           <div><dt>Photos livrées</dt><dd>[NOMBRE DE PHOTOS]</dd></div>
           <div><dt>Délai</dt><dd>[DÉLAI DE LIVRAISON]</dd></div>
           <div><dt>Prix</dt><dd>[PRIX]</dd></div>
         </dl>
-        <div class="cta ligne__cta">
-          <a class="bouton" href="#contact" data-choix="Commerce ou artisan">Choisir<span class="invisible"> : commerces et artisans</span></a>
+        <div class="cta">
+          <a class="bouton bouton--contour" href="#contact" data-choix="Commerce ou artisan">Choisir<span class="invisible"> : commerces et artisans</span></a>
           <p class="rassure">Demande gratuite, sans engagement</p>
         </div>
       </li>
@@ -136,29 +127,33 @@
   </section>
 
   <section class="deroule" id="deroule" aria-labelledby="deroule-titre">
-    <h2 id="deroule-titre" class="titre deroule__titre" data-net-mots>Profitez de votre soirée. Les&nbsp;photos, je m'en&nbsp;occupe.</h2>
-    <ol class="moments">
-      <li class="moment" data-net-scrub><h3 class="moment__quand">Avant</h3><p class="moment__texte">On cale ensemble l'horaire, le lieu et les moments à ne pas rater.</p></li>
-      <li class="moment" data-net-scrub><h3 class="moment__quand">Pendant</h3><p class="moment__texte">Je me fonds dans la soirée et je vais vers les gens.</p></li>
-      <li class="moment" data-net-scrub><h3 class="moment__quand">Après</h3><p class="moment__texte">Vous recevez vos photos sous [DÉLAI].</p></li>
+    <h2 id="deroule-titre" class="titre deroule__titre" data-mots>Profitez de votre soirée. <em>Les&nbsp;photos, je m'en&nbsp;occupe.</em></h2>
+    <ol class="etapes">
+      <li class="etape" data-apparait><p class="etape__numero">01</p><h3 class="etape__titre">Avant</h3><p>On cale ensemble l'horaire, le lieu et les moments à ne pas rater.</p></li>
+      <li class="etape" data-apparait><p class="etape__numero">02</p><h3 class="etape__titre">Pendant</h3><p>Je me fonds dans la soirée et je vais vers les gens.</p></li>
+      <li class="etape" data-apparait><p class="etape__numero">03</p><h3 class="etape__titre">Après</h3><p>Vous recevez vos photos sous [DÉLAI].</p></li>
     </ol>
   </section>
 
   <section class="apropos" id="a-propos" aria-labelledby="apropos-titre">
-    <div class="apropos__portrait" data-parallaxe>
+    <div class="apropos__portrait" data-apparait>
       <!-- Remplacer ce bloc par le portrait : <img src="photos/portrait-1080.webp" alt="Portrait de Mathéïs Farrieux" width="1080" height="1350"> -->
       <div class="apropos__attente" role="img" aria-label="Emplacement du portrait de Mathéïs Farrieux, photo à fournir"><span>[PHOTO À FOURNIR]</span><span>Portrait de Mathéïs</span></div>
     </div>
     <div class="apropos__texte">
-      <h2 id="apropos-titre" class="titre" data-net>Mathéïs</h2>
-      <p class="apropos__citation" data-net>Je suis jeune, j'ai de l'énergie, et elle se voit dans mes images. J'aime les gens&nbsp;: je leur parle, je les mets à l'aise, et c'est là que les vraies photos arrivent. Mon terrain, c'est l'événement. J'y ai déjà photographié Corti et Toufik.</p>
-      <p class="apropos__agence" data-net>Photographe rattaché à <a class="lien" href="https://www.mjagency.eu" rel="noopener">MJAGENCY</a></p>
+      <p class="surtitre" data-apparait>À propos</p>
+      <h2 id="apropos-titre" class="titre" data-apparait>Math<span class="ea">é</span>ïs</h2>
+      <p class="apropos__citation" data-apparait>Je suis jeune, j'ai de l'énergie, et elle se voit dans mes images. J'aime les gens&nbsp;: je leur parle, je les mets à l'aise, et c'est là que les vraies photos arrivent. Mon terrain, c'est l'événement. J'y ai déjà photographié Corti et Toufik.</p>
+      <p class="apropos__agence" data-apparait>Photographe rattaché à <a class="lien" href="https://www.mjagency.eu" rel="noopener">MJAGENCY</a></p>
     </div>
   </section>
 
   <section class="contact" id="contact" aria-labelledby="contact-titre">
-    <h2 id="contact-titre" class="titre contact__titre">Zéro mètre. On&nbsp;se&nbsp;parle&nbsp;?</h2>
-    <p class="contact__raison">Une date, un seul événement. Vérifiez si la vôtre est libre.</p>
+    <div class="entete">
+      <p class="surtitre" data-apparait>Contact</p>
+      <h2 id="contact-titre" class="titre contact__titre" data-apparait>On se <em>parle&nbsp;?</em></h2>
+      <p class="contact__raison" data-apparait>Une date, un seul événement. Vérifiez si la vôtre est libre.</p>
+    </div>
     <div class="contact__grille">
       <div class="contact__demande">
         <div class="choisies" hidden>
@@ -215,28 +210,29 @@
           <!-- Une fois le compte connu : <a class="lien" href="https://www.instagram.com/…/" rel="noopener">@…</a> -->
           <span class="contact__valeur">[@COMPTE]</span></p>
         <p class="contact__ligne"><span class="contact__etiquette">Basé dans</span><span class="contact__valeur">le Bassin de Thau (Sète, Frontignan)</span></p>
+        <p class="contact__ligne"><span class="contact__etiquette">Se déplace à</span><span class="contact__valeur">Sète, Frontignan, Balaruc, Montpellier</span></p>
       </div>
     </div>
   </section>
 </main>
 
 <footer class="pied">
-  <div class="pied__haut">
-    <p>Mathéïs Farrieux, photographe événementiel. Sète, Frontignan, Balaruc, Montpellier.</p>
+  <p class="pied__nom" aria-hidden="true">Math<span class="ea">é</span>ïs <em>Farrieux</em></p>
+  <div class="pied__bas">
+    <p>Photographe événementiel. Sète, Frontignan, Balaruc, Montpellier.</p>
     <ul class="pied__liens">
       <li><a class="lien" href="mentions-legales">Mentions légales</a></li>
       <li><a class="lien" href="confidentialite">Politique de confidentialité</a></li>
     </ul>
-  </div>
-  <div class="pied__signature">
-    <p>Photographe rattaché à <a href="https://www.mjagency.eu" rel="noopener">MJAGENCY</a></p>
+    <p>Photographe rattaché à <a class="lien" href="https://www.mjagency.eu" rel="noopener">MJAGENCY</a></p>
   </div>
 </footer>
 
 <div class="collant">
   <a class="bouton" href="#contact">Réserver une date</a>
-  <p class="rassure">Demande gratuite, sans engagement</p>
 </div>
+
+<p class="message" role="status" aria-live="polite"></p>
 
 <script type="application/json" id="photos-donnees">{{DONNEES}}</script>
 </body>

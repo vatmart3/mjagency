@@ -4,7 +4,6 @@
     "fichier": "IMG_2364.jpg",
     "titre": "La danseuse aux plumes",
     "alt": "Danseuse souriante, de nuit, en body pailleté doré, devant un immense éventail de plumes rouges, orange et jaunes.",
-    "distance": 3,
     "lieu": ""
   },
   {
@@ -12,7 +11,6 @@
     "fichier": "IMG_1871.jpg",
     "titre": "À bord",
     "alt": "Deux hommes barbus discutent en riant à bord d'un bateau, sous un grand ciel bleu, la côte à l'horizon.",
-    "distance": 3,
     "lieu": ""
   },
   {
@@ -20,7 +18,6 @@
     "fichier": "IMG_2732.jpg",
     "titre": "Le pizzaïolo et son four",
     "alt": "Pizzaïolo de dos devant un grand four à pizza noir, des boîtes roses Nova Lova empilées au premier plan.",
-    "distance": 3,
     "lieu": ""
   },
   {
@@ -28,7 +25,6 @@
     "fichier": "IMG_2383.jpg",
     "titre": "Bras ouverts dans la lumière",
     "alt": "Homme en chemise sombre, bras grands ouverts et yeux fermés, traversé par des faisceaux de lumière orange.",
-    "distance": 2,
     "lieu": ""
   },
   {
@@ -36,7 +32,6 @@
     "fichier": "IMG_2384_copie.jpg",
     "titre": "Concentré",
     "alt": "Le même homme de profil, tête baissée et concentré, devant des faisceaux de lumière jaune.",
-    "distance": 2,
     "lieu": ""
   },
   {
@@ -44,7 +39,6 @@
     "fichier": "IMG_1308.jpg",
     "titre": "Aux platines",
     "alt": "Vue plongeante sur un DJ aux platines, ses mains tatouées posées sur la table de mixage.",
-    "distance": 2,
     "lieu": ""
   },
   {
@@ -52,7 +46,6 @@
     "fichier": "IMG_0754.jpg",
     "titre": "Savons artisanaux",
     "alt": "Pains de savon artisanal et paniers tressés sur l'étal d'un marché à la tombée du jour, une guirlande lumineuse au-dessus.",
-    "distance": 1,
     "lieu": ""
   },
   {
@@ -60,7 +53,6 @@
     "fichier": "IMG_1884.jpg",
     "titre": "Corde d'huîtres",
     "alt": "Huîtres accrochées à une corde, ruisselantes, tout juste sorties de l'eau, devant des rangées de poteaux.",
-    "distance": 1,
     "lieu": ""
   },
   {
@@ -68,7 +60,6 @@
     "fichier": "IMG_1773.jpg",
     "titre": "Le chien",
     "alt": "Portrait d'un chien au pelage brun, le regard tourné de côté, éclairé par un rai de lumière dans la pénombre.",
-    "distance": 1,
     "lieu": ""
   },
   {
@@ -76,7 +67,6 @@
     "fichier": "IMG_3199.jpg",
     "titre": "Les bacs du Glacier Catalan",
     "alt": "Bacs de glace tiramisu et Nutella derrière la vitrine du Glacier Catalan, dans la lumière du soir.",
-    "distance": 0.5,
     "lieu": "Frontignan"
   },
   {
@@ -84,7 +74,6 @@
     "fichier": "IMG_2677.jpg",
     "titre": "La pâte",
     "alt": "Main et avant-bras tatoués qui travaillent une boule de pâte sur un plan de travail fariné.",
-    "distance": 0.5,
     "lieu": ""
   },
   {
@@ -92,7 +81,6 @@
     "fichier": "IMG_3031.jpg",
     "titre": "Éclats en plein vol",
     "alt": "Éclats de cacahuètes versés en plein vol sur une crêpe nappée de chocolat, dans une barquette en carton.",
-    "distance": 0.5,
     "lieu": ""
   },
   {
@@ -100,7 +88,6 @@
     "fichier": "IMG_0627.jpg",
     "titre": "Montres dorées",
     "alt": "Montres dorées alignées dans un présentoir en bois, sur un étal de marché en plein air.",
-    "distance": 0.3,
     "lieu": ""
   },
   {
@@ -108,7 +95,6 @@
     "fichier": "IMG_3052.jpg",
     "titre": "Filet de chocolat",
     "alt": "Filet de chocolat qui coule sur une gaufre dorée tenue à la main.",
-    "distance": 0.3,
     "lieu": ""
   }
 ]

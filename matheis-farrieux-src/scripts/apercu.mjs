@@ -41,7 +41,7 @@ async function image(f) {
 // 640 renvoie à la 1080, pour ne pas inclure deux fois chaque photo.
 const images = {};
 for (const f of (await readdir(path.join(SITE, 'photos'))).sort()) {
-  if (/-(1080|f[1-4])\.webp$/.test(f)) images[`photos/${f}`] = await image(path.join(SITE, 'photos', f));
+  if (/-(1080|f4)\.webp$/.test(f)) images[`photos/${f}`] = await image(path.join(SITE, 'photos', f));
 }
 const alias = Object.keys(images).filter((k) => k.endsWith('-1080.webp'))
   .map((k) => [k.replace('-1080.', '-640.'), k]);
@@ -57,19 +57,19 @@ const js = (await build({
 let css = await readFile(path.join(SITE, 'assets/site.css'), 'utf8');
 // Une seule copie de la police (le format « woff2 » suffit aux navigateurs actuels).
 css = css.replace('url(fonts/archivo.woff2) format("woff2-variations"),', '');
-for (const police of ['archivo-infini.woff2', 'archivo.woff2']) {
+for (const police of ['instrument-serif-italique.woff2', 'instrument-serif.woff2', 'archivo.woff2']) {
   css = css.split(`url(fonts/${police})`).join(`url(${await donneesUrl(path.join(SITE, 'assets/fonts', police), 'font/woff2')})`);
 }
 
 // Polices en ligne dans le fichier : on peut attendre leur décodage.
-css = css.replace(/font-display:\s*optional/g, 'font-display:block');
+css = css.replace(/font-display:\s*(optional|swap)/g, 'font-display:block');
 
 let page = await readFile(path.join(SITE, 'index.html'), 'utf8');
 const remplacer = (motif, par) => {
   const avant = page; page = page.replace(motif, par);
   if (page === avant) throw new Error(`Motif introuvable : ${motif}`);
 };
-remplacer(/<link rel="preload"[^>]*archivo\.woff2[^>]*>\s*/, '');
+remplacer(/<link rel="preload"[^>]*>\s*/g, '');
 remplacer(/<link rel="stylesheet" href="[^"]*site\.css[^"]*">/, () => `<style>${css}</style>`);
 remplacer(/<link rel="icon"[^>]*>\s*/, '');
 remplacer(/<script type="module" src="[^"]*main\.js[^"]*"><\/script>/, () =>

@@ -3,11 +3,10 @@
 
    src/ + photos.json + photos.infos.json  →  ../matheis-farrieux/
 
-   · injecte dans la page la liste des photos (HTML lisible sans
-     JavaScript, pour les moteurs de recherche et le repli), leurs
-     données pour la scène 3D, et les données structurées ;
-   · regroupe et minifie le JavaScript (Three.js dans un morceau à
-     part, chargé après l'affichage du titre) et la feuille de style ;
+   · injecte dans la page les photos (une par écran, en HTML lisible
+     sans JavaScript), le triptyque de la Hero et les données
+     structurées ;
+   · regroupe et minifie le JavaScript et la feuille de style ;
    · écrit les pages légales.
 
    Ajouter une photo : déposer l'original dans photos/, ajouter une
@@ -17,7 +16,6 @@ import { build } from 'esbuild';
 import { readFile, writeFile, mkdir, copyFile, rm } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
-import { emplacementsHero, ecrireDistance } from '../src/js/composition.js';
 
 const ICI = path.dirname(fileURLToPath(import.meta.url));
 const RACINE = path.resolve(ICI, '..');
@@ -40,31 +38,44 @@ const donnees = photos.map((p) => {
   const inf = infos[s];
   if (!inf) throw new Error(`Versions web manquantes pour ${p.fichier} : lancer npm run photos`);
   return {
-    id: s, titre: p.titre, alt: p.alt, distance: Number(p.distance), lieu: (p.lieu || '').trim(),
-    l: inf.largeur, h: inf.hauteur, lum: inf.luminance,
+    id: s, titre: p.titre, alt: p.alt, lieu: (p.lieu || '').trim(),
+    l: inf.largeur, h: inf.hauteur,
   };
 });
 
-const meta = (p) => [p.lieu, `${ecrireDistance(p.distance)} m`].filter(Boolean).join(' · ');
-const tailles = '(max-width: 760px) calc(100vw - 40px), 760px';
+const tailles = '(max-width: 760px) calc(100vw - 32px), 60vh';
+const deux = (n) => String(n).padStart(2, '0');
+const N = donnees.length;
 
-const listePhotos = donnees.map((p) => `      <li class="pf-photo" id="photo-${p.id}" data-id="${p.id}">
-        <figure>
-          <picture>
-            <source type="image/avif" srcset="${BASE}photos/${p.id}-640.avif 640w, ${BASE}photos/${p.id}-1080.avif 1080w" sizes="${tailles}">
-            <img src="${BASE}photos/${p.id}-1080.webp" srcset="${BASE}photos/${p.id}-640.webp 640w, ${BASE}photos/${p.id}-1080.webp 1080w" sizes="${tailles}" width="${p.l}" height="${p.h}" alt="${echap(p.alt)}" loading="lazy" decoding="async">
-          </picture>
-          <figcaption><span class="pf-photo__titre">${echap(p.titre)}</span> <span class="pf-photo__meta">${echap(meta(p))}</span></figcaption>
-        </figure>
-        <button class="pf-photo__garder" type="button" aria-pressed="false" data-garder="${p.id}">Garder<span class="invisible"> : ${echap(p.titre)}</span></button>
+const image = (p, { classe, tailles: t, chargement = 'lazy', priorite = '' }) => `<picture>
+          <source type="image/avif" srcset="${BASE}photos/${p.id}-640.avif 640w, ${BASE}photos/${p.id}-1080.avif 1080w" sizes="${t}">
+          <img class="${classe}" src="${BASE}photos/${p.id}-1080.webp" srcset="${BASE}photos/${p.id}-640.webp 640w, ${BASE}photos/${p.id}-1080.webp 1080w" sizes="${t}" width="${p.l}" height="${p.h}" alt="${echap(p.alt)}" loading="${chargement}" decoding="async"${priorite}>
+        </picture>`;
+
+// Le portfolio : une photo par écran.
+const listePhotos = donnees.map((p, i) => `      <li class="diapo" id="photo-${p.id}" data-id="${p.id}">
+        <div class="diapo__cadre">
+          <img class="diapo__ambiance" src="${BASE}photos/${p.id}-f4.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <figure class="diapo__figure" style="--ratio: ${p.l} / ${p.h}">
+            ${image(p, { classe: 'diapo__photo', tailles })}
+            <figcaption class="diapo__legende">
+              <span class="diapo__numero">${deux(i + 1)}</span>
+              <span class="diapo__titre">${echap(p.titre)}</span>${p.lieu ? `\n              <span class="diapo__lieu">${echap(p.lieu)}</span>` : ''}
+            </figcaption>
+          </figure>
+          <div class="diapo__actions">
+            <span class="diapo__compte" aria-hidden="true">${deux(i + 1)} / ${deux(N)}</span>
+            <button class="garder" type="button" aria-pressed="false" data-garder="${p.id}"><span class="garder__texte">Garder</span><span class="invisible"> : ${echap(p.titre)}</span></button>
+          </div>
+        </div>
       </li>`).join('\n');
 
-// Repli statique de la Hero (sans WebGL) : les mêmes masses floues.
-const empl = emplacementsHero(donnees, false);
-const fond = donnees.map((p, i) => {
-  const e = empl[i];
-  return `<img src="${BASE}photos/${p.id}-f3.webp" alt="" loading="lazy" decoding="async" width="${Math.round(p.l / p.h * 220 + 44)}" height="264" style="left:${(50 + e.x * 50).toFixed(1)}%;top:${(50 - e.y * 50).toFixed(1)}%;height:${(e.h * 120).toFixed(1)}vh;width:auto;transform:translate(-50%,-50%);z-index:${30 - e.z}">`;
-}).join('');
+// La Hero : trois photos de nuit, en triptyque (une seule sur mobile).
+const HERO_IDS = ['img-2364', 'img-2383', 'img-1308'];
+const hero = HERO_IDS.map((id) => donnees.find((p) => p.id === id)).filter(Boolean)
+  .map((p, i) => `      <div class="hero__photo">
+        ${image(p, { classe: '', tailles: i === 0 ? '(max-width: 760px) 100vw, 34vw' : '34vw', chargement: 'eager', priorite: i === 0 ? ' fetchpriority="high"' : '' })}
+      </div>`).join('\n');
 
 const jsonld = {
   '@context': 'https://schema.org',
@@ -96,9 +107,8 @@ const gabarit = await readFile(path.join(RACINE, 'src/index.html'), 'utf8');
 const page = enBase(remplir(gabarit, {
   URL: URL_SITE,
   V,
-  N: String(donnees.length),
   ALT_PARTAGE: echap(donnees[0].alt),
-  HERO_FOND: fond,
+  HERO: hero,
   PHOTOS: listePhotos,
   DONNEES: JSON.stringify(donnees).replace(/</g, '\\u003c'),
   JSONLD: JSON.stringify(jsonld).replace(/</g, '\\u003c'),
@@ -127,8 +137,8 @@ await writeFile(path.join(SORTIE, 'sitemap.xml'), `<?xml version="1.0" encoding=
 
 await build({
   entryPoints: [path.join(RACINE, 'src/js/main.js')],
-  bundle: true, splitting: true, format: 'esm', minify: true, target: ['es2020'],
-  outdir: path.join(SORTIE, 'assets/js'), chunkNames: '[name]-[hash]', legalComments: 'none',
+  bundle: true, format: 'esm', minify: true, target: ['es2020'],
+  outdir: path.join(SORTIE, 'assets/js'), legalComments: 'none',
   define: { __BASE__: JSON.stringify(BASE) },
 });
 await build({
@@ -136,5 +146,9 @@ await build({
   outfile: path.join(SORTIE, 'assets/site.css'), external: ['*.woff2'],
 });
 await copyFile(path.join(RACINE, 'src/favicon.svg'), path.join(SORTIE, 'assets/favicon.svg'));
+// Polices : Instrument Serif (titres), en plus d'Archivo (texte).
+const SERIF = path.join(RACINE, 'node_modules/@fontsource/instrument-serif/files');
+await copyFile(path.join(SERIF, 'instrument-serif-latin-400-normal.woff2'), path.join(SORTIE, 'assets/fonts/instrument-serif.woff2'));
+await copyFile(path.join(SERIF, 'instrument-serif-latin-400-italic.woff2'), path.join(SORTIE, 'assets/fonts/instrument-serif-italique.woff2'));
 
 console.log(`✓ ${donnees.length} photos, page écrite dans matheis-farrieux/ (v ${V})`);
