@@ -97,7 +97,7 @@ const REALISATIONS = [
      ou des commerces fictifs. Nocturne, Asme, Aurai, Maison Ambre,
      Mainframe et Wildline sont en ligne sur ce site (/nocturne, /asme,
      /aurai, /maison-ambre, /mainframe, /wildline). Maison Nacre l'est
-     aussi (/maison-nacre) : la note « 4,9/5 sur Google » et les avis
+     aussi (/maison-nacre), comme Ambrel Grid (/ambrel-grid) : la note « 4,9/5 sur Google » et les avis
      d'exemple de la démo en ont été retirés, une note inventée n'a rien
      à faire sur notre site.
      Halden Peaks est servie depuis /halden-peaks. */
@@ -183,6 +183,18 @@ const REALISATIONS = [
     image: '/assets/img/realisations/nacre',
     alt: 'Page d’accueil de Maison Nacre : « Des mains qu’on remarque. » et un éventail de 22 teintes de vernis en 3D',
     lien: '/maison-nacre',
+    action: 'Voir le site'
+  },
+  {
+    cle: 'ambrel',
+    nom: 'Ambrel Grid',
+    genre: 'Site immersif',
+    detail: 'Plateforme d’énergie fictive, des fibres de lumière en WebGL qui suivent le défilement',
+    statut: 'demo',
+    site: 'mjagency.eu/ambrel-grid',
+    image: '/assets/img/realisations/ambrel',
+    alt: 'Page d’accueil d’Ambrel Grid : « Réseaux énergétiques de nouvelle génération » à gauche, un éventail de fibres de lumière dorées qui part du bord droit et s’arrête sur un mur de perles lumineuses',
+    lien: '/ambrel-grid',
     action: 'Voir le site'
   },
   {
