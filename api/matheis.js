@@ -14,7 +14,7 @@
    d'erreur au lieu de faire semblant d'avoir envoyé.
    ========================================================= */
 
-const MAX = { prenom: 80, contact: 160, type: 60, date: 20, lieu: 120, photos: 600 };
+const MAX = { prenom: 80, contact: 160, type: 60, date: 20, lieu: 120 };
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const estTelephone = (v) => /^[\d\s.+()-]+$/.test(v) && v.replace(/\D/g, '').length >= 9;
 const coupe = (v, n) => String(v == null ? '' : v).replace(/[\u0000-\u001f\u007f]/g, ' ').trim().slice(0, n);
@@ -50,7 +50,6 @@ module.exports = async (req, res) => {
     type: coupe(b.type, MAX.type),
     date: coupe(b.date, MAX.date),
     lieu: coupe(b.lieu, MAX.lieu),
-    photos: coupe(b.photos, MAX.photos),
   };
   if (!d.prenom) return res.status(400).json({ ok: false, erreur: 'Il manque votre prénom.' });
   if (!EMAIL.test(d.contact) && !estTelephone(d.contact)) return res.status(400).json({ ok: false, erreur: 'Indiquez un téléphone ou un email valide.' });
@@ -66,7 +65,6 @@ module.exports = async (req, res) => {
   const lignes = [
     ['Prénom', d.prenom], ['Contact', d.contact], ['Événement', d.type],
     ['Date', d.date || 'non précisée'], ['Lieu', d.lieu || 'non précisé'],
-    ['Photos gardées', d.photos || 'aucune'],
   ];
   const texte = lignes.map(([k, v]) => `${k} : ${v}`).join('\n');
   const htmlMail = `<h2 style="font-family:Arial,sans-serif">Nouvelle demande depuis le site</h2><table style="font-family:Arial,sans-serif;font-size:16px">${lignes.map(([k, v]) => `<tr><td style="padding:4px 16px 4px 0;color:#555">${k}</td><td style="padding:4px 0"><b>${echap(v)}</b></td></tr>`).join('')}</table>`;

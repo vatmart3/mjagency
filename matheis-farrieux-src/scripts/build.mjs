@@ -3,9 +3,9 @@
 
    src/ + photos.json + photos.infos.json  →  ../matheis-farrieux/
 
-   · injecte dans la page les photos (une par écran, en HTML lisible
-     sans JavaScript), le triptyque de la Hero et les données
-     structurées ;
+   · écrit les deux pages : la landing (Hero en triptyque, formulaire
+     de réservation, données structurées) et le portfolio (les photos
+     de photos.json, dans l'ordre) ;
    · regroupe et minifie le JavaScript et la feuille de style ;
    · écrit les pages légales.
 
@@ -43,32 +43,20 @@ const donnees = photos.map((p) => {
   };
 });
 
-const tailles = '(max-width: 760px) calc(100vw - 32px), 60vh';
-const deux = (n) => String(n).padStart(2, '0');
-const N = donnees.length;
+const tailles = '(max-width: 760px) calc(100vw - 32px), (max-width: 1100px) 46vw, 31vw';
 
 const image = (p, { classe, tailles: t, chargement = 'lazy', priorite = '' }) => `<picture>
           <source type="image/avif" srcset="${BASE}photos/${p.id}-640.avif 640w, ${BASE}photos/${p.id}-1080.avif 1080w" sizes="${t}">
-          <img class="${classe}" src="${BASE}photos/${p.id}-1080.webp" srcset="${BASE}photos/${p.id}-640.webp 640w, ${BASE}photos/${p.id}-1080.webp 1080w" sizes="${t}" width="${p.l}" height="${p.h}" alt="${echap(p.alt)}" loading="${chargement}" decoding="async"${priorite}>
+          <img${classe ? ` class="${classe}"` : ''} src="${BASE}photos/${p.id}-1080.webp" srcset="${BASE}photos/${p.id}-640.webp 640w, ${BASE}photos/${p.id}-1080.webp 1080w" sizes="${t}" width="${p.l}" height="${p.h}" alt="${echap(p.alt)}" loading="${chargement}" decoding="async"${priorite}>
         </picture>`;
 
-// Le portfolio : une photo par écran.
-const listePhotos = donnees.map((p, i) => `      <li class="diapo" id="photo-${p.id}" data-id="${p.id}">
-        <div class="diapo__cadre">
-          <img class="diapo__ambiance" src="${BASE}photos/${p.id}-f4.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
-          <figure class="diapo__figure" style="--ratio: ${p.l} / ${p.h}">
-            ${image(p, { classe: 'diapo__photo', tailles })}
-            <figcaption class="diapo__legende">
-              <span class="diapo__numero">${deux(i + 1)}</span>
-              <span class="diapo__titre">${echap(p.titre)}</span>${p.lieu ? `\n              <span class="diapo__lieu">${echap(p.lieu)}</span>` : ''}
-            </figcaption>
-          </figure>
-          <div class="diapo__actions">
-            <span class="diapo__compte" aria-hidden="true">${deux(i + 1)} / ${deux(N)}</span>
-            <button class="garder" type="button" aria-pressed="false" data-garder="${p.id}"><span class="garder__texte">Garder</span><span class="invisible"> : ${echap(p.titre)}</span></button>
-          </div>
-        </div>
-      </li>`).join('\n');
+// Le portfolio : les photos en colonnes, sans recadrage.
+const listePhotos = donnees.map((p) => `    <li class="galerie__photo" data-apparait>
+      <figure>
+        ${image(p, { classe: '', tailles })}
+        <figcaption><span class="galerie__titre">${echap(p.titre)}</span>${p.lieu ? ` <span class="galerie__lieu">${echap(p.lieu)}</span>` : ''}</figcaption>
+      </figure>
+    </li>`).join('\n');
 
 // La Hero : trois photos de nuit, en triptyque (une seule sur mobile).
 const HERO_IDS = ['img-2364', 'img-2383', 'img-1308'];
@@ -98,22 +86,20 @@ const remplir = (gabarit, valeurs) => gabarit.replace(/\{\{([A-Z_]+)\}\}/g, (m, 
 
 const enBase = (html) => html
   .replace(/(href|src)="(assets|photos)\//g, `$1="${BASE}$2/`)
-  .replace(/href="(mentions-legales|confidentialite)"/g, `href="${BASE}$1"`);
+  .replace(/href="(mentions-legales|confidentialite|portfolio)"/g, `href="${BASE}$1"`)
+  .replace(/href="accueil(#[^"]*)?"/g, (m, ancre) => `href="${BASE.slice(0, -1)}${ancre || ''}"`);
 
 await mkdir(path.join(SORTIE, 'assets/js'), { recursive: true });
 await rm(path.join(SORTIE, 'assets/js'), { recursive: true, force: true });
 
-const gabarit = await readFile(path.join(RACINE, 'src/index.html'), 'utf8');
-const page = enBase(remplir(gabarit, {
-  URL: URL_SITE,
-  V,
-  ALT_PARTAGE: echap(donnees[0].alt),
-  HERO: hero,
-  PHOTOS: listePhotos,
-  DONNEES: JSON.stringify(donnees).replace(/</g, '\\u003c'),
-  JSONLD: JSON.stringify(jsonld).replace(/</g, '\\u003c'),
-}));
-await writeFile(path.join(SORTIE, 'index.html'), page);
+const communes = { URL: URL_SITE, V, ALT_PARTAGE: echap(donnees[0].alt) };
+const ecrirePage = async (source, sortie, valeurs) => {
+  const gabarit = await readFile(path.join(RACINE, 'src', source), 'utf8');
+  await writeFile(path.join(SORTIE, sortie), enBase(remplir(gabarit, { ...communes, ...valeurs })));
+};
+// Deux pages : la landing (réservation) et le portfolio.
+await ecrirePage('index.html', 'index.html', { HERO: hero, JSONLD: JSON.stringify(jsonld).replace(/</g, '\\u003c') });
+await ecrirePage('portfolio.html', 'portfolio.html', { PHOTOS: listePhotos });
 
 // Pages légales
 const cadre = await readFile(path.join(RACINE, 'src/legal/cadre.html'), 'utf8');
@@ -125,13 +111,14 @@ for (const nom of ['mentions-legales', 'confidentialite']) {
   })));
 }
 
-// Plan du site : seule la page d'accueil est indexable (les pages légales sont en noindex).
+// Plan du site : les deux pages (les pages légales sont en noindex).
+const jour = new Date().toISOString().slice(0, 10);
 await writeFile(path.join(SORTIE, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>${URL_SITE}</loc>
-    <lastmod>${new Date().toISOString().slice(0, 10)}</lastmod>
-  </url>
+${[URL_SITE, `${URL_SITE}/portfolio`].map((u) => `  <url>
+    <loc>${u}</loc>
+    <lastmod>${jour}</lastmod>
+  </url>`).join('\n')}
 </urlset>
 `);
 

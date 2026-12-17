@@ -12,7 +12,7 @@
 <meta property="og:locale" content="fr_FR">
 <meta property="og:site_name" content="Mathéïs Farrieux, photographe">
 <meta property="og:title" content="Mathéïs Farrieux, photographe événementiel à Sète et dans le Bassin de Thau">
-<meta property="og:description" content="De loin, puis de tout près. Soirées, concerts, DJ sets, spectacles, marchés et fêtes locales, à Sète, Frontignan, Balaruc et Montpellier.">
+<meta property="og:description" content="Mathéïs Farrieux, photographe événementiel dans le Bassin de Thau : soirées, concerts, DJ sets, spectacles, marchés et fêtes à Sète, Frontignan, Balaruc et Montpellier. Commerces et artisans aussi.">
 <meta property="og:url" content="{{URL}}">
 <meta property="og:image" content="{{URL}}/photos/partage.jpg">
 <meta property="og:image:width" content="1080">
@@ -32,12 +32,10 @@
 
 <header class="bandeau">
   <a class="bandeau__nom" href="#haut">Math<span class="ea">é</span>ïs Farrieux</a>
-  <nav class="bandeau__nav" aria-label="Sections">
-    <a href="#photos">Photos</a>
-    <a href="#prestations">Prestations</a>
-    <a href="#a-propos">À propos</a>
+  <nav class="bandeau__nav" aria-label="Pages">
+    <a href="portfolio">Portfolio</a>
   </nav>
-  <a class="bouton bouton--petit bandeau__cta" href="#contact">Réserver une date</a>
+  <a class="bouton bouton--petit bandeau__cta" href="#reserver">Réserver une date</a>
 </header>
 
 <main id="contenu">
@@ -53,113 +51,25 @@
         <span class="ligne-masque"><span data-entree><em>Farrieux</em></span></span>
         <span class="invisible">, photographe événementiel à Sète et dans le Bassin de Thau</span>
       </h1>
-      <p class="hero__accroche" data-entree>De loin, puis de tout près.<br>Soirées, concerts, DJ sets, fêtes et marchés à Sète, Frontignan, Balaruc et Montpellier.</p>
+      <p class="hero__accroche" data-entree>De loin, puis de tout près.<br>Soirées, concerts, DJ sets, fêtes et marchés à Sète, Frontignan, Balaruc et Montpellier. Commerces et artisans aussi.</p>
       <div class="hero__actions" data-entree>
         <div class="cta">
-          <a class="bouton" href="#contact">Réserver une date</a>
+          <a class="bouton bouton--grand" href="#reserver">Réserver une date</a>
           <p class="rassure">Demande gratuite, sans engagement</p>
         </div>
-        <a class="lien-fleche" href="#photos">Voir les photos</a>
+        <a class="lien-fleche" href="portfolio">Voir le portfolio</a>
       </div>
     </div>
   </section>
 
-  <section class="photos" id="photos" aria-labelledby="photos-titre">
-    <div class="photos__intro">
-      <p class="surtitre" data-apparait>Le travail</p>
-      <h2 id="photos-titre" class="titre" data-apparait>Les photos</h2>
-      <p class="photos__texte" data-apparait>Faites défiler. Si une image vous parle, gardez-la&nbsp;: elle partira avec votre demande, pour que Mathéïs sache ce qui vous plaît.</p>
-    </div>
-    <ol class="diapos">
-{{PHOTOS}}
-    </ol>
-  </section>
-
-  <section class="prestations" id="prestations" aria-labelledby="prestations-titre">
+  <section class="reserver" id="reserver" aria-labelledby="reserver-titre">
     <div class="entete">
-      <p class="surtitre" data-apparait>Ce que je propose</p>
-      <h2 id="prestations-titre" class="titre" data-apparait>Prestations</h2>
+      <p class="surtitre" data-apparait>Réserver</p>
+      <h2 id="reserver-titre" class="titre" data-apparait>On se <em>parle&nbsp;?</em></h2>
+      <p class="reserver__raison" data-apparait>Une date, un seul événement. Vérifiez si la vôtre est libre.</p>
     </div>
-    <ul class="offres">
-      <li class="offre" data-apparait>
-        <p class="offre__numero">01</p>
-        <h3 class="offre__titre">Soirées, concerts et DJ&nbsp;sets</h3>
-        <dl class="offre__infos">
-          <div><dt>Durée</dt><dd>[DURÉE]</dd></div>
-          <div><dt>Photos livrées</dt><dd>[NOMBRE DE PHOTOS]</dd></div>
-          <div><dt>Délai</dt><dd>[DÉLAI DE LIVRAISON]</dd></div>
-          <div><dt>Prix</dt><dd>[PRIX]</dd></div>
-        </dl>
-        <div class="cta">
-          <a class="bouton bouton--contour" href="#contact" data-choix="Soirée, concert ou DJ set">Choisir<span class="invisible"> : soirées, concerts et DJ sets</span></a>
-          <p class="rassure">Demande gratuite, sans engagement</p>
-        </div>
-      </li>
-      <li class="offre" data-apparait>
-        <p class="offre__numero">02</p>
-        <h3 class="offre__titre">Fêtes, spectacles et marchés</h3>
-        <dl class="offre__infos">
-          <div><dt>Durée</dt><dd>[DURÉE]</dd></div>
-          <div><dt>Photos livrées</dt><dd>[NOMBRE DE PHOTOS]</dd></div>
-          <div><dt>Délai</dt><dd>[DÉLAI DE LIVRAISON]</dd></div>
-          <div><dt>Prix</dt><dd>[PRIX]</dd></div>
-        </dl>
-        <div class="cta">
-          <a class="bouton bouton--contour" href="#contact" data-choix="Fête, spectacle ou marché">Choisir<span class="invisible"> : fêtes, spectacles et marchés</span></a>
-          <p class="rassure">Demande gratuite, sans engagement</p>
-        </div>
-      </li>
-      <li class="offre" data-apparait>
-        <p class="offre__numero">03</p>
-        <h3 class="offre__titre">Commerces et artisans</h3>
-        <dl class="offre__infos">
-          <div><dt>Durée</dt><dd>[DURÉE]</dd></div>
-          <div><dt>Photos livrées</dt><dd>[NOMBRE DE PHOTOS]</dd></div>
-          <div><dt>Délai</dt><dd>[DÉLAI DE LIVRAISON]</dd></div>
-          <div><dt>Prix</dt><dd>[PRIX]</dd></div>
-        </dl>
-        <div class="cta">
-          <a class="bouton bouton--contour" href="#contact" data-choix="Commerce ou artisan">Choisir<span class="invisible"> : commerces et artisans</span></a>
-          <p class="rassure">Demande gratuite, sans engagement</p>
-        </div>
-      </li>
-    </ul>
-  </section>
-
-  <section class="deroule" id="deroule" aria-labelledby="deroule-titre">
-    <h2 id="deroule-titre" class="titre deroule__titre" data-mots>Profitez de votre soirée. <em>Les&nbsp;photos, je m'en&nbsp;occupe.</em></h2>
-    <ol class="etapes">
-      <li class="etape" data-apparait><p class="etape__numero">01</p><h3 class="etape__titre">Avant</h3><p>On cale ensemble l'horaire, le lieu et les moments à ne pas rater.</p></li>
-      <li class="etape" data-apparait><p class="etape__numero">02</p><h3 class="etape__titre">Pendant</h3><p>Je me fonds dans la soirée et je vais vers les gens.</p></li>
-      <li class="etape" data-apparait><p class="etape__numero">03</p><h3 class="etape__titre">Après</h3><p>Vous recevez vos photos sous [DÉLAI].</p></li>
-    </ol>
-  </section>
-
-  <section class="apropos" id="a-propos" aria-labelledby="apropos-titre">
-    <div class="apropos__portrait" data-apparait>
-      <!-- Remplacer ce bloc par le portrait : <img src="photos/portrait-1080.webp" alt="Portrait de Mathéïs Farrieux" width="1080" height="1350"> -->
-      <div class="apropos__attente" role="img" aria-label="Emplacement du portrait de Mathéïs Farrieux, photo à fournir"><span>[PHOTO À FOURNIR]</span><span>Portrait de Mathéïs</span></div>
-    </div>
-    <div class="apropos__texte">
-      <p class="surtitre" data-apparait>À propos</p>
-      <h2 id="apropos-titre" class="titre" data-apparait>Math<span class="ea">é</span>ïs</h2>
-      <p class="apropos__citation" data-apparait>Je suis jeune, j'ai de l'énergie, et elle se voit dans mes images. J'aime les gens&nbsp;: je leur parle, je les mets à l'aise, et c'est là que les vraies photos arrivent. Mon terrain, c'est l'événement. J'y ai déjà photographié Corti et Toufik.</p>
-      <p class="apropos__agence" data-apparait>Photographe rattaché à <a class="lien" href="https://www.mjagency.eu" rel="noopener">MJAGENCY</a></p>
-    </div>
-  </section>
-
-  <section class="contact" id="contact" aria-labelledby="contact-titre">
-    <div class="entete">
-      <p class="surtitre" data-apparait>Contact</p>
-      <h2 id="contact-titre" class="titre contact__titre" data-apparait>On se <em>parle&nbsp;?</em></h2>
-      <p class="contact__raison" data-apparait>Une date, un seul événement. Vérifiez si la vôtre est libre.</p>
-    </div>
-    <div class="contact__grille">
-      <div class="contact__demande">
-        <div class="choisies" hidden>
-          <p class="choisies__titre">Voici ce qui vous a plu.</p>
-          <ul class="choisies__liste"></ul>
-        </div>
+    <div class="reserver__grille">
+      <div class="reserver__demande">
         <form class="formulaire" action="/api/matheis" method="post" novalidate>
           <div class="champ">
             <label for="f-prenom">Prénom</label>
@@ -192,7 +102,6 @@
             <label for="f-site">Ne pas remplir</label>
             <input id="f-site" name="site" type="text" tabindex="-1" autocomplete="off">
           </div>
-          <input type="hidden" name="photos" value="">
           <div class="cta formulaire__envoi">
             <button class="bouton" type="submit">Vérifier ma date</button>
             <p class="rassure">Demande gratuite, sans engagement</p>
@@ -202,15 +111,15 @@
         </form>
         <p class="formulaire__merci" tabindex="-1" hidden>C'est envoyé. Mathéïs vous répond sous [DÉLAI].</p>
       </div>
-      <div class="contact__direct">
-        <p class="contact__ligne"><span class="contact__etiquette">Téléphone</span>
+      <div class="reserver__direct">
+        <p class="reserver__ligne"><span class="reserver__etiquette">Téléphone</span>
           <!-- Une fois le numéro connu : <a class="lien" href="tel:+33…">06 … </a> -->
-          <span class="contact__valeur">[NUMÉRO DE TÉLÉPHONE]</span></p>
-        <p class="contact__ligne"><span class="contact__etiquette">Instagram</span>
+          <span class="reserver__valeur">[NUMÉRO DE TÉLÉPHONE]</span></p>
+        <p class="reserver__ligne"><span class="reserver__etiquette">Instagram</span>
           <!-- Une fois le compte connu : <a class="lien" href="https://www.instagram.com/…/" rel="noopener">@…</a> -->
-          <span class="contact__valeur">[@COMPTE]</span></p>
-        <p class="contact__ligne"><span class="contact__etiquette">Basé dans</span><span class="contact__valeur">le Bassin de Thau (Sète, Frontignan)</span></p>
-        <p class="contact__ligne"><span class="contact__etiquette">Se déplace à</span><span class="contact__valeur">Sète, Frontignan, Balaruc, Montpellier</span></p>
+          <span class="reserver__valeur">[@COMPTE]</span></p>
+        <p class="reserver__ligne"><span class="reserver__etiquette">Basé dans</span><span class="reserver__valeur">le Bassin de Thau (Sète, Frontignan)</span></p>
+        <p class="reserver__ligne"><span class="reserver__etiquette">Se déplace à</span><span class="reserver__valeur">Sète, Frontignan, Balaruc, Montpellier</span></p>
       </div>
     </div>
   </section>
@@ -229,11 +138,7 @@
 </footer>
 
 <div class="collant">
-  <a class="bouton" href="#contact">Réserver une date</a>
+  <a class="bouton" href="#reserver">Réserver une date</a>
 </div>
-
-<p class="message" role="status" aria-live="polite"></p>
-
-<script type="application/json" id="photos-donnees">{{DONNEES}}</script>
 </body>
 </html>

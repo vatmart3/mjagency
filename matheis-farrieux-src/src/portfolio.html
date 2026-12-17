@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Portfolio | Mathéïs Farrieux, photographe événementiel à Sète</title>
+<meta name="description" content="Les photos de Mathéïs Farrieux : soirées, concerts, DJ sets, fêtes, marchés, commerces et artisans, dans le Bassin de Thau et à Montpellier.">
+<link rel="canonical" href="{{URL}}/portfolio">
+<meta name="theme-color" content="#0b0b0c">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Mathéïs Farrieux, photographe">
+<meta property="og:title" content="Portfolio de Mathéïs Farrieux, photographe événementiel">
+<meta property="og:description" content="Les photos de Mathéïs Farrieux : soirées, concerts, DJ sets, fêtes, marchés, commerces et artisans, dans le Bassin de Thau et à Montpellier.">
+<meta property="og:url" content="{{URL}}/portfolio">
+<meta property="og:image" content="{{URL}}/photos/partage.jpg">
+<meta property="og:image:width" content="1080">
+<meta property="og:image:height" content="1620">
+<meta property="og:image:alt" content="{{ALT_PARTAGE}}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css?v={{V}}">
+<script>document.documentElement.className = 'js' + (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches ? ' calme' : '');</script>
+<script type="module" src="assets/js/main.js?v={{V}}"></script>
+</head>
+<body>
+<a class="evitement" href="#contenu">Aller au contenu</a>
+
+<header class="bandeau">
+  <a class="bandeau__nom" href="accueil">Math<span class="ea">é</span>ïs Farrieux</a>
+  <nav class="bandeau__nav" aria-label="Pages">
+    <a href="portfolio" aria-current="page">Portfolio</a>
+  </nav>
+  <a class="bouton bouton--petit bandeau__cta" href="accueil#reserver">Réserver une date</a>
+</header>
+
+<main id="contenu" class="portfolio">
+  <div class="portfolio__entete">
+    <p class="surtitre" data-apparait>Portfolio</p>
+    <h1 class="titre" data-apparait>Les <em>photos</em></h1>
+    <p class="portfolio__texte" data-apparait>Soirées, concerts, fêtes, marchés, commerces et artisans du Bassin de Thau.</p>
+  </div>
+  <ul class="galerie">
+{{PHOTOS}}
+  </ul>
+  <section class="fin" aria-labelledby="fin-titre">
+    <h2 id="fin-titre" class="titre fin__titre" data-apparait>Une date à <em>réserver&nbsp;?</em></h2>
+    <div class="cta" data-apparait>
+      <a class="bouton bouton--grand" href="accueil#reserver">Réserver une date</a>
+      <p class="rassure">Demande gratuite, sans engagement</p>
+    </div>
+  </section>
+</main>
+
+<footer class="pied">
+  <p class="pied__nom" aria-hidden="true">Math<span class="ea">é</span>ïs <em>Farrieux</em></p>
+  <div class="pied__bas">
+    <p>Photographe événementiel. Sète, Frontignan, Balaruc, Montpellier.</p>
+    <ul class="pied__liens">
+      <li><a class="lien" href="mentions-legales">Mentions légales</a></li>
+      <li><a class="lien" href="confidentialite">Politique de confidentialité</a></li>
+    </ul>
+    <p>Photographe rattaché à <a class="lien" href="https://www.mjagency.eu" rel="noopener">MJAGENCY</a></p>
+  </div>
+</footer>
+
+<div class="collant">
+  <a class="bouton" href="accueil#reserver">Réserver une date</a>
+</div>
+</body>
+</html>

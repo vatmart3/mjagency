@@ -1,5 +1,5 @@
 /* =========================================================
-   Aperçu autonome : tout le site dans un seul fichier HTML
+   Aperçu autonome : chaque page dans un seul fichier HTML
    (photos, polices, script et feuille de style inclus), pour le
    regarder sans serveur. Ce fichier n'est pas publié.
 
@@ -37,16 +37,13 @@ async function image(f) {
   return `data:image/webp;base64,${buf.toString('base64')}`;
 }
 
-// Images : la version nette (1080) et les 4 niveaux de flou. La vignette
-// 640 renvoie à la 1080, pour ne pas inclure deux fois chaque photo.
+// Images : la version 1080 (réduite en aperçu léger).
 const images = {};
 for (const f of (await readdir(path.join(SITE, 'photos'))).sort()) {
-  if (/-(1080|f4)\.webp$/.test(f)) images[`photos/${f}`] = await image(path.join(SITE, 'photos', f));
+  if (/-1080\.webp$/.test(f)) images[`photos/${f}`] = await image(path.join(SITE, 'photos', f));
 }
-const alias = Object.keys(images).filter((k) => k.endsWith('-1080.webp'))
-  .map((k) => [k.replace('-1080.', '-640.'), k]);
 
-// Script : un seul paquet, Three.js compris.
+// Script : un seul paquet.
 const js = (await build({
   entryPoints: [path.join(RACINE, 'src/js/main.js')],
   bundle: true, format: 'esm', minify: true, target: ['es2020'], write: false,
@@ -64,33 +61,43 @@ for (const police of ['instrument-serif-italique.woff2', 'instrument-serif.woff2
 // Polices en ligne dans le fichier : on peut attendre leur décodage.
 css = css.replace(/font-display:\s*(optional|swap)/g, 'font-display:block');
 
-let page = await readFile(path.join(SITE, 'index.html'), 'utf8');
-const remplacer = (motif, par) => {
-  const avant = page; page = page.replace(motif, par);
-  if (page === avant) throw new Error(`Motif introuvable : ${motif}`);
-};
-remplacer(/<link rel="preload"[^>]*>\s*/g, '');
-remplacer(/<link rel="stylesheet" href="[^"]*site\.css[^"]*">/, () => `<style>${css}</style>`);
-remplacer(/<link rel="icon"[^>]*>\s*/, '');
-remplacer(/<script type="module" src="[^"]*main\.js[^"]*"><\/script>/, () =>
-  `<script>window.__IMG__=${JSON.stringify(images)};${alias.map(([a, b]) => `__IMG__[${JSON.stringify(a)}]=__IMG__[${JSON.stringify(b)}];`).join('')}</script>`
-  + (LEGER
-    // Script compressé, décompressé par le navigateur puis chargé comme module.
-    ? `<script type="module">try{const b=Uint8Array.from(atob(${JSON.stringify(gzipSync(js, { level: 9 }).toString('base64'))}),c=>c.charCodeAt(0));`
-      + `const t=await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).text();`
-      + `await import(URL.createObjectURL(new Blob([t],{type:'text/javascript'})));}`
-      // Si le panneau interdit ce chargement : version sans JavaScript, lisible.
-      + `catch(e){document.documentElement.className='';console.warn(e)}</script>`
-    : `<script type="module">${js}</script>`));
-// Images de la page : pas de srcset ni d'AVIF, la source vient de __IMG__.
-page = page.replace(/<source type="image\/avif"[^>]*>\s*/g, '')
-  .replace(/\s(?:srcset|sizes)="[^"]*"/g, '')
-  .replace(new RegExp(`src="${BASE}(photos/[^"]+)"`, 'g'), 'data-apercu="$1"');
-remplacer('</body>', `<script>document.querySelectorAll('[data-apercu]').forEach(function(i){i.src=__IMG__[i.getAttribute('data-apercu')]||''});</script>\n</body>`);
-// Pages légales : version en ligne.
-page = page.replace(new RegExp(`href="${BASE}(mentions-legales|confidentialite)"`, 'g'), `href="${EN_LIGNE}$1" target="_blank" rel="noopener"`);
+async function apercu(nom, sortie) {
+  let page = await readFile(path.join(SITE, `${nom}.html`), 'utf8');
+  const remplacer = (motif, par) => {
+    const avant = page; page = page.replace(motif, par);
+    if (page === avant) throw new Error(`Motif introuvable : ${motif}`);
+  };
+  remplacer(/<link rel="preload"[^>]*>\s*/g, '');
+  remplacer(/<link rel="stylesheet" href="[^"]*site\.css[^"]*">/, () => `<style>${css}</style>`);
+  remplacer(/<link rel="icon"[^>]*>\s*/, '');
+  const utiles = Object.fromEntries(Object.entries(images).filter(([k]) => page.includes(k)));
+  remplacer(/<script type="module" src="[^"]*main\.js[^"]*"><\/script>/, () =>
+    `<script>window.__IMG__=${JSON.stringify(utiles)};</script>`
+    + (LEGER
+      // Script compressé, décompressé par le navigateur puis chargé comme module.
+      ? `<script type="module">try{const b=Uint8Array.from(atob(${JSON.stringify(gzipSync(js, { level: 9 }).toString('base64'))}),c=>c.charCodeAt(0));`
+        + `const t=await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).text();`
+        + `await import(URL.createObjectURL(new Blob([t],{type:'text/javascript'})));}`
+        // Si le panneau interdit ce chargement : version sans JavaScript, lisible.
+        + `catch(e){document.documentElement.className='';console.warn(e)}</script>`
+      : `<script type="module">${js}</script>`));
+  // Images de la page : pas de srcset ni d'AVIF, la source vient de __IMG__.
+  page = page.replace(/<source type="image\/avif"[^>]*>\s*/g, '')
+    .replace(/\s(?:srcset|sizes)="[^"]*"/g, '')
+    .replace(new RegExp(`src="${BASE}(photos/[^"]+)"`, 'g'), 'data-apercu="$1"');
+  remplacer('</body>', `<script>document.querySelectorAll('[data-apercu]').forEach(function(i){i.src=__IMG__[i.getAttribute('data-apercu')]||''});</script>\n</body>`);
+  // Pages légales : version en ligne.
+  page = page.replace(new RegExp(`href="${BASE}(mentions-legales|confidentialite)"`, 'g'), `href="${EN_LIGNE}$1" target="_blank" rel="noopener"`);
 
-const reste = page.match(new RegExp(`["(]${BASE}(?!photos/partage)[^"')]+`, 'g'));
-if (reste) console.warn('Liens non résolus :', [...new Set(reste)]);
-await writeFile(SORTIE, page);
-console.log(`✓ aperçu : ${SORTIE} (${(page.length / 1e6).toFixed(1)} Mo)`);
+  // Liens entre les deux pages de l'aperçu.
+  page = page.replace(new RegExp(`href="${BASE}portfolio"`, 'g'), `href="${path.basename(fichiers.portfolio)}"`)
+    .replace(new RegExp(`href="${BASE.slice(0, -1)}(#[^"]*)?"`, 'g'), (m, a) => `href="${path.basename(fichiers.index)}${a || ''}"`);
+  const reste = page.match(new RegExp(`["(]${BASE}(?!photos/partage)[^"')]+`, 'g'));
+  if (reste) console.warn('Liens non résolus :', [...new Set(reste)]);
+  await writeFile(sortie, page);
+  console.log(`✓ aperçu : ${sortie} (${(page.length / 1e6).toFixed(1)} Mo)`);
+}
+
+const fichiers = { index: SORTIE, portfolio: SORTIE.replace(/\.html$/, '-portfolio.html') };
+await apercu('index', fichiers.index);
+await apercu('portfolio', fichiers.portfolio);

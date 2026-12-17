@@ -1,5 +1,4 @@
-/* Le formulaire : cinq champs, dont deux facultatifs. Les photos
-   gardées partent avec la demande. Contre les robots : un champ piège
+/* Le formulaire : cinq champs, dont deux facultatifs. Contre les robots : un champ piège
    invisible et un délai minimal avant l'envoi (vérifiés aussi côté
    serveur, dans api/matheis.js). */
 
@@ -52,8 +51,6 @@ export function creerFormulaire(form) {
       const rep = await r.json().catch(() => ({}));
       if (!r.ok || !rep.ok) throw new Error(rep.erreur || 'envoi');
       form.hidden = true;
-      const choisies = form.parentElement.querySelector('.choisies');
-      if (choisies) choisies.hidden = true;
       merci.hidden = false;
       merci.focus();
     } catch (err) {
