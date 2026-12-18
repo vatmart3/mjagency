@@ -48,4 +48,10 @@ if (!calme) {
   });
 }
 
-window.addEventListener('load', () => ScrollTrigger.refresh());
+// Arrivée depuis le portfolio (…#reserver) : le recalcul des animations
+// peut ramener la page en haut ; on retourne au formulaire.
+window.addEventListener('load', () => {
+  ScrollTrigger.refresh();
+  const ancre = location.hash && document.getElementById(location.hash.slice(1));
+  if (ancre) ancre.scrollIntoView({ behavior: 'instant', block: 'start' });
+});

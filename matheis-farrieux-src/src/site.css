@@ -224,11 +224,8 @@ em { font-style: italic; }
 .portfolio__entete { margin-bottom: clamp(48px, 8vh, 96px); }
 .portfolio__entete .titre { font-size: clamp(72px, 13vw, 220px); }
 .portfolio__texte { margin-top: 24px; font-size: 20px; color: var(--ivoire-doux); max-width: 30em; }
-.galerie { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(28px, 3vw, 48px) clamp(16px, 2vw, 32px); align-items: start; }
+.galerie { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(16px, 2vw, 32px); align-items: start; }
 .galerie__photo img { width: 100%; border-radius: 6px; background: var(--nuit-2); }
-.galerie figcaption { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; padding-top: 12px; }
-.galerie__titre { font-family: var(--serif); font-size: 26px; line-height: 1.1; }
-.galerie__lieu { font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 600; font-stretch: 85%; color: var(--ivoire-doux); }
 .fin { padding: clamp(80px, 14vh, 160px) 0; border-top: 1px solid var(--trait); margin-top: clamp(40px, 6vh, 80px); }
 .fin__titre { font-size: clamp(56px, 9vw, 150px); margin-bottom: 40px; }
 

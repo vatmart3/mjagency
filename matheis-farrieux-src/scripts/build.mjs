@@ -50,12 +50,9 @@ const image = (p, { classe, tailles: t, chargement = 'lazy', priorite = '' }) =>
           <img${classe ? ` class="${classe}"` : ''} src="${BASE}photos/${p.id}-1080.webp" srcset="${BASE}photos/${p.id}-640.webp 640w, ${BASE}photos/${p.id}-1080.webp 1080w" sizes="${t}" width="${p.l}" height="${p.h}" alt="${echap(p.alt)}" loading="${chargement}" decoding="async"${priorite}>
         </picture>`;
 
-// Le portfolio : les photos en colonnes, sans recadrage.
+// Le portfolio : les photos en grille, sans recadrage ni légende.
 const listePhotos = donnees.map((p) => `    <li class="galerie__photo" data-apparait>
-      <figure>
-        ${image(p, { classe: '', tailles })}
-        <figcaption><span class="galerie__titre">${echap(p.titre)}</span>${p.lieu ? ` <span class="galerie__lieu">${echap(p.lieu)}</span>` : ''}</figcaption>
-      </figure>
+      ${image(p, { classe: '', tailles })}
     </li>`).join('\n');
 
 // La Hero : trois photos de nuit, en triptyque (une seule sur mobile).
