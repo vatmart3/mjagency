@@ -71,11 +71,12 @@ const RACINE = __dirname;
    dossier-001/  — page personnelle (QCM « Bureau des Rencontres
                    Inattendues »), servie depuis /dossier-001.
    dossier-002/  — sa suite, « annexe confidentielle », /dossier-002.
+   dossier-003/  — « opération top secret », /dossier-003.
 
    La liste vient de git plutôt que du disque : ce qui n'est pas suivi
    n'est pas déployé, et n'a donc pas à être vérifié. */
 const IGNORE = new Set(['onepage.html']);
-const DOSSIERS_HORS = ['apercu/', 'au-bon-pain/', 'nocturne/', 'asme/', 'hero/', 'aurai/', 'aurai-src/', 'maison-ambre/', 'mainframe/', 'mainframe-src/', 'wildline/', 'sapheira/', 'ember-et-bun/', 'halden-peaks/', 'mes-semaines/', 'mes-semaines-src/', 'dossier-001/', 'dossier-002/'];
+const DOSSIERS_HORS = ['apercu/', 'au-bon-pain/', 'nocturne/', 'asme/', 'hero/', 'aurai/', 'aurai-src/', 'maison-ambre/', 'mainframe/', 'mainframe-src/', 'wildline/', 'sapheira/', 'ember-et-bun/', 'halden-peaks/', 'mes-semaines/', 'mes-semaines-src/', 'dossier-001/', 'dossier-002/', 'dossier-003/'];
 
 const fichiers = require('child_process')
   .execFileSync('git', ['ls-files', '*.html'], { cwd: RACINE, encoding: 'utf8' })
