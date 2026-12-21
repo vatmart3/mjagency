@@ -167,6 +167,15 @@
       ]
     },
     {
+      "source": "/dossier-001(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
       "source": "/mes-semaines(.*)",
       "headers": [
         {
