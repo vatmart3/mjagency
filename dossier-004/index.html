@@ -147,6 +147,9 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 textarea,input{-webkit-user-select:text;user-select:text}
 @media print{body>*{display:none!important}}
+.pastille-danger{display:inline-flex;align-items:center;gap:7px;margin:16px 0 -6px 16px;padding:7px 13px 6px 10px;border-radius:999px;background:var(--tampon);color:#fff;font:800 12px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;box-shadow:0 0 0 4px rgba(179,38,30,.16),0 6px 14px -6px rgba(179,38,30,.7);animation:alerte 1.4s ease-in-out infinite}
+.pastille-danger svg{width:15px;height:15px;flex:none}
+@keyframes alerte{50%{box-shadow:0 0 0 9px rgba(179,38,30,0),0 6px 14px -6px rgba(179,38,30,.7)}}
 .intro{margin:14px 0 0 16px;font:14.5px/1.5 var(--sans);color:var(--encre-douce)}
 .transmis{display:flex;align-items:center;gap:14px;background:#f3faf6;border:1.5px solid var(--vert);border-radius:8px;padding:14px}
 .bloc .transmis p{font:14.5px/1.45 var(--sans);color:var(--encre)}
@@ -294,10 +297,10 @@ textarea,input{-webkit-user-select:text;user-select:text}
       <div class="chemise-devant">
         <div class="etiquette">
           <small>Bureau des Rencontres Inattendues</small>
-          <h1 id="titre-dossier">Dossier n° 004 : <span data-c="prenom"></span></h1>
-          <div class="meta"><span>Formulaire B-612 quinquies</span><span id="date-ouverture"></span></div>
+          <h1 id="titre-dossier">Strictement privé</h1>
+          <div class="meta"><span>Dossier n° 004 : <span data-c="prenom"></span></span><span id="date-ouverture"></span></div>
         </div>
-        <span class="tampon tampon-grand" aria-hidden="true">Strictement privé</span>
+        <span class="tampon tampon-grand" aria-hidden="true">Réservé à <span data-c="prenom"></span></span>
         <p class="avertissement">Dossier coquin, réservé aux adultes consentants. Tu peux le refermer à tout moment, sans aucune conséquence.</p>
         <div style="margin-top:auto;display:flex;flex-direction:column;gap:10px">
           <button class="btn" id="ouvrir" type="button">J'ai 18 ans et je suis curieuse : ouvrir</button>
@@ -464,7 +467,7 @@ const QUESTIONS = [
     q: "Ta technique de séduction ?",
     r: ["Le regard qui dure une seconde de trop", "Je fais le premier pas, toujours", "Je cuisine, et c'est gagné", "Je fais rire, et ensuite on verra"],
     mention: "Technique validée. Le Bureau l'a testée sur lui-même : redoutable." },
-  { rubrique: "Section 9 · Règlement intérieur",
+  { rubrique: "Section 9 · Règlement intérieur", danger: true,
     q: "Entre nous deux, la règle d'or ?",
     r: ["Ce qui se passe entre nous reste entre nous", "Pas un mot, pas une photo, pas une story", "Bouche cousue… sauf pour s'embrasser", "Si quelqu'un demande, on ne se connaît pas"],
     mention: "Article 1 du règlement : nous deux, c'est strictement privé. Personne ne doit savoir, pas même les meilleures amies. Notre survie en dépend." },
@@ -693,6 +696,9 @@ function construireFeuille(i) {
   return h("article", { class: "feuille", "aria-live": "polite" },
     entete("Feuille " + (i + 1) + "/" + QUESTIONS.length),
     i === 0 && h("p", { class: "intro" }, "Le Bureau ouvre un dossier strictement privé, à remplir de préférence au lit. Durée : 3 minutes. Tenue correcte non exigée."),
+    Q.danger && h("span", { class: "pastille-danger" },
+      svg(`<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5 15 14H1z" fill="#fff"/><path d="M8 6v4" stroke="#b3261e" stroke-width="1.8" stroke-linecap="round"/><circle cx="8" cy="12" r="1" fill="#b3261e"/></svg>`),
+      "Danger"),
     h("p", { class: "rubrique" }, Q.rubrique),
     h("h2", { class: "question", id: "q-titre-" + i }, remplir(Q.q)),
     choix,
