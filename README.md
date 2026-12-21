@@ -24,6 +24,7 @@ serverless, pour l'envoi du formulaire.
 | `ambrel-grid/` | Démo en français : plateforme fictive de réseau d'énergie propre. Fibres de lumière dorées en WebGL2 pilotées par le défilement (éventail, mur de perles, brosse, faisceau, sablier, tube, iris) jusqu'au tableau de bord. Aucune image ni vidéo ; polices Geist locales (OFL). Servi depuis `/ambrel-grid`, en noindex |
 | `ember-et-bun/` | Démo en français : récit au défilement d'un smash burger en 3 sections (cuisine fictive), film précalculé dessiné sur un canvas, servi depuis `/ember-et-bun` |
 | `halden-peaks/` | Démo en français : montée en ascenseur au fil du défilement dans une tour résidentielle alpine (fictive), clips décodés image par image (WebCodecs), servie depuis `/halden-peaks` |
+| `mes-semaines/` | Appli personnelle : carnet de musculation hors connexion (PWA), servi depuis `/mes-semaines`, en noindex. Fichiers construits depuis `mes-semaines-src/` (Vite + React, `npm run build:site`) |
 
 ## Direction artistique
 

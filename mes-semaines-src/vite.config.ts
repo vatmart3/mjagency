@@ -2,20 +2,31 @@ import { defineConfig } from 'vitest/config'
 import react from '@vitejs/plugin-react'
 import { VitePWA } from 'vite-plugin-pwa'
 
-export default defineConfig({
+/*
+ * Deux sorties :
+ * - `npm run build`      → dist/, servie à la racine d'un domaine (projet Vercel à part)
+ * - `npm run build:site` → ../mes-semaines/, servie sur le site sous /mes-semaines
+ */
+export default defineConfig(({ mode }) => {
+  const base = mode === 'site' ? '/mes-semaines/' : '/'
+  // Sans barre finale : le site sert /mes-semaines (trailingSlash: false).
+  const scope = mode === 'site' ? '/mes-semaines' : '/'
+  return {
+  base,
   plugins: [
     react(),
     VitePWA({
       registerType: 'autoUpdate',
       injectRegister: false,
+      scope,
       includeAssets: ['favicon.svg', 'apple-touch-icon.png'],
       manifest: {
         name: 'Mes semaines',
         short_name: 'Mes semaines',
         description: 'Carnet de musculation : séances, semaines et progrès.',
         lang: 'fr',
-        start_url: '/',
-        scope: '/',
+        start_url: scope,
+        scope,
         display: 'standalone',
         orientation: 'portrait',
         background_color: '#0b0b0c',
@@ -28,11 +39,12 @@ export default defineConfig({
       },
       workbox: {
         globPatterns: ['**/*.{js,css,html,svg,png,webmanifest}'],
-        navigateFallback: '/index.html',
+        navigateFallback: `${base}index.html`,
       },
     }),
   ],
   test: {
     include: ['src/**/*.test.ts'],
   },
+  }
 })

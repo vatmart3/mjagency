@@ -11,6 +11,7 @@ npm install
 npm run dev      # développement, http://localhost:5173
 npm test         # règle de progression, cycle de 6 semaines, calcul des semaines
 npm run build    # vérification TypeScript + version de production dans dist/
+npm run build:site  # version servie par le site sous /mes-semaines (dossier ../mes-semaines)
 npm run icons    # régénère les icônes (Playwright)
 ```
 
@@ -27,5 +28,13 @@ Une séance garde une copie de ses exercices : modifier le programme ne touche j
 
 ## Déploiement
 
-Projet Vercel séparé du site, avec **Root Directory = `mes-semaines`** (preset Vite détecté,
-réglages dans `vercel.json`).
+En ligne sur le site, à l'adresse `/mes-semaines`. Après une modification :
+
+```bash
+npm run build:site
+```
+
+puis commit du dossier `../mes-semaines` : le site le déploie avec le reste.
+
+Variante : projet Vercel séparé avec **Root Directory = `mes-semaines-src`**
+(`npm run build`, réglages dans `vercel.json`).

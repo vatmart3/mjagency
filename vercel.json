@@ -99,13 +99,13 @@
       "permanent": false
     },
     {
-      "source": "/mes-semaines",
-      "destination": "/",
+      "source": "/mes-semaines-src",
+      "destination": "/mes-semaines",
       "permanent": false
     },
     {
-      "source": "/mes-semaines/:path*",
-      "destination": "/",
+      "source": "/mes-semaines-src/:path*",
+      "destination": "/mes-semaines",
       "permanent": false
     }
   ],
@@ -150,6 +150,28 @@
         {
           "key": "Service-Worker-Allowed",
           "value": "/stats"
+        }
+      ]
+    },
+    {
+      "source": "/mes-semaines/sw.js",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        },
+        {
+          "key": "Service-Worker-Allowed",
+          "value": "/mes-semaines"
+        }
+      ]
+    },
+    {
+      "source": "/mes-semaines(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
         }
       ]
     }

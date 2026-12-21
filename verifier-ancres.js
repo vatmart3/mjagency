@@ -65,14 +65,14 @@ const RACINE = __dirname;
    ember-et-bun/ — démo autonome (smash burger au défilement, cuisine
                    fictive), même raison.
    halden-peaks/ — démo autonome (tour alpine fictive), même raison.
-   mes-semaines/ — appli personnelle (Vite + React), déployée comme un
-                   projet Vercel à part. Ses fichiers n'ont rien à voir
-                   avec le site.
+   mes-semaines/ — appli personnelle (carnet de musculation), servie
+                   depuis /mes-semaines. mes-semaines-src/ est sa source
+                   (Vite + React).
 
    La liste vient de git plutôt que du disque : ce qui n'est pas suivi
    n'est pas déployé, et n'a donc pas à être vérifié. */
 const IGNORE = new Set(['onepage.html']);
-const DOSSIERS_HORS = ['apercu/', 'au-bon-pain/', 'nocturne/', 'asme/', 'hero/', 'aurai/', 'aurai-src/', 'maison-ambre/', 'mainframe/', 'mainframe-src/', 'wildline/', 'sapheira/', 'ember-et-bun/', 'halden-peaks/', 'mes-semaines/'];
+const DOSSIERS_HORS = ['apercu/', 'au-bon-pain/', 'nocturne/', 'asme/', 'hero/', 'aurai/', 'aurai-src/', 'maison-ambre/', 'mainframe/', 'mainframe-src/', 'wildline/', 'sapheira/', 'ember-et-bun/', 'halden-peaks/', 'mes-semaines/', 'mes-semaines-src/'];
 
 const fichiers = require('child_process')
   .execFileSync('git', ['ls-files', '*.html'], { cwd: RACINE, encoding: 'utf8' })

@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
+    "build:site": "tsc -b && vite build --mode site --outDir ../mes-semaines --emptyOutDir",
     "preview": "vite preview",
     "test": "vitest run",
     "icons": "node scripts/icones.mjs"
