@@ -122,7 +122,22 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .btn:active{transform:translateY(1px) scale(.99)}
 .btn[disabled]{opacity:.35;pointer-events:none}
 .btn-clair{background:var(--papier);color:var(--encre);box-shadow:inset 0 0 0 1.5px var(--encre)}
-.btn-wa{background:#1f9d55;color:#fff}
+.btn-snap{background:#fffc00;color:#111;box-shadow:inset 0 0 0 1.5px #111,0 10px 20px -12px rgba(0,0,0,.6)}
+.coffre{position:relative;border:1.5px dashed var(--encre);border-radius:8px;padding:14px;background:#fff}
+.coffre.ouvert{border-style:solid;border-color:var(--vert);background:#f3faf6}
+.coffre-haut{display:flex;align-items:center;gap:12px}
+.coffre-icone{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--encre);color:var(--papier)}
+.coffre.ouvert .coffre-icone{background:var(--vert)}
+.coffre-titre{font:700 11px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--encre-douce);margin-bottom:5px}
+.caviar{font:16px/1 var(--mono);color:var(--encre);letter-spacing:-.05em;user-select:none}
+.pseudo{font:700 19px/1.2 var(--mono);color:var(--encre);word-break:break-all}
+.pseudo.revele{animation:revele .7s ease-out .5s both}
+@keyframes revele{from{filter:blur(8px);opacity:0}to{filter:none;opacity:1}}
+.coffre-tampon{display:block;width:max-content;margin:12px 4px 0 auto;font-size:12px;transform:rotate(-4deg);transform-origin:right center}
+.coffre.ouvert .coffre-tampon{color:var(--vert)}
+.coffre-tampon.pose{animation:pose2 .5s cubic-bezier(.2,1.6,.4,1) .25s both}
+.bloc .coffre-note{margin-top:10px;font:13px/1.45 var(--sans);color:var(--encre-douce)}
+.bloc .aide{margin-top:6px;font:12.5px/1.4 var(--sans);color:var(--encre-douce)}
 .btn-lien{width:auto;min-height:44px;background:none;color:var(--encre-douce);box-shadow:none;font-weight:600;font-size:15px;text-decoration:underline;text-underline-offset:3px}
 
 /* ---------- 2. les feuilles ---------- */
@@ -143,7 +158,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .pile::after{transform:rotate(-1deg);inset:3px 2px -3px}
 .pile.derniere::before,.pile.derniere::after{display:none}
 .feuille{
-  position:relative;z-index:2;background:var(--papier);border-radius:var(--r);
+  position:relative;z-index:2;background:var(--papier);border-radius:var(--r);overflow:hidden;
   padding:18px 18px 16px;
   box-shadow:0 1px 2px rgba(0,0,0,.12),0 18px 30px -22px rgba(40,30,10,.55);
   background-image:linear-gradient(90deg,transparent 30px,rgba(179,38,30,.13) 30px 31px,transparent 31px);
@@ -195,9 +210,10 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .avis .profil-lettre{font:700 12px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--encre-douce);margin-top:14px}
 .ligne-tampon{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px}
 .ligne-tampon .profil-lettre{margin-top:0}
-.avis .tampon-verdict{flex:none;font-size:14px;transform:rotate(9deg) scale(1);opacity:0;margin-right:4px}
+.avis .tampon-verdict{transform-origin:right center;flex:none;font-size:14px;transform:rotate(9deg) scale(1);opacity:0;margin-right:4px}
 .avis .tampon-verdict.pose{animation:pose .5s cubic-bezier(.2,1.6,.4,1) .25s forwards}
 @keyframes pose{0%{opacity:0;transform:rotate(9deg) scale(1.9)}100%{opacity:.88;transform:rotate(9deg) scale(1)}}
+@keyframes pose2{0%{opacity:0;transform:rotate(-4deg) scale(1.9)}100%{opacity:.88;transform:rotate(-4deg) scale(1)}}
 .bloc{margin:16px 0 0 16px}
 .bloc h3{font:700 11px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--tampon);margin-bottom:7px}
 .bloc p{font:16.5px/1.5 var(--serif)}
@@ -269,7 +285,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
         </div>
         <div style="margin-top:auto;display:flex;flex-direction:column;gap:10px">
           <button class="btn" id="ouvrir" type="button">Ouvrir le dossier</button>
-          <p class="pied" style="margin-top:0;color:#4a3a22">Agent en charge du dossier : <span data-c="monPrenom"></span>, bénévole</p>
+          <p class="pied" style="margin-top:0;color:#4a3a22">Agent en charge du dossier : <span data-c="monPrenom"></span>, bénévole<br>Coordonnées de l'agent : <b style="color:var(--tampon);letter-spacing:.06em">ACCÈS BLOQUÉ</b></p>
         </div>
       </div>
     </div>
@@ -335,15 +351,16 @@ const CONFIG = {
   // Son prénom
   prenom: "Emma",
   // Votre prénom
-  monPrenom: "[MON PRÉNOM]",
+  monPrenom: "Anonyme",
   // Où vous vous êtes rencontrés, AVEC sa préposition, pour se lire après
   // « l'incident survenu… » : "à la soirée de Julie", "au Café des Arts",
   // "dans le tram 1", "sur la plage du Lido"…
   lieu: "à [LIEU]",
   // Un détail ou une blague entre vous (une courte phrase, sans point final)
   detail: "[DÉTAIL]",
-  // Votre numéro WhatsApp, format international sans + ni espaces (ex. 33612345678)
-  whatsapp: "33XXXXXXXXX",
+  // Votre pseudo Snapchat (sans @). Il reste masqué, « ACCÈS BLOQUÉ »,
+  // jusqu'à ce qu'elle accepte ou demande un délai.
+  snapchat: "[PSEUDO SNAPCHAT]",
   // Vos disponibilités, telles qu'elles s'afficheront
   disponibilites: ["vendredi soir", "samedi après-midi", "dimanche"],
 };
@@ -401,8 +418,8 @@ const PROFILS = {
   D: { nom: "Électron libre, catégorie rare",
        portrait: "Imprévisible, drôle au mauvais moment : le Bureau n'avait pas de case pour vous. Il en a créé une, exprès.",
        rdv: "Un plan à pile ou face",
-       rdvDetail: "Un point de départ fixé, la suite décidée à pile ou face : glace, mini-golf, karaoké ou simple balade, tout reste possible. {moi} apporte la pièce. Pour la dernière partie de pile ou face, le Bureau ferme les yeux.",
-       court: "un plan à pile ou face, {moi} apporte la pièce" },
+       rdvDetail: "Un point de départ fixé, la suite décidée à pile ou face : glace, mini-golf, karaoké ou simple balade, tout reste possible, et {moi} apporte la pièce. Pour la dernière partie de pile ou face, le Bureau ferme les yeux.",
+       court: "un plan à pile ou face, pièce fournie par tes soins" },
 };
 const LETTRES = ["A", "B", "C", "D"];
 
@@ -411,9 +428,10 @@ const LETTRES = ["A", "B", "C", "D"];
    ========================================================= */
 const $ = s => document.querySelector(s);
 const reduit = matchMedia("(prefers-reduced-motion: reduce)").matches;
+/* Dans les textes, {moi} devient « l'agent Anonyme ». */
 const remplir = s => String(s)
   .replaceAll("{prenom}", CONFIG.prenom)
-  .replaceAll("{moi}", CONFIG.monPrenom)
+  .replaceAll("{moi}", "l'agent " + CONFIG.monPrenom)
   .replaceAll("{lieu}", CONFIG.lieu)
   .replaceAll("{detail}", CONFIG.detail);
 
@@ -657,6 +675,9 @@ function afficherVerdict() {
       h("h3", null, "Répartition des réponses"),
       rep),
     h("div", { class: "bloc" },
+      h("h3", null, "Coordonnées de l'agent"),
+      coffre(false, false)),
+    h("div", { class: "bloc" },
       h("h3", null, "Observations de l'agent"),
       h("p", { class: "note-detail" },
         "Taux de compatibilité administrative : " + tauxCompatibilite() + " % (marge d'erreur : considérable). ",
@@ -743,7 +764,7 @@ function afficherCreneau() {
   $("#feuille-creneau").replaceChildren(
     entete("Planification"),
     h("p", { class: "rubrique" }, "Section 9 · Créneau"),
-    h("h2", { class: "question", id: "titre-creneau" }, "Créneaux disponibles chez " + CONFIG.monPrenom),
+    h("h2", { class: "question", id: "titre-creneau" }, "Créneaux disponibles chez l'agent " + CONFIG.monPrenom),
     liste, blocAutre,
     h("p", { class: "mention" }, "Les créneaux sont indicatifs. L'heure de début se négocie hors formulaire. L'heure de fin aussi."),
     h("div", { class: "actions" }, valider,
@@ -753,14 +774,14 @@ function afficherCreneau() {
 /* =========================================================
    6. Envoi
    ========================================================= */
-/* Espaces insécables : WhatsApp ne coupera pas « Profil : » ni les guillemets. */
+/* Espaces insécables : la messagerie ne coupera pas « Profil : » ni les guillemets. */
 const fin = s => s.replace(/ ([:;!?»])/g, "\u00A0$1").replace(/« /g, "«\u00A0");
 function messagePrerempli() {
   const P = PROFILS[profilGagnant().lettre];
   return fin(messageBrut(P));
 }
 function messageBrut(P) {
-  const tete = "Salut " + CONFIG.monPrenom + ", c'est " + CONFIG.prenom + " (dossier n° 001).";
+  const tete = "Salut agent " + CONFIG.monPrenom + ", c'est " + CONFIG.prenom + " (dossier n° 001).";
   if (etat.decision === "oui") return [
     tete,
     "Formulaire B-612 bis rempli. Profil : « " + P.nom + " ».",
@@ -780,32 +801,65 @@ function messageBrut(P) {
   ].join("\n");
 }
 
-function lienWhatsApp(texte) {
-  const num = String(CONFIG.whatsapp).replace(/\D/g, "");
-  const valide = num.length >= 8 && !/X/i.test(CONFIG.whatsapp);
-  return "https://wa.me/" + (valide ? num : "") + "?text=" + encodeURIComponent(texte);
+/* Snapchat ne sait pas préremplir un message : on le copie, puis on ouvre
+   le profil. Le pseudo reste caché tant qu'elle n'a pas répondu. */
+function pseudoSnap() {
+  const u = String(CONFIG.snapchat).trim().replace(/^@/, "");
+  return /^[a-z0-9._-]{2,}$/i.test(u) ? u : null;
+}
+function lienSnap() {
+  const u = pseudoSnap();
+  return u ? "https://www.snapchat.com/add/" + encodeURIComponent(u) : "https://www.snapchat.com/";
 }
 
-function afficherEnvoi() {
+const CADENAS = ouvert => svg(`<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2" fill="currentColor"/><path d="${ouvert ? "M8 10.5V7.5a4 4 0 0 1 7.6-1.7" : "M8 10.5V7.5a4 4 0 0 1 8 0v3"}" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>`);
+
+/* Le coffre : coordonnées de l'agent, bloquées ou débloquées. */
+function coffre(debloque, anime) {
+  const u = pseudoSnap();
+  const valeur = debloque
+    ? h("span", { class: "pseudo" + (anime ? " revele" : "") }, u ? "@" + u : String(CONFIG.snapchat))
+    : h("span", { class: "caviar", "aria-label": "masqué" }, "████████████");
+  return h("div", { class: "coffre" + (debloque ? " ouvert" : "") },
+    h("div", { class: "coffre-haut" },
+      h("span", { class: "coffre-icone" }, CADENAS(debloque)),
+      h("div", null,
+        h("div", { class: "coffre-titre" }, "Snapchat de l'agent"),
+        valeur)),
+    h("span", { class: "tampon coffre-tampon" + (anime ? " pose" : ""), "aria-hidden": "true" }, debloque ? "Accès débloqué" : "Accès bloqué"),
+    h("p", { class: "coffre-note" }, debloque
+      ? "Identité de l'agent : toujours " + CONFIG.monPrenom + ". Pour le reste, il faudra lui demander en personne."
+      : "Déblocage soumis à la décision de l'intéressée. Niveau d'habilitation requis : Emma."));
+}
+
+function afficherEnvoi(forcerDeblocage) {
   const P = PROFILS[profilGagnant().lettre];
   const d = etat.decision;
+  const debloque = d !== "non" || forcerDeblocage === true;
   const zone = h("textarea", { id: "message", rows: "8" });
   zone.value = messagePrerempli();
-  const lien = h("a", { class: "btn btn-wa", target: "_blank", rel: "noopener", href: lienWhatsApp(zone.value) },
-    svg(`<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-1.4-.6-2.5-1.6-3.2-2.9-.1-.2 0-.4.1-.5l.4-.5.3-.4v-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.6.6-.9 1.4-.9 2.2.1 1 .5 2 1.1 2.8 1.1 1.6 2.5 2.9 4.2 3.7.5.2 1.6.6 2.6.4.6-.1 1.3-.6 1.5-1.2.2-.5.2-1 .1-1.2l-.5-.3Z"/></svg>`),
-    "Transmettre à " + CONFIG.monPrenom);
   const etatCopie = h("p", { class: "copie", "aria-live": "polite" });
-  zone.addEventListener("input", () => { lien.href = lienWhatsApp(zone.value); });
 
+  async function copierTexte() {
+    try { await navigator.clipboard.writeText(zone.value); return true; }
+    catch (_) {
+      zone.select();
+      try { return document.execCommand("copy"); } catch (__) { return false; }
+    }
+  }
+  const ouvrir = h("button", { class: "btn btn-snap", type: "button", onclick: async () => {
+    const ok = await copierTexte();
+    etatCopie.textContent = ok ? "Message copié : il n'y a plus qu'à le coller dans la conversation." : "Copiez le message, puis collez-le dans la conversation.";
+    setTimeout(() => { location.href = lienSnap(); }, 700);
+  } }, CADENAS(true), "Copier et ouvrir Snapchat");
   const copier = h("button", { class: "btn btn-clair", type: "button", onclick: async () => {
-    try { await navigator.clipboard.writeText(zone.value); etatCopie.textContent = "Message copié."; }
-    catch (_) { zone.select(); document.execCommand && document.execCommand("copy"); etatCopie.textContent = "Message sélectionné : il ne reste qu'à copier."; }
-  } }, "Copier le message");
+    etatCopie.textContent = (await copierTexte()) ? "Message copié." : "Message sélectionné : il ne reste qu'à copier.";
+  } }, "Copier le message seulement");
 
   const titres = {
     oui: ["Rendez-vous accordé", "Dossier complet. Il ne manque que l'envoi. Passé minuit, la suite se déroule hors de la juridiction du Bureau."],
     delai: ["Délai de réflexion accordé", "Le Bureau suspend la procédure. Délai de traitement : celui qu'il vous faudra."],
-    non: ["Dossier classé sans suite", "Aucune rancune administrative. " + CONFIG.monPrenom + " s'en remettra, le Bureau y veillera. Merci pour la minute accordée."],
+    non: ["Dossier classé sans suite", "Aucune rancune administrative. L'agent " + CONFIG.monPrenom + " s'en remettra, le Bureau y veillera. Ses coordonnées restent sous scellés. Merci pour la minute accordée."],
   }[d];
 
   const recap = h("dl", { class: "recap" },
@@ -813,6 +867,17 @@ function afficherEnvoi() {
     d === "oui" && [h("dt", null, "Rendez-vous"), h("dd", null, remplir(P.rdv)),
                     h("dt", null, "Créneau"), h("dd", null, creneauChoisi())],
     h("dt", null, "Décision"), h("dd", null, DECISIONS.find(x => x.cle === d).texte));
+
+  const actions = debloque
+    ? [h("div", { class: "bloc message" },
+         h("label", { for: "message" }, d === "non" ? "Prévenir l'agent (facultatif)" : "Message à transmettre (modifiable)"),
+         zone,
+         h("p", { class: "aide" }, "Snapchat ne permet pas de préremplir un message : le bouton le copie, il suffira de le coller.")),
+       h("div", { class: "actions" }, ouvrir, copier, etatCopie,
+         h("button", { class: "btn btn-lien", type: "button", onclick: () => history.back() }, "Revenir en arrière"))]
+    : [h("div", { class: "actions" },
+         h("button", { class: "btn btn-clair", type: "button", onclick: () => afficherEnvoi(true) }, "Débloquer quand même, pour le prévenir"),
+         h("button", { class: "btn btn-lien", type: "button", onclick: () => history.back() }, "Revenir en arrière"))];
 
   $("#feuille-envoi").replaceChildren(
     entete("Transmission"),
@@ -823,11 +888,8 @@ function afficherEnvoi() {
       h("h2", null, titres[0])),
     h("p", { class: "bloc note-detail" }, titres[1]),
     recap,
-    h("div", { class: "bloc message" },
-      h("label", { for: "message" }, d === "non" ? "Prévenir " + CONFIG.monPrenom + " (facultatif)" : "Message à transmettre (modifiable)"),
-      zone),
-    h("div", { class: "actions" }, lien, copier, etatCopie,
-      h("button", { class: "btn btn-lien", type: "button", onclick: () => history.back() }, "Revenir en arrière")),
+    h("div", { class: "bloc" }, h("h3", null, "Coordonnées de l'agent"), coffre(debloque, debloque)),
+    ...actions,
     h("div", { class: "signature" },
       h("span", null, "Fait le " + dateDuJour()),
       h("span", null, "L'agent : " + CONFIG.monPrenom)));
