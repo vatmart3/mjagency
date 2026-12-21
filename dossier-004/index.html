@@ -1,0 +1,1253 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#d9cfbf">
+<meta name="format-detection" content="telephone=no">
+<title>Dossier n° 004 · Strictement privé</title>
+<meta name="description" content="Dossier strictement privé. Réservé aux adultes curieux.">
+<meta property="og:title" content="Dossier n° 004 : strictement privé">
+<meta property="og:description" content="Le Bureau des Rencontres Inattendues ouvre un dossier strictement privé.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M4 14h22l5 6h29v36H4z' fill='%23c79a5b'/%3E%3Cpath d='M4 24h56v32H4z' fill='%23d9ae6c'/%3E%3C/svg%3E">
+<style>
+/* =========================================================
+   Bureau des Rencontres Inattendues — formulaire B-612 quinquies (strictement privé)
+   Une seule page, aucune dépendance. Tout se règle dans CONFIG,
+   plus bas, dans la balise <script>.
+   ========================================================= */
+:root{
+  --bureau:#d9cfbf;          /* le bureau, sous les papiers */
+  --kraft:#5e2a55;           /* la chemise cartonnée, version nocturne */
+  --kraft-fonce:#431d3d;
+  --kraft-clair:#7a3a6f;
+  --papier:#fbf8f1;
+  --papier-ombre:#efe8da;
+  --encre:#22201c;
+  --encre-douce:#5d574d;
+  --stylo:#1f3f9c;           /* le stylo bleu qui coche */
+  --tampon:#b3261e;          /* le tampon rouge */
+  --vert:#1f7a4d;
+  --ligne:#d8cfbe;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  --mono:"Courier Prime","Courier New",ui-monospace,Menlo,Consolas,monospace;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --r:4px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{
+  min-height:100vh;min-height:100dvh;
+  font-family:var(--serif);color:var(--encre);
+  background:
+    radial-gradient(120% 80% at 50% 0%, #e6ddcf 0%, transparent 60%),
+    repeating-linear-gradient(90deg, rgba(0,0,0,.018) 0 2px, transparent 2px 7px),
+    var(--bureau);
+  -webkit-tap-highlight-color:transparent;
+  overflow-x:hidden;
+}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-action:manipulation}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--stylo);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+.scene{
+  min-height:100vh;min-height:100dvh;
+  padding:max(18px,env(safe-area-inset-top)) 16px max(24px,env(safe-area-inset-bottom));
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+}
+.ecran{width:100%;max-width:440px}
+[hidden]{display:none!important}
+
+/* ---------- bandeau brouillon (si CONFIG n'est pas remplie) ---------- */
+.brouillon{
+  position:relative;z-index:50;
+  background:#ffe27a;color:#3b3000;font:600 12px/1.35 var(--sans);
+  padding:6px 12px;padding-top:max(6px,env(safe-area-inset-top));text-align:center;
+}
+
+/* ---------- 1. la chemise cartonnée ---------- */
+.chemise{position:relative;perspective:1400px;margin:28px auto 0}
+.chemise-dos{
+  position:absolute;inset:0;background:var(--kraft-fonce);border-radius:6px 6px 8px 8px;
+  box-shadow:0 30px 50px -24px rgba(60,40,10,.55),0 2px 0 rgba(0,0,0,.06);
+}
+.chemise-dos::before{ /* l'onglet */
+  content:"";position:absolute;left:18px;top:-18px;width:44%;height:22px;
+  background:var(--kraft-fonce);border-radius:8px 8px 0 0;
+}
+.chemise-devant{
+  position:relative;min-height:400px;transform-origin:left center;
+  background:
+    repeating-linear-gradient(0deg, rgba(255,255,255,.04) 0 1px, transparent 1px 4px),
+    linear-gradient(160deg,var(--kraft-clair),var(--kraft) 55%,#4c2246);
+  border-radius:6px 6px 8px 8px;padding:30px 20px 22px;
+  display:flex;flex-direction:column;gap:16px;
+  box-shadow:inset 0 0 0 1px rgba(90,60,20,.18),inset 0 -40px 60px -40px rgba(90,60,20,.35);
+  transition:transform .9s cubic-bezier(.6,.05,.25,1),opacity .9s;
+  backface-visibility:hidden;
+}
+.chemise.ouverte .chemise-devant{transform:rotateY(-160deg);opacity:0}
+.etiquette{
+  background:var(--papier);border-radius:2px;padding:12px 14px 10px;
+  box-shadow:0 1px 0 rgba(0,0,0,.08),0 6px 14px -10px rgba(0,0,0,.4);
+  transform:rotate(-1.2deg);
+}
+.etiquette small{display:block;font:700 10px/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--encre-douce)}
+.etiquette h1{font:700 26px/1.15 var(--mono);margin-top:6px;letter-spacing:-.01em;word-break:break-word}
+.etiquette .meta{display:flex;justify-content:space-between;gap:8px;margin-top:8px;font:12px/1.3 var(--mono);color:var(--encre-douce);border-top:1px dashed var(--ligne);padding-top:7px}
+.chemise-texte{font-size:17px;line-height:1.5;color:#2c2213}
+.chemise-texte p+p{margin-top:8px}
+.chemise-texte .petit{font:13px/1.45 var(--sans);color:#4a3a22}
+.tampon{
+  display:inline-block;font:800 13px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;
+  color:var(--tampon);border:2.5px solid currentColor;border-radius:3px;padding:7px 10px 6px;
+  transform:rotate(-7deg);opacity:.85;mix-blend-mode:multiply;
+  -webkit-mask:repeating-linear-gradient(115deg,#000 0 6px,rgba(0,0,0,.72) 6px 8px);
+          mask:repeating-linear-gradient(115deg,#000 0 6px,rgba(0,0,0,.72) 6px 8px);
+}
+.chemise .tampon-grand{color:#fbf1e6;mix-blend-mode:normal;align-self:center;margin:34px 0;font-size:24px;padding:12px 16px 10px;border-width:4px;transform:rotate(-8deg)}
+.sceau{width:54px;height:54px;flex:none}
+
+/* ---------- boutons ---------- */
+.btn{
+  display:flex;align-items:center;justify-content:center;gap:10px;width:100%;
+  min-height:54px;padding:14px 18px;border-radius:12px;
+  font:700 17px/1.2 var(--sans);text-decoration:none;text-align:center;
+  background:var(--encre);color:var(--papier);
+  box-shadow:0 2px 0 rgba(0,0,0,.25),0 10px 20px -12px rgba(0,0,0,.6);
+  transition:transform .15s ease,box-shadow .15s ease,background .2s;
+}
+.btn:active{transform:translateY(1px) scale(.99)}
+.btn[disabled]{opacity:.35;pointer-events:none}
+.btn-clair{background:var(--papier);color:var(--encre);box-shadow:inset 0 0 0 1.5px var(--encre)}
+.btn-snap{background:#fffc00;color:#111;box-shadow:inset 0 0 0 1.5px #111,0 10px 20px -12px rgba(0,0,0,.6)}
+.coffre{position:relative;border:1.5px dashed var(--encre);border-radius:8px;padding:14px;background:#fff}
+.coffre.ouvert{border-style:solid;border-color:var(--vert);background:#f3faf6}
+.coffre-haut{display:flex;align-items:center;gap:12px}
+.coffre-icone{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--encre);color:var(--papier)}
+.coffre.ouvert .coffre-icone{background:var(--vert)}
+.coffre-titre{font:700 11px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--encre-douce);margin-bottom:5px}
+.caviar{font:16px/1 var(--mono);color:var(--encre);letter-spacing:-.05em;user-select:none}
+.pseudo{font:700 19px/1.2 var(--mono);color:var(--encre);word-break:break-all}
+.pseudo.revele{animation:revele .7s ease-out .5s both}
+@keyframes revele{from{filter:blur(8px);opacity:0}to{filter:none;opacity:1}}
+.coffre-tampon{display:block;width:max-content;margin:12px 4px 0 auto;font-size:12px;transform:rotate(-4deg);transform-origin:right center}
+.coffre.ouvert .coffre-tampon{color:var(--vert)}
+.coffre-tampon.pose{animation:pose2 .5s cubic-bezier(.2,1.6,.4,1) .25s both}
+.bloc .coffre-note{margin-top:10px;font:13px/1.45 var(--sans);color:var(--encre-douce)}
+.chrono{position:fixed;z-index:40;top:max(10px,env(safe-area-inset-top));right:10px;display:flex;gap:6px;align-items:baseline;
+  padding:6px 10px;border-radius:999px;background:rgba(34,32,28,.88);color:#fbf8f1;font:600 11px var(--sans);letter-spacing:.04em;
+  box-shadow:0 4px 12px -6px rgba(0,0,0,.5)}
+.chrono b{font:700 13px var(--mono)}
+.chrono.bientot{background:var(--tampon)}
+.noir{position:fixed;inset:0;z-index:9999;background:#000;display:flex;align-items:flex-end;justify-content:center;padding-bottom:40px}
+.noir span{font:600 11px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:#1c1c1c}
+body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+textarea,input{-webkit-user-select:text;user-select:text}
+@media print{body>*{display:none!important}}
+.intro{margin:14px 0 0 16px;font:14.5px/1.5 var(--sans);color:var(--encre-douce)}
+.transmis{display:flex;align-items:center;gap:14px;background:#f3faf6;border:1.5px solid var(--vert);border-radius:8px;padding:14px}
+.bloc .transmis p{font:14.5px/1.45 var(--sans);color:var(--encre)}
+.message textarea#note{min-height:96px}
+.tampon-vert{color:var(--vert);flex:none;transform:rotate(-6deg)}
+.chemise.expiree .chemise-devant{filter:grayscale(.6)}
+.avertissement{margin:-8px 4px 18px;font:14px/1.45 var(--sans);color:#f6e4d8;text-align:center}
+.btn.btn-refermer{color:#f6e4d8}
+.titre-expire{font:700 26px/1.15 var(--mono);margin-top:6px}
+.feuille .aide{margin-top:6px;font:12.5px/1.4 var(--sans);color:var(--encre-douce)}
+.btn-lien{width:auto;min-height:44px;background:none;color:var(--encre-douce);box-shadow:none;font-weight:600;font-size:15px;text-decoration:underline;text-underline-offset:3px}
+
+/* ---------- 2. les feuilles ---------- */
+.entete-qcm{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;min-height:44px}
+.retour{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 6px;font:600 14px var(--sans);color:var(--encre-douce)}
+.retour[disabled]{visibility:hidden}
+.compteur{font:700 12px var(--mono);letter-spacing:.06em;color:var(--encre-douce)}
+.jauge{display:flex;gap:3px;flex:1;max-width:200px}
+.jauge i{flex:1;min-width:3px;height:5px;border-radius:3px;background:rgba(0,0,0,.12);transition:background .3s}
+.jauge i.fait{background:var(--encre)}
+.jauge i.ici{background:var(--stylo)}
+
+.pile{position:relative;min-height:540px}
+.pile::before,.pile::after{ /* les feuilles qui attendent dessous */
+  content:"";position:absolute;inset:6px 0 -6px;background:var(--papier-ombre);border-radius:var(--r);
+  transform:rotate(1.4deg);box-shadow:0 1px 3px rgba(0,0,0,.12);
+}
+.pile::after{transform:rotate(-1deg);inset:3px 2px -3px}
+.pile.derniere::before,.pile.derniere::after{display:none}
+.feuille{
+  position:relative;z-index:2;background:var(--papier);border-radius:var(--r);overflow:hidden;
+  padding:18px 18px 16px;
+  box-shadow:0 1px 2px rgba(0,0,0,.12),0 18px 30px -22px rgba(40,30,10,.55);
+  background-image:linear-gradient(90deg,transparent 30px,rgba(179,38,30,.13) 30px 31px,transparent 31px);
+}
+.feuille-entete{display:flex;gap:10px;align-items:flex-start;border-bottom:1.5px solid var(--encre);padding-bottom:10px;margin-left:16px}
+.feuille-entete .org{font:800 10.5px/1.25 var(--sans);letter-spacing:.12em;text-transform:uppercase}
+.feuille-entete .form{font:12px/1.35 var(--mono);color:var(--encre-douce);margin-top:3px}
+.feuille-entete .ref{margin-left:auto;text-align:right;font:10.5px/1.35 var(--mono);color:var(--encre-douce);white-space:nowrap}
+.feuille .sceau{width:38px;height:38px}
+.rubrique{margin:16px 0 4px 16px;font:700 11px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--tampon)}
+.question{margin-left:16px;font:600 22px/1.25 var(--serif);letter-spacing:-.005em}
+.choix{list-style:none;margin:16px 0 0 16px;display:flex;flex-direction:column;gap:8px}
+.case{
+  width:100%;display:flex;align-items:flex-start;gap:12px;text-align:left;
+  min-height:56px;padding:12px 12px;border-radius:8px;
+  border:1px solid var(--ligne);background:#fff;
+  font:17px/1.35 var(--serif);
+  transition:border-color .2s,background .2s,transform .12s;
+}
+.case:active{transform:scale(.985)}
+.case .boite{position:relative;flex:none;width:26px;height:26px;border:2px solid var(--encre);border-radius:3px;margin-top:-1px;background:#fff}
+.case .boite svg{position:absolute;left:-7px;top:-9px;width:40px;height:40px;overflow:visible}
+.case .boite path{fill:none;stroke:var(--stylo);stroke-width:4;stroke-linecap:round;stroke-dasharray:60;stroke-dashoffset:60}
+.case .lettre{font:700 15px/1.6 var(--mono);color:var(--encre-douce);flex:none;width:1.3em}
+.case.cochee{border-color:var(--stylo);background:#f2f5ff}
+.case.cochee .boite path{animation:trait .22s ease-out forwards}
+.case.cochee .boite path+path{animation-delay:.16s}
+.case.cochee.deja .boite path{animation:none;stroke-dashoffset:0}
+@keyframes trait{to{stroke-dashoffset:0}}
+.mention{margin:16px 0 0 16px;padding-top:10px;border-top:1px dashed var(--ligne);font:12px/1.45 var(--sans);color:var(--encre-douce)}
+
+/* ---------- 3. traitement ---------- */
+.traitement{text-align:center}
+.traitement .feuille{padding:34px 22px 28px;background-image:none}
+.roue{width:92px;height:92px;margin:0 auto 18px;animation:tourne 2s cubic-bezier(.5,0,.3,1) infinite}
+@keyframes tourne{to{transform:rotate(360deg)}}
+.traitement h2{font:700 22px/1.3 var(--serif)}
+.traitement .clin{margin-top:10px;font:15px/1.5 var(--sans);color:var(--encre-douce)}
+.barre{height:8px;border-radius:4px;background:rgba(0,0,0,.08);margin:22px 0 10px;overflow:hidden}
+.barre i{display:block;height:100%;width:0;background:var(--encre);border-radius:4px}
+.barre.va i{transition:width 2s cubic-bezier(.3,.1,.2,1);width:100%}
+.etape-traitement{font:13px var(--mono);color:var(--encre-douce);min-height:1.4em}
+
+/* ---------- 4. verdict ---------- */
+.verdict .feuille{padding-bottom:20px}
+.avis{margin:14px 0 0 16px;position:relative}
+.avis .numero{font:12px var(--mono);color:var(--encre-douce)}
+.avis h2{font:700 27px/1.15 var(--serif);margin-top:6px;letter-spacing:-.01em}
+.avis .profil-lettre{font:700 12px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--encre-douce);margin-top:14px}
+.ligne-tampon{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px}
+.ligne-tampon .profil-lettre{margin-top:0}
+.avis .tampon-verdict{transform-origin:right center;flex:none;font-size:14px;transform:rotate(9deg) scale(1);opacity:0;margin-right:4px}
+.avis .tampon-verdict.pose{animation:pose .5s cubic-bezier(.2,1.6,.4,1) .25s forwards}
+@keyframes pose{0%{opacity:0;transform:rotate(9deg) scale(1.9)}100%{opacity:.88;transform:rotate(9deg) scale(1)}}
+@keyframes pose2{0%{opacity:0;transform:rotate(-4deg) scale(1.9)}100%{opacity:.88;transform:rotate(-4deg) scale(1)}}
+.bloc{margin:16px 0 0 16px}
+.bloc h3{font:700 11px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--tampon);margin-bottom:7px}
+.bloc p{font:16.5px/1.5 var(--serif)}
+.rdv{background:#fff;border:1.5px solid var(--encre);border-radius:8px;padding:14px;box-shadow:4px 4px 0 var(--encre)}
+.rdv strong{display:block;font:700 19px/1.3 var(--serif);margin-bottom:6px}
+.repartition{display:grid;grid-template-columns:auto 1fr auto;gap:6px 10px;align-items:center;font:13px var(--mono)}
+.repartition .b{height:10px;background:rgba(0,0,0,.08);border-radius:5px;overflow:hidden}
+.repartition .b i{display:block;height:100%;background:var(--encre-douce);border-radius:5px;transform-origin:left;transform:scaleX(0);transition:transform .8s cubic-bezier(.2,.8,.2,1) .4s}
+.repartition .b i.max{background:var(--stylo)}
+.verdict.visible .repartition .b i{transform:scaleX(var(--v))}
+.note-detail{font:14.5px/1.5 var(--sans);color:var(--encre-douce)}
+.note-detail q{font-family:var(--serif);font-style:italic;color:var(--encre);quotes:"« " " »"}
+.actions{display:flex;flex-direction:column;gap:10px;margin:18px 0 0 16px}
+
+/* ---------- 5. décision et créneaux ---------- */
+.decisions{display:flex;flex-direction:column;gap:10px;margin:16px 0 0 16px}
+.decisions .case{font-size:17.5px}
+.creneaux{display:flex;flex-direction:column;gap:8px;margin:14px 0 0 16px}
+.autre{margin:8px 0 0 16px;display:none}
+.autre.ouvert{display:block}
+.autre label{display:block;font:600 13px var(--sans);color:var(--encre-douce);margin-bottom:6px}
+.champ{
+  width:100%;min-height:50px;padding:12px;border:1px solid var(--ligne);border-bottom:2px solid var(--encre);
+  border-radius:6px 6px 2px 2px;background:#fff;font:17px var(--mono);color:var(--encre);
+}
+
+/* ---------- 6. envoi ---------- */
+.recap{margin:14px 0 0 16px;font:15px/1.5 var(--mono)}
+.recap dt{font:700 11px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--encre-douce);margin-top:10px}
+.recap dd{font:16px/1.4 var(--serif)}
+.message textarea{width:100%;min-height:210px;resize:vertical;font:15px/1.5 var(--sans);padding:12px;border:1px solid var(--ligne);border-radius:8px;background:#fff;color:var(--encre)}
+.message label{display:block;font:700 11px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--tampon);margin-bottom:7px}
+.copie{font:600 13px var(--sans);color:var(--vert);min-height:1.2em;text-align:center}
+.signature{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin:18px 0 0 16px;font:11px/1.4 var(--mono);color:var(--encre-douce)}
+.signature span:last-child{text-align:right}
+
+.pied{margin-top:16px;text-align:center;font:11.5px/1.45 var(--sans);color:#6f6658}
+
+@media (min-width:500px){
+  .pile{min-height:560px}
+  .question{font-size:24px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .roue{animation:none}
+}
+</style>
+</head>
+<body>
+
+<div class="brouillon" id="brouillon" hidden>Mode brouillon : remplissez l'objet CONFIG en haut du script avant d'envoyer le lien.</div>
+
+<main class="scene" id="scene">
+
+  <!-- 1. OUVERTURE -->
+  <section class="ecran" id="ecran-ouverture" aria-labelledby="titre-dossier">
+    <div class="chemise" id="chemise">
+      <div class="chemise-dos" aria-hidden="true"></div>
+      <div class="chemise-devant">
+        <div class="etiquette">
+          <small>Bureau des Rencontres Inattendues</small>
+          <h1 id="titre-dossier">Dossier n° 004 : <span data-c="prenom"></span></h1>
+          <div class="meta"><span>Formulaire B-612 quinquies</span><span id="date-ouverture"></span></div>
+        </div>
+        <span class="tampon tampon-grand" aria-hidden="true">Strictement privé</span>
+        <p class="avertissement">Dossier coquin, réservé aux adultes consentants. Tu peux le refermer à tout moment, sans aucune conséquence.</p>
+        <div style="margin-top:auto;display:flex;flex-direction:column;gap:10px">
+          <button class="btn" id="ouvrir" type="button">J'ai 18 ans et je suis curieuse : ouvrir</button>
+          <button class="btn btn-lien btn-refermer" id="refermer" type="button">Non merci, je referme</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. QCM -->
+  <section class="ecran" id="ecran-qcm" hidden>
+    <div class="entete-qcm">
+      <button class="retour" id="retour" type="button" aria-label="Feuille précédente">
+        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Retour
+      </button>
+      <div class="jauge" id="jauge" aria-hidden="true"></div>
+      <span class="compteur" id="compteur"></span>
+    </div>
+    <div class="pile" id="pile"></div>
+  </section>
+
+  <!-- 3. TRAITEMENT -->
+  <section class="ecran traitement" id="ecran-traitement" hidden aria-live="polite">
+    <div class="feuille">
+      <svg class="roue" viewBox="0 0 100 100" aria-hidden="true">
+        <circle cx="50" cy="50" r="44" fill="none" stroke="#b3261e" stroke-width="4" stroke-dasharray="6 5" opacity=".85"/>
+        <circle cx="50" cy="50" r="33" fill="none" stroke="#b3261e" stroke-width="2.5" opacity=".85"/>
+        <text x="50" y="47" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="800" font-size="12" fill="#b3261e" letter-spacing="1.5">B.R.I.</text>
+        <text x="50" y="62" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="700" font-size="7.5" fill="#b3261e" letter-spacing="1">EN COURS</text>
+      </svg>
+      <h2>Votre dossier passe devant tout le monde.</h2>
+      <p class="clin">Ne le dites pas.</p>
+      <div class="barre" id="barre"><i></i></div>
+      <p class="etape-traitement" id="etape-traitement"></p>
+    </div>
+  </section>
+
+  <!-- 4. VERDICT -->
+  <section class="ecran verdict" id="ecran-verdict" hidden>
+    <div class="pile derniere"><div class="feuille" id="feuille-verdict"></div></div>
+  </section>
+
+  <!-- 5. DÉCISION -->
+  <section class="ecran" id="ecran-decision" hidden>
+    <div class="pile derniere"><div class="feuille" id="feuille-decision"></div></div>
+  </section>
+
+  <!-- 5 bis. CRÉNEAU -->
+  <section class="ecran" id="ecran-creneau" hidden>
+    <div class="pile derniere"><div class="feuille" id="feuille-creneau"></div></div>
+  </section>
+
+  <!-- 6. ENVOI -->
+  <section class="ecran" id="ecran-envoi" hidden>
+    <div class="pile derniere"><div class="feuille" id="feuille-envoi"></div></div>
+  </section>
+
+  <!-- LIEN EXPIRÉ -->
+  <section class="ecran" id="ecran-expire" hidden>
+    <div class="chemise expiree">
+      <div class="chemise-dos" aria-hidden="true"></div>
+      <div class="chemise-devant">
+        <div class="etiquette">
+          <small>Bureau des Rencontres Inattendues</small>
+          <h2 class="titre-expire">Dossier n° 004</h2>
+          <div class="meta"><span>Formulaire B-612 quinquies</span><span>Archivé</span></div>
+        </div>
+        <span class="tampon tampon-grand" id="expire-tampon" aria-hidden="true">Expiré</span>
+        <p class="chemise-texte" id="expire-texte"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ESPACE AGENT : /dossier-004?agent -->
+  <section class="ecran" id="ecran-agent" hidden>
+    <div class="pile derniere"><div class="feuille">
+      <p class="rubrique">Espace agent</p>
+      <h2 class="question">Générer un lien valable 30 minutes</h2>
+      <p class="mention" style="border:0;padding:0">Le compte à rebours démarre à la création du lien, pas à son ouverture. Passé ce délai, le dossier s'autodétruit.</p>
+      <div class="actions"><button class="btn" id="agent-generer" type="button">Générer le lien</button></div>
+      <div id="agent-sortie" hidden>
+        <div class="bloc message"><label for="agent-lien">Lien à envoyer</label><input class="champ" id="agent-lien" readonly></div>
+        <p class="bloc aide" id="agent-fin"></p>
+        <div class="actions">
+          <button class="btn btn-clair" id="agent-copier" type="button">Copier le lien</button>
+          <button class="btn btn-clair" id="agent-partager" type="button">Partager…</button>
+          <p class="copie" id="agent-statut" aria-live="polite"></p>
+        </div>
+      </div>
+    </div></div>
+  </section>
+
+  <p class="pied" id="pied">Bureau des Rencontres Inattendues · administration entièrement fictive.<br>Vos réponses ne partent que si vous envoyez le dossier, et seulement à l'agent.</p>
+</main>
+
+<div class="chrono" id="chrono" hidden title="Autodestruction du dossier"><span>Autodestruction</span> <b>30:00</b></div>
+<div class="noir" id="noir" hidden aria-hidden="true"><span>Document confidentiel</span></div>
+
+<script>
+/* =========================================================
+   CONFIG : la seule partie à modifier.
+   ========================================================= */
+const CONFIG = {
+  // Son prénom
+  prenom: "Emma",
+  // Votre prénom
+  monPrenom: "Anonyme",
+  // Où vous vous êtes rencontrés, AVEC sa préposition, pour se lire après
+  // « l'incident survenu… » : "à la soirée de Julie", "au Café des Arts",
+  // "dans le tram 1", "sur la plage du Lido"…
+  lieu: "en réaction à une story de l'agent",
+  // Un détail ou une blague entre vous (une courte phrase, sans point final)
+  detail: "une réaction à une story, sans préavis",
+  // Votre pseudo Snapchat (sans @). Vide : il reste « ACCÈS BLOQUÉ » pour
+  // de bon. Rempli : il se débloque une fois le dossier envoyé.
+  snapchat: "",
+  // Vos disponibilités, telles qu'elles s'afficheront
+  disponibilites: ["vendredi soir", "samedi après-midi", "dimanche"],
+  // Clé d'accès Web3Forms : sur web3forms.com, entrez l'adresse qui doit
+  // recevoir les dossiers, la clé arrive par e-mail. L'adresse reste
+  // chez Web3Forms et n'apparaît jamais dans la page.
+  web3formsKey: "0e4a1cfb-7a08-4375-8bc8-b9fbc8a5f224",
+  // Durée de vie d'un lien, en minutes, à partir de sa création.
+  dureeLienMinutes: 30,
+  // Mot secret qui signe les liens (déjà tiré au hasard). Le changer
+  // invalide tous les liens déjà envoyés.
+  sel: "9lF6kDLIHO4UXH",
+};
+
+/* =========================================================
+   Contenu. {prenom}, {moi}, {lieu} et {detail} sont remplacés.
+   ========================================================= */
+const QUESTIONS = [
+  { rubrique: "Section 1 · Premiers frissons",
+    q: "Le geste qui te fait fondre ?",
+    r: ["Une main posée dans le bas du dos", "Qu'on me plaque doucement contre un mur", "Qu'on me fasse goûter dans sa cuillère", "Un petit mordillement dans le cou"],
+    mention: "Le Bureau a dû ouvrir une fenêtre en rédigeant cette question." },
+  { rubrique: "Section 2 · Style déclaré",
+    q: "Ton style au lit, en une case ?",
+    r: ["Romantique, bougies comprises", "Cheffe d'orchestre", "Gourmande : j'en redemande", "Improvisatrice : rien n'est prévu"],
+    mention: "Aucune case n'est éliminatoire. Certaines sont très encourageantes." },
+  { rubrique: "Section 3 · Mobilier",
+    q: "Le lit idéal ?",
+    r: ["Grand, avec des draps très doux", "N'importe lequel, on finira ailleurs", "Celui avec un plateau petit-déjeuner à côté", "Celui qui grince, pour l'ambiance"],
+    mention: "Le Bureau décline toute responsabilité en cas de lattes cassées." },
+  { rubrique: "Section 4 · Unités de mesure",
+    q: "Une nuit réussie, ça se compte en…",
+    r: ["Câlins", "Rounds", "Pauses goûter", "Voisins réveillés"],
+    mention: "Les statistiques nationales sont confidentielles. Les vôtres aussi." },
+  { rubrique: "Section 5 · Préférences",
+    q: "Tu préfères qu'on te…",
+    r: ["Murmure des choses à l'oreille", "Prenne par la main et t'emmène ailleurs", "Nourrisse de fraises, une par une", "Fasse rire jusqu'au bout"],
+    mention: "Le Bureau prend note. L'agent aussi, avec beaucoup d'attention." },
+  { rubrique: "Section 6 · Jeux de société",
+    q: "Ton jeu préféré à deux ?",
+    r: ["Le massage, chacun son tour", "Action ou vérité, mais sans vérité", "Le strip-poker, mais avec des chips", "Le jeu du « qui craque en premier »"],
+    mention: "Le Bureau a perdu à tous ces jeux. Avec un plaisir certain." },
+  { rubrique: "Section 7 · Dessous administratifs",
+    q: "La lingerie, ton avis ?",
+    r: ["Dentelle, pour l'effet", "Aucune, on gagne du temps", "Celle qui se mange (si, ça existe)", "Un pyjama licorne, assumé"],
+    mention: "Le Bureau ne demande aucune photo. Il a beaucoup d'imagination." },
+  { rubrique: "Section 8 · Techniques d'approche",
+    q: "Ta technique de séduction ?",
+    r: ["Le regard qui dure une seconde de trop", "Je fais le premier pas, toujours", "Je cuisine, et c'est gagné", "Je fais rire, et ensuite on verra"],
+    mention: "Technique validée. Le Bureau l'a testée sur lui-même : redoutable." },
+  { rubrique: "Section 9 · Règlement intérieur",
+    q: "Entre nous deux, la règle d'or ?",
+    r: ["Ce qui se passe entre nous reste entre nous", "Pas un mot, pas une photo, pas une story", "Bouche cousue… sauf pour s'embrasser", "Si quelqu'un demande, on ne se connaît pas"],
+    mention: "Article 1 du règlement : nous deux, c'est strictement privé. Personne ne doit savoir, pas même les meilleures amies. Notre survie en dépend." },
+  { rubrique: "Section 10 · Plan des lieux",
+    q: "La pièce la plus sous-estimée de la maison ?",
+    r: ["La salle de bain, baignoire comprise", "Le balcon, la nuit", "La cuisine : le plan de travail est solide", "Le canapé : il a vu des choses"],
+    mention: "Visite des lieux possible sur rendez-vous." },
+  { rubrique: "Section 11 · Points de rupture",
+    q: "Ce qui te rend complètement folle ?",
+    r: ["Des baisers dans le cou", "Qu'on prenne les commandes", "Le chocolat fondu, sous toutes ses formes", "L'interdit"],
+    mention: "Le Bureau a noté. Il conseille à l'agent de noter aussi." },
+  { rubrique: "Section 12 · Exercice pratique",
+    q: "On te chuchote « ferme les yeux » : tu…",
+    r: ["Les fermes, et tu fais confiance", "Les gardes ouverts : tu veux tout voir", "Ouvres la bouche, au cas où c'est du chocolat", "Rigoles, forcément"],
+    mention: "Les yeux fermés sont recommandés. La bouche ouverte, à l'appréciation de chacun." },
+  { rubrique: "Section 13 · Effeuillage",
+    q: "Le vêtement qu'on t'enlève en premier ?",
+    r: ["Le pull, tout doucement", "Peu importe, tant que ça va vite", "Le tablier : j'étais en train de cuisiner", "Les chaussettes : personne n'y pense jamais"],
+    mention: "Le Bureau rappelle que les chaussettes sont un sujet sérieux." },
+  { rubrique: "Section 14 · Correspondance nocturne",
+    q: "Sexto à 2 h du matin : tu réponds…",
+    r: ["Une photo de mon plaid, pour le suspense", "« Viens. »", "« J'ai faim. De toi aussi. »", "Un mème, et je fais semblant de dormir"],
+    mention: "Les messages envoyés après 2 h ne peuvent pas être utilisés contre vous." },
+  { rubrique: "Section 15 · Chronométrage",
+    q: "Ton record pour un baiser ?",
+    r: ["Assez long pour oublier l'heure", "Assez long pour rater un train", "Jusqu'à ce que le plat refroidisse", "Jusqu'au fou rire"],
+    mention: "Le Bureau ne chronomètre pas. Il compte sur l'agent pour battre le record." },
+  { rubrique: "Section 16 · Échelle d'audace",
+    q: "Ton niveau d'audace ?",
+    r: ["Sous la couette, lumière éteinte", "Là, tout de suite, maintenant", "Après un bon dîner, c'est sûr", "Ça dépend du pari"],
+    mention: "Le Bureau avait prévu une échelle de 1 à 10. Il a eu peur." },
+  { rubrique: "Section 17 · Dommages collatéraux",
+    q: "Les griffures dans le dos ?",
+    r: ["Seulement avec douceur", "Des médailles de guerre", "Uniquement si on m'a nourrie avant", "Je m'excuse en rigolant"],
+    mention: "Le Bureau fournit la crème apaisante. Pas les excuses." },
+  { rubrique: "Section 18 · Rafraîchissements",
+    q: "Ta boisson pour une soirée chaude ?",
+    r: ["Un verre de vin rouge, lentement", "Un shot, pour le courage", "Un chocolat chaud, chantilly", "Un cocktail au nom très gênant"],
+    mention: "Le Bureau recommande aussi un grand verre d'eau. Pour après." },
+  { rubrique: "Section 19 · Compliments",
+    q: "Le compliment qui t'achève ?",
+    r: ["« Tu sens tellement bon »", "« Tu me rends fou »", "« Tu es à croquer »", "« Tu es complètement folle, j'adore »"],
+    mention: "Le Bureau a transmis la liste à l'agent. Il révise." },
+  { rubrique: "Section 20 · Cas pratique",
+    q: "L'agent Anonyme sonne chez toi à minuit…",
+    r: ["J'ouvre en peignoir", "J'ouvre et je l'attire par le col", "J'ouvre, s'il a apporté le dessert", "Je fais semblant de ne pas être là, puis j'ouvre"],
+    mention: "Dernière feuille. Le Bureau éteint la lumière et ferme la porte derrière lui." },
+];
+
+const PROFILS = {
+  A: { nom: "Velours incandescent",
+       portrait: "Douceur en surface, incendie en dessous. Vous aimez prendre votre temps, les bougies et les murmures, et le Bureau soupçonne que la lenteur est chez vous une technique redoutable.",
+       rdv: "Une soirée bougies, massage et draps très doux",
+       rdvDetail: "Lumière tamisée, playlist lente, massage chacun son tour. L'agent fournit l'huile et la patience. Le réveil du lendemain est désactivé.",
+       court: "une soirée bougies et massage, chacun son tour" },
+  B: { nom: "Patronne de la nuit",
+       portrait: "Vous prenez les commandes et personne ne s'en plaint. Le Bureau a transmis une consigne claire à {moi} : obéir, et avec le sourire.",
+       rdv: "Une soirée où c'est toi qui décides de tout",
+       rdvDetail: "Le lieu, l'heure, la suite : tout est entre vos mains. L'agent se présente à l'heure, sans poser de questions. Le Bureau n'a pas été consulté, et c'est très bien comme ça.",
+       court: "une soirée où c'est toi qui décides de tout" },
+  C: { nom: "Gourmandise interdite",
+       portrait: "Fraises, chocolat fondu, chantilly : pour vous, le plaisir passe par toutes les papilles. Le Bureau a déjà rempli le frigo.",
+       rdv: "Un dîner dont le dessert se prend ailleurs qu'à table",
+       rdvDetail: "Entrée, plat, et un dessert servi dans une autre pièce. Chocolat fondu en option. Les draps tachés sont à la charge de {moi}.",
+       court: "un dîner dont le dessert se prend ailleurs qu'à table" },
+  D: { nom: "Tornade sous la couette",
+       portrait: "Fous rires, défis et paris idiots : avec vous, une nuit calme est statistiquement impossible. Le Bureau a prévenu les voisins.",
+       rdv: "Une soirée de jeux qui tourne mal (dans le bon sens)",
+       rdvDetail: "Strip-poker avec des chips, action ou vérité sans vérité, et le premier qui craque a perdu. Ou gagné. L'agent apporte les chips et sa mauvaise foi.",
+       court: "une soirée de jeux qui tourne mal, dans le bon sens" },
+};
+const LETTRES = ["A", "B", "C", "D"];
+
+/* =========================================================
+   Outils
+   ========================================================= */
+const $ = s => document.querySelector(s);
+const reduit = matchMedia("(prefers-reduced-motion: reduce)").matches;
+/* Dans les textes, {moi} devient « l'agent Anonyme ». */
+const remplir = s => String(s)
+  .replaceAll("{prenom}", CONFIG.prenom)
+  .replaceAll("{moi}", "l'agent " + CONFIG.monPrenom)
+  .replaceAll("{lieu}", CONFIG.lieu)
+  .replaceAll("{detail}", CONFIG.detail);
+
+/* Petit constructeur d'éléments : le texte passe toujours par textContent. */
+function h(tag, attrs, ...enfants) {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (v == null || v === false) continue;
+    if (k === "class") el.className = v;
+    else if (k.startsWith("on")) el.addEventListener(k.slice(2), v);
+    else if (k === "style") el.style.cssText = v;
+    else el.setAttribute(k, v === true ? "" : v);
+  }
+  for (const e of enfants.flat()) {
+    if (e == null || e === false) continue;
+    el.append(e instanceof Node ? e : document.createTextNode(e));
+  }
+  return el;
+}
+function svg(markup) {
+  const t = document.createElement("template");
+  t.innerHTML = markup.trim();
+  return t.content.firstChild;
+}
+const SCEAU = () => svg(`<svg class="sceau" viewBox="0 0 60 60" aria-hidden="true">
+  <circle cx="30" cy="30" r="27" fill="none" stroke="#22201c" stroke-width="2"/>
+  <circle cx="30" cy="30" r="21" fill="none" stroke="#22201c" stroke-width="1" stroke-dasharray="2 2.5"/>
+  <path d="M19 33l9-12 4 6 3-4 6 10z" fill="none" stroke="#22201c" stroke-width="1.8" stroke-linejoin="round"/>
+  <text x="30" y="44" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="800" font-size="7" fill="#22201c" letter-spacing=".8">B.R.I.</text></svg>`);
+const COCHE = () => svg(`<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M9 11 Q20 21 31 31"/><path d="M31 9 Q19 21 10 32"/></svg>`);
+
+function entete(ref) {
+  return h("div", { class: "feuille-entete" },
+    SCEAU(),
+    h("div", null,
+      h("div", { class: "org" }, "Bureau des Rencontres Inattendues"),
+      h("div", { class: "form" }, "Strictement privé")),
+    h("div", { class: "ref" }, "Dossier n° 004", h("br"), ref));
+}
+
+/* =========================================================
+   État et navigation (le bouton Retour du téléphone suit aussi)
+   ========================================================= */
+const etat = { reponses: Array(QUESTIONS.length).fill(null), decision: null, creneau: null, autre: "" };
+let etapeCourante = null, minuteur = null, verrou = false;
+
+const ECRANS = ["ouverture", "qcm", "traitement", "verdict", "decision", "creneau", "envoi", "expire", "agent"];
+function montrer(nom) {
+  for (const e of ECRANS) $("#ecran-" + e).hidden = e !== nom;
+  $("#pied").hidden = nom === "qcm" || nom === "traitement";
+  window.scrollTo({ top: 0, behavior: reduit ? "auto" : "smooth" });
+}
+
+function profilGagnant() {
+  const n = { A: 0, B: 0, C: 0, D: 0 };
+  etat.reponses.forEach(r => { if (r != null) n[LETTRES[r]]++; });
+  const max = Math.max(...Object.values(n));
+  const ex = LETTRES.filter(l => n[l] === max);
+  // Égalité : la réponse la plus récente parmi les ex æquo l'emporte.
+  let gagnant = ex[0];
+  for (let i = etat.reponses.length - 1; i >= 0; i--) {
+    const l = LETTRES[etat.reponses[i]];
+    if (ex.includes(l)) { gagnant = l; break; }
+  }
+  return { lettre: gagnant, n, max };
+}
+
+/* Garde-fous si l'on arrive sur une étape sans avoir rempli la précédente. */
+function etapeValide(e) {
+  const premiereVide = etat.reponses.findIndex(r => r == null);
+  if (/^q\d+$/.test(e)) { const i = +e.slice(1); return premiereVide === -1 || i <= premiereVide ? e : "q" + premiereVide; }
+  if (["verdict", "decision", "creneau", "envoi"].includes(e) && premiereVide !== -1) return "q" + premiereVide;
+  if (e === "creneau" && etat.decision !== "oui") return "decision";
+  if (e === "envoi" && !etat.decision) return "decision";
+  if (e === "envoi" && etat.decision === "oui" && !creneauChoisi()) return "creneau";
+  return e;
+}
+
+function aller(e, { pousser = true, sens = 1 } = {}) {
+  if (expire) return;
+  clearTimeout(minuteur);
+  e = etapeValide(e);
+  if (pousser) history.pushState({ e }, "");
+  else history.replaceState({ e }, "");
+  const avant = etapeCourante;
+  etapeCourante = e;
+
+  if (e === "ouverture") { $("#chemise").classList.remove("ouverte"); montrer("ouverture"); return; }
+  if (/^q\d+$/.test(e)) {
+    const i = +e.slice(1);
+    const depuisQcm = avant && /^q\d+$/.test(avant);
+    montrer("qcm");
+    afficherQuestion(i, depuisQcm ? sens : 0);
+    return;
+  }
+  if (e === "verdict") { afficherVerdict(); montrer("verdict"); requestAnimationFrame(() => $("#ecran-verdict").classList.add("visible")); return; }
+  if (e === "decision") { afficherDecision(); montrer("decision"); return; }
+  if (e === "creneau") { afficherCreneau(); montrer("creneau"); return; }
+  if (e === "envoi") { afficherEnvoi(); montrer("envoi"); return; }
+}
+addEventListener("popstate", ev => {
+  if (expire) { history.replaceState({ e: "expire" }, ""); return; }
+  const e = (ev.state && ev.state.e) || "ouverture";
+  aller(e, { pousser: false, sens: -1 });
+});
+
+/* =========================================================
+   1. Ouverture
+   ========================================================= */
+$("#refermer").addEventListener("click", () => {
+  expire = true;
+  clearInterval(chronoId);
+  $("#chrono").hidden = true;
+  $("#expire-tampon").textContent = "Refermé";
+  $("#expire-texte").textContent = "Dossier refermé sans être lu. Aucune rancune administrative, et rien n'a été transmis. L'agent reste joignable par le canal officiel : les stories.";
+  montrer("expire");
+  history.replaceState({ e: "expire" }, "");
+});
+$("#ouvrir").addEventListener("click", () => {
+  if (verrou) return;
+  verrou = true;
+  $("#chemise").classList.add("ouverte");
+  setTimeout(() => { verrou = false; aller("q0"); }, reduit ? 0 : 650);
+});
+
+/* =========================================================
+   2. Questions
+   ========================================================= */
+function construireFeuille(i) {
+  const Q = QUESTIONS[i];
+  const choix = h("ul", { class: "choix", role: "radiogroup", "aria-labelledby": "q-titre-" + i });
+  Q.r.forEach((texte, j) => {
+    const cochee = etat.reponses[i] === j;
+    const b = h("button", {
+      type: "button", class: "case" + (cochee ? " cochee deja" : ""),
+      role: "radio", "aria-checked": cochee ? "true" : "false",
+      onclick: () => cocher(i, j, b),
+    },
+      h("span", { class: "boite", "aria-hidden": "true" }, COCHE()),
+      h("span", { class: "lettre", "aria-hidden": "true" }, LETTRES[j] + "."),
+      h("span", null, remplir(texte)));
+    choix.append(h("li", null, b));
+  });
+  return h("article", { class: "feuille", "aria-live": "polite" },
+    entete("Feuille " + (i + 1) + "/" + QUESTIONS.length),
+    i === 0 && h("p", { class: "intro" }, "Le Bureau ouvre un dossier strictement privé, à remplir de préférence au lit. Durée : 3 minutes. Tenue correcte non exigée."),
+    h("p", { class: "rubrique" }, Q.rubrique),
+    h("h2", { class: "question", id: "q-titre-" + i }, remplir(Q.q)),
+    choix,
+    h("p", { class: "mention" }, remplir(Q.mention)));
+}
+
+function afficherQuestion(i, sens) {
+  const pile = $("#pile");
+  // Si une transition est encore en cours, on garde la dernière feuille arrivée.
+  const presentes = [...pile.querySelectorAll(".feuille")];
+  presentes.slice(0, -1).forEach(f => f.remove());
+  const ancienne = presentes[presentes.length - 1];
+  if (ancienne) { ancienne.getAnimations().forEach(a => a.cancel()); ancienne.style.cssText = ""; }
+  const nouvelle = construireFeuille(i);
+  pile.classList.toggle("derniere", i === QUESTIONS.length - 1);
+
+  $("#compteur").textContent = "Feuille " + (i + 1) + "/" + QUESTIONS.length;
+  $("#retour").disabled = false;
+  const jauge = $("#jauge"); jauge.textContent = "";
+  QUESTIONS.forEach((_, k) => jauge.append(h("i", { class: k === i ? "ici" : (etat.reponses[k] != null ? "fait" : "") })));
+
+  if (!ancienne || !sens || reduit) { pile.replaceChildren(nouvelle); return; }
+  // La feuille remplie part ranger à gauche ; en arrière, elle revient.
+  nouvelle.style.position = "absolute"; nouvelle.style.inset = "0 0 auto 0";
+  pile.append(nouvelle);
+  const sortie = sens > 0
+    ? [{ transform: "none", opacity: 1 }, { transform: "translateX(-115%) rotate(-8deg)", opacity: .6 }]
+    : [{ transform: "none", opacity: 1 }, { transform: "translateX(40px)", opacity: 0 }];
+  const entree = sens > 0
+    ? [{ transform: "translateY(10px) scale(.98)", opacity: 0 }, { transform: "none", opacity: 1 }]
+    : [{ transform: "translateX(-115%) rotate(-8deg)", opacity: .6 }, { transform: "none", opacity: 1 }];
+  if (sens > 0) { ancienne.style.zIndex = 3; } else { nouvelle.style.zIndex = 3; }
+  const opts = { duration: 420, easing: "cubic-bezier(.5,0,.2,1)", fill: "both" };
+  ancienne.animate(sortie, opts);
+  nouvelle.animate(entree, { ...opts, delay: sens > 0 ? 60 : 0 }).finished.then(() => {
+    ancienne.remove();
+    nouvelle.style.position = ""; nouvelle.style.inset = ""; nouvelle.style.zIndex = "";
+    nouvelle.getAnimations().forEach(a => a.cancel());
+  });
+}
+
+function cocher(i, j, bouton) {
+  if (verrou) return;
+  verrou = true;
+  etat.reponses[i] = j;
+  const ul = bouton.closest("ul");
+  ul.querySelectorAll(".case").forEach(b => { b.classList.remove("cochee", "deja"); b.setAttribute("aria-checked", "false"); });
+  bouton.classList.add("cochee");
+  bouton.setAttribute("aria-checked", "true");
+  if (navigator.vibrate) try { navigator.vibrate(12); } catch (_) {}
+  setTimeout(() => {
+    verrou = false;
+    if (i < QUESTIONS.length - 1) aller("q" + (i + 1), { sens: 1 });
+    else lancerTraitement();
+  }, reduit ? 150 : 520);
+}
+
+$("#retour").addEventListener("click", () => history.back());
+
+/* =========================================================
+   3. Traitement (2 secondes)
+   ========================================================= */
+function lancerTraitement() {
+  montrer("traitement");
+  etapeCourante = "traitement";
+  const barre = $("#barre"), ligne = $("#etape-traitement");
+  barre.classList.remove("va"); void barre.offsetWidth; barre.classList.add("va");
+  const lignes = ["Vérification des cases cochées…", "Le Bureau baisse la lumière…", "Le Bureau se rhabille…", "Tampon trouvé."];
+  lignes.forEach((t, k) => setTimeout(() => { if (etapeCourante === "traitement") ligne.textContent = t; }, k * 500));
+  minuteur = setTimeout(() => aller("verdict"), 2000);
+}
+
+/* =========================================================
+   4. Verdict
+   ========================================================= */
+function tauxCompatibilite() {
+  // Toujours le même pour les mêmes réponses, toujours flatteur.
+  const s = etat.reponses.reduce((a, r, k) => a + (r + 1) * (k + 3), 0);
+  return 87 + (s % 12);
+}
+
+function temperature() {
+  // Entre 38,1 et 41,9 °C : toujours de la fièvre, jamais la même.
+  const s = etat.reponses.reduce((a, r, k) => a + (r + 2) * (k + 5), 0);
+  return (38.1 + (s % 39) / 10).toFixed(1).replace(".", ",");
+}
+
+function afficherVerdict() {
+  const { lettre, n, max } = profilGagnant();
+  const P = PROFILS[lettre];
+  const rep = h("div", { class: "repartition" });
+  LETTRES.forEach(l => rep.append(
+    h("span", null, "Profil " + l),
+    h("span", { class: "b" }, h("i", { class: n[l] === max && l === lettre ? "max" : "", style: "--v:" + (n[l] / QUESTIONS.length) })),
+    h("span", null, n[l] + "/" + QUESTIONS.length)));
+
+  const feuille = $("#feuille-verdict");
+  feuille.replaceChildren(
+    entete("Avis officiel"),
+    h("div", { class: "avis" },
+      h("p", { class: "numero" }, "Avis n° 004-SP · " + dateDuJour()),
+      h("div", { class: "ligne-tampon" },
+        h("p", { class: "profil-lettre" }, "Profil " + lettre + " · identifié"),
+        h("span", { class: "tampon tampon-verdict pose", "aria-hidden": "true" }, "Accordé")),
+      h("h2", null, P.nom)),
+    h("div", { class: "bloc" },
+      h("h3", null, "Portrait administratif"),
+      h("p", null, remplir(P.portrait))),
+    h("div", { class: "bloc" },
+      h("h3", null, "Programme recommandé"),
+      h("div", { class: "rdv" }, h("strong", null, remplir(P.rdv)), h("p", null, remplir(P.rdvDetail)))),
+    h("div", { class: "bloc" },
+      h("h3", null, "Répartition des réponses"),
+      rep),
+    h("div", { class: "bloc" },
+      h("h3", null, "Coordonnées de l'agent"),
+      coffre(false, false)),
+    h("div", { class: "bloc" },
+      h("h3", null, "Observations de l'agent"),
+      h("p", { class: "note-detail" },
+        "Température relevée pendant le remplissage : " + temperature() + " °C. Le Bureau a ouvert une fenêtre. ",
+        "Taux de compatibilité administrative : " + tauxCompatibilite() + " % (marge d'erreur : considérable). ",
+        "Pièce versée au dossier : ", h("q", null, CONFIG.detail), ". Le service compétent a ri, ce qui n'est pas réglementaire. Il précise enfin que la suite des événements ne relève plus de sa compétence.")),
+    h("div", { class: "actions" },
+      h("button", { class: "btn", type: "button", onclick: () => aller("decision") }, "Passer à la décision"),
+      h("button", { class: "btn btn-lien", type: "button", onclick: () => history.back() }, "Revoir mes réponses")));
+}
+
+function dateDuJour() {
+  return new Date().toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" });
+}
+
+/* =========================================================
+   5. Décision
+   ========================================================= */
+const DECISIONS = [
+  { cle: "oui", texte: "J'accepte le programme" },
+  { cle: "delai", texte: "Je demande un délai de réflexion" },
+  { cle: "non", texte: "Je refuse, poliment" },
+];
+function afficherDecision() {
+  const liste = h("div", { class: "decisions", role: "radiogroup", "aria-labelledby": "titre-decision" });
+  DECISIONS.forEach(d => {
+    const coche = etat.decision === d.cle;
+    const b = h("button", {
+      type: "button", class: "case" + (coche ? " cochee deja" : ""), role: "radio", "aria-checked": coche ? "true" : "false",
+      onclick: () => {
+        if (verrou) return; verrou = true;
+        etat.decision = d.cle;
+        liste.querySelectorAll(".case").forEach(x => { x.classList.remove("cochee", "deja"); x.setAttribute("aria-checked", "false"); });
+        b.classList.add("cochee"); b.setAttribute("aria-checked", "true");
+        setTimeout(() => { verrou = false; aller(d.cle === "oui" ? "creneau" : "envoi"); }, reduit ? 150 : 480);
+      },
+    }, h("span", { class: "boite", "aria-hidden": "true" }, COCHE()), h("span", null, d.texte));
+    liste.append(b);
+  });
+  $("#feuille-decision").replaceChildren(
+    entete("Décision"),
+    h("p", { class: "rubrique" }, "Section 8 · Décision de l'intéressée"),
+    h("h2", { class: "question", id: "titre-decision" }, "Suite à donner au dossier ?"),
+    liste,
+    h("p", { class: "mention" }, "Toutes les réponses sont acceptées par le Bureau. Aucune n'entraîne de relance, ni de rancune administrative."),
+    h("div", { class: "actions" }, h("button", { class: "btn btn-lien", type: "button", onclick: () => history.back() }, "Revoir le verdict")));
+}
+
+/* =========================================================
+   5 bis. Créneau
+   ========================================================= */
+function creneauChoisi() {
+  if (etat.creneau === "__autre") return etat.autre.trim();
+  return etat.creneau;
+}
+function afficherCreneau() {
+  const valider = h("button", { class: "btn", type: "button", onclick: () => aller("envoi") }, "Valider le créneau");
+  const majBouton = () => { valider.disabled = !creneauChoisi(); };
+  const champ = h("input", {
+    class: "champ", id: "autre-creneau", type: "text", maxlength: "60", autocomplete: "off",
+    placeholder: "ex. jeudi après 19 h", value: etat.autre,
+    oninput: e => { etat.autre = e.target.value; majBouton(); },
+  });
+  const blocAutre = h("div", { class: "autre" + (etat.creneau === "__autre" ? " ouvert" : "") },
+    h("label", { for: "autre-creneau" }, "Créneau proposé par l'intéressée"), champ);
+
+  const liste = h("div", { class: "creneaux", role: "radiogroup", "aria-labelledby": "titre-creneau" });
+  const options = [...CONFIG.disponibilites.map(c => ({ v: c, t: c.charAt(0).toUpperCase() + c.slice(1) })), { v: "__autre", t: "Autre créneau (je propose)" }];
+  options.forEach(o => {
+    const coche = etat.creneau === o.v;
+    const b = h("button", {
+      type: "button", class: "case" + (coche ? " cochee deja" : ""), role: "radio", "aria-checked": coche ? "true" : "false",
+      onclick: () => {
+        etat.creneau = o.v;
+        liste.querySelectorAll(".case").forEach(x => { x.classList.remove("cochee", "deja"); x.setAttribute("aria-checked", "false"); });
+        b.classList.add("cochee"); b.setAttribute("aria-checked", "true");
+        blocAutre.classList.toggle("ouvert", o.v === "__autre");
+        if (o.v === "__autre") setTimeout(() => champ.focus(), 50);
+        majBouton();
+      },
+    }, h("span", { class: "boite", "aria-hidden": "true" }, COCHE()), h("span", null, o.t));
+    liste.append(b);
+  });
+  majBouton();
+
+  $("#feuille-creneau").replaceChildren(
+    entete("Planification"),
+    h("p", { class: "rubrique" }, "Section 9 · Créneau"),
+    h("h2", { class: "question", id: "titre-creneau" }, "Créneaux disponibles chez l'agent " + CONFIG.monPrenom),
+    liste, blocAutre,
+    h("p", { class: "mention" }, "Les créneaux sont indicatifs. L'heure de début se négocie hors formulaire. L'heure de fin aussi."),
+    h("div", { class: "actions" }, valider,
+      h("button", { class: "btn btn-lien", type: "button", onclick: () => history.back() }, "Changer ma décision")));
+}
+
+/* =========================================================
+   6. Envoi
+   ========================================================= */
+/* Espaces insécables : la messagerie ne coupera pas « Profil : » ni les guillemets. */
+const fin = s => s.replace(/ ([:;!?»])/g, "\u00A0$1").replace(/« /g, "«\u00A0");
+function messagePrerempli() {
+  const P = PROFILS[profilGagnant().lettre];
+  return fin(messageBrut(P));
+}
+function messageBrut(P) {
+  const tete = "Salut agent " + CONFIG.monPrenom + ", c'est " + CONFIG.prenom + " (dossier n° 004).";
+  if (etat.decision === "oui") return [
+    tete,
+    "Dossier strictement privé rempli. Profil : « " + P.nom + " ».",
+    "Programme validé : " + remplir(P.court) + ".",
+    "Créneau retenu : " + creneauChoisi() + ".",
+    "Tampon officiel apposé ✅",
+  ].join("\n");
+  if (etat.decision === "delai") return [
+    tete,
+    "Dossier strictement privé rempli. Profil : « " + P.nom + " ».",
+    "Je demande un délai de réflexion réglementaire 😌",
+  ].join("\n");
+  return [
+    tete,
+    "J'ai rempli ton dossier strictement privé : classé sans suite.",
+    "Mais bien joué pour le formulaire 😄",
+  ].join("\n");
+}
+
+/* Snapchat ne sait pas préremplir un message : on le copie, puis on ouvre
+   le profil. Le pseudo reste caché tant qu'elle n'a pas répondu. */
+function pseudoSnap() {
+  const u = String(CONFIG.snapchat).trim().replace(/^@/, "");
+  return /^[a-z0-9._-]{2,}$/i.test(u) ? u : null;
+}
+function lienSnap() {
+  const u = pseudoSnap();
+  return u ? "https://www.snapchat.com/add/" + encodeURIComponent(u) : "https://www.snapchat.com/";
+}
+
+const CADENAS = ouvert => svg(`<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2" fill="currentColor"/><path d="${ouvert ? "M8 10.5V7.5a4 4 0 0 1 7.6-1.7" : "M8 10.5V7.5a4 4 0 0 1 8 0v3"}" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>`);
+
+/* Le coffre : coordonnées de l'agent, bloquées ou débloquées. */
+function coffre(debloque, anime) {
+  const u = pseudoSnap();
+  const valeur = debloque
+    ? h("span", { class: "pseudo" + (anime ? " revele" : "") }, u ? "@" + u : String(CONFIG.snapchat))
+    : h("span", { class: "caviar", "aria-label": "masqué" }, "████████████");
+  return h("div", { class: "coffre" + (debloque ? " ouvert" : "") },
+    h("div", { class: "coffre-haut" },
+      h("span", { class: "coffre-icone" }, CADENAS(debloque)),
+      h("div", null,
+        h("div", { class: "coffre-titre" }, "Snapchat de l'agent"),
+        valeur)),
+    h("span", { class: "tampon coffre-tampon" + (anime ? " pose" : ""), "aria-hidden": "true" }, debloque ? "Accès débloqué" : "Accès bloqué"),
+    h("p", { class: "coffre-note" }, debloque
+      ? "Identité de l'agent : toujours " + CONFIG.monPrenom + ". Pour le reste, il faudra lui demander en personne."
+      : !pseudoSnap()
+        ? (etat.envoye ? "Accès maintenu bloqué. L'agent reprendra contact par le canal officiel : les stories."
+                       : "Niveau d'habilitation requis : supérieur au vôtre. Pour l'instant.")
+        : "Déblocage soumis à la décision de l'intéressée. Niveau d'habilitation requis : Emma."));
+}
+
+/* ---------- Transmission du dossier par e-mail (Web3Forms) ----------
+   Le navigateur n'envoie qu'une clé d'accès : l'adresse de destination
+   est enregistrée chez Web3Forms et n'apparaît nulle part dans la page. */
+function cleEnvoiConfiguree() { return !/\[/.test(String(CONFIG.web3formsKey)) && String(CONFIG.web3formsKey).length > 10; }
+
+function contenuDossier(note) {
+  const { lettre } = profilGagnant();
+  const P = PROFILS[lettre];
+  const champs = {};
+  QUESTIONS.forEach((Q, i) => {
+    champs["Q" + (i + 1) + " · " + remplir(Q.q)] = LETTRES[etat.reponses[i]] + ". " + remplir(Q.r[etat.reponses[i]]);
+  });
+  champs["Profil"] = lettre + " · " + P.nom;
+  champs["Programme recommandé"] = remplir(P.rdv);
+  champs["Température relevée"] = temperature() + " °C";
+  champs["Décision"] = DECISIONS.find(x => x.cle === etat.decision).texte;
+  if (etat.decision === "oui") champs["Créneau"] = creneauChoisi();
+  if (note && note.trim()) champs["Son petit mot"] = note.trim();
+  champs["Envoyé le"] = new Date().toLocaleString("fr-FR");
+  return champs;
+}
+
+async function transmettre(note) {
+  const decision = DECISIONS.find(x => x.cle === etat.decision).texte;
+  const corps = {
+    access_key: CONFIG.web3formsKey,
+    subject: "Dossier n° 004 (strictement privé) : " + CONFIG.prenom + " · " + decision,
+    from_name: "Bureau des Rencontres Inattendues",
+    ...contenuDossier(note),
+  };
+  if (!cleEnvoiConfiguree()) {
+    console.info("[Simulation] Dossier qui serait envoyé :", corps);
+    await new Promise(r => setTimeout(r, 700));
+    return { ok: true, simulation: true };
+  }
+  const rep = await fetch("https://api.web3forms.com/submit", {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Accept: "application/json" },
+    body: JSON.stringify(corps),
+  });
+  const json = await rep.json().catch(() => ({}));
+  return { ok: rep.ok && json.success !== false };
+}
+
+const signatureDossier = () => JSON.stringify([etat.reponses, etat.decision, creneauChoisi()]);
+
+function afficherEnvoi(forcerDeblocage) {
+  const P = PROFILS[profilGagnant().lettre];
+  const d = etat.decision;
+  const dejaEnvoye = etat.envoye === signatureDossier();
+  const debloque = dejaEnvoye && !!pseudoSnap() && (d !== "non" || forcerDeblocage === true);
+
+  const titres = {
+    oui: ["Programme accordé", "Dossier complet. Il ne manque que l'envoi. Le Bureau éteint la lumière en sortant."],
+    delai: ["Délai de réflexion accordé", "Le Bureau suspend la procédure. Délai de traitement : celui qu'il vous faudra."],
+    non: ["Dossier classé sans suite", "Aucune rancune administrative. L'agent " + CONFIG.monPrenom + " s'en remettra, le Bureau y veillera. Merci pour les minutes accordées."],
+  }[d];
+
+  const recap = h("dl", { class: "recap" },
+    h("dt", null, "Profil"), h("dd", null, P.nom),
+    d === "oui" && [h("dt", null, "Programme"), h("dd", null, remplir(P.rdv)),
+                    h("dt", null, "Créneau"), h("dd", null, creneauChoisi())],
+    h("dt", null, "Décision"), h("dd", null, DECISIONS.find(x => x.cle === d).texte));
+
+  /* Étape 1 : envoyer le dossier (obligatoire). */
+  let blocEnvoi;
+  if (!dejaEnvoye) {
+    const note = h("textarea", { id: "note", rows: "3", maxlength: "600", placeholder: "Facultatif. Le Bureau ne relit pas, promis." });
+    note.value = etat.note || "";
+    note.addEventListener("input", () => { etat.note = note.value; });
+    const statut = h("p", { class: "copie", "aria-live": "polite" });
+    const bouton = h("button", { class: "btn", type: "button", onclick: async () => {
+      bouton.disabled = true; bouton.textContent = "Transmission en cours…"; statut.textContent = "";
+      try {
+        const r = await transmettre(note.value);
+        if (!r.ok) throw new Error("refus");
+        etat.envoye = signatureDossier();
+        etat.simulation = !!r.simulation;
+        afficherEnvoi();
+        window.scrollTo({ top: 0, behavior: reduit ? "auto" : "smooth" });
+      } catch (_) {
+        bouton.disabled = false; bouton.textContent = "Réessayer l'envoi";
+        statut.style.color = "var(--tampon)";
+        statut.textContent = "La transmission a échoué (réseau ?). Le Bureau vous prie de réessayer.";
+      }
+    } }, "Envoyer le dossier à l'agent");
+    blocEnvoi = [
+      h("div", { class: "bloc message" }, h("label", { for: "note" }, "Un mot pour l'agent (facultatif)"), note),
+      h("div", { class: "actions" }, bouton, statut,
+        h("p", { class: "aide" }, "Le dossier est transmis à l'agent seul, à une adresse classée confidentielle."),
+        h("button", { class: "btn btn-lien", type: "button", onclick: () => history.back() }, "Revenir en arrière")),
+    ];
+  } else {
+    blocEnvoi = [
+      h("div", { class: "bloc" },
+        h("div", { class: "transmis" },
+          h("span", { class: "tampon tampon-vert pose", "aria-hidden": "true" }, "Transmis"),
+          h("p", null, etat.simulation
+            ? "Simulation : la clé Web3Forms n'est pas encore configurée, rien n'est parti."
+            : "Dossier transmis à l'agent. Le Bureau vous remercie de votre coopération."))),
+    ];
+  }
+
+  /* Étape 2 : les coordonnées, débloquées une fois le dossier envoyé. */
+  let blocSnap = [];
+  if (dejaEnvoye && pseudoSnap()) {
+    if (debloque) {
+      const zone = h("textarea", { id: "message", rows: "7" });
+      zone.value = messagePrerempli();
+      const etatCopie = h("p", { class: "copie", "aria-live": "polite" });
+      const copierTexte = async () => {
+        try { await navigator.clipboard.writeText(zone.value); return true; }
+        catch (_) { zone.select(); try { return document.execCommand("copy"); } catch (__) { return false; } }
+      };
+      blocSnap = [
+        h("div", { class: "bloc message" },
+          h("label", { for: "message" }, "Message pour Snapchat (modifiable)"), zone,
+          h("p", { class: "aide" }, "Snapchat ne permet pas de préremplir un message : le bouton le copie, il suffira de le coller.")),
+        h("div", { class: "actions" },
+          h("button", { class: "btn btn-snap", type: "button", onclick: async () => {
+            const ok = await copierTexte();
+            etatCopie.textContent = ok ? "Message copié : il n'y a plus qu'à le coller dans la conversation." : "Copiez le message, puis collez-le dans la conversation.";
+            setTimeout(() => { location.href = lienSnap(); }, 700);
+          } }, CADENAS(true), "Copier et ouvrir Snapchat"),
+          etatCopie,
+          h("button", { class: "btn btn-lien", type: "button", onclick: () => history.back() }, "Revenir en arrière")),
+      ];
+    } else {
+      blocSnap = [h("div", { class: "actions" },
+        h("button", { class: "btn btn-clair", type: "button", onclick: () => afficherEnvoi(true) }, "Débloquer quand même son Snapchat"),
+        h("button", { class: "btn btn-lien", type: "button", onclick: () => history.back() }, "Revenir en arrière"))];
+    }
+  }
+
+  $("#feuille-envoi").replaceChildren(
+    entete("Transmission"),
+    h("div", { class: "avis" },
+      h("div", { class: "ligne-tampon", style: "margin-top:0;min-height:34px" },
+        h("p", { class: "profil-lettre" }, "Section 10 · Envoi"),
+        d !== "non" && h("span", { class: "tampon tampon-verdict pose", "aria-hidden": "true" }, d === "oui" ? "Validé" : "En attente")),
+      h("h2", null, titres[0])),
+    h("p", { class: "bloc note-detail" }, titres[1]),
+    recap,
+    ...blocEnvoi,
+    h("div", { class: "bloc" }, h("h3", null, "Coordonnées de l'agent"), coffre(debloque, debloque)),
+    ...blocSnap,
+    h("div", { class: "signature" },
+      h("span", null, "Fait le " + dateDuJour()),
+      h("span", null, "L'agent : " + CONFIG.monPrenom)));
+}
+
+/* =========================================================
+   Lien valable 30 minutes
+   Le lien porte sa date d'expiration et une empreinte calculée avec
+   CONFIG.sel : modifier l'heure à la main casse l'empreinte.
+   ========================================================= */
+function empreinte(texte) {
+  let a = 0x811c9dc5, b = 0x9e3779b9;
+  for (let i = 0; i < texte.length; i++) {
+    const c = texte.charCodeAt(i);
+    a = Math.imul(a ^ c, 16777619) >>> 0;
+    b = Math.imul(b ^ c, 2246822519) >>> 0;
+    b = (b ^ (a >>> 13)) >>> 0;
+  }
+  return a.toString(36) + b.toString(36);
+}
+function jetonPour(expiration) {
+  const e = Math.floor(expiration / 1000).toString(36);
+  return e + "-" + empreinte(CONFIG.sel + "|" + e);
+}
+function lireJeton(jeton) {
+  const m = /^([0-9a-z]+)-([0-9a-z]+)$/.exec(jeton || "");
+  if (!m || empreinte(CONFIG.sel + "|" + m[1]) !== m[2]) return null;
+  return parseInt(m[1], 36) * 1000;
+}
+
+let finDuLien = null, chronoId = null;
+function demarrerChrono(fin) {
+  finDuLien = fin;
+  const chip = $("#chrono");
+  chip.hidden = false;
+  const tic = () => {
+    const reste = fin - Date.now();
+    if (reste <= 0) { clearInterval(chronoId); expirer(); return; }
+    const s = Math.ceil(reste / 1000);
+    chip.lastChild.textContent = String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0");
+    chip.classList.toggle("bientot", s <= 120);
+  };
+  tic();
+  chronoId = setInterval(tic, 1000);
+}
+
+let expire = false;
+function expirer(invalide) {
+  expire = true;
+  clearTimeout(minuteur); clearInterval(chronoId);
+  $("#chrono").hidden = true;
+  $("#brouillon").hidden = true;
+  $("#expire-texte").textContent = invalide
+    ? "Ce lien n'est pas valide. Le Bureau ne traite que les dossiers transmis par l'agent en personne."
+    : "Ce dossier s'est autodétruit au bout de " + CONFIG.dureeLienMinutes + " minutes, conformément au règlement. Pour une réouverture, s'adresser à l'agent.";
+  montrer("expire");
+  history.replaceState({ e: "expire" }, "");
+}
+
+/* Espace agent : /dossier-004?agent fabrique un lien neuf. */
+function afficherAgent() {
+  const sortie = $("#agent-sortie");
+  $("#agent-generer").addEventListener("click", async () => {
+    const fin = Date.now() + CONFIG.dureeLienMinutes * 60000;
+    const lien = location.origin + location.pathname + "?d=" + jetonPour(fin);
+    $("#agent-lien").value = lien;
+    $("#agent-fin").textContent = "Valable jusqu'à " + new Date(fin).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" }) + ". Le compte à rebours a déjà commencé.";
+    sortie.hidden = false;
+  });
+  $("#agent-copier").addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText($("#agent-lien").value); $("#agent-statut").textContent = "Lien copié."; }
+    catch (_) { $("#agent-lien").select(); $("#agent-statut").textContent = "Lien sélectionné : copiez-le."; }
+  });
+  $("#agent-partager").hidden = !navigator.share;
+  $("#agent-partager").addEventListener("click", () => {
+    navigator.share({ title: "Dossier n° 004", text: "Un dossier strictement privé a été ouvert à ton nom.", url: $("#agent-lien").value }).catch(() => {});
+  });
+  montrer("agent");
+}
+
+/* =========================================================
+   Écran noir : capture d'écran, changement d'appli, impression
+   Un site ne peut pas empêcher une capture sur téléphone. On noircit
+   la page dès qu'elle perd le premier plan et sur les raccourcis de
+   capture connus, ce qui couvre les ordinateurs et l'aperçu du
+   sélecteur d'applis.
+   ========================================================= */
+const noir = $("#noir");
+let noirId = null;
+function noircir(duree) {
+  noir.hidden = false;
+  clearTimeout(noirId);
+  if (duree) noirId = setTimeout(() => { if (document.hasFocus() && !document.hidden) noir.hidden = true; }, duree);
+}
+function eclaircir() { clearTimeout(noirId); noirId = setTimeout(() => { noir.hidden = true; }, 250); }
+document.addEventListener("visibilitychange", () => document.hidden ? noircir() : eclaircir());
+addEventListener("blur", () => noircir());
+addEventListener("focus", eclaircir);
+addEventListener("pagehide", () => noircir());
+addEventListener("beforeprint", () => noircir());
+addEventListener("afterprint", eclaircir);
+addEventListener("keydown", e => {
+  const k = e.key;
+  if (k === "PrintScreen" || k === "Meta" || k === "OS" || (e.metaKey && e.shiftKey) || (e.ctrlKey && e.shiftKey && /^[sS]$/.test(k))) noircir(2500);
+});
+addEventListener("keyup", e => {
+  if (e.key === "PrintScreen") {
+    noircir(2500);
+    try { navigator.clipboard.writeText("Document classé confidentiel."); } catch (_) {}
+  }
+});
+addEventListener("contextmenu", e => { if (!e.target.closest("textarea,input")) e.preventDefault(); });
+
+/* =========================================================
+   Démarrage
+   ========================================================= */
+document.querySelectorAll("[data-c]").forEach(el => { el.textContent = CONFIG[el.dataset.c]; });
+$("#date-ouverture").textContent = new Date().toLocaleDateString("fr-FR");
+document.title = "Dossier n° 004 : " + CONFIG.prenom + " · Strictement privé";
+if (Object.values(CONFIG).flat().some(v => /\[|X{3}/.test(String(v)))) $("#brouillon").hidden = false;
+const params = new URLSearchParams(location.search);
+const enLocal = location.protocol === "file:" || /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+if (params.has("agent")) {
+  afficherAgent();
+} else {
+  const fin = lireJeton(params.get("d"));
+  if (fin == null && !enLocal) expirer(true);
+  else if (fin != null && fin <= Date.now()) expirer();
+  else {
+    if (fin != null) demarrerChrono(fin);
+    aller("ouverture", { pousser: false });
+  }
+}
+</script>
+</body>
+</html>
