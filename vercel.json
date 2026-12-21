@@ -97,6 +97,16 @@
       "source": "/mainframe-src/:path*",
       "destination": "/mainframe",
       "permanent": false
+    },
+    {
+      "source": "/mes-semaines",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/mes-semaines/:path*",
+      "destination": "/",
+      "permanent": false
     }
   ],
   "headers": [

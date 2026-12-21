@@ -1,0 +1,31 @@
+import { useLiveQuery } from 'dexie-react-hooks'
+import { IconLeft } from '../components/Icons'
+import { SessionView } from '../components/SessionView'
+import { db } from '../lib/db'
+import { go, useSessions } from '../lib/hooks'
+
+/** Ouvrir ou corriger une séance passée. */
+export function SessionScreen({ id }: { id: string }) {
+  const sessions = useSessions()
+  const session = useLiveQuery(async () => (await db.sessions.get(id)) ?? null, [id])
+  if (session === undefined || !sessions) return <div className="loading" />
+  const back = (
+    <button type="button" className="back-btn" onClick={() => go(session ? `/semaine/${session.weekStart}` : '/semaine')}>
+      <IconLeft />
+      Semaine
+    </button>
+  )
+  if (!session) {
+    return (
+      <div className="screen">
+        {back}
+        <p className="empty">Cette séance n’existe plus.</p>
+      </div>
+    )
+  }
+  return (
+    <div className="screen">
+      <SessionView key={session.id} initial={session} sessions={sessions} top={back} />
+    </div>
+  )
+}
