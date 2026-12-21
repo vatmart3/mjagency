@@ -333,7 +333,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
    ========================================================= */
 const CONFIG = {
   // Son prénom
-  prenom: "[PRÉNOM]",
+  prenom: "Emma",
   // Votre prénom
   monPrenom: "[MON PRÉNOM]",
   // Où vous vous êtes rencontrés, AVEC sa préposition, pour se lire après
@@ -359,11 +359,11 @@ const QUESTIONS = [
   { rubrique: "Section 2 · Habitudes déclarées",
     q: "Ton dimanche idéal ?",
     r: ["Plaid, film, téléphone loin", "Dehors, peu importe où", "Un brunch qui finit à 17 h", "Aucun plan, et c'est le plan"],
-    mention: "Le Bureau ne juge pas. Il prend des notes." },
+    mention: "Le Bureau ne juge pas. Il rappelle simplement que la grasse matinée est reconnue comme activité sportive." },
   { rubrique: "Section 3 · Critères d'éligibilité",
     q: "Ce qui te fait craquer chez quelqu'un ?",
     r: ["Quelqu'un qui écoute vraiment", "Quelqu'un qui propose et qui organise", "Quelqu'un qui partage ses frites", "Quelqu'un qui me fait rire quand il ne faut pas"],
-    mention: "Plusieurs réponses peuvent être vraies. Une seule case est autorisée. C'est le règlement." },
+    mention: "Le verbe « craquer » s'entend ici au sens strictement administratif. Bien entendu." },
   { rubrique: "Section 4 · Infractions",
     q: "Le pire crime en rendez-vous ?",
     r: ["Regarder son téléphone", "Dire « comme tu veux » à tout", "Piquer dans mon assiette sans demander", "Raconter son CV"],
@@ -371,37 +371,37 @@ const QUESTIONS = [
   { rubrique: "Section 5 · Bande-son",
     q: "Ta chanson en voiture ?",
     r: ["Une douce, vitre entrouverte", "Une qui donne envie de rouler plus loin", "Peu importe, tant qu'on s'arrête manger", "Une honteuse, chantée très fort"],
-    mention: "Aucun enregistrement audio ne sera exigé." },
+    mention: "Aucun enregistrement audio ne sera exigé. Les duos sont examinés en commission restreinte." },
   { rubrique: "Section 6 · Compétences non déclarées",
     q: "Ton talent caché ?",
-    r: ["Deviner ce que les gens pensent avant qu'ils parlent", "Trouver la meilleure adresse de n'importe quelle ville", "Repérer le meilleur plat de la carte en trois secondes", "Faire des imitations que personne n'a demandées"],
-    mention: "Les talents déclarés pourront être vérifiés sur le terrain." },
+    r: ["Deviner ce que les gens pensent avant qu'ils parlent", "Trouver la meilleure adresse de n'importe quelle ville", "Repérer le meilleur plat de la carte en trois secondes", "Un talent que ce formulaire ne permet pas de déclarer"],
+    mention: "Les talents déclarés pourront faire l'objet d'une vérification sur place. Avec votre accord, naturellement." },
   { rubrique: "Section 7 · Conditions d'exécution",
     q: "Pour un premier rendez-vous, tu préfères…",
     r: ["Un endroit calme où l'on s'entend parler", "Bouger : marcher, visiter, découvrir", "À table, évidemment", "Surprends-moi (mais pas trop)"],
-    mention: "Dernière feuille. Le Bureau salue votre endurance." },
+    mention: "Dernière feuille. Les rendez-vous suivants relèvent du formulaire B-612 ter, classé confidentiel." },
 ];
 
 const PROFILS = {
   A: { nom: "Cocon certifié",
        portrait: "Vous préférez les vraies conversations au bruit de fond, et la qualité à la quantité. Nos agents relèvent une tolérance zéro pour le téléphone posé sur la table, ce que le Bureau approuve sans réserve.",
        rdv: "Un café dans un endroit calme",
-       rdvDetail: "Un café dans un endroit où l'on s'entend parler, puis une balade si la conversation le mérite. Téléphones face contre table : article 4 du règlement.",
+       rdvDetail: "Un café dans un endroit où l'on s'entend parler, puis une balade si la conversation le mérite. Téléphones face contre table : article 4 du règlement. Le plaid du dimanche fera l'objet d'une annexe ultérieure.",
        court: "un café au calme, puis une balade" },
   B: { nom: "Exploratrice agréée",
        portrait: "Vous aimez bouger, découvrir, et les gens qui ne répondent pas « comme tu veux ». La consigne a été transmise à {moi} : il propose, il organise, il assume.",
        rdv: "Un verre dans un endroit repéré exprès",
-       rdvDetail: "Un verre en terrasse dans un endroit que {moi} a repéré pour l'occasion, avec une balade pour la suite. Itinéraire préparé à l'avance, improvisation tolérée.",
+       rdvDetail: "Un verre en terrasse dans un endroit que {moi} a repéré pour l'occasion, avec une balade pour la suite. Itinéraire préparé à l'avance. Pour la fin du parcours, le Bureau se déclare incompétent.",
        court: "un verre dans un endroit repéré exprès, puis une balade" },
   C: { nom: "Gourmande en règle",
        portrait: "Vos priorités sont claires et le Bureau les respecte : on parle mieux quand on mange bien. Votre assiette est déclarée territoire souverain.",
        rdv: "Une bonne adresse, à table",
-       rdvDetail: "Un repas dans une bonne adresse : pizza, ramen ou brunch, au choix de l'intéressée. Clause spéciale : {moi} partage ses frites, sans négociation.",
+       rdvDetail: "Un repas dans une bonne adresse : pizza, ramen ou brunch, au choix de l'intéressée. Clause spéciale : {moi} partage ses frites, sans négociation. Le dessert reste à la discrétion des parties.",
        court: "une bonne adresse, frites partagées d'office" },
   D: { nom: "Électron libre, catégorie rare",
        portrait: "Imprévisible, drôle au mauvais moment : le Bureau n'avait pas de case pour vous. Il en a créé une, exprès.",
        rdv: "Un plan à pile ou face",
-       rdvDetail: "Un point de départ fixé, la suite décidée à pile ou face : glace, mini-golf, karaoké ou simple balade, tout reste possible. {moi} apporte la pièce.",
+       rdvDetail: "Un point de départ fixé, la suite décidée à pile ou face : glace, mini-golf, karaoké ou simple balade, tout reste possible. {moi} apporte la pièce. Pour la dernière partie de pile ou face, le Bureau ferme les yeux.",
        court: "un plan à pile ou face, {moi} apporte la pièce" },
 };
 const LETTRES = ["A", "B", "C", "D"];
@@ -615,7 +615,7 @@ function lancerTraitement() {
   etapeCourante = "traitement";
   const barre = $("#barre"), ligne = $("#etape-traitement");
   barre.classList.remove("va"); void barre.offsetWidth; barre.classList.add("va");
-  const lignes = ["Vérification des cases cochées…", "Consultation du service compétent…", "Recherche du tampon…", "Tampon trouvé."];
+  const lignes = ["Vérification des cases cochées…", "Le service des affaires privées regarde ailleurs…", "Recherche du tampon…", "Tampon trouvé."];
   lignes.forEach((t, k) => setTimeout(() => { if (etapeCourante === "traitement") ligne.textContent = t; }, k * 500));
   minuteur = setTimeout(() => aller("verdict"), 2000);
 }
@@ -660,7 +660,7 @@ function afficherVerdict() {
       h("h3", null, "Observations de l'agent"),
       h("p", { class: "note-detail" },
         "Taux de compatibilité administrative : " + tauxCompatibilite() + " % (marge d'erreur : considérable). ",
-        "Pièce versée au dossier : ", h("q", null, CONFIG.detail), ". Le service compétent a ri, ce qui n'est pas réglementaire.")),
+        "Pièce versée au dossier : ", h("q", null, CONFIG.detail), ". Le service compétent a ri, ce qui n'est pas réglementaire. Il précise enfin que la suite des événements ne relève plus de sa compétence.")),
     h("div", { class: "actions" },
       h("button", { class: "btn", type: "button", onclick: () => aller("decision") }, "Passer à la décision"),
       h("button", { class: "btn btn-lien", type: "button", onclick: () => history.back() }, "Revoir mes réponses")));
@@ -745,7 +745,7 @@ function afficherCreneau() {
     h("p", { class: "rubrique" }, "Section 9 · Créneau"),
     h("h2", { class: "question", id: "titre-creneau" }, "Créneaux disponibles chez " + CONFIG.monPrenom),
     liste, blocAutre,
-    h("p", { class: "mention" }, "Les créneaux sont indicatifs. L'heure exacte se négocie hors formulaire."),
+    h("p", { class: "mention" }, "Les créneaux sont indicatifs. L'heure de début se négocie hors formulaire. L'heure de fin aussi."),
     h("div", { class: "actions" }, valider,
       h("button", { class: "btn btn-lien", type: "button", onclick: () => history.back() }, "Changer ma décision")));
 }
@@ -803,7 +803,7 @@ function afficherEnvoi() {
   } }, "Copier le message");
 
   const titres = {
-    oui: ["Rendez-vous accordé", "Dossier complet. Il ne manque que l'envoi, comme dans toute administration qui se respecte."],
+    oui: ["Rendez-vous accordé", "Dossier complet. Il ne manque que l'envoi. Passé minuit, la suite se déroule hors de la juridiction du Bureau."],
     delai: ["Délai de réflexion accordé", "Le Bureau suspend la procédure. Délai de traitement : celui qu'il vous faudra."],
     non: ["Dossier classé sans suite", "Aucune rancune administrative. " + CONFIG.monPrenom + " s'en remettra, le Bureau y veillera. Merci pour la minute accordée."],
   }[d];
