@@ -25,7 +25,7 @@ serverless, pour l'envoi du formulaire.
 | `ember-et-bun/` | Démo en français : récit au défilement d'un smash burger en 3 sections (cuisine fictive), film précalculé dessiné sur un canvas, servi depuis `/ember-et-bun` |
 | `halden-peaks/` | Démo en français : montée en ascenseur au fil du défilement dans une tour résidentielle alpine (fictive), clips décodés image par image (WebCodecs), servie depuis `/halden-peaks` |
 | `mes-semaines/` | Appli personnelle : carnet de musculation hors connexion (PWA), servi depuis `/mes-semaines`, en noindex. Fichiers construits depuis `mes-semaines-src/` (Vite + React, `npm run build:site`) |
-| `dossier-001/` | Page personnelle : QCM humoristique « Bureau des Rencontres Inattendues » (administration fictive), une seule page sans dépendance, pseudo Snapchat masqué (« accès bloqué ») jusqu'à sa réponse. Servie depuis `/dossier-001`, en noindex. Tout se règle dans l'objet `CONFIG` en tête du script |
+| `dossier-001/` | Page personnelle : QCM humoristique « Bureau des Rencontres Inattendues » (administration fictive), une seule page sans dépendance, dossier envoyé par e-mail via Web3Forms (l'adresse reste chez eux), pseudo Snapchat masqué (« accès bloqué ») jusqu'à l'envoi. Liens valables 30 minutes, à générer sur `/dossier-001?agent` ; sans lien valide, la page affiche « Expiré ». Servie depuis `/dossier-001`, en noindex. Tout se règle dans l'objet `CONFIG` en tête du script |
 
 ## Direction artistique
 

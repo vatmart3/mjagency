@@ -78,7 +78,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
   background:var(--kraft-fonce);border-radius:8px 8px 0 0;
 }
 .chemise-devant{
-  position:relative;min-height:440px;transform-origin:left center;
+  position:relative;min-height:400px;transform-origin:left center;
   background:
     repeating-linear-gradient(0deg, rgba(255,255,255,.04) 0 1px, transparent 1px 4px),
     linear-gradient(160deg,var(--kraft-clair),var(--kraft) 55%,#bf904f);
@@ -107,7 +107,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
   -webkit-mask:repeating-linear-gradient(115deg,#000 0 6px,rgba(0,0,0,.72) 6px 8px);
           mask:repeating-linear-gradient(115deg,#000 0 6px,rgba(0,0,0,.72) 6px 8px);
 }
-.chemise .tampon{align-self:flex-end;margin:-4px 4px -2px 0}
+.chemise .tampon-grand{align-self:center;margin:34px 0;font-size:24px;padding:12px 16px 10px;border-width:4px;transform:rotate(-8deg)}
 .sceau{width:54px;height:54px;flex:none}
 
 /* ---------- boutons ---------- */
@@ -137,7 +137,24 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .coffre.ouvert .coffre-tampon{color:var(--vert)}
 .coffre-tampon.pose{animation:pose2 .5s cubic-bezier(.2,1.6,.4,1) .25s both}
 .bloc .coffre-note{margin-top:10px;font:13px/1.45 var(--sans);color:var(--encre-douce)}
-.bloc .aide{margin-top:6px;font:12.5px/1.4 var(--sans);color:var(--encre-douce)}
+.chrono{position:fixed;z-index:40;top:max(10px,env(safe-area-inset-top));right:10px;display:flex;gap:6px;align-items:baseline;
+  padding:6px 10px;border-radius:999px;background:rgba(34,32,28,.88);color:#fbf8f1;font:600 11px var(--sans);letter-spacing:.04em;
+  box-shadow:0 4px 12px -6px rgba(0,0,0,.5)}
+.chrono b{font:700 13px var(--mono)}
+.chrono.bientot{background:var(--tampon)}
+.noir{position:fixed;inset:0;z-index:9999;background:#000;display:flex;align-items:flex-end;justify-content:center;padding-bottom:40px}
+.noir span{font:600 11px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:#1c1c1c}
+body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+textarea,input{-webkit-user-select:text;user-select:text}
+@media print{body>*{display:none!important}}
+.intro{margin:14px 0 0 16px;font:14.5px/1.5 var(--sans);color:var(--encre-douce)}
+.transmis{display:flex;align-items:center;gap:14px;background:#f3faf6;border:1.5px solid var(--vert);border-radius:8px;padding:14px}
+.bloc .transmis p{font:14.5px/1.45 var(--sans);color:var(--encre)}
+.message textarea#note{min-height:96px}
+.tampon-vert{color:var(--vert);flex:none;transform:rotate(-6deg)}
+.chemise.expiree .chemise-devant{filter:grayscale(.6)}
+.titre-expire{font:700 26px/1.15 var(--mono);margin-top:6px}
+.feuille .aide{margin-top:6px;font:12.5px/1.4 var(--sans);color:var(--encre-douce)}
 .btn-lien{width:auto;min-height:44px;background:none;color:var(--encre-douce);box-shadow:none;font-weight:600;font-size:15px;text-decoration:underline;text-underline-offset:3px}
 
 /* ---------- 2. les feuilles ---------- */
@@ -278,14 +295,9 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
           <h1 id="titre-dossier">Dossier n° 001 : <span data-c="prenom"></span></h1>
           <div class="meta"><span>Formulaire B-612 bis</span><span id="date-ouverture"></span></div>
         </div>
-        <span class="tampon" aria-hidden="true">Urgent · ou presque</span>
-        <div class="chemise-texte">
-          <p>Suite à l'incident survenu <span data-c="lieu"></span>, nos services ont besoin de quelques précisions.</p>
-          <p class="petit">Durée : 1 minute. Aucun justificatif de domicile demandé.</p>
-        </div>
+        <span class="tampon tampon-grand" aria-hidden="true">Urgent ou presque</span>
         <div style="margin-top:auto;display:flex;flex-direction:column;gap:10px">
           <button class="btn" id="ouvrir" type="button">Ouvrir le dossier</button>
-          <p class="pied" style="margin-top:0;color:#4a3a22">Agent en charge du dossier : <span data-c="monPrenom"></span>, bénévole<br>Coordonnées de l'agent : <b style="color:var(--tampon);letter-spacing:.06em">ACCÈS BLOQUÉ</b></p>
         </div>
       </div>
     </div>
@@ -340,8 +352,46 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
     <div class="pile derniere"><div class="feuille" id="feuille-envoi"></div></div>
   </section>
 
-  <p class="pied" id="pied">Bureau des Rencontres Inattendues · administration entièrement fictive.<br>Aucune donnée n'est enregistrée : tout reste sur ce téléphone.</p>
+  <!-- LIEN EXPIRÉ -->
+  <section class="ecran" id="ecran-expire" hidden>
+    <div class="chemise expiree">
+      <div class="chemise-dos" aria-hidden="true"></div>
+      <div class="chemise-devant">
+        <div class="etiquette">
+          <small>Bureau des Rencontres Inattendues</small>
+          <h2 class="titre-expire">Dossier n° 001</h2>
+          <div class="meta"><span>Formulaire B-612 bis</span><span>Archivé</span></div>
+        </div>
+        <span class="tampon tampon-grand" aria-hidden="true">Expiré</span>
+        <p class="chemise-texte" id="expire-texte"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ESPACE AGENT : /dossier-001?agent -->
+  <section class="ecran" id="ecran-agent" hidden>
+    <div class="pile derniere"><div class="feuille">
+      <p class="rubrique">Espace agent</p>
+      <h2 class="question">Générer un lien valable 30 minutes</h2>
+      <p class="mention" style="border:0;padding:0">Le compte à rebours démarre à la création du lien, pas à son ouverture. Passé ce délai, le dossier s'autodétruit.</p>
+      <div class="actions"><button class="btn" id="agent-generer" type="button">Générer le lien</button></div>
+      <div id="agent-sortie" hidden>
+        <div class="bloc message"><label for="agent-lien">Lien à envoyer</label><input class="champ" id="agent-lien" readonly></div>
+        <p class="bloc aide" id="agent-fin"></p>
+        <div class="actions">
+          <button class="btn btn-clair" id="agent-copier" type="button">Copier le lien</button>
+          <button class="btn btn-clair" id="agent-partager" type="button">Partager…</button>
+          <p class="copie" id="agent-statut" aria-live="polite"></p>
+        </div>
+      </div>
+    </div></div>
+  </section>
+
+  <p class="pied" id="pied">Bureau des Rencontres Inattendues · administration entièrement fictive.<br>Vos réponses ne partent que si vous envoyez le dossier, et seulement à l'agent.</p>
 </main>
+
+<div class="chrono" id="chrono" hidden title="Autodestruction du dossier"><span>Autodestruction</span> <b>30:00</b></div>
+<div class="noir" id="noir" hidden aria-hidden="true"><span>Document confidentiel</span></div>
 
 <script>
 /* =========================================================
@@ -363,6 +413,15 @@ const CONFIG = {
   snapchat: "[PSEUDO SNAPCHAT]",
   // Vos disponibilités, telles qu'elles s'afficheront
   disponibilites: ["vendredi soir", "samedi après-midi", "dimanche"],
+  // Clé d'accès Web3Forms : sur web3forms.com, entrez l'adresse qui doit
+  // recevoir les dossiers, la clé arrive par e-mail. L'adresse reste
+  // chez Web3Forms et n'apparaît jamais dans la page.
+  web3formsKey: "[CLÉ WEB3FORMS]",
+  // Durée de vie d'un lien, en minutes, à partir de sa création.
+  dureeLienMinutes: 30,
+  // Mot secret qui signe les liens (déjà tiré au hasard). Le changer
+  // invalide tous les liens déjà envoyés.
+  sel: "Uv84vcZxpc1Swy",
 };
 
 /* =========================================================
@@ -478,7 +537,7 @@ function entete(ref) {
 const etat = { reponses: Array(QUESTIONS.length).fill(null), decision: null, creneau: null, autre: "" };
 let etapeCourante = null, minuteur = null, verrou = false;
 
-const ECRANS = ["ouverture", "qcm", "traitement", "verdict", "decision", "creneau", "envoi"];
+const ECRANS = ["ouverture", "qcm", "traitement", "verdict", "decision", "creneau", "envoi", "expire", "agent"];
 function montrer(nom) {
   for (const e of ECRANS) $("#ecran-" + e).hidden = e !== nom;
   $("#pied").hidden = nom === "qcm" || nom === "traitement";
@@ -511,6 +570,7 @@ function etapeValide(e) {
 }
 
 function aller(e, { pousser = true, sens = 1 } = {}) {
+  if (expire) return;
   clearTimeout(minuteur);
   e = etapeValide(e);
   if (pousser) history.pushState({ e }, "");
@@ -532,6 +592,7 @@ function aller(e, { pousser = true, sens = 1 } = {}) {
   if (e === "envoi") { afficherEnvoi(); montrer("envoi"); return; }
 }
 addEventListener("popstate", ev => {
+  if (expire) { history.replaceState({ e: "expire" }, ""); return; }
   const e = (ev.state && ev.state.e) || "ouverture";
   aller(e, { pousser: false, sens: -1 });
 });
@@ -566,6 +627,7 @@ function construireFeuille(i) {
   });
   return h("article", { class: "feuille", "aria-live": "polite" },
     entete("Feuille " + (i + 1) + "/" + QUESTIONS.length),
+    i === 0 && h("p", { class: "intro" }, "Suite à l'incident survenu " + CONFIG.lieu + ", nos services ont besoin de quelques précisions. Durée : 1 minute. Aucun justificatif de domicile demandé."),
     h("p", { class: "rubrique" }, Q.rubrique),
     h("h2", { class: "question", id: "q-titre-" + i }, remplir(Q.q)),
     choix,
@@ -832,34 +894,61 @@ function coffre(debloque, anime) {
       : "Déblocage soumis à la décision de l'intéressée. Niveau d'habilitation requis : Emma."));
 }
 
+/* ---------- Transmission du dossier par e-mail (Web3Forms) ----------
+   Le navigateur n'envoie qu'une clé d'accès : l'adresse de destination
+   est enregistrée chez Web3Forms et n'apparaît nulle part dans la page. */
+function cleEnvoiConfiguree() { return !/\[/.test(String(CONFIG.web3formsKey)) && String(CONFIG.web3formsKey).length > 10; }
+
+function contenuDossier(note) {
+  const { lettre } = profilGagnant();
+  const P = PROFILS[lettre];
+  const champs = {};
+  QUESTIONS.forEach((Q, i) => {
+    champs["Q" + (i + 1) + " · " + remplir(Q.q)] = LETTRES[etat.reponses[i]] + ". " + remplir(Q.r[etat.reponses[i]]);
+  });
+  champs["Profil"] = lettre + " · " + P.nom;
+  champs["Rendez-vous recommandé"] = remplir(P.rdv);
+  champs["Décision"] = DECISIONS.find(x => x.cle === etat.decision).texte;
+  if (etat.decision === "oui") champs["Créneau"] = creneauChoisi();
+  if (note && note.trim()) champs["Un mot de " + CONFIG.prenom] = note.trim();
+  champs["Envoyé le"] = new Date().toLocaleString("fr-FR");
+  return champs;
+}
+
+async function transmettre(note) {
+  const decision = DECISIONS.find(x => x.cle === etat.decision).texte;
+  const corps = {
+    access_key: CONFIG.web3formsKey,
+    subject: "Dossier n° 001 : " + CONFIG.prenom + " · " + decision,
+    from_name: "Bureau des Rencontres Inattendues",
+    ...contenuDossier(note),
+  };
+  if (!cleEnvoiConfiguree()) {
+    console.info("[Simulation] Dossier qui serait envoyé :", corps);
+    await new Promise(r => setTimeout(r, 700));
+    return { ok: true, simulation: true };
+  }
+  const rep = await fetch("https://api.web3forms.com/submit", {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Accept: "application/json" },
+    body: JSON.stringify(corps),
+  });
+  const json = await rep.json().catch(() => ({}));
+  return { ok: rep.ok && json.success !== false };
+}
+
+const signatureDossier = () => JSON.stringify([etat.reponses, etat.decision, creneauChoisi()]);
+
 function afficherEnvoi(forcerDeblocage) {
   const P = PROFILS[profilGagnant().lettre];
   const d = etat.decision;
-  const debloque = d !== "non" || forcerDeblocage === true;
-  const zone = h("textarea", { id: "message", rows: "8" });
-  zone.value = messagePrerempli();
-  const etatCopie = h("p", { class: "copie", "aria-live": "polite" });
-
-  async function copierTexte() {
-    try { await navigator.clipboard.writeText(zone.value); return true; }
-    catch (_) {
-      zone.select();
-      try { return document.execCommand("copy"); } catch (__) { return false; }
-    }
-  }
-  const ouvrir = h("button", { class: "btn btn-snap", type: "button", onclick: async () => {
-    const ok = await copierTexte();
-    etatCopie.textContent = ok ? "Message copié : il n'y a plus qu'à le coller dans la conversation." : "Copiez le message, puis collez-le dans la conversation.";
-    setTimeout(() => { location.href = lienSnap(); }, 700);
-  } }, CADENAS(true), "Copier et ouvrir Snapchat");
-  const copier = h("button", { class: "btn btn-clair", type: "button", onclick: async () => {
-    etatCopie.textContent = (await copierTexte()) ? "Message copié." : "Message sélectionné : il ne reste qu'à copier.";
-  } }, "Copier le message seulement");
+  const dejaEnvoye = etat.envoye === signatureDossier();
+  const debloque = dejaEnvoye && (d !== "non" || forcerDeblocage === true);
 
   const titres = {
     oui: ["Rendez-vous accordé", "Dossier complet. Il ne manque que l'envoi. Passé minuit, la suite se déroule hors de la juridiction du Bureau."],
     delai: ["Délai de réflexion accordé", "Le Bureau suspend la procédure. Délai de traitement : celui qu'il vous faudra."],
-    non: ["Dossier classé sans suite", "Aucune rancune administrative. L'agent " + CONFIG.monPrenom + " s'en remettra, le Bureau y veillera. Ses coordonnées restent sous scellés. Merci pour la minute accordée."],
+    non: ["Dossier classé sans suite", "Aucune rancune administrative. L'agent " + CONFIG.monPrenom + " s'en remettra, le Bureau y veillera. Merci pour la minute accordée."],
   }[d];
 
   const recap = h("dl", { class: "recap" },
@@ -868,16 +957,75 @@ function afficherEnvoi(forcerDeblocage) {
                     h("dt", null, "Créneau"), h("dd", null, creneauChoisi())],
     h("dt", null, "Décision"), h("dd", null, DECISIONS.find(x => x.cle === d).texte));
 
-  const actions = debloque
-    ? [h("div", { class: "bloc message" },
-         h("label", { for: "message" }, d === "non" ? "Prévenir l'agent (facultatif)" : "Message à transmettre (modifiable)"),
-         zone,
-         h("p", { class: "aide" }, "Snapchat ne permet pas de préremplir un message : le bouton le copie, il suffira de le coller.")),
-       h("div", { class: "actions" }, ouvrir, copier, etatCopie,
-         h("button", { class: "btn btn-lien", type: "button", onclick: () => history.back() }, "Revenir en arrière"))]
-    : [h("div", { class: "actions" },
-         h("button", { class: "btn btn-clair", type: "button", onclick: () => afficherEnvoi(true) }, "Débloquer quand même, pour le prévenir"),
-         h("button", { class: "btn btn-lien", type: "button", onclick: () => history.back() }, "Revenir en arrière"))];
+  /* Étape 1 : envoyer le dossier (obligatoire). */
+  let blocEnvoi;
+  if (!dejaEnvoye) {
+    const note = h("textarea", { id: "note", rows: "3", maxlength: "600", placeholder: "Facultatif. Le Bureau ne relit pas, promis." });
+    note.value = etat.note || "";
+    note.addEventListener("input", () => { etat.note = note.value; });
+    const statut = h("p", { class: "copie", "aria-live": "polite" });
+    const bouton = h("button", { class: "btn", type: "button", onclick: async () => {
+      bouton.disabled = true; bouton.textContent = "Transmission en cours…"; statut.textContent = "";
+      try {
+        const r = await transmettre(note.value);
+        if (!r.ok) throw new Error("refus");
+        etat.envoye = signatureDossier();
+        etat.simulation = !!r.simulation;
+        afficherEnvoi();
+        window.scrollTo({ top: 0, behavior: reduit ? "auto" : "smooth" });
+      } catch (_) {
+        bouton.disabled = false; bouton.textContent = "Réessayer l'envoi";
+        statut.style.color = "var(--tampon)";
+        statut.textContent = "La transmission a échoué (réseau ?). Le Bureau vous prie de réessayer.";
+      }
+    } }, "Envoyer le dossier à l'agent");
+    blocEnvoi = [
+      h("div", { class: "bloc message" }, h("label", { for: "note" }, "Un mot pour l'agent (facultatif)"), note),
+      h("div", { class: "actions" }, bouton, statut,
+        h("p", { class: "aide" }, "Le dossier est transmis à l'agent seul, à une adresse classée confidentielle."),
+        h("button", { class: "btn btn-lien", type: "button", onclick: () => history.back() }, "Revenir en arrière")),
+    ];
+  } else {
+    blocEnvoi = [
+      h("div", { class: "bloc" },
+        h("div", { class: "transmis" },
+          h("span", { class: "tampon tampon-vert pose", "aria-hidden": "true" }, "Transmis"),
+          h("p", null, etat.simulation
+            ? "Simulation : la clé Web3Forms n'est pas encore configurée, rien n'est parti."
+            : "Dossier transmis à l'agent. Le Bureau vous remercie de votre coopération."))),
+    ];
+  }
+
+  /* Étape 2 : les coordonnées, débloquées une fois le dossier envoyé. */
+  let blocSnap = [];
+  if (dejaEnvoye) {
+    if (debloque) {
+      const zone = h("textarea", { id: "message", rows: "7" });
+      zone.value = messagePrerempli();
+      const etatCopie = h("p", { class: "copie", "aria-live": "polite" });
+      const copierTexte = async () => {
+        try { await navigator.clipboard.writeText(zone.value); return true; }
+        catch (_) { zone.select(); try { return document.execCommand("copy"); } catch (__) { return false; } }
+      };
+      blocSnap = [
+        h("div", { class: "bloc message" },
+          h("label", { for: "message" }, "Message pour Snapchat (modifiable)"), zone,
+          h("p", { class: "aide" }, "Snapchat ne permet pas de préremplir un message : le bouton le copie, il suffira de le coller.")),
+        h("div", { class: "actions" },
+          h("button", { class: "btn btn-snap", type: "button", onclick: async () => {
+            const ok = await copierTexte();
+            etatCopie.textContent = ok ? "Message copié : il n'y a plus qu'à le coller dans la conversation." : "Copiez le message, puis collez-le dans la conversation.";
+            setTimeout(() => { location.href = lienSnap(); }, 700);
+          } }, CADENAS(true), "Copier et ouvrir Snapchat"),
+          etatCopie,
+          h("button", { class: "btn btn-lien", type: "button", onclick: () => history.back() }, "Revenir en arrière")),
+      ];
+    } else {
+      blocSnap = [h("div", { class: "actions" },
+        h("button", { class: "btn btn-clair", type: "button", onclick: () => afficherEnvoi(true) }, "Débloquer quand même son Snapchat"),
+        h("button", { class: "btn btn-lien", type: "button", onclick: () => history.back() }, "Revenir en arrière"))];
+    }
+  }
 
   $("#feuille-envoi").replaceChildren(
     entete("Transmission"),
@@ -888,12 +1036,121 @@ function afficherEnvoi(forcerDeblocage) {
       h("h2", null, titres[0])),
     h("p", { class: "bloc note-detail" }, titres[1]),
     recap,
+    ...blocEnvoi,
     h("div", { class: "bloc" }, h("h3", null, "Coordonnées de l'agent"), coffre(debloque, debloque)),
-    ...actions,
+    ...blocSnap,
     h("div", { class: "signature" },
       h("span", null, "Fait le " + dateDuJour()),
       h("span", null, "L'agent : " + CONFIG.monPrenom)));
 }
+
+/* =========================================================
+   Lien valable 30 minutes
+   Le lien porte sa date d'expiration et une empreinte calculée avec
+   CONFIG.sel : modifier l'heure à la main casse l'empreinte.
+   ========================================================= */
+function empreinte(texte) {
+  let a = 0x811c9dc5, b = 0x9e3779b9;
+  for (let i = 0; i < texte.length; i++) {
+    const c = texte.charCodeAt(i);
+    a = Math.imul(a ^ c, 16777619) >>> 0;
+    b = Math.imul(b ^ c, 2246822519) >>> 0;
+    b = (b ^ (a >>> 13)) >>> 0;
+  }
+  return a.toString(36) + b.toString(36);
+}
+function jetonPour(expiration) {
+  const e = Math.floor(expiration / 1000).toString(36);
+  return e + "-" + empreinte(CONFIG.sel + "|" + e);
+}
+function lireJeton(jeton) {
+  const m = /^([0-9a-z]+)-([0-9a-z]+)$/.exec(jeton || "");
+  if (!m || empreinte(CONFIG.sel + "|" + m[1]) !== m[2]) return null;
+  return parseInt(m[1], 36) * 1000;
+}
+
+let finDuLien = null, chronoId = null;
+function demarrerChrono(fin) {
+  finDuLien = fin;
+  const chip = $("#chrono");
+  chip.hidden = false;
+  const tic = () => {
+    const reste = fin - Date.now();
+    if (reste <= 0) { clearInterval(chronoId); expirer(); return; }
+    const s = Math.ceil(reste / 1000);
+    chip.lastChild.textContent = String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0");
+    chip.classList.toggle("bientot", s <= 120);
+  };
+  tic();
+  chronoId = setInterval(tic, 1000);
+}
+
+let expire = false;
+function expirer(invalide) {
+  expire = true;
+  clearTimeout(minuteur); clearInterval(chronoId);
+  $("#chrono").hidden = true;
+  $("#brouillon").hidden = true;
+  $("#expire-texte").textContent = invalide
+    ? "Ce lien n'est pas valide. Le Bureau ne traite que les dossiers transmis par l'agent en personne."
+    : "Ce dossier s'est autodétruit au bout de " + CONFIG.dureeLienMinutes + " minutes, conformément au règlement. Pour une réouverture, s'adresser à l'agent.";
+  montrer("expire");
+  history.replaceState({ e: "expire" }, "");
+}
+
+/* Espace agent : /dossier-001?agent fabrique un lien neuf. */
+function afficherAgent() {
+  const sortie = $("#agent-sortie");
+  $("#agent-generer").addEventListener("click", async () => {
+    const fin = Date.now() + CONFIG.dureeLienMinutes * 60000;
+    const lien = location.origin + location.pathname + "?d=" + jetonPour(fin);
+    $("#agent-lien").value = lien;
+    $("#agent-fin").textContent = "Valable jusqu'à " + new Date(fin).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" }) + ". Le compte à rebours a déjà commencé.";
+    sortie.hidden = false;
+  });
+  $("#agent-copier").addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText($("#agent-lien").value); $("#agent-statut").textContent = "Lien copié."; }
+    catch (_) { $("#agent-lien").select(); $("#agent-statut").textContent = "Lien sélectionné : copiez-le."; }
+  });
+  $("#agent-partager").hidden = !navigator.share;
+  $("#agent-partager").addEventListener("click", () => {
+    navigator.share({ title: "Dossier n° 001", text: "Un dossier a été ouvert à ton nom.", url: $("#agent-lien").value }).catch(() => {});
+  });
+  montrer("agent");
+}
+
+/* =========================================================
+   Écran noir : capture d'écran, changement d'appli, impression
+   Un site ne peut pas empêcher une capture sur téléphone. On noircit
+   la page dès qu'elle perd le premier plan et sur les raccourcis de
+   capture connus, ce qui couvre les ordinateurs et l'aperçu du
+   sélecteur d'applis.
+   ========================================================= */
+const noir = $("#noir");
+let noirId = null;
+function noircir(duree) {
+  noir.hidden = false;
+  clearTimeout(noirId);
+  if (duree) noirId = setTimeout(() => { if (document.hasFocus() && !document.hidden) noir.hidden = true; }, duree);
+}
+function eclaircir() { clearTimeout(noirId); noirId = setTimeout(() => { noir.hidden = true; }, 250); }
+document.addEventListener("visibilitychange", () => document.hidden ? noircir() : eclaircir());
+addEventListener("blur", () => noircir());
+addEventListener("focus", eclaircir);
+addEventListener("pagehide", () => noircir());
+addEventListener("beforeprint", () => noircir());
+addEventListener("afterprint", eclaircir);
+addEventListener("keydown", e => {
+  const k = e.key;
+  if (k === "PrintScreen" || k === "Meta" || k === "OS" || (e.metaKey && e.shiftKey) || (e.ctrlKey && e.shiftKey && /^[sS]$/.test(k))) noircir(2500);
+});
+addEventListener("keyup", e => {
+  if (e.key === "PrintScreen") {
+    noircir(2500);
+    try { navigator.clipboard.writeText("Document classé confidentiel."); } catch (_) {}
+  }
+});
+addEventListener("contextmenu", e => { if (!e.target.closest("textarea,input")) e.preventDefault(); });
 
 /* =========================================================
    Démarrage
@@ -902,7 +1159,19 @@ document.querySelectorAll("[data-c]").forEach(el => { el.textContent = CONFIG[el
 $("#date-ouverture").textContent = new Date().toLocaleDateString("fr-FR");
 document.title = "Dossier n° 001 : " + CONFIG.prenom + " · Bureau des Rencontres Inattendues";
 if (Object.values(CONFIG).flat().some(v => /\[|X{3}/.test(String(v)))) $("#brouillon").hidden = false;
-aller("ouverture", { pousser: false });
+const params = new URLSearchParams(location.search);
+const enLocal = location.protocol === "file:" || /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+if (params.has("agent")) {
+  afficherAgent();
+} else {
+  const fin = lireJeton(params.get("d"));
+  if (fin == null && !enLocal) expirer(true);
+  else if (fin != null && fin <= Date.now()) expirer();
+  else {
+    if (fin != null) demarrerChrono(fin);
+    aller("ouverture", { pousser: false });
+  }
+}
 </script>
 </body>
 </html>
