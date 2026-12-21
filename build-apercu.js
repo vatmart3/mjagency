@@ -26,7 +26,7 @@ const racine = __dirname;
 const sortie = path.join(racine, 'apercu');
 
 const IGNORE = new Set(['node_modules', '.git', 'apercu', 'au-bon-pain', 'nocturne', 'asme', 'hero', 'aurai', 'aurai-src', 'maison-ambre', 'mainframe', 'mainframe-src', 'wildline', 'sapheira', 'ember-et-bun', 'halden-peaks',
-                        'contenu', 'api', '.vercel', 'dossier-001']);
+                        'contenu', 'api', '.vercel', 'dossier-001', 'dossier-002']);
 const COPIER = new Set(['.html', '.css', '.js', '.png', '.webp', '.avif',
                         '.jpg', '.jpeg', '.svg', '.ico', '.xml', '.txt']);
 
