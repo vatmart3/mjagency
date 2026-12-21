@@ -405,18 +405,18 @@ const CONFIG = {
   // Où vous vous êtes rencontrés, AVEC sa préposition, pour se lire après
   // « l'incident survenu… » : "à la soirée de Julie", "au Café des Arts",
   // "dans le tram 1", "sur la plage du Lido"…
-  lieu: "à [LIEU]",
+  lieu: "en réaction à une story de l'agent",
   // Un détail ou une blague entre vous (une courte phrase, sans point final)
-  detail: "[DÉTAIL]",
-  // Votre pseudo Snapchat (sans @). Il reste masqué, « ACCÈS BLOQUÉ »,
-  // jusqu'à ce qu'elle accepte ou demande un délai.
-  snapchat: "[PSEUDO SNAPCHAT]",
+  detail: "une réaction à une story, sans préavis",
+  // Votre pseudo Snapchat (sans @). Vide : il reste « ACCÈS BLOQUÉ » pour
+  // de bon. Rempli : il se débloque une fois le dossier envoyé.
+  snapchat: "",
   // Vos disponibilités, telles qu'elles s'afficheront
   disponibilites: ["vendredi soir", "samedi après-midi", "dimanche"],
   // Clé d'accès Web3Forms : sur web3forms.com, entrez l'adresse qui doit
   // recevoir les dossiers, la clé arrive par e-mail. L'adresse reste
   // chez Web3Forms et n'apparaît jamais dans la page.
-  web3formsKey: "[CLÉ WEB3FORMS]",
+  web3formsKey: "0e4a1cfb-7a08-4375-8bc8-b9fbc8a5f224",
   // Durée de vie d'un lien, en minutes, à partir de sa création.
   dureeLienMinutes: 30,
   // Mot secret qui signe les liens (déjà tiré au hasard). Le changer
@@ -891,7 +891,10 @@ function coffre(debloque, anime) {
     h("span", { class: "tampon coffre-tampon" + (anime ? " pose" : ""), "aria-hidden": "true" }, debloque ? "Accès débloqué" : "Accès bloqué"),
     h("p", { class: "coffre-note" }, debloque
       ? "Identité de l'agent : toujours " + CONFIG.monPrenom + ". Pour le reste, il faudra lui demander en personne."
-      : "Déblocage soumis à la décision de l'intéressée. Niveau d'habilitation requis : Emma."));
+      : !pseudoSnap()
+        ? (etat.envoye ? "Accès maintenu bloqué. L'agent reprendra contact par le canal officiel : les stories."
+                       : "Niveau d'habilitation requis : supérieur au vôtre. Pour l'instant.")
+        : "Déblocage soumis à la décision de l'intéressée. Niveau d'habilitation requis : Emma."));
 }
 
 /* ---------- Transmission du dossier par e-mail (Web3Forms) ----------
@@ -910,7 +913,7 @@ function contenuDossier(note) {
   champs["Rendez-vous recommandé"] = remplir(P.rdv);
   champs["Décision"] = DECISIONS.find(x => x.cle === etat.decision).texte;
   if (etat.decision === "oui") champs["Créneau"] = creneauChoisi();
-  if (note && note.trim()) champs["Un mot de " + CONFIG.prenom] = note.trim();
+  if (note && note.trim()) champs["Son petit mot"] = note.trim();
   champs["Envoyé le"] = new Date().toLocaleString("fr-FR");
   return champs;
 }
@@ -943,7 +946,7 @@ function afficherEnvoi(forcerDeblocage) {
   const P = PROFILS[profilGagnant().lettre];
   const d = etat.decision;
   const dejaEnvoye = etat.envoye === signatureDossier();
-  const debloque = dejaEnvoye && (d !== "non" || forcerDeblocage === true);
+  const debloque = dejaEnvoye && !!pseudoSnap() && (d !== "non" || forcerDeblocage === true);
 
   const titres = {
     oui: ["Rendez-vous accordé", "Dossier complet. Il ne manque que l'envoi. Passé minuit, la suite se déroule hors de la juridiction du Bureau."],
@@ -998,7 +1001,7 @@ function afficherEnvoi(forcerDeblocage) {
 
   /* Étape 2 : les coordonnées, débloquées une fois le dossier envoyé. */
   let blocSnap = [];
-  if (dejaEnvoye) {
+  if (dejaEnvoye && pseudoSnap()) {
     if (debloque) {
       const zone = h("textarea", { id: "message", rows: "7" });
       zone.value = messagePrerempli();
