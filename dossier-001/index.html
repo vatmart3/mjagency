@@ -7,9 +7,9 @@
 <meta name="theme-color" content="#d9cfbf">
 <meta name="format-detection" content="telephone=no">
 <title>Dossier n° 001 · Bureau des Rencontres Inattendues</title>
-<meta name="description" content="Un dossier a été ouvert à votre nom. Durée : 1 minute. Aucun justificatif de domicile demandé.">
+<meta name="description" content="Un dossier a été ouvert à votre nom. Durée : 3 minutes. Aucun justificatif de domicile demandé.">
 <meta property="og:title" content="Dossier n° 001 : ouverture en cours">
-<meta property="og:description" content="Le Bureau des Rencontres Inattendues a besoin de quelques précisions. Durée : 1 minute.">
+<meta property="og:description" content="Le Bureau des Rencontres Inattendues a besoin de quelques précisions. Durée : 3 minutes.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M4 14h22l5 6h29v36H4z' fill='%23c79a5b'/%3E%3Cpath d='M4 24h56v32H4z' fill='%23d9ae6c'/%3E%3C/svg%3E">
 <style>
@@ -162,8 +162,8 @@ textarea,input{-webkit-user-select:text;user-select:text}
 .retour{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 6px;font:600 14px var(--sans);color:var(--encre-douce)}
 .retour[disabled]{visibility:hidden}
 .compteur{font:700 12px var(--mono);letter-spacing:.06em;color:var(--encre-douce)}
-.jauge{display:flex;gap:4px}
-.jauge i{width:16px;height:5px;border-radius:3px;background:rgba(0,0,0,.12);transition:background .3s}
+.jauge{display:flex;gap:3px;flex:1;max-width:200px}
+.jauge i{flex:1;min-width:3px;height:5px;border-radius:3px;background:rgba(0,0,0,.12);transition:background .3s}
 .jauge i.fait{background:var(--encre)}
 .jauge i.ici{background:var(--stylo)}
 
@@ -435,7 +435,7 @@ const QUESTIONS = [
   { rubrique: "Section 2 · Habitudes déclarées",
     q: "Ton dimanche idéal ?",
     r: ["Plaid, film, téléphone loin", "Dehors, peu importe où", "Un brunch qui finit à 17 h", "Aucun plan, et c'est le plan"],
-    mention: "Le Bureau ne juge pas. Il rappelle simplement que la grasse matinée est reconnue comme activité sportive." },
+    mention: "Le Bureau rappelle que la grasse matinée est reconnue comme activité sportive." },
   { rubrique: "Section 3 · Critères d'éligibilité",
     q: "Ce qui te fait craquer chez quelqu'un ?",
     r: ["Quelqu'un qui écoute vraiment", "Quelqu'un qui propose et qui organise", "Quelqu'un qui partage ses frites", "Quelqu'un qui me fait rire quand il ne faut pas"],
@@ -455,7 +455,67 @@ const QUESTIONS = [
   { rubrique: "Section 7 · Conditions d'exécution",
     q: "Pour un premier rendez-vous, tu préfères…",
     r: ["Un endroit calme où l'on s'entend parler", "Bouger : marcher, visiter, découvrir", "À table, évidemment", "Surprends-moi (mais pas trop)"],
-    mention: "Dernière feuille. Les rendez-vous suivants relèvent du formulaire B-612 ter, classé confidentiel." },
+    mention: "Le Bureau prend note. La suite du questionnaire est légèrement moins sage." },
+  { rubrique: "Section 8 · Températures",
+    q: "Ta douche idéale ?",
+    r: ["Tiède, on prend son temps", "Froide, ça réveille", "Brûlante, et longue", "Ça dépend de qui frappe à la porte"],
+    mention: "Le Bureau ne pose aucune question de suivi. Pour l'instant." },
+  { rubrique: "Section 9 · Appétits",
+    q: "Ton dessert préféré ?",
+    r: ["Un fondant, à partager", "Celui que je n'ai pas encore goûté", "Les deux. Et un troisième", "Le dessert, c'est après le dessert"],
+    mention: "Toute réponse gourmande sera interprétée au sens strict. Ou pas." },
+  { rubrique: "Section 10 · Correspondance",
+    q: "Le message de 23 h qui te fait sourire ?",
+    r: ["« Bien rentrée ? »", "« Habille-toi, je passe te chercher »", "« J'ai un reste de tiramisu, tu montes ? »", "« Tu dors ? »"],
+    mention: "Le Bureau décline toute responsabilité pour les messages envoyés après minuit." },
+  { rubrique: "Section 11 · Questions musicales",
+    q: "Ton rythme idéal ?",
+    r: ["Lent, on savoure", "C'est moi qui donne le tempo", "Ça dépend de l'appétit", "Imprévisible, c'est le jeu"],
+    mention: "Question d'ordre strictement musical. Évidemment." },
+  { rubrique: "Section 12 · Protocole",
+    q: "Le premier baiser, pour toi…",
+    r: ["Il faut que le moment le mérite", "Celui qui ose, gagne", "Après le dessert, pas avant", "Ça dépend de la lune"],
+    mention: "Statistiquement, les baisers déclarés sur formulaire officiel restent rares. Le Bureau espère faire évoluer les chiffres." },
+  { rubrique: "Section 13 · Tenue réglementaire",
+    q: "Ta tenue de premier rendez-vous ?",
+    r: ["Simple, mais je sens très bon", "Des chaussures pour aller loin", "Un pantalon avec de la marge", "Décidée quatre minutes avant"],
+    mention: "Le Bureau ne réglemente que la tenue d'arrivée. Pour la suite, aucune règle." },
+  { rubrique: "Section 14 · Horaires d'ouverture",
+    q: "Plutôt matin ou soir ?",
+    r: ["Matin, sous la couette", "Soir, et tard", "Petit-déjeuner au lit, peu importe l'heure", "Les deux, si affinités"],
+    mention: "Réponse non contraignante. Les horaires pourront être renégociés sur place." },
+  { rubrique: "Section 15 · Refus de vente",
+    q: "Ce que tu ne refuses jamais ?",
+    r: ["Un câlin bien placé", "Un défi", "Une deuxième part", "Une mauvaise idée qui a l'air amusante"],
+    mention: "Le Bureau prend bonne note. Très bonne note." },
+  { rubrique: "Section 16 · Vie nocturne",
+    q: "En soirée, on te trouve…",
+    r: ["Dans la cuisine, en grande conversation", "En train de proposer d'aller ailleurs", "Près du buffet, en stratège", "Sur la piste, sans honte"],
+    mention: "Les départs discrets avant la fin de la soirée sont tolérés, à condition de partir à deux." },
+  { rubrique: "Section 17 · Pièce à conviction",
+    q: "Tu réagis à une story quand…",
+    r: ["Elle me touche vraiment", "Elle me donne une idée", "Il y a à manger dedans", "J'ai envie de voir ce qui va se passer"],
+    mention: "Le Bureau sait ce qui s'est passé ensuite : ce formulaire." },
+  { rubrique: "Section 18 · Vulnérabilités",
+    q: "Ton point faible ?",
+    r: ["Des mains qui savent où se poser", "Quelqu'un qui prend les choses en main", "Un bon repas, puis tout le reste", "Un regard un peu trop long"],
+    mention: "Les points faibles déclarés seront exploités avec la plus grande délicatesse." },
+  { rubrique: "Section 19 · Compliments",
+    q: "Le compliment qui marche à tous les coups ?",
+    r: ["« Tu es facile à écouter »", "« Tu as l'air de quelqu'un qui ose »", "« Tu as bon goût, en tout »", "« Tu es bizarre, j'aime bien »"],
+    mention: "Le Bureau en a d'autres en réserve, non publiables." },
+  { rubrique: "Section 20 · Équipement",
+    q: "Le plaid du dimanche, c'est…",
+    r: ["Sacré, et pour deux", "Pour après une longue journée dehors", "Pour cacher les miettes", "Une cabane, évidemment"],
+    mention: "Ce qui se passe sous le plaid relève du secret administratif." },
+  { rubrique: "Section 21 · Aptitudes physiques",
+    q: "Ton endurance ?",
+    r: ["Lente, mais je vais jusqu'au bout", "Je peux tenir des heures", "Avec des pauses ravitaillement", "Un sprint, puis un fou rire"],
+    mention: "Question strictement sportive. Le Bureau insiste." },
+  { rubrique: "Section 22 · Cas pratique",
+    q: "Si {moi} t'écrit « Tu dors ? » à 1 h du matin…",
+    r: ["« Plus maintenant. »", "« Non. Et toi, tu fais quoi ? »", "« Non, j'ai faim du coup. »", "« Viens vérifier. »"],
+    mention: "Dernière feuille. La suite relève du formulaire B-612 ter, classé confidentiel." },
 ];
 
 const PROFILS = {
@@ -627,7 +687,7 @@ function construireFeuille(i) {
   });
   return h("article", { class: "feuille", "aria-live": "polite" },
     entete("Feuille " + (i + 1) + "/" + QUESTIONS.length),
-    i === 0 && h("p", { class: "intro" }, "Suite à l'incident survenu " + CONFIG.lieu + ", nos services ont besoin de quelques précisions. Durée : 1 minute. Aucun justificatif de domicile demandé."),
+    i === 0 && h("p", { class: "intro" }, "Suite à l'incident survenu " + CONFIG.lieu + ", nos services ont besoin de quelques précisions. Durée : 3 minutes. Aucun justificatif de domicile demandé."),
     h("p", { class: "rubrique" }, Q.rubrique),
     h("h2", { class: "question", id: "q-titre-" + i }, remplir(Q.q)),
     choix,
@@ -951,7 +1011,7 @@ function afficherEnvoi(forcerDeblocage) {
   const titres = {
     oui: ["Rendez-vous accordé", "Dossier complet. Il ne manque que l'envoi. Passé minuit, la suite se déroule hors de la juridiction du Bureau."],
     delai: ["Délai de réflexion accordé", "Le Bureau suspend la procédure. Délai de traitement : celui qu'il vous faudra."],
-    non: ["Dossier classé sans suite", "Aucune rancune administrative. L'agent " + CONFIG.monPrenom + " s'en remettra, le Bureau y veillera. Merci pour la minute accordée."],
+    non: ["Dossier classé sans suite", "Aucune rancune administrative. L'agent " + CONFIG.monPrenom + " s'en remettra, le Bureau y veillera. Merci pour les minutes accordées."],
   }[d];
 
   const recap = h("dl", { class: "recap" },
