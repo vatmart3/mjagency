@@ -1,6 +1,7 @@
 import Dexie, { type EntityTable } from 'dexie'
 import { mondayOf, todayISO } from './dates'
-import { defaultProgram } from './program'
+import type { DayPlan } from './plan'
+import { defaultProgram, exerciseKey } from './program'
 import type { BodyWeight, Measurement, MetaRow, Session, Template, WeekNote } from './types'
 
 export const db = new Dexie('mes-semaines') as Dexie & {
@@ -41,6 +42,44 @@ export async function saveProgram(program: Template[]): Promise<void> {
   await db.meta.put({ key: 'program', value: program })
 }
 
+/** Lit le programme enregistré, le modifie et le réécrit. */
+export async function updateProgram(fn: (program: Template[]) => Template[]): Promise<void> {
+  await db.transaction('rw', db.meta, async () => {
+    const row = await db.meta.get('program')
+    const current = (row?.value as Template[] | undefined) ?? defaultProgram()
+    await db.meta.put({ key: 'program', value: fn(structuredClone(current)) })
+  })
+}
+
+/** Choix d'un jour précis (séance ou repos) ; null revient à la semaine type. */
+export async function saveDayChoice(date: string, value: string | null): Promise<void> {
+  await db.transaction('rw', db.meta, async () => {
+    const plan = { ...(((await db.meta.get('dayPlan'))?.value as DayPlan | undefined) ?? {}) }
+    if (value == null) delete plan[date]
+    else plan[date] = value
+    await db.meta.put({ key: 'dayPlan', value: plan })
+  })
+}
+
+/**
+ * Renomme un exercice dans le programme et dans les séances passées
+ * (sauf `exceptId`, la séance ouverte, qui s'enregistre elle-même).
+ */
+export async function renameExerciseEverywhere(oldName: string, newName: string, exceptId?: string): Promise<void> {
+  const key = exerciseKey(oldName)
+  await updateProgram((program) => {
+    for (const t of program) for (const e of t.exercises) if (exerciseKey(e.name) === key) e.name = newName
+    return program
+  })
+  const sessions = await db.sessions.toArray()
+  for (const s of sessions) {
+    if (s.id === exceptId || !s.exercises.some((e) => exerciseKey(e.name) === key)) continue
+    for (const e of s.exercises) if (exerciseKey(e.name) === key) e.name = newName
+    void saveSession(s)
+  }
+  await queue
+}
+
 export async function saveCycleStart(date: string): Promise<void> {
   await db.meta.put({ key: 'cycleStart', value: mondayOf(date) })
 }
@@ -58,6 +97,17 @@ export function saveSession(s: Session): Promise<unknown> {
 
 export function deleteSession(id: string): Promise<unknown> {
   queue = queue.then(() => db.sessions.delete(id)).catch((e) => console.error(e))
+  return queue
+}
+
+/** Retire une séance ouverte puis quittée sans rien saisir. */
+export function deleteIfUntouched(id: string): Promise<unknown> {
+  queue = queue
+    .then(async () => {
+      const s = await db.sessions.get(id)
+      if (s && s.startedAt == null && !s.exercises.some((e) => e.sets.some((x) => x.done))) await db.sessions.delete(id)
+    })
+    .catch((e) => console.error(e))
   return queue
 }
 

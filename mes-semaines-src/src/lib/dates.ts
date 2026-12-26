@@ -67,7 +67,7 @@ export function dayLong(iso: string): string {
 
 /** 1 → « lundi » */
 export function weekdayName(n: number): string {
-  return DAYS_LONG[n - 1] ?? ''
+  return DAYS_LONG[n - 1] ?? 'hors semaine type'
 }
 
 /** « 21 déc. » */

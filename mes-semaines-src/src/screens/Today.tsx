@@ -2,10 +2,10 @@ import { useMemo, useState } from 'react'
 import { Sheet } from '../components/Sheet'
 import { SessionView } from '../components/SessionView'
 import { cycleWeekFor } from '../lib/cycle'
-import { deleteSession } from '../lib/db'
-import { dayLong, isoWeekday, longDate, weekdayName } from '../lib/dates'
-import { useCycleStart, useProgram, useSessions, useToday } from '../lib/hooks'
-import { templateForWeekday } from '../lib/program'
+import { deleteSession, saveDayChoice } from '../lib/db'
+import { dayLong, longDate, toISO, weekdayName } from '../lib/dates'
+import { useCycleStart, useDayPlan, useProgram, useSessions, useToday } from '../lib/hooks'
+import { planFor, REPOS } from '../lib/plan'
 import { sortSessions } from '../lib/progression'
 import { createSession, hasActivity } from '../lib/session'
 import type { Session, Template } from '../lib/types'
@@ -18,24 +18,31 @@ export function Today() {
   const cycleStart = useCycleStart()
   const sessions = useSessions()
   const today = useToday()
-  const [chosen, setChosen] = useState<string | null>(null)
+  const dayPlan = useDayPlan()
   const [picking, setPicking] = useState(false)
 
   const existing = useMemo<Session | null>(() => {
     if (!sessions) return null
     const sorted = sortSessions(sessions)
     const running = sorted
-      .filter((s) => s.status === 'en-cours' && s.startedAt && Date.now() - s.startedAt < STILL_RUNNING_MS && hasActivity(s))
+      .filter(
+        (s) =>
+          s.status === 'en-cours' &&
+          s.startedAt &&
+          Date.now() - s.startedAt < STILL_RUNNING_MS &&
+          // une séance rattrapée pour un jour passé n'est pas « en cours »
+          toISO(new Date(s.startedAt)) === s.date &&
+          hasActivity(s),
+      )
       .pop()
     if (running) return running
     return sorted.filter((s) => s.date === today).pop() ?? null
   }, [sessions, today])
 
-  const template: Template | undefined = useMemo(() => {
-    if (!program) return undefined
-    if (chosen) return program.find((t) => t.id === chosen)
-    return templateForWeekday(program, isoWeekday(today))
-  }, [program, chosen, today])
+  const template: Template | undefined = useMemo(
+    () => (program && dayPlan ? planFor(program, today, dayPlan) : undefined),
+    [program, dayPlan, today],
+  )
 
   const cycleWeek = cycleStart ? cycleWeekFor(today, cycleStart) : 1
   const draft = useMemo(
@@ -43,13 +50,13 @@ export function Today() {
     [template, today, cycleWeek],
   )
 
-  if (!program || !sessions || !cycleStart) return <div className="loading" />
+  if (!program || !sessions || !cycleStart || !dayPlan) return <div className="loading" />
 
   const session = existing ?? draft
 
-  const pick = (t: Template) => {
+  const pick = (choice: string) => {
     if (existing && !hasActivity(existing)) void deleteSession(existing.id)
-    setChosen(t.id)
+    void saveDayChoice(today, choice)
     setPicking(false)
   }
 
@@ -61,13 +68,19 @@ export function Today() {
             <button
               type="button"
               className={`picker-item${session?.templateId === t.id ? ' is-current' : ''}`}
-              onClick={() => pick(t)}
+              onClick={() => pick(t.id)}
             >
               <b>{t.name}</b>
               <span>{weekdayName(t.day)}</span>
             </button>
           </li>
         ))}
+        <li>
+          <button type="button" className={`picker-item${!session ? ' is-current' : ''}`} onClick={() => pick(REPOS)}>
+            <b>Repos</b>
+            <span>aujourd’hui</span>
+          </button>
+        </li>
       </ul>
     </Sheet>
   )
@@ -79,7 +92,7 @@ export function Today() {
           {dayLong(today)} {longDate(today)} · semaine {cycleWeek} du cycle
         </p>
         <h1 className="session-title">Repos</h1>
-        <p className="lead">Pas de séance prévue le dimanche. Si tu as décalé un jour, choisis la séance à faire.</p>
+        <p className="lead">Pas de séance prévue aujourd’hui. Si tu as décalé un jour, choisis la séance à faire.</p>
         <button type="button" className="btn btn-primary btn-wide" onClick={() => setPicking(true)}>
           Choisir une séance
         </button>

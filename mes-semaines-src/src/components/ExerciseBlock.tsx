@@ -15,6 +15,7 @@ interface Props {
   advice: Advice | null
   record: Best | null
   onToggle: () => void
+  onRename: () => void
   onChange: (fn: (ex: SessionExercise) => void) => void
   /** Série validée : `complete` si c'était la dernière à faire */
   onValidated: (complete: boolean) => void
@@ -35,7 +36,7 @@ export function adviceText(a: Advice): string {
   return `Semaine légère : garde ${formatKg(a.weight)}`
 }
 
-export function ExerciseBlock({ ex, index, expanded, last, advice, record, onToggle, onChange, onValidated }: Props) {
+export function ExerciseBlock({ ex, index, expanded, last, advice, record, onToggle, onRename, onChange, onValidated }: Props) {
   const firstPending = ex.sets.findIndex((s) => !s.done)
   const [editing, setEditing] = useState<number | null>(null)
   const [flash, setFlash] = useState<{ i: number; record: boolean } | null>(null)
@@ -207,6 +208,9 @@ export function ExerciseBlock({ ex, index, expanded, last, advice, record, onTog
             )}
             <button type="button" className="btn btn-quiet" onClick={() => setNoteOpen((o) => !o)}>
               Note
+            </button>
+            <button type="button" className="btn btn-quiet" onClick={onRename}>
+              Renommer
             </button>
             <button
               type="button"

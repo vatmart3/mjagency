@@ -1,14 +1,16 @@
 import { useMemo, useRef, useState, type ReactNode } from 'react'
-import { cycleWeekLabel } from '../lib/cycle'
-import { saveSession } from '../lib/db'
+import { cycleWeekLabel, plannedSetsFor } from '../lib/cycle'
+import { renameExerciseEverywhere, saveSession, updateProgram } from '../lib/db'
 import { dayLong, shortDate } from '../lib/dates'
 import { formatDuration, formatKg, plural } from '../lib/format'
 import { exerciseKey } from '../lib/program'
 import { adviceFor, lastOccurrence, recordFor, recordsBroken, type BrokenRecord } from '../lib/progression'
-import { countDone } from '../lib/session'
+import { useProgram } from '../lib/hooks'
+import { countDone, newId } from '../lib/session'
 import { startRest, stopRest } from '../lib/timer'
-import type { Session, SessionExercise } from '../lib/types'
+import type { ProgramExercise, Session, SessionExercise } from '../lib/types'
 import { ExerciseBlock } from './ExerciseBlock'
+import { AddExerciseSheet, knownExercises, RenameSheet } from './ExerciseSheets'
 import { Sheet } from './Sheet'
 
 interface Props {
@@ -29,6 +31,10 @@ export function SessionView({ initial, sessions, top, onChangeTemplate }: Props)
   const ref = useRef(initial)
   const [s, setS] = useState(initial)
   const [open, setOpen] = useState<number>(() => (initial.status === 'terminee' ? -1 : firstOpen(initial)))
+  const [renaming, setRenaming] = useState<number | null>(null)
+  const [adding, setAdding] = useState(false)
+  const program = useProgram()
+  const known = useMemo(() => knownExercises(program ?? []), [program])
   const [summary, setSummary] = useState<{ duration: number; sets: number; records: BrokenRecord[] } | null>(null)
 
   const update = (fn: (draft: Session) => void) => {
@@ -52,7 +58,7 @@ export function SessionView({ initial, sessions, top, onChangeTemplate }: Props)
         }
       }),
     // Le contexte ne dépend que de l'historique et de l'identité de la séance.
-    [others, s.id, s.templateId, s.date, s.cycleWeek, s.exercises.length],
+    [others, s.id, s.templateId, s.date, s.cycleWeek, s.exercises.map((e) => e.name).join('|')],
   )
 
   const done = countDone(s)
@@ -74,6 +80,42 @@ export function SessionView({ initial, sessions, top, onChangeTemplate }: Props)
       records: recordsBroken([...others, final], final),
     })
     window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
+
+  const rename = (i: number, name: string, everywhere: boolean) => {
+    const old = ref.current.exercises[i].name
+    setRenaming(null)
+    if (name === old) return
+    update((d) => void (d.exercises[i].name = name))
+    if (everywhere) void renameExerciseEverywhere(old, name, ref.current.id)
+  }
+
+  const addExercise = (ex: Omit<ProgramExercise, 'id'>, toProgram: boolean) => {
+    setAdding(false)
+    const index = ref.current.exercises.length
+    update((d) => {
+      const planned = plannedSetsFor(ex.sets, d.cycleWeek)
+      d.exercises.push({
+        name: ex.name,
+        muscle: ex.muscle,
+        repMin: ex.repMin,
+        repMax: ex.repMax,
+        rest: ex.rest,
+        step: ex.step,
+        plannedSets: planned,
+        skipped: false,
+        note: '',
+        sets: Array.from({ length: planned }, () => ({ weight: null, reps: null, done: false })),
+      })
+    })
+    if (toProgram) {
+      const templateId = ref.current.templateId
+      void updateProgram((p) => {
+        p.find((t) => t.id === templateId)?.exercises.push({ ...ex, id: newId() })
+        return p
+      })
+    }
+    setOpen(index)
   }
 
   const finished = s.status === 'terminee'
@@ -120,6 +162,7 @@ export function SessionView({ initial, sessions, top, onChangeTemplate }: Props)
             advice={context[i]?.advice ?? null}
             record={context[i]?.record ?? null}
             onToggle={() => setOpen((o) => (o === i ? -1 : i))}
+            onRename={() => setRenaming(i)}
             onChange={(fn: (e: SessionExercise) => void) => update((d) => fn(d.exercises[i]))}
             onValidated={(complete) => {
               startRest(ex.rest, ex.name)
@@ -134,6 +177,10 @@ export function SessionView({ initial, sessions, top, onChangeTemplate }: Props)
           />
         ))}
       </div>
+
+      <button type="button" className="btn btn-wide add-exercise" onClick={() => setAdding(true)}>
+        + Ajouter un exercice
+      </button>
 
       <div className="session-end">
         <label className="field">
@@ -165,6 +212,17 @@ export function SessionView({ initial, sessions, top, onChangeTemplate }: Props)
           </button>
         )}
       </div>
+
+      {renaming != null && s.exercises[renaming] && (
+        <RenameSheet
+          name={s.exercises[renaming].name}
+          onClose={() => setRenaming(null)}
+          onSave={(name, everywhere) => rename(renaming, name, everywhere)}
+        />
+      )}
+      {adding && (
+        <AddExerciseSheet known={known} templateName={s.templateName} onClose={() => setAdding(false)} onSave={addExercise} />
+      )}
 
       {summary && (
         <Sheet title="Séance terminée" onClose={() => setSummary(null)}>

@@ -5,6 +5,7 @@ import { db, exportAll, importAll, parseBackup, saveProgram, type Backup } from 
 import { todayISO, weekdayName } from '../lib/dates'
 import { formatNumber, parseNumber, plural } from '../lib/format'
 import { useProgram } from '../lib/hooks'
+import { REPOS, setRestWeekday, setTemplateDay } from '../lib/plan'
 import { DEFAULT_STEP, repRange } from '../lib/program'
 import { newId } from '../lib/session'
 import type { ProgramExercise, Template } from '../lib/types'
@@ -89,6 +90,10 @@ function ProgramEditor({ program }: { program: Template[] }) {
     setLocal(next)
     void saveProgram(next)
   }
+  const replace = (next: Template[]) => {
+    setLocal(next)
+    void saveProgram(next)
+  }
   const patchEx = (tid: string, eid: string, patch: Partial<ProgramExercise>) =>
     commit((d) => {
       const ex = d.find((t) => t.id === tid)?.exercises.find((e) => e.id === eid)
@@ -103,87 +108,118 @@ function ProgramEditor({ program }: { program: Template[] }) {
     })
 
   return (
-    <section className="block">
-      <h2 className="block-title">Programme</h2>
-      <p className="muted small">Les changements valent pour les prochaines séances. Les séances déjà enregistrées ne bougent pas.</p>
-      <ul className="prog">
-        {local.map((t) => (
-          <li key={t.id} className={`prog-template${openTemplate === t.id ? ' is-open' : ''}`}>
-            <button type="button" className="prog-template-head" onClick={() => setOpenTemplate(openTemplate === t.id ? null : t.id)} aria-expanded={openTemplate === t.id}>
-              <b>{t.name}</b>
-              <span className="muted">
-                {weekdayName(t.day)} · {plural(t.exercises.length, 'exercice')}
-              </span>
-            </button>
-            {openTemplate === t.id && (
-              <>
-                <ol className="prog-list">
-                  {t.exercises.map((ex, i) => (
-                    <li key={ex.id} className="prog-ex">
-                      <div className="prog-ex-row">
-                        <button type="button" className="prog-ex-head" onClick={() => setOpenEx(openEx === ex.id ? null : ex.id)} aria-expanded={openEx === ex.id}>
-                          <span className="prog-ex-name">
-                            {i + 1}. {ex.name}
-                          </span>
-                          <span className="muted small">
-                            {ex.sets} × {repRange(ex.repMin, ex.repMax)} · {ex.rest} s · {formatNumber(ex.step)} kg
-                          </span>
-                        </button>
-                        <button type="button" className="icon-btn" aria-label="Monter" disabled={i === 0} onClick={() => move(t.id, i, -1)}>
-                          <IconUp />
-                        </button>
-                        <button type="button" className="icon-btn" aria-label="Descendre" disabled={i === t.exercises.length - 1} onClick={() => move(t.id, i, 1)}>
-                          <IconDown />
-                        </button>
-                      </div>
-                      {openEx === ex.id && (
-                        <ExerciseEditor ex={ex} onChange={(p) => patchEx(t.id, ex.id, p)} onDelete={() => setToDelete({ t: t.id, ex })} />
-                      )}
-                    </li>
-                  ))}
-                </ol>
-                <button
-                  type="button"
-                  className="btn btn-wide"
-                  onClick={() => {
-                    const ex: ProgramExercise = {
-                      id: newId(),
-                      name: 'Nouvel exercice',
-                      muscle: '',
-                      sets: 3,
-                      repMin: 10,
-                      repMax: 12,
-                      rest: 90,
-                      step: DEFAULT_STEP,
-                    }
-                    commit((d) => void d.find((x) => x.id === t.id)!.exercises.push(ex))
-                    setOpenEx(ex.id)
-                  }}
+    <>
+      <section className="block">
+        <h2 className="block-title">Semaine type</h2>
+        <p className="muted small">La séance de chaque jour, et tes jours de repos. Pour un seul jour, touche-le dans Semaine.</p>
+        <ul className="week-plan">
+          {[1, 2, 3, 4, 5, 6, 7].map((day) => {
+            const current = local.find((t) => t.day === day)
+            return (
+              <li key={day}>
+                <span className="eyebrow">{weekdayName(day)}</span>
+                <select
+                  className="input"
+                  aria-label={`Séance du ${weekdayName(day)}`}
+                  value={current?.id ?? REPOS}
+                  onChange={(e) =>
+                    replace(e.target.value === REPOS ? setRestWeekday(local, day) : setTemplateDay(local, e.target.value, day))
+                  }
                 >
-                  + Ajouter un exercice
-                </button>
-              </>
-            )}
-          </li>
-        ))}
-      </ul>
-      {toDelete && (
-        <Confirm
-          title="Supprimer l’exercice ?"
-          message={`« ${toDelete.ex.name} » sera retiré du programme. Ses séances passées restent dans l’historique.`}
-          confirmLabel="Supprimer"
-          danger
-          onCancel={() => setToDelete(null)}
-          onConfirm={() => {
-            commit((d) => {
-              const t = d.find((x) => x.id === toDelete.t)!
-              t.exercises = t.exercises.filter((e) => e.id !== toDelete.ex.id)
-            })
-            setToDelete(null)
-          }}
-        />
-      )}
-    </section>
+                  <option value={REPOS}>Repos</option>
+                  {local.map((t) => (
+                    <option key={t.id} value={t.id}>
+                      {t.name}
+                    </option>
+                  ))}
+                </select>
+              </li>
+            )
+          })}
+        </ul>
+      </section>
+      <section className="block">
+        <h2 className="block-title">Programme</h2>
+        <p className="muted small">Les changements valent pour les prochaines séances. Les séances déjà enregistrées ne bougent pas.</p>
+        <ul className="prog">
+          {local.map((t) => (
+            <li key={t.id} className={`prog-template${openTemplate === t.id ? ' is-open' : ''}`}>
+              <button type="button" className="prog-template-head" onClick={() => setOpenTemplate(openTemplate === t.id ? null : t.id)} aria-expanded={openTemplate === t.id}>
+                <b>{t.name}</b>
+                <span className="muted">
+                  {weekdayName(t.day)} · {plural(t.exercises.length, 'exercice')}
+                </span>
+              </button>
+              {openTemplate === t.id && (
+                <>
+                  <ol className="prog-list">
+                    {t.exercises.map((ex, i) => (
+                      <li key={ex.id} className="prog-ex">
+                        <div className="prog-ex-row">
+                          <button type="button" className="prog-ex-head" onClick={() => setOpenEx(openEx === ex.id ? null : ex.id)} aria-expanded={openEx === ex.id}>
+                            <span className="prog-ex-name">
+                              {i + 1}. {ex.name}
+                            </span>
+                            <span className="muted small">
+                              {ex.sets} × {repRange(ex.repMin, ex.repMax)} · {ex.rest} s · {formatNumber(ex.step)} kg
+                            </span>
+                          </button>
+                          <button type="button" className="icon-btn" aria-label="Monter" disabled={i === 0} onClick={() => move(t.id, i, -1)}>
+                            <IconUp />
+                          </button>
+                          <button type="button" className="icon-btn" aria-label="Descendre" disabled={i === t.exercises.length - 1} onClick={() => move(t.id, i, 1)}>
+                            <IconDown />
+                          </button>
+                        </div>
+                        {openEx === ex.id && (
+                          <ExerciseEditor ex={ex} onChange={(p) => patchEx(t.id, ex.id, p)} onDelete={() => setToDelete({ t: t.id, ex })} />
+                        )}
+                      </li>
+                    ))}
+                  </ol>
+                  <button
+                    type="button"
+                    className="btn btn-wide"
+                    onClick={() => {
+                      const ex: ProgramExercise = {
+                        id: newId(),
+                        name: 'Nouvel exercice',
+                        muscle: '',
+                        sets: 3,
+                        repMin: 10,
+                        repMax: 12,
+                        rest: 90,
+                        step: DEFAULT_STEP,
+                      }
+                      commit((d) => void d.find((x) => x.id === t.id)!.exercises.push(ex))
+                      setOpenEx(ex.id)
+                    }}
+                  >
+                    + Ajouter un exercice
+                  </button>
+                </>
+              )}
+            </li>
+          ))}
+        </ul>
+        {toDelete && (
+          <Confirm
+            title="Supprimer l’exercice ?"
+            message={`« ${toDelete.ex.name} » sera retiré du programme. Ses séances passées restent dans l’historique.`}
+            confirmLabel="Supprimer"
+            danger
+            onCancel={() => setToDelete(null)}
+            onConfirm={() => {
+              commit((d) => {
+                const t = d.find((x) => x.id === toDelete.t)!
+                t.exercises = t.exercises.filter((e) => e.id !== toDelete.ex.id)
+              })
+              setToDelete(null)
+            }}
+          />
+        )}
+      </section>
+    </>
   )
 }
 

@@ -1,14 +1,15 @@
 import { useLiveQuery } from 'dexie-react-hooks'
 import { useState } from 'react'
 import { IconLeft, IconRight } from '../components/Icons'
+import { Sheet } from '../components/Sheet'
 import { cycleWeekFor, cycleWeekLabel } from '../lib/cycle'
-import { db, saveCycleStart } from '../lib/db'
-import { addDays, dayLong, dayShort, isoWeekday, longDate, mondayOf, weekDays, weekLabel } from '../lib/dates'
+import { db, saveCycleStart, saveDayChoice, saveSession } from '../lib/db'
+import { addDays, dayLong, dayShort, longDate, mondayOf, shortDate, weekDays, weekLabel } from '../lib/dates'
 import { formatDuration } from '../lib/format'
-import { go, useCycleStart, useProgram, useSessions, useToday } from '../lib/hooks'
-import { templateForWeekday } from '../lib/program'
+import { go, useCycleStart, useDayPlan, useProgram, useSessions, useToday } from '../lib/hooks'
+import { planFor, plannedCount, REPOS } from '../lib/plan'
 import { sortSessions } from '../lib/progression'
-import { countDone, hasActivity } from '../lib/session'
+import { countDone, createSession, hasActivity } from '../lib/session'
 import type { Session } from '../lib/types'
 
 function WeekNoteField({ weekStart }: { weekStart: string }) {
@@ -37,10 +38,12 @@ export function Week({ monday: param }: { monday?: string }) {
   const cycleStart = useCycleStart()
   const sessions = useSessions()
   const today = useToday()
+  const dayPlan = useDayPlan()
   const [editingStart, setEditingStart] = useState(false)
+  const [dayOpen, setDayOpen] = useState<string | null>(null)
   const monday = param ? mondayOf(param) : mondayOf(today)
 
-  if (!program || !cycleStart || !sessions) return <div className="loading" />
+  if (!program || !cycleStart || !sessions || !dayPlan) return <div className="loading" />
 
   const days = weekDays(monday)
   const inWeek = sortSessions(sessions.filter((s) => s.weekStart === monday && hasActivity(s)))
@@ -109,7 +112,7 @@ export function Week({ monday: param }: { monday?: string }) {
           if (own.length > 0) {
             return own.map((s) => (
               <li key={s.id}>
-                <button type="button" className={`day${isToday ? ' is-today' : ''}`} onClick={() => go(isToday ? '/' : `/seance/${s.id}`)}>
+                <button type="button" className={`day${isToday ? ' is-today' : ''}`} onClick={() => go(`/seance/${s.id}`)}>
                   <span className="day-date">
                     <span>{dayShort(day)}</span>
                     <b>{Number(day.slice(8))}</b>
@@ -122,7 +125,7 @@ export function Week({ monday: param }: { monday?: string }) {
               </li>
             ))
           }
-          const planned = templateForWeekday(program, isoWeekday(day))
+          const planned = planFor(program, day, dayPlan)
           const movedTo = planned && inWeek.find((s) => s.templateId === planned.id)
           let label = 'Repos'
           if (planned) {
@@ -136,8 +139,7 @@ export function Week({ monday: param }: { monday?: string }) {
               <button
                 type="button"
                 className={`day is-empty${isToday ? ' is-today' : ''}`}
-                onClick={() => isToday && go('/')}
-                disabled={!isToday}
+                onClick={() => (movedTo ? go(`/seance/${movedTo.id}`) : setDayOpen(day))}
               >
                 <span className="day-date">
                   <span>{dayShort(day)}</span>
@@ -157,7 +159,7 @@ export function Week({ monday: param }: { monday?: string }) {
         <h2 className="block-title">Résumé</h2>
         <p className="big-stat">
           <b>{doneCount}</b>
-          <span>/6 séances faites</span>
+          <span>/{plannedCount(program)} séances faites</span>
         </p>
         {muscles.length > 0 ? (
           <table className="table">
@@ -181,7 +183,59 @@ export function Week({ monday: param }: { monday?: string }) {
         )}
         <WeekNoteField key={monday} weekStart={monday} />
       </section>
-      <p className="muted small">Touche une séance pour l’ouvrir ou la corriger.</p>
+      <p className="muted small">Touche un jour pour ouvrir sa séance et la corriger, en ajouter une, ou le mettre en repos.</p>
+      {dayOpen && (
+        <Sheet title={`${dayLong(dayOpen)} ${shortDate(dayOpen)}`} onClose={() => setDayOpen(null)}>
+          <ul className="picker">
+            {program.map((t) => (
+              <li key={t.id}>
+                <button
+                  type="button"
+                  className={`picker-item${planFor(program, dayOpen, dayPlan)?.id === t.id ? ' is-current' : ''}`}
+                  onClick={() => {
+                    const day = dayOpen
+                    setDayOpen(null)
+                    void saveDayChoice(day, t.id)
+                    if (day === today) go('/')
+                    else if (day < today) {
+                      const s = createSession(t, day, cycleWeekFor(day, cycleStart))
+                      void saveSession(s).then(() => go(`/seance/${s.id}`))
+                    }
+                  }}
+                >
+                  <b>{t.name}</b>
+                  <span>{dayOpen <= today ? 'saisir' : 'prévoir'}</span>
+                </button>
+              </li>
+            ))}
+            <li>
+              <button
+                type="button"
+                className={`picker-item${!planFor(program, dayOpen, dayPlan) ? ' is-current' : ''}`}
+                onClick={() => {
+                  void saveDayChoice(dayOpen, REPOS)
+                  setDayOpen(null)
+                }}
+              >
+                <b>Repos</b>
+                <span>ce jour-là</span>
+              </button>
+            </li>
+          </ul>
+          {dayPlan[dayOpen] && (
+            <button
+              type="button"
+              className="btn btn-quiet btn-wide"
+              onClick={() => {
+                void saveDayChoice(dayOpen, null)
+                setDayOpen(null)
+              }}
+            >
+              Revenir à la semaine type
+            </button>
+          )}
+        </Sheet>
+      )}
     </div>
   )
 }

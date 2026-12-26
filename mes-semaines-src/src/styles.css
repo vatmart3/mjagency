@@ -1323,3 +1323,54 @@ select.input {
     transition: none !important;
   }
 }
+
+/* ---------- Cases à cocher, ajout d'exercice ---------- */
+
+.check {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  min-height: 48px;
+  margin-top: 16px;
+  padding: 4px 0;
+  cursor: pointer;
+}
+
+.check input {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  margin: 1px 0 0;
+  accent-color: var(--accent);
+}
+
+.check small {
+  display: block;
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.add-exercise {
+  margin-top: 12px;
+}
+
+.week-plan {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+}
+
+.week-plan li {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.week-plan span {
+  color: var(--muted);
+  font-weight: 600;
+}
