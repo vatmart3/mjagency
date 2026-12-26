@@ -25,6 +25,10 @@ serverless, pour l'envoi du formulaire.
 | `ember-et-bun/` | Démo en français : récit au défilement d'un smash burger en 3 sections (cuisine fictive), film précalculé dessiné sur un canvas, servi depuis `/ember-et-bun` |
 | `halden-peaks/` | Démo en français : montée en ascenseur au fil du défilement dans une tour résidentielle alpine (fictive), clips décodés image par image (WebCodecs), servie depuis `/halden-peaks` |
 | `mes-semaines/` | Appli personnelle : carnet de musculation hors connexion (PWA), servi depuis `/mes-semaines`, en noindex. Fichiers construits depuis `mes-semaines-src/` (Vite + React, `npm run build:site`) |
+| `dossier-001/` | Page personnelle : QCM humoristique « Bureau des Rencontres Inattendues » (administration fictive), une seule page sans dépendance, dossier envoyé par e-mail via Web3Forms (l'adresse reste chez eux), pseudo Snapchat masqué (« accès bloqué ») jusqu'à l'envoi. Liens valables 30 minutes, à générer sur `/dossier-001?agent` ; sans lien valide, la page affiche « Expiré ». Servie depuis `/dossier-001`, en noindex. Tout se règle dans l'objet `CONFIG` en tête du script |
+| `dossier-002/` | Suite de `dossier-001/` : « annexe confidentielle » (B-612 ter), même moteur, questions coquines pour adultes avec un écran d'accord à l'ouverture. Liens à générer sur `/dossier-002?agent`, en noindex |
+| `dossier-003/` | Troisième dossier, « opération top secret » : 20 questions variées (espionnage, survie, île déserte…), sous-entendus légers, fil rouge sur la discrétion. Même moteur, liens à générer sur `/dossier-003?agent`, en noindex |
+| `dossier-004/` | Quatrième dossier, « strictement privé » : 20 questions coquines (différentes du 002), écran d'accord à l'ouverture, une question sur la discrétion. Liens à générer sur `/dossier-004?agent`, en noindex |
 
 ## Direction artistique
 
