@@ -2643,6 +2643,7 @@ const urls = [
   ['/services', 'monthly', '0.8'],
   ['/methode', 'monthly', '0.6'],
   ['/mentions-legales', 'yearly', '0.3'],
+  ['/jeu-concours', 'yearly', '0.3'],
   ['/confidentialite', 'yearly', '0.3']
 ];
 
