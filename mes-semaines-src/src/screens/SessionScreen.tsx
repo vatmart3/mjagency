@@ -6,16 +6,24 @@ import { db, deleteIfUntouched } from '../lib/db'
 import { go, useSessions } from '../lib/hooks'
 
 /** Ouvrir ou corriger une séance passée. */
-export function SessionScreen({ id }: { id: string }) {
+export function SessionScreen({ id, from }: { id: string; from?: string }) {
   const sessions = useSessions()
   const session = useLiveQuery(async () => (await db.sessions.get(id)) ?? null, [id])
   // Une séance ajoutée depuis Semaine puis laissée vide ne reste pas en base.
   useEffect(() => () => void deleteIfUntouched(id), [id])
   if (session === undefined || !sessions) return <div className="loading" />
   const back = (
-    <button type="button" className="back-btn" onClick={() => go(session ? `/semaine/${session.weekStart}` : '/semaine')}>
+    <button
+      type="button"
+      className="back-btn"
+      onClick={() =>
+        from === 'suivi'
+          ? go(session ? `/suivi/${session.date.slice(0, 7)}` : '/suivi')
+          : go(session ? `/semaine/${session.weekStart}` : '/semaine')
+      }
+    >
       <IconLeft />
-      Semaine
+      {from === 'suivi' ? 'Suivi' : 'Semaine'}
     </button>
   )
   if (!session) {

@@ -21,6 +21,15 @@ export const IconWeek = () => (
     <path d="M3.5 10h17M8 3v4M16 3v4" />
   </svg>
 )
+export const IconTracking = () => (
+  <svg {...base}>
+    <rect x="3.5" y="4.5" width="17" height="16" rx="2" />
+    <path d="M3.5 9.5h17" />
+    <circle cx="8.5" cy="14" r="1.2" fill="currentColor" stroke="none" />
+    <circle cx="12" cy="14" r="1.2" fill="currentColor" stroke="none" />
+    <circle cx="15.5" cy="17" r="1.2" fill="currentColor" stroke="none" />
+  </svg>
+)
 export const IconProgress = () => (
   <svg {...base}>
     <path d="M4 19h16M5 15l4.5-5 4 3.5L19.5 6" />

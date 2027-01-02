@@ -6,15 +6,18 @@ import { Progress } from './screens/Progress'
 import { SessionScreen } from './screens/SessionScreen'
 import { Settings } from './screens/Settings'
 import { Today } from './screens/Today'
+import { Tracking } from './screens/Tracking'
 import { Week } from './screens/Week'
 
 function Screen({ route }: { route: string }) {
-  const [, first, second] = route.split('/')
+  const [, first, second, third] = route.split('/')
   switch (first) {
     case 'semaine':
       return <Week key={second ?? 'courante'} monday={second} />
     case 'seance':
-      return <SessionScreen id={second} />
+      return <SessionScreen id={second} from={third} />
+    case 'suivi':
+      return <Tracking key={second ?? 'courant'} month={second} />
     case 'progres':
       return <Progress />
     case 'reglages':

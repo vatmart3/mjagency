@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { addDays, daysBetween, isoWeekday, mondayOf, todayISO, weekDays, weekLabel } from './dates'
+import { addDays, addMonths, daysBetween, isoWeekday, mondayOf, monthGrid, monthLabel, todayISO, weekDays, weekLabel } from './dates'
 
 describe('semaines du lundi au dimanche', () => {
   it('trouve le lundi pour chaque jour de la semaine', () => {
@@ -47,5 +47,23 @@ describe('semaines du lundi au dimanche', () => {
   it("utilise la date locale pour aujourd'hui", () => {
     expect(todayISO(new Date(2027, 0, 1, 0, 5))).toBe('2027-01-01')
     expect(todayISO(new Date(2026, 11, 31, 23, 55))).toBe('2026-12-31')
+  })
+})
+
+describe('calendrier du mois', () => {
+  it('mois voisins, y compris au changement d’année', () => {
+    expect(addMonths('2026-12', 1)).toBe('2027-01')
+    expect(addMonths('2027-01', -1)).toBe('2026-12')
+    expect(addMonths('2027-03', -14)).toBe('2026-01')
+    expect(monthLabel('2027-01')).toBe('janvier 2027')
+  })
+  it('des semaines entières du lundi au dimanche', () => {
+    const jan = monthGrid('2027-01') // 1er janvier 2027 : un vendredi
+    expect(jan[0]).toBe('2026-12-28')
+    expect(jan.at(-1)).toBe('2027-01-31')
+    expect(jan.length).toBe(35)
+    const feb = monthGrid('2027-02') // commence un lundi, 28 jours
+    expect(feb[0]).toBe('2027-02-01')
+    expect(feb.length).toBe(28)
   })
 })

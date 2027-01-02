@@ -85,3 +85,34 @@ export function longDate(iso: string): string {
 export function weekLabel(monday: string): string {
   return `du ${shortDate(monday)} au ${shortDate(addDays(monday, 6))}`
 }
+
+const MONTHS_LONG = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre']
+
+/** Mois « AAAA-MM » d'une date. */
+export function monthOf(iso: string): string {
+  return iso.slice(0, 7)
+}
+
+/** « janvier 2027 » */
+export function monthLabel(month: string): string {
+  const [y, m] = month.split('-').map(Number)
+  return `${MONTHS_LONG[m - 1]} ${y}`
+}
+
+/** Mois voisin : -1 le précédent, +1 le suivant. */
+export function addMonths(month: string, n: number): string {
+  const [y, m] = month.split('-').map(Number)
+  const i = y * 12 + (m - 1) + n
+  return `${Math.floor(i / 12)}-${String((i % 12) + 1).padStart(2, '0')}`
+}
+
+/** Cases du calendrier : semaines complètes du lundi au dimanche, qui couvrent le mois. */
+export function monthGrid(month: string): string[] {
+  const first = `${month}-01`
+  const last = addDays(`${addMonths(month, 1)}-01`, -1)
+  const start = mondayOf(first)
+  const end = addDays(mondayOf(last), 6)
+  const out: string[] = []
+  for (let d = start; d <= end; d = addDays(d, 1)) out.push(d)
+  return out
+}
