@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { defaultProgram, exerciseKey } from './program'
+import { exerciseKey, programV1 as defaultProgram } from './program'
 import { adviceFor, recordFor, recordsBroken, suggestionFor } from './progression'
 import { createSession } from './session'
 import type { Session } from './types'

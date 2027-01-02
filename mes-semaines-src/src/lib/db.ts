@@ -1,7 +1,7 @@
 import Dexie, { type EntityTable } from 'dexie'
 import { mondayOf, todayISO } from './dates'
-import type { DayPlan } from './plan'
-import { defaultProgram, exerciseKey } from './program'
+import type { ArchivedProgram, DayPlan } from './plan'
+import { buildV2, defaultProgram, exerciseKey } from './program'
 import type { BodyWeight, Measurement, MetaRow, Session, Template, WeekNote } from './types'
 
 export const db = new Dexie('mes-semaines') as Dexie & {
@@ -20,10 +20,29 @@ db.version(1).stores({
   measurements: 'date',
 })
 
-/** Premier lancement : programme par défaut et cycle qui commence cette semaine. */
+/** Changement de programme : le 2 janvier 2027, Push/Pull/Legs laisse place au programme 2. */
+export const V2_SWITCH = { until: '2027-01-01', days: { '2027-01-02': 'pecs-dos', '2027-01-03': 'bras-epaules-b' } }
+
+/**
+ * Premier lancement : programme par défaut et cycle qui commence cette semaine.
+ * Sur un téléphone encore au programme 1 : passage au programme 2, en gardant
+ * l'ancien pour les jours passés (les semaines déjà faites ne changent pas).
+ */
 export async function ensureDefaults(): Promise<void> {
   await db.transaction('rw', db.meta, async () => {
-    if (!(await db.meta.get('program'))) await db.meta.put({ key: 'program', value: defaultProgram() })
+    const stored = (await db.meta.get('program'))?.value as Template[] | undefined
+    const version = (await db.meta.get('programVersion'))?.value as number | undefined
+    if (!stored) {
+      await db.meta.put({ key: 'program', value: defaultProgram() })
+      await db.meta.put({ key: 'programVersion', value: 2 })
+    } else if ((version ?? 1) < 2) {
+      await db.meta.put({ key: 'program', value: buildV2(stored) })
+      const archive = ((await db.meta.get('programArchive'))?.value as ArchivedProgram[] | undefined) ?? []
+      await db.meta.put({ key: 'programArchive', value: [...archive, { until: V2_SWITCH.until, program: stored }] })
+      const plan = ((await db.meta.get('dayPlan'))?.value as DayPlan | undefined) ?? {}
+      await db.meta.put({ key: 'dayPlan', value: { ...plan, ...V2_SWITCH.days } })
+      await db.meta.put({ key: 'programVersion', value: 2 })
+    }
     if (!(await db.meta.get('cycleStart'))) await db.meta.put({ key: 'cycleStart', value: mondayOf(todayISO()) })
   })
 }

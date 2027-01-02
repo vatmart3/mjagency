@@ -2,7 +2,7 @@ import { useLiveQuery } from 'dexie-react-hooks'
 import { useEffect, useState, useSyncExternalStore } from 'react'
 import { db } from './db'
 import { todayISO } from './dates'
-import type { DayPlan } from './plan'
+import type { ArchivedProgram, DayPlan } from './plan'
 import { defaultProgram } from './program'
 import type { Session, Template } from './types'
 
@@ -19,6 +19,10 @@ export function useCycleStart(): string | undefined {
 
 export function useDayPlan(): DayPlan | undefined {
   return useLiveQuery(async () => ((await db.meta.get('dayPlan'))?.value as DayPlan | undefined) ?? {})
+}
+
+export function useArchive(): ArchivedProgram[] | undefined {
+  return useLiveQuery(async () => ((await db.meta.get('programArchive'))?.value as ArchivedProgram[] | undefined) ?? [])
 }
 
 export function useSessions(): Session[] | undefined {

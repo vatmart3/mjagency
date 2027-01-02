@@ -6,8 +6,8 @@ import { cycleWeekFor, cycleWeekLabel } from '../lib/cycle'
 import { db, saveCycleStart, saveDayChoice, saveSession } from '../lib/db'
 import { addDays, dayLong, dayShort, longDate, mondayOf, shortDate, weekDays, weekLabel } from '../lib/dates'
 import { formatDuration } from '../lib/format'
-import { go, useCycleStart, useDayPlan, useProgram, useSessions, useToday } from '../lib/hooks'
-import { planFor, plannedCount, REPOS } from '../lib/plan'
+import { go, useArchive, useCycleStart, useDayPlan, useProgram, useSessions, useToday } from '../lib/hooks'
+import { planFor, REPOS } from '../lib/plan'
 import { sortSessions } from '../lib/progression'
 import { countDone, createSession, hasActivity } from '../lib/session'
 import type { Session } from '../lib/types'
@@ -39,11 +39,12 @@ export function Week({ monday: param }: { monday?: string }) {
   const sessions = useSessions()
   const today = useToday()
   const dayPlan = useDayPlan()
+  const archive = useArchive()
   const [editingStart, setEditingStart] = useState(false)
   const [dayOpen, setDayOpen] = useState<string | null>(null)
   const monday = param ? mondayOf(param) : mondayOf(today)
 
-  if (!program || !cycleStart || !sessions || !dayPlan) return <div className="loading" />
+  if (!program || !cycleStart || !sessions || !dayPlan || !archive) return <div className="loading" />
 
   const days = weekDays(monday)
   const inWeek = sortSessions(sessions.filter((s) => s.weekStart === monday && hasActivity(s)))
@@ -125,7 +126,7 @@ export function Week({ monday: param }: { monday?: string }) {
               </li>
             ))
           }
-          const planned = planFor(program, day, dayPlan)
+          const planned = planFor(program, day, dayPlan, archive)
           const movedTo = planned && inWeek.find((s) => s.templateId === planned.id)
           let label = 'Repos'
           if (planned) {
@@ -159,7 +160,7 @@ export function Week({ monday: param }: { monday?: string }) {
         <h2 className="block-title">Résumé</h2>
         <p className="big-stat">
           <b>{doneCount}</b>
-          <span>/{plannedCount(program)} séances faites</span>
+          <span>/{days.filter((d) => planFor(program, d, dayPlan, archive)).length} séances faites</span>
         </p>
         {muscles.length > 0 ? (
           <table className="table">
@@ -191,7 +192,7 @@ export function Week({ monday: param }: { monday?: string }) {
               <li key={t.id}>
                 <button
                   type="button"
-                  className={`picker-item${planFor(program, dayOpen, dayPlan)?.id === t.id ? ' is-current' : ''}`}
+                  className={`picker-item${planFor(program, dayOpen, dayPlan, archive)?.id === t.id ? ' is-current' : ''}`}
                   onClick={() => {
                     const day = dayOpen
                     setDayOpen(null)
@@ -211,7 +212,7 @@ export function Week({ monday: param }: { monday?: string }) {
             <li>
               <button
                 type="button"
-                className={`picker-item${!planFor(program, dayOpen, dayPlan) ? ' is-current' : ''}`}
+                className={`picker-item${!planFor(program, dayOpen, dayPlan, archive) ? ' is-current' : ''}`}
                 onClick={() => {
                   void saveDayChoice(dayOpen, REPOS)
                   setDayOpen(null)

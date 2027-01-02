@@ -31,25 +31,34 @@ function findExercise(s: Session, key: string): SessionExercise | undefined {
 }
 
 /**
- * Dernière fois que cet exercice a été fait dans la même séance (Push A avec Push A),
- * avant la séance en cours.
+ * Dernière fois que cet exercice a été fait, avant la séance en cours.
+ * D'abord dans la même séance (Push A avec Push A). Si cette séance ne l'a
+ * encore jamais eu (changement de programme), la dernière fois avec la même
+ * fourchette de reps, puis la dernière fois tout court.
  */
 export function lastOccurrence(
   sessions: Session[],
   current: Session,
   key: string,
-  opts: { skipDeload?: boolean } = {},
+  opts: { skipDeload?: boolean; sameRangeOnly?: boolean } = {},
 ): Occurrence | null {
-  let best: Occurrence | null = null
+  const mine = current.exercises.find((e) => exerciseKey(e.name) === key)
+  const sameRange = (e: SessionExercise) => !!mine && e.repMin === mine.repMin && e.repMax === mine.repMax
+  const tiers: (Occurrence | null)[] = [null, null, null]
   for (const s of sessions) {
-    if (s.id === current.id || s.templateId !== current.templateId) continue
-    if (!isBefore(s, current)) continue
+    if (s.id === current.id || !isBefore(s, current)) continue
     if (opts.skipDeload && s.cycleWeek === CYCLE_LENGTH) continue
     const ex = findExercise(s, key)
     if (!ex) continue
-    if (!best || isBefore(best.session, s)) best = { session: s, exercise: ex }
+    const tier = s.templateId === current.templateId ? 0 : sameRange(ex) ? 1 : 2
+    const best = tiers[tier]
+    if (!best || isBefore(best.session, s)) tiers[tier] = { session: s, exercise: ex }
   }
-  return best
+  if (tiers[0]) return tiers[0]
+  // Une séance qui a déjà son propre historique ne va pas chercher ailleurs.
+  if (sessions.some((s) => s.id !== current.id && s.templateId === current.templateId && isBefore(s, current) && findExercise(s, key)))
+    return null
+  return opts.sameRangeOnly ? tiers[1] : (tiers[1] ?? tiers[2])
 }
 
 export type Advice =
@@ -81,7 +90,8 @@ function roundKg(n: number): number {
  * en semaine 6 on ne conseille jamais de monter.
  */
 export function adviceFor(sessions: Session[], current: Session, key: string): Advice | null {
-  const last = lastOccurrence(sessions, current, key, { skipDeload: true })
+  // Pour conseiller, il faut la même séance ou au moins la même fourchette de reps.
+  const last = lastOccurrence(sessions, current, key, { skipDeload: true, sameRangeOnly: true })
   if (!last) return null
   const top = topWeight(last.exercise)
   if (top == null) return null

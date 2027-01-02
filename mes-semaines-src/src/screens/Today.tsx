@@ -4,7 +4,7 @@ import { SessionView } from '../components/SessionView'
 import { cycleWeekFor } from '../lib/cycle'
 import { deleteSession, saveDayChoice } from '../lib/db'
 import { dayLong, longDate, toISO, weekdayName } from '../lib/dates'
-import { useCycleStart, useDayPlan, useProgram, useSessions, useToday } from '../lib/hooks'
+import { useArchive, useCycleStart, useDayPlan, useProgram, useSessions, useToday } from '../lib/hooks'
 import { planFor, REPOS } from '../lib/plan'
 import { sortSessions } from '../lib/progression'
 import { createSession, hasActivity } from '../lib/session'
@@ -19,6 +19,7 @@ export function Today() {
   const sessions = useSessions()
   const today = useToday()
   const dayPlan = useDayPlan()
+  const archive = useArchive()
   const [picking, setPicking] = useState(false)
 
   const existing = useMemo<Session | null>(() => {
@@ -40,8 +41,8 @@ export function Today() {
   }, [sessions, today])
 
   const template: Template | undefined = useMemo(
-    () => (program && dayPlan ? planFor(program, today, dayPlan) : undefined),
-    [program, dayPlan, today],
+    () => (program && dayPlan && archive ? planFor(program, today, dayPlan, archive) : undefined),
+    [program, dayPlan, archive, today],
   )
 
   const cycleWeek = cycleStart ? cycleWeekFor(today, cycleStart) : 1
@@ -50,7 +51,7 @@ export function Today() {
     [template, today, cycleWeek],
   )
 
-  if (!program || !sessions || !cycleStart || !dayPlan) return <div className="loading" />
+  if (!program || !sessions || !cycleStart || !dayPlan || !archive) return <div className="loading" />
 
   const session = existing ?? draft
 

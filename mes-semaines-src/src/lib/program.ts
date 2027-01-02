@@ -86,13 +86,99 @@ function parseLine(templateId: string, line: string, i: number): ProgramExercise
   }
 }
 
-export function defaultProgram(): Template[] {
+/** Premier programme : Push / Pull / Legs, six jours (jusqu'au 1er janvier 2027). */
+export function programV1(): Template[] {
   return RAW.map((t) => ({
     id: t.id,
     name: t.name,
     day: t.day,
     exercises: t.lines.split('\n').map((l, i) => parseLine(t.id, l, i)),
   }))
+}
+
+/** Programme d'un premier lancement : le programme actuel. */
+export function defaultProgram(): Template[] {
+  return buildV2(programV1())
+}
+
+/*
+ * Programme 2, à partir du 2 janvier 2027 : cinq séances, lundi à vendredi.
+ * Chaque séance reprend les exercices du programme 1 par leur identifiant,
+ * pour garder un nom ou des réglages modifiés entre-temps.
+ */
+const V2: { id: string; name: string; day: number; from: string[] }[] = [
+  {
+    id: 'pecs-dos-trapezes',
+    name: 'Pecs / Dos / Trapèzes',
+    day: 1,
+    from: ['push-a-1', 'push-a-2', 'push-a-3', 'pull-a-1', 'pull-a-2', 'pull-a-3'],
+  },
+  {
+    id: 'bras-epaules-a',
+    name: 'Bras / Épaules A',
+    day: 2,
+    from: ['push-a-4', 'push-a-5', 'pull-a-4', 'push-a-6', 'pull-a-5', 'pull-a-6'],
+  },
+  {
+    id: 'jambes-abdos',
+    name: 'Jambes / Abdos',
+    day: 3,
+    // Legs A et Legs B réunies ; Ischio, Mollets et Crunch n'y sont qu'une fois.
+    from: ['legs-a-1', 'legs-b-2', 'legs-a-2', 'legs-b-1', 'legs-a-3', 'legs-b-3', 'legs-b-4', 'legs-a-4', 'legs-b-5', 'legs-a-5', 'legs-b-6'],
+  },
+  {
+    id: 'pecs-dos',
+    name: 'Pecs / Dos',
+    day: 4,
+    from: ['push-b-2', 'push-b-3', 'pull-b-1', 'pull-b-2', 'pull-b-3'],
+  },
+  {
+    id: 'bras-epaules-b',
+    name: 'Bras / Épaules B',
+    day: 5,
+    from: ['push-b-1', 'push-b-4', 'pull-b-4', 'push-b-5', 'pull-b-5', 'pull-b-6', 'pull-b-7'],
+  },
+]
+
+/** Où va un exercice ajouté à la main dans une séance du programme 1. */
+const V1_TO_V2: Record<string, string> = {
+  'push-a': 'pecs-dos-trapezes',
+  'pull-a': 'pecs-dos-trapezes',
+  'legs-a': 'jambes-abdos',
+  'legs-b': 'jambes-abdos',
+  'push-b': 'pecs-dos',
+  'pull-b': 'pecs-dos',
+}
+
+/**
+ * Passe du programme 1 au programme 2 sans perdre d'exercice : ceux qui
+ * existaient vont à leur place, ceux ajoutés à la main suivent leur séance.
+ * Un même nom n'apparaît qu'une fois par séance ; un exercice supprimé ne revient pas.
+ */
+export function buildV2(old: Template[]): Template[] {
+  const byId = new Map<string, { ex: ProgramExercise; template: string }>()
+  for (const t of old) for (const e of t.exercises) byId.set(e.id, { ex: e, template: t.id })
+  const used = new Set<string>()
+  const out: Template[] = V2.map((t) => ({ id: t.id, name: t.name, day: t.day, exercises: [] }))
+  const add = (target: Template, ex: ProgramExercise) => {
+    used.add(ex.id)
+    if (target.exercises.some((e) => exerciseKey(e.name) === exerciseKey(ex.name))) return
+    target.exercises.push(structuredClone(ex))
+  }
+  V2.forEach((t, i) => {
+    for (const id of t.from) {
+      const found = byId.get(id)
+      if (found) add(out[i], found.ex)
+    }
+  })
+  for (const t of old) {
+    for (const e of t.exercises) {
+      if (used.has(e.id)) continue
+      const target = out.find((x) => x.id === (V1_TO_V2[t.id] ?? 'pecs-dos-trapezes'))!
+      add(target, e)
+    }
+  }
+  return out
 }
 
 /** Séance prévue pour un jour ISO (1 = lundi). Dimanche : repos. */

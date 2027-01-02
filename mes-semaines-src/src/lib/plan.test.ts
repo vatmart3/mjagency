@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { defaultProgram } from './program'
+import { programV1 as defaultProgram } from './program'
 import { planFor, plannedCount, REPOS, setRestWeekday, setTemplateDay } from './plan'
 
 const program = defaultProgram()
