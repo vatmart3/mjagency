@@ -306,6 +306,78 @@ const CONFIDENTIALITE = [
       Le formulaire est protégé contre les envois automatisés.</p>`],
 ];
 
+const CONCOURS = [
+  ['1. Organisateur', `
+      <p>Le jeu est organisé par ${IDENTITE.publication}, entrepreneur individuel (micro-entreprise) exerçant sous le nom MJ Agency, ${IDENTITE.siege}, SIRET ${IDENTITE.siret}.</p>
+      <p>Contact : ${IDENTITE.mail}, ${IDENTITE.telAff}.</p>`],
+
+  ['2. Dates', `
+      <p>Le jeu commence le vendredi 1er janvier 2027 à 18 h 30 et se termine le vendredi 15 janvier 2027 à 20 h, heure de Paris. Les participations reçues après cette heure ne comptent pas.</p>`],
+
+  ['3. Qui peut participer', `
+      <p>Toute personne de 18 ans ou plus, résidant en France, avec un compte Instagram. La participation est gratuite et sans obligation d’achat.</p>
+      <p>Ne peuvent ni participer au tirage ni recevoir le lot : les organisateurs (Mathéïs Farrieux et Jérémy Vatuone), leurs familles, les personnes qui vivent avec eux, et les commerces qui appartiennent à l’une de ces personnes.</p>`],
+
+  ['4. Quel commerce peut gagner', `
+      <p>Le commerce proposé doit :</p>
+      <ul>
+        <li>être un commerce, un restaurant, un artisan ou un indépendant en activité, avec un numéro SIRET ;</li>
+        <li>être installé dans l’une de ces 14 communes : Balaruc-le-Vieux, Balaruc-les-Bains, Bouzigues, Frontignan, Gigean, Loupian, Marseillan, Mèze, Mireval, Montbazin, Poussan, Sète, Vic-la-Gardiole, Villeveyrac ;</li>
+        <li>exercer une activité légale, qui respecte les règles d’Instagram.</li>
+      </ul>
+      <p>Il peut déjà avoir un site internet.</p>`],
+
+  ['5. Comment participer', `
+      <p>Pour avoir une chance au tirage, il faut, avant la fin du jeu :</p>
+      <ol>
+        <li>aimer la publication du jeu sur le compte @mjagency.officiel ;</li>
+        <li>suivre le compte @mjagency.officiel ;</li>
+        <li>écrire en commentaire de cette publication le nom d’un commerce et sa commune.</li>
+      </ol>
+      <p>Partager la publication en story en mentionnant @mjagency.officiel donne une deuxième chance. Ce partage est facultatif. Si le compte du participant est privé, il envoie une capture de sa story en message privé.</p>
+      <p>Chaque personne a donc deux chances au maximum, avec un seul compte. Plusieurs commentaires de la même personne comptent pour un seul : le premier qui cite un commerce remplissant les conditions.</p>`],
+
+  ['6. Le lot', `
+      <p>Il y a un seul lot : la création d’un site internet vitrine de 5 pages, d’une valeur de 1 490 €, prix de départ de la formule Vitrine affiché sur <a href="/tarifs">mjagency.eu/tarifs</a>.</p>
+      <p>Le lot comprend :</p>
+      <ul>
+        <li>la création du site, adapté au téléphone et à l’ordinateur ;</li>
+        <li>la rédaction des textes à partir d’un entretien, et l’intégration des photos fournies par le commerce ;</li>
+        <li>deux séries de corrections avant la mise en ligne ;</li>
+        <li>le nom de domaine, une adresse e-mail professionnelle et l’hébergement pendant un an à partir de la mise en ligne.</li>
+      </ul>
+      <p>Le lot ne comprend pas : la vente en ligne, les pages supplémentaires, les achats de photos et la publicité.</p>
+      <p>Après la première année, le renouvellement du nom de domaine et de l’hébergement est à la charge du gagnant. Son prix lui est donné par écrit avant qu’il accepte le lot. Rien n’est renouvelé ni facturé sans son accord. Le site et le nom de domaine lui appartiennent.</p>
+      <p>Le lot ne peut pas être échangé contre de l’argent, ni cédé à un autre commerce.</p>`],
+
+  ['7. Tirage au sort', `
+      <p>Le tirage a lieu le samedi 16 janvier 2027, parmi toutes les participations valables, avec un outil de tirage aléatoire. Il est filmé, et la vidéo est publiée en story.</p>
+      <p>Trois participations sont tirées, dans l’ordre : une gagnante et deux suppléantes. Le lot revient au commerce cité dans le commentaire tiré, et non à la personne qui l’a écrit, sauf si c’est son propre commerce.</p>`],
+
+  ['8. Annonce et remise du lot', `
+      <p>L’organisateur contacte le commerce gagnant dans les 48 heures, par téléphone, par message ou sur place. Le commerce a 7 jours pour accepter le lot par écrit. S’il refuse, ne répond pas ou ne remplit pas les conditions, le lot passe au premier suppléant, puis au second. Si aucun n’accepte, un nouveau tirage est fait parmi les participations restantes.</p>
+      <p>Le nom du gagnant est publié après son accord. Le site est livré dans les 4 semaines qui suivent la réception de tous les éléments nécessaires (informations, photos, logo). Le commerce a 3 mois après son acceptation pour les fournir.</p>
+      <p>L’organisateur peut montrer le site terminé parmi ses réalisations si le gagnant l’accepte. Refuser ne lui fait pas perdre le lot.</p>`],
+
+  ['9. Instagram', `
+      <p>Ce jeu n’est ni sponsorisé, ni approuvé, ni géré par Instagram, et n’est pas associé à Instagram. En participant, chacun dégage Instagram de toute responsabilité liée au jeu. Les informations sont données à l’organisateur, et non à Instagram.</p>`],
+
+  ['10. Données personnelles', `
+      <p>L’organisateur utilise le nom du compte Instagram, le commentaire et, le cas échéant, la mention en story. Ils servent uniquement à organiser le jeu, à faire le tirage et à contacter le gagnant. Ils sont supprimés de ses fichiers au plus tard le 16 avril 2027.</p>
+      <p>Les commerces cités peuvent être contactés une fois par l’organisateur, qui leur dit qu’ils ont été proposés et leur présente ses services. Le nom de la personne qui les a cités n’est pas donné. Un commerce qui ne veut plus être contacté le dit, et l’organisateur arrête.</p>
+      <p>Chacun peut demander à voir, corriger ou supprimer ses données, ou s’opposer à leur utilisation, en écrivant à ${IDENTITE.mail}. Une réclamation peut aussi être faite auprès de la CNIL (cnil.fr).</p>`],
+
+  ['11. Fraude et comptes non valables', `
+      <p>Les faux comptes, les comptes créés pour multiplier ses chances et les commentaires automatiques, injurieux ou hors sujet sont écartés du tirage.</p>`],
+
+  ['12. Changement ou annulation', `
+      <p>L’organisateur peut prolonger, modifier ou annuler le jeu en cas de force majeure ou de problème technique sérieux. Il l’annonce alors sur @mjagency.officiel et met à jour ce règlement. Il n’est pas responsable d’une panne d’Instagram ou d’internet.</p>`],
+
+  ['13. Règlement et litiges', `
+      <p>Participer au jeu, c’est accepter ce règlement. Il est consultable gratuitement pendant toute la durée du jeu grâce au lien en bio de @mjagency.officiel, et envoyé sur simple demande par e-mail.</p>
+      <p>Le droit français s’applique. En cas de désaccord, on cherche d’abord une solution à l’amiable, en écrivant à ${IDENTITE.mail}. Sinon, les tribunaux compétents sont ceux prévus par la loi.</p>`],
+];
+
 const enSections = (blocs) => blocs.map(([t, c]) =>
   `      <section class="legal__bloc">\n        <h2>${t}</h2>${c}\n      </section>`).join('\n');
 
@@ -322,6 +394,12 @@ const PAGES_LEGALES = [
     h1: 'Politique de confidentialité',
     chapo: 'Ce que nous recevons, pourquoi, qui y a accès, combien de temps — et comment reprendre la main.',
     corps: enSections(CONFIDENTIALITE) },
+  { slug: 'jeu-concours',
+    titre: 'Règlement du jeu-concours',
+    desc: 'Règlement du jeu-concours MJ Agency : un site internet de 5 pages à gagner pour un commerce du Bassin de Thau, du 1er au 15 janvier 2027.',
+    h1: 'Règlement du jeu-concours',
+    chapo: 'MJ Agency offre un site internet de 5 pages à un commerce ou un artisan du Bassin de Thau. Le jeu est gratuit et se déroule sur Instagram, du 1er au 15 janvier 2027.',
+    corps: enSections(CONCOURS) },
 ];
 
 

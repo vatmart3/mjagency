@@ -301,10 +301,9 @@ function menuMobile() {
    paiement mobile) tant que ce n'est pas confirmé : un logo de
    paiement est une promesse d'encaissement. */
 const RESEAUX = [
-  /* Cette adresse n'a pas été devinée : elle figurait dans la
-     configuration du thème de Noël (lienInstagram), en ligne du
-     12 novembre au 1er décembre. À confirmer par l'agence. */
-  ['instagram', 'https://www.instagram.com/mjagency.eu/', 'Instagram'],
+  /* Adresse confirmée par l'agence en décembre 2026 : le compte est
+     @mjagency.officiel (celui du jeu-concours). */
+  ['instagram', 'https://www.instagram.com/mjagency.officiel/', 'Instagram'],
   /* ['facebook',  'https://www.facebook.com/…',  'Facebook'],
      ['linkedin',  'https://www.linkedin.com/company/…', 'LinkedIn'],
      ['tiktok',    'https://www.tiktok.com/@…',   'TikTok'],

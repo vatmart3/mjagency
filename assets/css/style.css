@@ -1018,6 +1018,13 @@ a:hover > .figure img,a:hover .figure img{transform:scale(1.04)}
   content:"";position:absolute;left:0;top:.66em;
   width:5px;height:5px;border-radius:50%;background:var(--blue);
 }
+/* Liste numérotée : le numéro prend la place de la puce, même retrait. */
+.legal ol{list-style:none;counter-reset:etape;display:flex;flex-direction:column;gap:9px;margin-top:2px}
+.legal ol>li{counter-increment:etape}
+.legal ol>li::before{
+  content:counter(etape) ".";top:0;width:auto;height:auto;border-radius:0;background:none;
+  color:var(--blue);font-weight:600;font-variant-numeric:tabular-nums;
+}
 
 /* Information obligatoire encore absente. Volontairement visible : un trou
    se corrige, une information inventée dans un document qui engage se
